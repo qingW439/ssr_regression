@@ -46,6 +46,8 @@ def main():
     ap.add_argument("--weight-decay", type=float, default=0.01)
     ap.add_argument("--clip-grad-norm", type=float, default=1.0)
     ap.add_argument("--device", default="cuda")
+    ap.add_argument("--freeze-encoder", action="store_true",
+                    help="freeze RoBERTa and train only the regression head (the task book's M0 definition)")
     ap.add_argument("--save-ckpt", action="store_true",
                     help="also write base.pth so that the semi-supervised branches can start "
                          "from the *same* supervised base (paired comparison)")
@@ -73,7 +75,13 @@ def main():
 
     tok = AutoTokenizer.from_pretrained(str(a.pretrain_path), local_files_only=True, use_fast=True)
     model = RobertaVADRegressor(str(a.pretrain_path), dropout=0.1, offline=True).to(dev)
-    opt = torch.optim.AdamW(model.parameters(), lr=a.lr, weight_decay=a.weight_decay)
+    if a.freeze_encoder:
+        model.encoder.requires_grad_(False)
+        n_train = sum(p.numel() for p in model.parameters() if p.requires_grad)
+        n_all = sum(p.numel() for p in model.parameters())
+        print(f"[freeze-encoder] trainable={n_train} / total={n_all}", flush=True)
+    params = [p for p in model.parameters() if p.requires_grad]
+    opt = torch.optim.AdamW(params, lr=a.lr, weight_decay=a.weight_decay)
     dl = DataLoader(GoldData(lb_train), batch_size=a.batch_size, shuffle=True,
                     collate_fn=TextCollator(tok, 128),
                     generator=torch.Generator().manual_seed(31_000 + 100 * a.data_seed + a.fold))
