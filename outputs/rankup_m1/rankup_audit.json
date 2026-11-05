@@ -1,0 +1,45 @@
+{
+  "pair_direction": "class 0 = first item larger; pair logits = arc_i - arc_j; equal target [0.5,0.5]",
+  "feature_shape": [
+    64,
+    3,
+    2
+  ],
+  "regression": 0.5124459862709045,
+  "arc_sup": 0.7354572415351868,
+  "pseudo_coverage_dropout": 0.0,
+  "pseudo_pairs_dropout": 0,
+  "pseudo_coverage_mask": 0.0,
+  "pseudo_pairs_mask": 0,
+  "arc_unsup_dropout": -0.0,
+  "arc_unsup_mask": 0.0,
+  "pseudo_requires_grad": true,
+  "grads": {
+    "reg": {
+      "norm": 4.253952503204346
+    },
+    "arc_sup": {
+      "norm": 1.9641470909118652
+    },
+    "arc_unsup": {
+      "norm": 0.0
+    },
+    "cos_reg_arc_sup": 0.01605268567800522,
+    "cos_reg_arc_unsup": 0.0,
+    "cos_arc_sup_arc_unsup": 0.0
+  },
+  "grads_mask": {
+    "reg": {
+      "norm": 4.253952503204346
+    },
+    "arc_sup": {
+      "norm": 1.9641470909118652
+    },
+    "arc_unsup": {
+      "norm": 0.0
+    },
+    "cos_reg_arc_sup": 0.01605268567800522,
+    "cos_reg_arc_unsup": 0.0,
+    "cos_arc_sup_arc_unsup": 0.0
+  }
+}
