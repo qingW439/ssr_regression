@@ -1,0 +1,20 @@
+{
+  "run_id": "R20261105-B2-VAT-SOUP-S0",
+  "method": "weight-space average (0.5/0.5) of UVR supervised base and RankUp-VAT base, then frozen 96-step readout",
+  "recipe": "Strong 1600+96, lr1e-4, bs64",
+  "seed": 0,
+  "folds": 5,
+  "metrics": {
+    "B2_uvr": {"mae": 0.16762, "pearson": 0.54349, "ccc": 0.43767, "r2": 0.30421},
+    "VAT": {"mae": 0.16999, "pearson": 0.52070, "ccc": 0.43914, "r2": 0.28472},
+    "SOUP": {"mae": 0.16636, "pearson": 0.54728, "ccc": 0.46199, "r2": 0.31366}
+  },
+  "paired": {
+    "soup_minus_b2_dmae": -0.001261,
+    "soup_minus_b2_dmae_ci95": [-0.003657, 0.001064],
+    "soup_minus_b2_dpearson": 0.00855,
+    "soup_minus_b2_dpearson_ci95": [-0.00587, 0.02527]
+  },
+  "decision": "NOT_GO",
+  "reason": "MAE improvement is only -0.00126, below GO-BETTER -0.002; CI crosses zero; 2x training compute and no compute/label-efficiency advantage; not escalated to seeds 1/2"
+}
