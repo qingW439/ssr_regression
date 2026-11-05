@@ -84,3 +84,14 @@ B3 vs B1：MAE 更好，Pearson 略低，CCC 接近。
 - 官方配方训练：`scripts/vad_research/train_rankup_official.py`
 - 结果：`outputs/rankup_m1/rankup_audit.json`、`outputs/rankup_m1/official_seed0_summary.json`、`outputs/rankup_m1/off_*/...`
 - 未删除历史 RankUp/UVR 资产；未读取 DEV/TEST。
+
+## 6. 追加候选：Rank–Regression Consistency (RRC)
+
+在官方配方 B3 上增加回归 pair 顺序与 ARC pseudo-rank 的 hinge 一致性项（权重 0.1，margin 0.05）：
+
+| 组 | MAE | Pearson | CCC | R² |
+|---|---:|---:|---:|---:|
+| B3 | 0.17100 | 0.5644 | 0.5507 | 0.2379 |
+| B3 + RRC | **0.18668** | 0.2482 | 0.2281 | **−0.1761** |
+
+RRC 在 fold0 明显破坏回归，判定 NO-GO；不继续该方向。该结果不改变“当前 ARC 无标签信息利用不足”的诊断，但说明简单把排序概率耦合进回归头不是有效补偿。

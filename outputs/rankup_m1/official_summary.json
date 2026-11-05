@@ -1,0 +1,15 @@
+{
+  "seed": 0,
+  "fold": 0,
+  "protocol": "official-recipe RankUp-3D, lr 1e-5, layer decay 0.75, 3200+96",
+  "arms": {
+    "B0_raw_supervised": {"mae": 0.16978, "pearson": 0.5388, "ccc": 0.4838, "r2": 0.2617},
+    "B1_raw_arc": {"mae": 0.17712, "pearson": 0.5835, "ccc": 0.5548, "r2": 0.2107},
+    "B2_uvr_supervised": {"mae": 0.17220, "pearson": 0.4621, "ccc": 0.4053, "r2": 0.1817},
+    "B3_uvr_arc": {"mae": 0.17100, "pearson": 0.5644, "ccc": 0.5507, "r2": 0.2379},
+    "B3_uvr_arc_rrc0.1": {"mae": 0.18668, "pearson": 0.2482, "ccc": 0.2281, "r2": -0.1761}
+  },
+  "b2_fivefold": {"mae": 0.18087, "pearson": 0.47772, "ccc": 0.42543, "r2": 0.21968},
+  "decision": "NO_GO",
+  "reason": "B3 MAE gain over B2 only -0.0012 and fold1 reverses; B2 official recipe is below frozen UVR; rank-regression consistency (RRC) collapses fold0"
+}

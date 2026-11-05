@@ -75,6 +75,31 @@ def unlabeled_rank_loss(weak, strong, temp=0.5, cutoff=0.95):
     return loss, float(mask.float().mean())
 
 
+
+
+def labeled_rrc(pred, targets, margin):
+    diff = pred[:, None, :] - pred[None, :, :]
+    sign = torch.sign(targets[:, None, :] - targets[None, :, :])
+    eye = torch.eye(len(targets), dtype=torch.bool, device=targets.device)[:, :, None]
+    hinge = torch.relu(margin - diff * sign)
+    return hinge[~eye.expand_as(hinge)].mean()
+
+
+def unlabeled_rrc(pred, weak_arc, margin):
+    wp = weak_arc.unsqueeze(1) - weak_arc.unsqueeze(0)
+    with torch.no_grad():
+        conf = wp.softmax(-1).max(-1).values
+        pseudo = (wp / 0.5).softmax(-1).argmax(-1)
+        eye = torch.eye(len(pred), dtype=torch.bool, device=pred.device)[:, :, None]
+        mask = (conf >= 0.95) & ~eye.expand(-1, -1, 3)
+    if mask.sum() == 0:
+        return pred.sum() * 0.0
+    sign = torch.where(pseudo == 0, 1.0, -1.0)
+    diff = pred[:, None, :] - pred[None, :, :]
+    hinge = torch.relu(margin - diff * sign)
+    return hinge[mask].mean()
+
+
 def param_groups(model, base_lr, decay):
     groups = []
     emb = list(model.encoder.embeddings.parameters())
@@ -99,6 +124,8 @@ def main():
     ap.add_argument("--layer-decay", type=float, default=0.75)
     ap.add_argument("--arc-weight", type=float, default=0.2)
     ap.add_argument("--arc-ulb-weight", type=float, default=1.0)
+    ap.add_argument("--rrc-weight", type=float, default=0.0)
+    ap.add_argument("--rrc-margin", type=float, default=0.05)
     ap.add_argument("--strong-view", choices=("dropout", "mask"), default="mask")
     ap.add_argument("--device", default="cuda")
     a = ap.parse_args()
@@ -155,12 +182,18 @@ def main():
                 try: ub = next(ulb_it)
                 except StopIteration: ulb_it = iter(ulb_dl); ub = next(ulb_it)
                 ub = {k: v.to(dev) for k, v in ub.items()}
-                _, weak = forward_arc(model, arc, ub, model.dropout)
+                pred_w, weak = forward_arc(model, arc, ub, model.dropout)
                 strong_tok = mask_tokens(ub, tok, 0.15) if a.strong_view == "mask" else ub
-                _, strong = forward_arc(model, arc, strong_tok, model.dropout)
+                pred_s, strong = forward_arc(model, arc, strong_tok, model.dropout)
                 loss_u, cov = unlabeled_rank_loss(weak, strong)
                 loss_arc = loss_arc + a.arc_ulb_weight * loss_u
-            loss = loss_reg + a.arc_weight * loss_arc
+            if a.rrc_weight > 0:
+                rrc = labeled_rrc(pred, y, a.rrc_margin)
+                if use_unlabeled:
+                    rrc = rrc + unlabeled_rrc(pred_s, weak, a.rrc_margin)
+                loss = loss_reg + a.arc_weight * loss_arc + a.rrc_weight * rrc
+            else:
+                loss = loss_reg + a.arc_weight * loss_arc
         else:
             loss = loss_reg
         opt.zero_grad(set_to_none=True); loss.backward()
