@@ -1,0 +1,27 @@
+{
+  "seed": 0,
+  "fold": 0,
+  "protocol": "EmoBank lb500, 400 train / 100 holdout, 1600+96 matched recipe",
+  "arc": {
+    "dimensions": 3,
+    "classes_per_dim": 2,
+    "pairs": "all ordered batch pairs, diagonal masked",
+    "equal_labels": "soft target [0.5,0.5]",
+    "unlabeled_views": "two dropout views",
+    "confidence_cutoff": 0.95,
+    "temperature": 0.5,
+    "arc_loss_ratio": 0.2,
+    "arc_ulb_loss_ratio": 1.0,
+    "reduction": "mean CE over valid pairs and dimensions"
+  },
+  "results": {
+    "B0_raw_supervised": {"mae": 0.15624, "ccc": 0.4414, "r2": 0.3074},
+    "B1_raw_full_arc": {"mae": 0.35349, "ccc": 0.1593, "r2": -3.3655},
+    "B2_uvr_supervised": {"mae": 0.15104, "ccc": 0.4984, "r2": 0.3469},
+    "B3_uvr_full_arc": {"mae": 0.33920, "ccc": -0.0465, "r2": -5.2684},
+    "B4_uvr_labeled_arc": {"mae": 0.15716, "ccc": 0.4900, "r2": 0.3149},
+    "B3_arc_weight_0.02": {"mae": 0.18063, "ccc": 0.4409, "r2": 0.0864}
+  },
+  "decision": "NO_GO",
+  "reason": "unlabeled ARC causes collapse; labeled-only ARC also slightly degrades; one controlled weight reduction does not recover the UVR baseline"
+}
