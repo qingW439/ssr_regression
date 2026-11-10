@@ -1,0 +1,10 @@
+{
+  "run_id": "R20261110-DRILL-VAD",
+  "method": "DRILL-lite: ordinal bucket distillation from frozen B2 UVR teacher, student UVR + regression + 3xD bucket head, token-masked unlabeled view",
+  "recipe": "Strong 1600+96, lr1e-4, bs64 (guard in code)",
+  "status": "BLOCKED_ENVIRONMENT",
+  "reason": "AutoDL container lost GPU device: /dev/nvidia* absent and nvidia-smi permission denied; smoke test failed at torch.cuda init",
+  "code": "scripts/vad_research/train_drill_vad.py",
+  "started_training": false,
+  "metrics": null
+}
