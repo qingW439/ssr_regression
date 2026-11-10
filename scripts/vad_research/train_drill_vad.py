@@ -51,6 +51,24 @@ def soft_bucket(target, centers, sigma=0.08):
     return p / p.sum(-1, keepdim=True).clamp_min(1e-12)
 
 
+
+
+def dda_loss(slog, target):
+    ps = torch.softmax(slog, -1)
+    pt = target
+    idx = pt.argmax(-1, keepdim=True)
+    pt_t = pt.gather(-1, idx)
+    ps_t = ps.gather(-1, idx)
+    pt_bin = torch.cat([pt_t, 1 - pt_t], -1)
+    ps_bin = torch.cat([ps_t, 1 - ps_t], -1).clamp_min(1e-8)
+    bin_kl = (pt_bin * (pt_bin.clamp_min(1e-8).log() - ps_bin.log())).sum(-1).mean()
+    qt = pt.scatter(-1, idx, 0)
+    qs = ps.scatter(-1, idx, 0)
+    qt = qt / qt.sum(-1, keepdim=True).clamp_min(1e-8)
+    qs = qs / qs.sum(-1, keepdim=True).clamp_min(1e-8)
+    q_kl = (qt * (qt.clamp_min(1e-8).log() - qs.clamp_min(1e-8).log())).sum(-1).mean()
+    return bin_kl + 0.1 * q_kl
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--fold", type=int, required=True)
@@ -60,6 +78,7 @@ def main():
     ap.add_argument("--buckets", type=int, default=10)
     ap.add_argument("--teacher-ckpt", type=Path, default=None)
     ap.add_argument("--init-from-teacher", action="store_true")
+    ap.add_argument("--dda-beta", type=float, default=0.1)
     ap.add_argument("--steps", type=int, default=1600)
     ap.add_argument("--batch-size", type=int, default=64)
     ap.add_argument("--ulb-batch-size", type=int, default=32)
@@ -119,8 +138,7 @@ def main():
         pred = student.head(student.dropout(feat))
         logits = dist_head(feat).view(-1, 3, args.buckets)
         target_b = soft_bucket(y, centers)
-        loss_l = F.l1_loss(pred, y) + args.dist_weight * F.kl_div(
-            F.log_softmax(logits, -1), target_b, reduction="batchmean")
+        loss_l = F.l1_loss(pred, y) + args.dist_weight * dda_loss(logits, target_b)
         with torch.no_grad():
             tstates = teacher.encoder(**ub, return_dict=True).last_hidden_state
             tfeat = pool(tstates, ub["attention_mask"])
@@ -131,8 +149,7 @@ def main():
         spred = student.head(student.dropout(sfeat))
         slog = dist_head(sfeat).view(-1, 3, args.buckets)
         target_u = soft_bucket(tpred, centers)
-        loss_u = args.pseudo_weight * F.l1_loss(spred, tpred) + args.dist_weight * F.kl_div(
-            F.log_softmax(slog, -1), target_u, reduction="batchmean")
+        loss_u = args.pseudo_weight * F.l1_loss(spred, tpred) + args.dist_weight * dda_loss(slog, target_u)
         loss = loss_l + loss_u
         opt.zero_grad(set_to_none=True); loss.backward()
         torch.nn.utils.clip_grad_norm_(list(student.parameters()) + list(dist_head.parameters()), 1.0)

@@ -1,0 +1,15 @@
+{
+  "run_id": "R20261110-DRILL-DDA-S0",
+  "method": "DRILL-lite with Decoupled Distribution Alignment (DDA), B2 teacher, student UVR",
+  "recipe": "Strong 1600 (base comparison), lr1e-4, bs64, ulb32",
+  "seed": 0,
+  "folds": 5,
+  "results": {
+    "B2_base_5fold": {"mae": 0.16922, "pearson": 0.53100, "ccc": 0.40773, "r2": 0.28449},
+    "DDA_base_5fold": {"mae": 0.17032, "pearson": 0.52801, "ccc": 0.41250, "r2": 0.27899},
+    "d_mae": 0.001092,
+    "d_mae_ci95": [-0.001246, 0.003428]
+  },
+  "decision": "NO_GO",
+  "reason": "Fold0 positive signal did not replicate; 5-fold base comparison is worse by +0.00109 MAE; 96-step readout also degrades. No component-one pass."
+}
