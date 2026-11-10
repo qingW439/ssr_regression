@@ -58,6 +58,8 @@ def main():
     ap.add_argument("--manifest", type=Path, required=True)
     ap.add_argument("--out-dir", type=Path, required=True)
     ap.add_argument("--buckets", type=int, default=10)
+    ap.add_argument("--teacher-ckpt", type=Path, default=None)
+    ap.add_argument("--init-from-teacher", action="store_true")
     ap.add_argument("--steps", type=int, default=1600)
     ap.add_argument("--batch-size", type=int, default=64)
     ap.add_argument("--ulb-batch-size", type=int, default=32)
@@ -86,8 +88,11 @@ def main():
     tok = AutoTokenizer.from_pretrained(str(UVR), local_files_only=True, use_fast=True)
     student = RobertaVADRegressor(str(UVR), dropout=0.1, offline=True).to(dev)
     teacher = RobertaVADRegressor(str(UVR), dropout=0.1, offline=True).to(dev)
-    tck = torch.load(B2 / f"seed0_fold{args.fold}/base.pth", map_location="cpu", weights_only=False)
+    teacher_path = args.teacher_ckpt or (B2 / f"seed0_fold{args.fold}/base.pth")
+    tck = torch.load(teacher_path, map_location="cpu", weights_only=False)
     teacher.load_state_dict(tck["model"]); teacher.eval()
+    if args.init_from_teacher:
+        student.load_state_dict(tck["model"])
     for p in teacher.parameters(): p.requires_grad_(False)
     dist_head = torch.nn.Linear(768, 3 * args.buckets).to(dev)
     opt = torch.optim.AdamW(list(student.parameters()) + list(dist_head.parameters()),
