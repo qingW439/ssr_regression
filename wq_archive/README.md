@@ -4,7 +4,7 @@
 
 **Source, configuration, per-sample results and reports are committed and verified. Large assets are prepared and hashed on AutoDL but have NOT been uploaded.**
 
-The large-file upload is pending an explicit destination decision: the current GitHub repository is public. The archive contains 184 planned large assets (~89.9 GB), including full checkpoints, numeric caches and Git history bundles. No original AutoDL file has been deleted.
+The user selected SOURCE AND RESULTS ONLY for this run. The 184 planned large assets (~89.9 GB), including full checkpoints, numeric caches and Git history bundles, are deliberately NOT uploaded. Their inventory and hashes are retained for a separate future decision. The current GitHub repository is public. No original AutoDL file has been deleted.
 
 ## Contents already in this branch
 
@@ -22,4 +22,4 @@ Formal 60/60 student checkpoints, corrected RankUp-v2 references, input data, ru
 
 Use `restore_archive.py --list` to inspect planned asset groups. Downloads require verified URLs after the large-asset upload completes. Once available, use `--family FAMILY --destination PATH`; full SHA-256 is checked before a new destination is installed. Numeric cache bundles preserve original relative paths.
 
-`source_archive_receipt.json` records source verification. A separate `archive_receipt.json` will record completed large-file uploads and a successful checkpoint download/restore test. Prepared local files alone are not proof of a completed off-host backup.
+`source_archive_receipt.json` records source verification. There is no completed large-file upload or checkpoint restore test in this source-only run. Prepared local files alone are not proof of a completed off-host backup.

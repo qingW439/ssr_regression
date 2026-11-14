@@ -1,6 +1,6 @@
 {
-  "status": "SOURCE_COMPLETE_LARGE_ASSETS_PENDING_DESTINATION_APPROVAL",
-  "time": "2026-11-14T22:48:25.112323+08:00",
+  "status": "COMPLETED_SOURCE_AND_RESULTS_ONLY",
+  "time": "2026-11-14T22:52:27.167220+08:00",
   "repository": "qingW439/Semi-Supervised-Regression",
   "branch": "archive/wq-20261114",
   "source_snapshot_commit": "fe3d83232812a6172313d3211283f3fb6711ba29",
@@ -11,5 +11,7 @@
   "planned_large_bytes": 89888186791,
   "large_assets_uploaded": false,
   "originals_deleted": false,
-  "history_scan": "PASS"
+  "history_scan": "PASS",
+  "large_asset_decision": "DEFERRED_BY_USER",
+  "source_branch_url": "https://github.com/qingW439/Semi-Supervised-Regression/tree/archive/wq-20261114/wq_archive"
 }
