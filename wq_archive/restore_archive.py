@@ -35,6 +35,7 @@ def main():
                 if path.stat().st_size!=row['bytes'] or digest(path)!=row['sha256']:raise RuntimeError('Existing file differs; use an empty destination: '+str(path))
                 print('VERIFIED_EXISTING',path);continue
             if args.verify_only:raise RuntimeError('Missing file: '+str(path))
+            if not row.get('url'):raise RuntimeError('Asset upload is pending; no verified download URL: '+row['asset'])
             url=row.get('url') or 'https://github.com/'+m['repository']+'/releases/download/'+quote(group['tag'],safe='')+'/'+quote(row['asset'],safe='')
             path.parent.mkdir(parents=True,exist_ok=True);part=path.with_name(path.name+'.download-part')
             if part.exists():raise RuntimeError('Partial download already exists: '+str(part))

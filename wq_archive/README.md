@@ -1,17 +1,25 @@
 # WQ experiment archive — 2026-11-14
 
-This archive preserves experiment source, configurations, split manifests, per-sample predictions, reports, numeric caches, and selected complete checkpoints. Original AutoDL files are retained.
+## Current status
 
-- `snapshot/` preserves paths relative to `/root/autodl-tmp/rankup_project`.
-- `desktop_reports/` contains the final research reports and cleanup audit records.
-- `asset_manifest.json` maps every archived model/cache to a Release asset and its full SHA-256.
-- `repositories.json` records source commits, branches, and uncommitted changes. Git bundles preserve both original repository histories.
-- `data_manifest.json` records retained input data; the original data and runtime remain on AutoDL.
-- Formal 60/60 student checkpoints and corrected RankUp v2 references remain on AutoDL and are not part of the cold-checkpoint offload set.
-- `ARC_BUG_V1` checkpoints are invalid historical implementations, never valid competitive baselines. Closed pilot assets are archived as negative research evidence.
+**Source, configuration, per-sample results and reports are committed and verified. Large assets are prepared and hashed on AutoDL but have NOT been uploaded.**
+
+The large-file upload is pending an explicit destination decision: the current GitHub repository is public. The archive contains 184 planned large assets (~89.9 GB), including full checkpoints, numeric caches and Git history bundles. No original AutoDL file has been deleted.
+
+## Contents already in this branch
+
+- `snapshot/`: 25,945 experiment source/configuration/result files, preserving paths relative to `/root/autodl-tmp/rankup_project`.
+- `desktop_reports/`: final research reports, phase reports and cleanup audit records.
+- `snapshot_manifest.json`: byte counts and SHA-256 for the complete source/result snapshot.
+- `repositories.json`: original source commits, branches and uncommitted changes.
+- `asset_manifest.json`: PLANNED checkpoint/cache archive; asset URLs are not yet verified.
+- `data_manifest.json`, initialization configs and `rankup-pip-freeze.txt`: retained data and environment provenance.
+- `history_scan.json`: credential-pattern audit of reachable research-history blobs (PASS).
+
+Formal 60/60 student checkpoints, corrected RankUp-v2 references, input data, runtime and all original weights remain on AutoDL. Invalid-v1 files are historical implementation evidence, not valid baselines.
 
 ## Restore
 
-Use `restore_archive.py --list`, then `--family FAMILY --destination PATH`. Downloads are checked against full SHA-256 before replacing a destination file. Numeric cache archives preserve original relative paths. Large assets are not stored as ordinary Git blobs.
+Use `restore_archive.py --list` to inspect planned asset groups. Downloads require verified URLs after the large-asset upload completes. Once available, use `--family FAMILY --destination PATH`; full SHA-256 is checked before a new destination is installed. Numeric cache bundles preserve original relative paths.
 
-Archive completion and verified asset URLs are recorded in `archive_receipt.json` after upload. No host originals are deleted by this archive task.
+`source_archive_receipt.json` records source verification. A separate `archive_receipt.json` will record completed large-file uploads and a successful checkpoint download/restore test. Prepared local files alone are not proof of a completed off-host backup.
