@@ -1,0 +1,7 @@
+{
+  "arm": "ctrl",
+  "copied_from": "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-comp2/outputs/simcse_e0/seed0_fold0/base.pth",
+  "base_sha256": "43db126e1887f1505c42a9637ca5ed002e9591a8ac9e12b0675ae6f0e53eb3b0",
+  "git_commit": "f28bc2ea229b8f93d952b0bae76a02c80cd6eb45",
+  "note": "frozen historical matched pure-supervision base"
+}

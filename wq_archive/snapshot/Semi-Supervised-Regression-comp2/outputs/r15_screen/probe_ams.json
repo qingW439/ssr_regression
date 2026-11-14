@@ -1,0 +1,109 @@
+{
+  "corpus_n": 6657,
+  "vocab_size": 1356,
+  "coverage": 0.13264233138050172,
+  "mean_masks_per_covered": 1.1517553793884485,
+  "n_masks": 1017,
+  "top_words": [
+    [
+      "able",
+      25
+    ],
+    [
+      "rely",
+      24
+    ],
+    [
+      "rice",
+      21
+    ],
+    [
+      "ass",
+      20
+    ],
+    [
+      "ant",
+      20
+    ],
+    [
+      "man",
+      18
+    ],
+    [
+      "year",
+      18
+    ],
+    [
+      "control",
+      18
+    ],
+    [
+      "art",
+      17
+    ],
+    [
+      "way",
+      16
+    ],
+    [
+      "day",
+      14
+    ],
+    [
+      "owl",
+      14
+    ],
+    [
+      "time",
+      12
+    ],
+    [
+      "old",
+      10
+    ],
+    [
+      "rest",
+      10
+    ],
+    [
+      "ley",
+      9
+    ],
+    [
+      "air",
+      9
+    ],
+    [
+      "hour",
+      8
+    ],
+    [
+      "car",
+      8
+    ],
+    [
+      "age",
+      8
+    ]
+  ],
+  "grad": {
+    "n_sim": 0.8006941676139832,
+    "n_mlm": 329.92730712890625,
+    "ratio": 412.0515928223485,
+    "cos": 0.08305159211158752,
+    "l_sim": 0.007625865750014782,
+    "l_mlm": 6.131015777587891
+  },
+  "learnability": {
+    "n": 23,
+    "top1": 0.08695652173913043,
+    "top5": 0.391304347826087
+  },
+  "gate": {
+    "coverage_ok": false,
+    "ratio_ok": false,
+    "cos_ok": true,
+    "top5_ok": true
+  },
+  "note": "exploratory gate probe; no optimizer step, no labels, no DEV/TEST"
+}

@@ -1,0 +1,649 @@
+[2026-10-15 18:08:14,968 INFO] Using GPU: 0 for training
+[2026-10-15 18:08:17,345 INFO] unlabeled data number: 250000, labeled data number 250
+[2026-10-15 18:08:17,371 INFO] Create train and test data loaders
+[2026-10-15 18:08:17,519 INFO] [!] data loader keys: dict_keys(['train_lb', 'train_ulb', 'eval', 'test'])
+[2026-10-15 18:08:17,704 INFO] Create optimizer and scheduler
+[2026-10-15 18:08:17,706 INFO] Number of Trainable Parameters: 29027843
+[2026-10-15 18:08:17,876 INFO] Training Arguments: Namespace(save_dir='./saved_models/reproduction/nlp', save_name='rankuprda_yelp_review_lb250_s1', resume=False, load_path='./saved_models/reproduction/nlp/rankuprda_yelp_review_lb250_s1/latest_model.pth', overwrite=False, use_tensorboard=True, use_wandb=False, use_aim=False, epoch=100, num_train_iter=102400, num_warmup_iter=5120, num_eval_iter=1024, num_log_iter=256, num_labels=250, ulb_num_labels=None, batch_size=8, uratio=1, eval_batch_size=8, ema_m=0.0, criterion='l1', ulb_loss_ratio=1.0, optim='AdamW', lr=1e-05, momentum=0.9, weight_decay=0.0005, layer_decay=0.75, net='bert_base', net_from_name=False, use_pretrain=True, pretrain_path='google/bert_uncased_L-4_H-512_A-8', algorithm='rankuprda', use_cat=False, amp=False, clip_grad=0.0, data_dir='./data', dataset='yelp_review', preload=False, train_sampler='RandomSampler', num_workers=4, include_lb_to_ulb=True, img_size=32, crop_ratio=0.875, max_length=512, max_length_seconds=4.0, sample_rate=16000, world_size=1, rank=0, dist_url='tcp://127.0.0.1:21190', dist_backend='nccl', seed=1, gpu=0, multiprocessing_distributed=False, c='config/reproduction/rankuprda_yelp_review_lb250_s1.yaml', unsup_warm_up=0.4, rda_num_refine_iter=1024, arc_ulb_loss_ratio=1.0, arc_loss_ratio=0.2, T=0.5, p_cutoff=0.95, hard_label=True, distributed=False, ulb_dest_len=250000, lb_dest_len=250)
+[2026-10-15 18:08:17,876 INFO] Checkpoint path ./saved_models/reproduction/nlp/rankuprda_yelp_review_lb250_s1/latest_model.pth does not exist. Starting fresh.
+[2026-10-15 18:08:17,876 INFO] Starting model training
+[2026-10-15 18:08:31,000 INFO] 256 iteration, train/sup_loss: 1.0102, train/unsup_loss: 0.0000, train/total_loss: 0.4575, train/run_time: 0.0304, lr: 0.0000, train/prefetch_time: 0.0032 
+[2026-10-15 18:08:43,397 INFO] 512 iteration, train/sup_loss: 0.7891, train/unsup_loss: 0.0000, train/total_loss: 0.2611, train/run_time: 0.0373, lr: 0.0000, train/prefetch_time: 0.0031 
+[2026-10-15 18:08:55,971 INFO] 768 iteration, train/sup_loss: 0.7853, train/unsup_loss: 0.0000, train/total_loss: 0.3062, train/run_time: 0.0342, lr: 0.0000, train/prefetch_time: 0.0038 
+[2026-10-15 18:09:08,096 INFO] validating...
+[2026-10-15 18:09:26,234 INFO] model saved: ./saved_models/reproduction/nlp/rankuprda_yelp_review_lb250_s1/latest_model.pth
+[2026-10-15 18:09:26,782 INFO] model saved: ./saved_models/reproduction/nlp/rankuprda_yelp_review_lb250_s1/model_best.pth
+[2026-10-15 18:09:26,783 INFO] [1024 iteration] USE_EMA: False, train/sup_loss: 0.8885, train/unsup_loss: 0.0000, train/total_loss: 0.3831, train/run_time: 0.0343, eval/loss: 0.2442, eval/mae: 0.9769, eval/mse: 1.4813, eval/r2: 0.2593, eval/lcc: 0.5648, eval/srcc: 0.5705, eval/ktau: 0.4355, eval/gmae: 0.6530, lr: 0.0000, train/prefetch_time: 0.0029, BEST_EVAL_MAE: 0.9769, at 1024 iters
+[2026-10-15 18:09:39,661 INFO] 1280 iteration, train/sup_loss: 0.5585, train/unsup_loss: 0.1803, train/total_loss: 0.2148, train/run_time: 0.0383, lr: 0.0000, train/prefetch_time: 0.0031 
+[2026-10-15 18:09:52,070 INFO] 1536 iteration, train/sup_loss: 0.5226, train/unsup_loss: 0.3014, train/total_loss: 0.1634, train/run_time: 0.0365, lr: 0.0000, train/prefetch_time: 0.0034 
+[2026-10-15 18:10:04,550 INFO] 1792 iteration, train/sup_loss: 0.4748, train/unsup_loss: 0.1325, train/total_loss: 0.1745, train/run_time: 0.0416, lr: 0.0000, train/prefetch_time: 0.0035 
+[2026-10-15 18:10:17,037 INFO] validating...
+[2026-10-15 18:10:35,798 INFO] model saved: ./saved_models/reproduction/nlp/rankuprda_yelp_review_lb250_s1/latest_model.pth
+[2026-10-15 18:10:36,656 INFO] model saved: ./saved_models/reproduction/nlp/rankuprda_yelp_review_lb250_s1/model_best.pth
+[2026-10-15 18:10:36,657 INFO] [2048 iteration] USE_EMA: False, train/sup_loss: 0.4990, train/unsup_loss: 0.2011, train/total_loss: 0.1535, train/run_time: 0.0439, eval/loss: 0.2259, eval/mae: 0.9036, eval/mse: 1.2762, eval/r2: 0.3619, eval/lcc: 0.6307, eval/srcc: 0.6423, eval/ktau: 0.4943, eval/gmae: 0.6024, lr: 0.0000, train/prefetch_time: 0.0028, BEST_EVAL_MAE: 0.9036, at 2048 iters
+[2026-10-15 18:10:49,658 INFO] 2304 iteration, train/sup_loss: 0.4545, train/unsup_loss: 0.1266, train/total_loss: 0.1328, train/run_time: 0.0364, lr: 0.0000, train/prefetch_time: 0.0036 
+[2026-10-15 18:11:01,885 INFO] 2560 iteration, train/sup_loss: 0.3483, train/unsup_loss: 0.1279, train/total_loss: 0.1363, train/run_time: 0.0343, lr: 0.0000, train/prefetch_time: 0.0030 
+[2026-10-15 18:11:14,192 INFO] 2816 iteration, train/sup_loss: 0.4585, train/unsup_loss: 0.1448, train/total_loss: 0.1745, train/run_time: 0.0370, lr: 0.0000, train/prefetch_time: 0.0030 
+[2026-10-15 18:11:26,685 INFO] validating...
+[2026-10-15 18:11:45,446 INFO] model saved: ./saved_models/reproduction/nlp/rankuprda_yelp_review_lb250_s1/latest_model.pth
+[2026-10-15 18:11:46,214 INFO] model saved: ./saved_models/reproduction/nlp/rankuprda_yelp_review_lb250_s1/model_best.pth
+[2026-10-15 18:11:46,214 INFO] [3072 iteration] USE_EMA: False, train/sup_loss: 0.3371, train/unsup_loss: 0.2182, train/total_loss: 0.1419, train/run_time: 0.0345, eval/loss: 0.2184, eval/mae: 0.8735, eval/mse: 1.1791, eval/r2: 0.4104, eval/lcc: 0.6627, eval/srcc: 0.6740, eval/ktau: 0.5220, eval/gmae: 0.5871, lr: 0.0000, train/prefetch_time: 0.0035, BEST_EVAL_MAE: 0.8735, at 3072 iters
+[2026-10-15 18:11:59,379 INFO] 3328 iteration, train/sup_loss: 0.3297, train/unsup_loss: 0.9023, train/total_loss: 0.2516, train/run_time: 0.0324, lr: 0.0000, train/prefetch_time: 0.0035 
+[2026-10-15 18:12:11,332 INFO] 3584 iteration, train/sup_loss: 0.2605, train/unsup_loss: 0.3173, train/total_loss: 0.1178, train/run_time: 0.0324, lr: 0.0000, train/prefetch_time: 0.0031 
+[2026-10-15 18:12:23,749 INFO] 3840 iteration, train/sup_loss: 0.3299, train/unsup_loss: 0.2455, train/total_loss: 0.1181, train/run_time: 0.0329, lr: 0.0000, train/prefetch_time: 0.0031 
+[2026-10-15 18:12:35,949 INFO] validating...
+[2026-10-15 18:12:54,908 INFO] model saved: ./saved_models/reproduction/nlp/rankuprda_yelp_review_lb250_s1/latest_model.pth
+[2026-10-15 18:12:55,856 INFO] model saved: ./saved_models/reproduction/nlp/rankuprda_yelp_review_lb250_s1/model_best.pth
+[2026-10-15 18:12:55,856 INFO] [4096 iteration] USE_EMA: False, train/sup_loss: 0.2425, train/unsup_loss: 0.1725, train/total_loss: 0.0874, train/run_time: 0.0419, eval/loss: 0.2105, eval/mae: 0.8421, eval/mse: 1.0801, eval/r2: 0.4600, eval/lcc: 0.6881, eval/srcc: 0.6983, eval/ktau: 0.5447, eval/gmae: 0.5720, lr: 0.0000, train/prefetch_time: 0.0029, BEST_EVAL_MAE: 0.8421, at 4096 iters
+[2026-10-15 18:13:08,917 INFO] 4352 iteration, train/sup_loss: 0.2888, train/unsup_loss: 0.4041, train/total_loss: 0.1471, train/run_time: 0.0387, lr: 0.0000, train/prefetch_time: 0.0030 
+[2026-10-15 18:13:21,477 INFO] 4608 iteration, train/sup_loss: 0.3254, train/unsup_loss: 0.1761, train/total_loss: 0.1261, train/run_time: 0.0358, lr: 0.0000, train/prefetch_time: 0.0033 
+[2026-10-15 18:13:33,850 INFO] 4864 iteration, train/sup_loss: 0.2285, train/unsup_loss: 0.4358, train/total_loss: 0.1507, train/run_time: 0.0405, lr: 0.0000, train/prefetch_time: 0.0039 
+[2026-10-15 18:13:46,225 INFO] validating...
+[2026-10-15 18:14:04,903 INFO] model saved: ./saved_models/reproduction/nlp/rankuprda_yelp_review_lb250_s1/latest_model.pth
+[2026-10-15 18:14:05,767 INFO] model saved: ./saved_models/reproduction/nlp/rankuprda_yelp_review_lb250_s1/model_best.pth
+[2026-10-15 18:14:05,768 INFO] [5120 iteration] USE_EMA: False, train/sup_loss: 0.2719, train/unsup_loss: 0.1933, train/total_loss: 0.1176, train/run_time: 0.0365, eval/loss: 0.2093, eval/mae: 0.8374, eval/mse: 1.0607, eval/r2: 0.4696, eval/lcc: 0.6993, eval/srcc: 0.7080, eval/ktau: 0.5540, eval/gmae: 0.5726, lr: 0.0000, train/prefetch_time: 0.0030, BEST_EVAL_MAE: 0.8374, at 5120 iters
+[2026-10-15 18:14:19,042 INFO] 5376 iteration, train/sup_loss: 0.2691, train/unsup_loss: 0.3628, train/total_loss: 0.1504, train/run_time: 0.0399, lr: 0.0000, train/prefetch_time: 0.0033 
+[2026-10-15 18:14:31,753 INFO] 5632 iteration, train/sup_loss: 0.2491, train/unsup_loss: 0.3195, train/total_loss: 0.1315, train/run_time: 0.0289, lr: 0.0000, train/prefetch_time: 0.0031 
+[2026-10-15 18:14:44,229 INFO] 5888 iteration, train/sup_loss: 0.2551, train/unsup_loss: 0.0981, train/total_loss: 0.0954, train/run_time: 0.0374, lr: 0.0000, train/prefetch_time: 0.0033 
+[2026-10-15 18:14:56,479 INFO] validating...
+[2026-10-15 18:15:15,340 INFO] model saved: ./saved_models/reproduction/nlp/rankuprda_yelp_review_lb250_s1/latest_model.pth
+[2026-10-15 18:15:15,341 INFO] [6144 iteration] USE_EMA: False, train/sup_loss: 0.3863, train/unsup_loss: 0.1938, train/total_loss: 0.1365, train/run_time: 0.0362, eval/loss: 0.2157, eval/mae: 0.8629, eval/mse: 1.1063, eval/r2: 0.4468, eval/lcc: 0.7067, eval/srcc: 0.7156, eval/ktau: 0.5614, eval/gmae: 0.5949, lr: 0.0000, train/prefetch_time: 0.0030, BEST_EVAL_MAE: 0.8374, at 5120 iters
+[2026-10-15 18:15:28,618 INFO] 6400 iteration, train/sup_loss: 0.2488, train/unsup_loss: 0.2509, train/total_loss: 0.1159, train/run_time: 0.0388, lr: 0.0000, train/prefetch_time: 0.0036 
+[2026-10-15 18:15:41,239 INFO] 6656 iteration, train/sup_loss: 0.2420, train/unsup_loss: 0.4887, train/total_loss: 0.1709, train/run_time: 0.0404, lr: 0.0000, train/prefetch_time: 0.0031 
+[2026-10-15 18:15:53,414 INFO] 6912 iteration, train/sup_loss: 0.2049, train/unsup_loss: 0.0862, train/total_loss: 0.0874, train/run_time: 0.0307, lr: 0.0000, train/prefetch_time: 0.0033 
+[2026-10-15 18:16:05,588 INFO] validating...
+[2026-10-15 18:16:24,182 INFO] model saved: ./saved_models/reproduction/nlp/rankuprda_yelp_review_lb250_s1/latest_model.pth
+[2026-10-15 18:16:24,182 INFO] [7168 iteration] USE_EMA: False, train/sup_loss: 0.2188, train/unsup_loss: 0.3641, train/total_loss: 0.1398, train/run_time: 0.0364, eval/loss: 0.2108, eval/mae: 0.8432, eval/mse: 1.0480, eval/r2: 0.4760, eval/lcc: 0.7175, eval/srcc: 0.7254, eval/ktau: 0.5704, eval/gmae: 0.5854, lr: 0.0000, train/prefetch_time: 0.0029, BEST_EVAL_MAE: 0.8374, at 5120 iters
+[2026-10-15 18:16:37,309 INFO] 7424 iteration, train/sup_loss: 0.2668, train/unsup_loss: 0.3082, train/total_loss: 0.1412, train/run_time: 0.0409, lr: 0.0000, train/prefetch_time: 0.0032 
+[2026-10-15 18:16:49,578 INFO] 7680 iteration, train/sup_loss: 0.2778, train/unsup_loss: 0.2156, train/total_loss: 0.1179, train/run_time: 0.0395, lr: 0.0000, train/prefetch_time: 0.0038 
+[2026-10-15 18:17:02,089 INFO] 7936 iteration, train/sup_loss: 0.2252, train/unsup_loss: 0.5684, train/total_loss: 0.1745, train/run_time: 0.0363, lr: 0.0000, train/prefetch_time: 0.0034 
+[2026-10-15 18:17:14,476 INFO] validating...
+[2026-10-15 18:17:33,366 INFO] model saved: ./saved_models/reproduction/nlp/rankuprda_yelp_review_lb250_s1/latest_model.pth
+[2026-10-15 18:17:33,367 INFO] [8192 iteration] USE_EMA: False, train/sup_loss: 0.2637, train/unsup_loss: 0.0574, train/total_loss: 0.0901, train/run_time: 0.0384, eval/loss: 0.2137, eval/mae: 0.8547, eval/mse: 1.0591, eval/r2: 0.4705, eval/lcc: 0.7226, eval/srcc: 0.7301, eval/ktau: 0.5754, eval/gmae: 0.5997, lr: 0.0000, train/prefetch_time: 0.0037, BEST_EVAL_MAE: 0.8374, at 5120 iters
+[2026-10-15 18:17:46,518 INFO] 8448 iteration, train/sup_loss: 0.2337, train/unsup_loss: 0.2060, train/total_loss: 0.1078, train/run_time: 0.0397, lr: 0.0000, train/prefetch_time: 0.0033 
+[2026-10-15 18:17:59,095 INFO] 8704 iteration, train/sup_loss: 0.3522, train/unsup_loss: 0.1592, train/total_loss: 0.1165, train/run_time: 0.0409, lr: 0.0000, train/prefetch_time: 0.0032 
+[2026-10-15 18:18:11,408 INFO] 8960 iteration, train/sup_loss: 0.3586, train/unsup_loss: 0.1132, train/total_loss: 0.1103, train/run_time: 0.0411, lr: 0.0000, train/prefetch_time: 0.0029 
+[2026-10-15 18:18:23,735 INFO] validating...
+[2026-10-15 18:18:42,420 INFO] model saved: ./saved_models/reproduction/nlp/rankuprda_yelp_review_lb250_s1/latest_model.pth
+[2026-10-15 18:18:42,422 INFO] [9216 iteration] USE_EMA: False, train/sup_loss: 0.2456, train/unsup_loss: 0.2049, train/total_loss: 0.1274, train/run_time: 0.0342, eval/loss: 0.2178, eval/mae: 0.8713, eval/mse: 1.0887, eval/r2: 0.4556, eval/lcc: 0.7244, eval/srcc: 0.7333, eval/ktau: 0.5782, eval/gmae: 0.6123, lr: 0.0000, train/prefetch_time: 0.0027, BEST_EVAL_MAE: 0.8374, at 5120 iters
+[2026-10-15 18:18:55,738 INFO] 9472 iteration, train/sup_loss: 0.2165, train/unsup_loss: 0.0801, train/total_loss: 0.0837, train/run_time: 0.0448, lr: 0.0000, train/prefetch_time: 0.0035 
+[2026-10-15 18:19:08,319 INFO] 9728 iteration, train/sup_loss: 0.2328, train/unsup_loss: 0.1760, train/total_loss: 0.1065, train/run_time: 0.0402, lr: 0.0000, train/prefetch_time: 0.0033 
+[2026-10-15 18:19:20,570 INFO] 9984 iteration, train/sup_loss: 0.2834, train/unsup_loss: 0.2959, train/total_loss: 0.1497, train/run_time: 0.0335, lr: 0.0000, train/prefetch_time: 0.0033 
+[2026-10-15 18:19:32,910 INFO] validating...
+[2026-10-15 18:19:52,040 INFO] model saved: ./saved_models/reproduction/nlp/rankuprda_yelp_review_lb250_s1/latest_model.pth
+[2026-10-15 18:19:52,041 INFO] [10240 iteration] USE_EMA: False, train/sup_loss: 0.2866, train/unsup_loss: 0.2054, train/total_loss: 0.1178, train/run_time: 0.0415, eval/loss: 0.2245, eval/mae: 0.8978, eval/mse: 1.1426, eval/r2: 0.4287, eval/lcc: 0.7248, eval/srcc: 0.7343, eval/ktau: 0.5785, eval/gmae: 0.6332, lr: 0.0000, train/prefetch_time: 0.0030, BEST_EVAL_MAE: 0.8374, at 5120 iters
+[2026-10-15 18:20:05,188 INFO] 10496 iteration, train/sup_loss: 0.2198, train/unsup_loss: 0.2689, train/total_loss: 0.1274, train/run_time: 0.0400, lr: 0.0000, train/prefetch_time: 0.0031 
+[2026-10-15 18:20:17,358 INFO] 10752 iteration, train/sup_loss: 0.2366, train/unsup_loss: 0.1317, train/total_loss: 0.1085, train/run_time: 0.0351, lr: 0.0000, train/prefetch_time: 0.0032 
+[2026-10-15 18:20:29,468 INFO] 11008 iteration, train/sup_loss: 0.2397, train/unsup_loss: 0.1240, train/total_loss: 0.1070, train/run_time: 0.0361, lr: 0.0000, train/prefetch_time: 0.0032 
+[2026-10-15 18:20:41,740 INFO] validating...
+[2026-10-15 18:21:00,362 INFO] model saved: ./saved_models/reproduction/nlp/rankuprda_yelp_review_lb250_s1/latest_model.pth
+[2026-10-15 18:21:00,362 INFO] [11264 iteration] USE_EMA: False, train/sup_loss: 0.4726, train/unsup_loss: 0.3354, train/total_loss: 0.1923, train/run_time: 0.0426, eval/loss: 0.2206, eval/mae: 0.8822, eval/mse: 1.1138, eval/r2: 0.4431, eval/lcc: 0.7264, eval/srcc: 0.7350, eval/ktau: 0.5801, eval/gmae: 0.6217, lr: 0.0000, train/prefetch_time: 0.0027, BEST_EVAL_MAE: 0.8374, at 5120 iters
+[2026-10-15 18:21:13,512 INFO] 11520 iteration, train/sup_loss: 0.2578, train/unsup_loss: 0.1412, train/total_loss: 0.1133, train/run_time: 0.0410, lr: 0.0000, train/prefetch_time: 0.0034 
+[2026-10-15 18:21:26,345 INFO] 11776 iteration, train/sup_loss: 0.2236, train/unsup_loss: 0.3128, train/total_loss: 0.1277, train/run_time: 0.0382, lr: 0.0000, train/prefetch_time: 0.0031 
+[2026-10-15 18:21:38,738 INFO] 12032 iteration, train/sup_loss: 0.2386, train/unsup_loss: 0.2132, train/total_loss: 0.1225, train/run_time: 0.0375, lr: 0.0000, train/prefetch_time: 0.0032 
+[2026-10-15 18:21:50,959 INFO] validating...
+[2026-10-15 18:22:09,584 INFO] model saved: ./saved_models/reproduction/nlp/rankuprda_yelp_review_lb250_s1/latest_model.pth
+[2026-10-15 18:22:09,584 INFO] [12288 iteration] USE_EMA: False, train/sup_loss: 0.2678, train/unsup_loss: 0.1343, train/total_loss: 0.1061, train/run_time: 0.0317, eval/loss: 0.2346, eval/mae: 0.9383, eval/mse: 1.2284, eval/r2: 0.3858, eval/lcc: 0.7140, eval/srcc: 0.7242, eval/ktau: 0.5699, eval/gmae: 0.6691, lr: 0.0000, train/prefetch_time: 0.0031, BEST_EVAL_MAE: 0.8374, at 5120 iters
+[2026-10-15 18:22:22,570 INFO] 12544 iteration, train/sup_loss: 0.2168, train/unsup_loss: 0.2705, train/total_loss: 0.1259, train/run_time: 0.0410, lr: 0.0000, train/prefetch_time: 0.0040 
+[2026-10-15 18:22:35,164 INFO] 12800 iteration, train/sup_loss: 0.2605, train/unsup_loss: 0.2762, train/total_loss: 0.1364, train/run_time: 0.0418, lr: 0.0000, train/prefetch_time: 0.0031 
+[2026-10-15 18:22:47,528 INFO] 13056 iteration, train/sup_loss: 0.1816, train/unsup_loss: 0.2346, train/total_loss: 0.1173, train/run_time: 0.0375, lr: 0.0000, train/prefetch_time: 0.0033 
+[2026-10-15 18:23:00,309 INFO] validating...
+[2026-10-15 18:23:18,984 INFO] model saved: ./saved_models/reproduction/nlp/rankuprda_yelp_review_lb250_s1/latest_model.pth
+[2026-10-15 18:23:18,985 INFO] [13312 iteration] USE_EMA: False, train/sup_loss: 0.1958, train/unsup_loss: 0.2262, train/total_loss: 0.1142, train/run_time: 0.0379, eval/loss: 0.2324, eval/mae: 0.9295, eval/mse: 1.2098, eval/r2: 0.3951, eval/lcc: 0.7141, eval/srcc: 0.7237, eval/ktau: 0.5689, eval/gmae: 0.6615, lr: 0.0000, train/prefetch_time: 0.0040, BEST_EVAL_MAE: 0.8374, at 5120 iters
+[2026-10-15 18:23:32,506 INFO] 13568 iteration, train/sup_loss: 0.2268, train/unsup_loss: 0.2677, train/total_loss: 0.1367, train/run_time: 0.0370, lr: 0.0000, train/prefetch_time: 0.0032 
+[2026-10-15 18:23:45,185 INFO] 13824 iteration, train/sup_loss: 0.2034, train/unsup_loss: 0.1684, train/total_loss: 0.1097, train/run_time: 0.0428, lr: 0.0000, train/prefetch_time: 0.0031 
+[2026-10-15 18:23:58,037 INFO] 14080 iteration, train/sup_loss: 0.2249, train/unsup_loss: 0.1443, train/total_loss: 0.0980, train/run_time: 0.0425, lr: 0.0000, train/prefetch_time: 0.0035 
+[2026-10-15 18:24:10,700 INFO] validating...
+[2026-10-15 18:24:29,408 INFO] model saved: ./saved_models/reproduction/nlp/rankuprda_yelp_review_lb250_s1/latest_model.pth
+[2026-10-15 18:24:29,409 INFO] [14336 iteration] USE_EMA: False, train/sup_loss: 0.2579, train/unsup_loss: 0.1225, train/total_loss: 0.0999, train/run_time: 0.0401, eval/loss: 0.2385, eval/mae: 0.9540, eval/mse: 1.2621, eval/r2: 0.3690, eval/lcc: 0.7095, eval/srcc: 0.7204, eval/ktau: 0.5672, eval/gmae: 0.6820, lr: 0.0000, train/prefetch_time: 0.0031, BEST_EVAL_MAE: 0.8374, at 5120 iters
+[2026-10-15 18:24:42,390 INFO] 14592 iteration, train/sup_loss: 0.2682, train/unsup_loss: 0.1099, train/total_loss: 0.1025, train/run_time: 0.0432, lr: 0.0000, train/prefetch_time: 0.0033 
+[2026-10-15 18:24:54,736 INFO] 14848 iteration, train/sup_loss: 0.2856, train/unsup_loss: 0.2263, train/total_loss: 0.1457, train/run_time: 0.0396, lr: 0.0000, train/prefetch_time: 0.0033 
+[2026-10-15 18:25:07,456 INFO] 15104 iteration, train/sup_loss: 0.2138, train/unsup_loss: 0.1255, train/total_loss: 0.1134, train/run_time: 0.0427, lr: 0.0000, train/prefetch_time: 0.0032 
+[2026-10-15 18:25:19,925 INFO] validating...
+[2026-10-15 18:25:38,561 INFO] model saved: ./saved_models/reproduction/nlp/rankuprda_yelp_review_lb250_s1/latest_model.pth
+[2026-10-15 18:25:38,562 INFO] [15360 iteration] USE_EMA: False, train/sup_loss: 0.2615, train/unsup_loss: 0.4066, train/total_loss: 0.1676, train/run_time: 0.0414, eval/loss: 0.2329, eval/mae: 0.9318, eval/mse: 1.2121, eval/r2: 0.3940, eval/lcc: 0.7206, eval/srcc: 0.7317, eval/ktau: 0.5775, eval/gmae: 0.6638, lr: 0.0000, train/prefetch_time: 0.0026, BEST_EVAL_MAE: 0.8374, at 5120 iters
+[2026-10-15 18:25:51,401 INFO] 15616 iteration, train/sup_loss: 0.2031, train/unsup_loss: 0.2490, train/total_loss: 0.1417, train/run_time: 0.0441, lr: 0.0000, train/prefetch_time: 0.0032 
+[2026-10-15 18:26:03,759 INFO] 15872 iteration, train/sup_loss: 0.2456, train/unsup_loss: 0.4044, train/total_loss: 0.1733, train/run_time: 0.0398, lr: 0.0000, train/prefetch_time: 0.0032 
+[2026-10-15 18:26:16,270 INFO] 16128 iteration, train/sup_loss: 0.2406, train/unsup_loss: 0.2022, train/total_loss: 0.1328, train/run_time: 0.0395, lr: 0.0000, train/prefetch_time: 0.0032 
+[2026-10-15 18:26:28,869 INFO] validating...
+[2026-10-15 18:26:47,400 INFO] model saved: ./saved_models/reproduction/nlp/rankuprda_yelp_review_lb250_s1/latest_model.pth
+[2026-10-15 18:26:47,401 INFO] [16384 iteration] USE_EMA: False, train/sup_loss: 0.2645, train/unsup_loss: 0.1765, train/total_loss: 0.1335, train/run_time: 0.0398, eval/loss: 0.2356, eval/mae: 0.9425, eval/mse: 1.2450, eval/r2: 0.3775, eval/lcc: 0.7244, eval/srcc: 0.7363, eval/ktau: 0.5811, eval/gmae: 0.6674, lr: 0.0000, train/prefetch_time: 0.0029, BEST_EVAL_MAE: 0.8374, at 5120 iters
+[2026-10-15 18:27:00,316 INFO] 16640 iteration, train/sup_loss: 0.2191, train/unsup_loss: 0.2181, train/total_loss: 0.1400, train/run_time: 0.0380, lr: 0.0000, train/prefetch_time: 0.0032 
+[2026-10-15 18:27:13,008 INFO] 16896 iteration, train/sup_loss: 0.2939, train/unsup_loss: 0.2280, train/total_loss: 0.1442, train/run_time: 0.0347, lr: 0.0000, train/prefetch_time: 0.0033 
+[2026-10-15 18:27:25,832 INFO] 17152 iteration, train/sup_loss: 0.2175, train/unsup_loss: 0.1137, train/total_loss: 0.1094, train/run_time: 0.0408, lr: 0.0000, train/prefetch_time: 0.0032 
+[2026-10-15 18:27:38,646 INFO] validating...
+[2026-10-15 18:27:57,653 INFO] model saved: ./saved_models/reproduction/nlp/rankuprda_yelp_review_lb250_s1/latest_model.pth
+[2026-10-15 18:27:57,654 INFO] [17408 iteration] USE_EMA: False, train/sup_loss: 0.2617, train/unsup_loss: 0.2390, train/total_loss: 0.1505, train/run_time: 0.0354, eval/loss: 0.2316, eval/mae: 0.9263, eval/mse: 1.1997, eval/r2: 0.4002, eval/lcc: 0.7261, eval/srcc: 0.7375, eval/ktau: 0.5832, eval/gmae: 0.6582, lr: 0.0000, train/prefetch_time: 0.0029, BEST_EVAL_MAE: 0.8374, at 5120 iters
+[2026-10-15 18:28:11,393 INFO] 17664 iteration, train/sup_loss: 0.1937, train/unsup_loss: 0.1718, train/total_loss: 0.1176, train/run_time: 0.0422, lr: 0.0000, train/prefetch_time: 0.0034 
+[2026-10-15 18:28:24,165 INFO] 17920 iteration, train/sup_loss: 0.2600, train/unsup_loss: 0.2721, train/total_loss: 0.1460, train/run_time: 0.0343, lr: 0.0000, train/prefetch_time: 0.0032 
+[2026-10-15 18:28:36,543 INFO] 18176 iteration, train/sup_loss: 0.3451, train/unsup_loss: 0.3437, train/total_loss: 0.1785, train/run_time: 0.0367, lr: 0.0000, train/prefetch_time: 0.0031 
+[2026-10-15 18:28:48,820 INFO] validating...
+[2026-10-15 18:29:06,993 INFO] model saved: ./saved_models/reproduction/nlp/rankuprda_yelp_review_lb250_s1/latest_model.pth
+[2026-10-15 18:29:06,993 INFO] [18432 iteration] USE_EMA: False, train/sup_loss: 0.2136, train/unsup_loss: 0.1804, train/total_loss: 0.1234, train/run_time: 0.0302, eval/loss: 0.2353, eval/mae: 0.9413, eval/mse: 1.2327, eval/r2: 0.3836, eval/lcc: 0.7214, eval/srcc: 0.7328, eval/ktau: 0.5780, eval/gmae: 0.6683, lr: 0.0000, train/prefetch_time: 0.0032, BEST_EVAL_MAE: 0.8374, at 5120 iters
+[2026-10-15 18:29:20,005 INFO] 18688 iteration, train/sup_loss: 0.3173, train/unsup_loss: 0.1707, train/total_loss: 0.1391, train/run_time: 0.0438, lr: 0.0000, train/prefetch_time: 0.0032 
+[2026-10-15 18:29:32,258 INFO] 18944 iteration, train/sup_loss: 0.1829, train/unsup_loss: 0.1354, train/total_loss: 0.1006, train/run_time: 0.0408, lr: 0.0000, train/prefetch_time: 0.0033 
+[2026-10-15 18:29:44,780 INFO] 19200 iteration, train/sup_loss: 0.1698, train/unsup_loss: 0.3994, train/total_loss: 0.1459, train/run_time: 0.0442, lr: 0.0000, train/prefetch_time: 0.0034 
+[2026-10-15 18:29:57,347 INFO] validating...
+[2026-10-15 18:30:15,798 INFO] model saved: ./saved_models/reproduction/nlp/rankuprda_yelp_review_lb250_s1/latest_model.pth
+[2026-10-15 18:30:15,798 INFO] [19456 iteration] USE_EMA: False, train/sup_loss: 0.2942, train/unsup_loss: 0.1808, train/total_loss: 0.1481, train/run_time: 0.0399, eval/loss: 0.2351, eval/mae: 0.9404, eval/mse: 1.2335, eval/r2: 0.3832, eval/lcc: 0.7220, eval/srcc: 0.7335, eval/ktau: 0.5789, eval/gmae: 0.6678, lr: 0.0000, train/prefetch_time: 0.0029, BEST_EVAL_MAE: 0.8374, at 5120 iters
+[2026-10-15 18:30:28,672 INFO] 19712 iteration, train/sup_loss: 0.1943, train/unsup_loss: 0.4944, train/total_loss: 0.1946, train/run_time: 0.0377, lr: 0.0000, train/prefetch_time: 0.0034 
+[2026-10-15 18:30:40,890 INFO] 19968 iteration, train/sup_loss: 0.2555, train/unsup_loss: 0.3332, train/total_loss: 0.1503, train/run_time: 0.0431, lr: 0.0000, train/prefetch_time: 0.0032 
+[2026-10-15 18:30:53,597 INFO] 20224 iteration, train/sup_loss: 0.1950, train/unsup_loss: 0.2131, train/total_loss: 0.1450, train/run_time: 0.0392, lr: 0.0000, train/prefetch_time: 0.0033 
+[2026-10-15 18:31:06,302 INFO] validating...
+[2026-10-15 18:31:25,505 INFO] model saved: ./saved_models/reproduction/nlp/rankuprda_yelp_review_lb250_s1/latest_model.pth
+[2026-10-15 18:31:25,506 INFO] [20480 iteration] USE_EMA: False, train/sup_loss: 0.1843, train/unsup_loss: 0.1902, train/total_loss: 0.1296, train/run_time: 0.0322, eval/loss: 0.2356, eval/mae: 0.9425, eval/mse: 1.2337, eval/r2: 0.3831, eval/lcc: 0.7298, eval/srcc: 0.7409, eval/ktau: 0.5858, eval/gmae: 0.6726, lr: 0.0000, train/prefetch_time: 0.0028, BEST_EVAL_MAE: 0.8374, at 5120 iters
+[2026-10-15 18:31:39,110 INFO] 20736 iteration, train/sup_loss: 0.1865, train/unsup_loss: 0.1980, train/total_loss: 0.1382, train/run_time: 0.0398, lr: 0.0000, train/prefetch_time: 0.0033 
+[2026-10-15 18:31:52,095 INFO] 20992 iteration, train/sup_loss: 0.2218, train/unsup_loss: 0.1258, train/total_loss: 0.1158, train/run_time: 0.0360, lr: 0.0000, train/prefetch_time: 0.0032 
+[2026-10-15 18:32:04,514 INFO] 21248 iteration, train/sup_loss: 0.2218, train/unsup_loss: 0.1049, train/total_loss: 0.1076, train/run_time: 0.0342, lr: 0.0000, train/prefetch_time: 0.0032 
+[2026-10-15 18:32:17,081 INFO] validating...
+[2026-10-15 18:32:35,905 INFO] model saved: ./saved_models/reproduction/nlp/rankuprda_yelp_review_lb250_s1/latest_model.pth
+[2026-10-15 18:32:35,906 INFO] [21504 iteration] USE_EMA: False, train/sup_loss: 0.2760, train/unsup_loss: 0.1595, train/total_loss: 0.1546, train/run_time: 0.0376, eval/loss: 0.2333, eval/mae: 0.9332, eval/mse: 1.2120, eval/r2: 0.3940, eval/lcc: 0.7309, eval/srcc: 0.7429, eval/ktau: 0.5871, eval/gmae: 0.6645, lr: 0.0000, train/prefetch_time: 0.0029, BEST_EVAL_MAE: 0.8374, at 5120 iters
+[2026-10-15 18:32:48,905 INFO] 21760 iteration, train/sup_loss: 0.2670, train/unsup_loss: 0.1611, train/total_loss: 0.1265, train/run_time: 0.0419, lr: 0.0000, train/prefetch_time: 0.0032 
+[2026-10-15 18:33:01,196 INFO] 22016 iteration, train/sup_loss: 0.1967, train/unsup_loss: 0.3010, train/total_loss: 0.1383, train/run_time: 0.0437, lr: 0.0000, train/prefetch_time: 0.0038 
+[2026-10-15 18:33:13,694 INFO] 22272 iteration, train/sup_loss: 0.2250, train/unsup_loss: 0.2451, train/total_loss: 0.1625, train/run_time: 0.0437, lr: 0.0000, train/prefetch_time: 0.0037 
+[2026-10-15 18:33:26,295 INFO] validating...
+[2026-10-15 18:33:44,647 INFO] model saved: ./saved_models/reproduction/nlp/rankuprda_yelp_review_lb250_s1/latest_model.pth
+[2026-10-15 18:33:44,647 INFO] [22528 iteration] USE_EMA: False, train/sup_loss: 0.3909, train/unsup_loss: 0.1876, train/total_loss: 0.1418, train/run_time: 0.0435, eval/loss: 0.2346, eval/mae: 0.9383, eval/mse: 1.2254, eval/r2: 0.3873, eval/lcc: 0.7272, eval/srcc: 0.7388, eval/ktau: 0.5844, eval/gmae: 0.6660, lr: 0.0000, train/prefetch_time: 0.0028, BEST_EVAL_MAE: 0.8374, at 5120 iters
+[2026-10-15 18:33:57,553 INFO] 22784 iteration, train/sup_loss: 0.1914, train/unsup_loss: 0.1417, train/total_loss: 0.1110, train/run_time: 0.0411, lr: 0.0000, train/prefetch_time: 0.0032 
+[2026-10-15 18:34:09,903 INFO] 23040 iteration, train/sup_loss: 0.1917, train/unsup_loss: 0.0779, train/total_loss: 0.0843, train/run_time: 0.0345, lr: 0.0000, train/prefetch_time: 0.0034 
+[2026-10-15 18:34:22,249 INFO] 23296 iteration, train/sup_loss: 0.2369, train/unsup_loss: 0.1463, train/total_loss: 0.1230, train/run_time: 0.0418, lr: 0.0000, train/prefetch_time: 0.0033 
+[2026-10-15 18:34:34,381 INFO] validating...
+[2026-10-15 18:34:53,231 INFO] model saved: ./saved_models/reproduction/nlp/rankuprda_yelp_review_lb250_s1/latest_model.pth
+[2026-10-15 18:34:53,232 INFO] [23552 iteration] USE_EMA: False, train/sup_loss: 0.2950, train/unsup_loss: 0.0914, train/total_loss: 0.1060, train/run_time: 0.0356, eval/loss: 0.2367, eval/mae: 0.9467, eval/mse: 1.2438, eval/r2: 0.3781, eval/lcc: 0.7340, eval/srcc: 0.7447, eval/ktau: 0.5897, eval/gmae: 0.6775, lr: 0.0000, train/prefetch_time: 0.0032, BEST_EVAL_MAE: 0.8374, at 5120 iters
+[2026-10-15 18:35:06,233 INFO] 23808 iteration, train/sup_loss: 0.2101, train/unsup_loss: 0.1578, train/total_loss: 0.1329, train/run_time: 0.0388, lr: 0.0000, train/prefetch_time: 0.0032 
+[2026-10-15 18:35:18,805 INFO] 24064 iteration, train/sup_loss: 0.3106, train/unsup_loss: 0.2364, train/total_loss: 0.1825, train/run_time: 0.0413, lr: 0.0000, train/prefetch_time: 0.0031 
+[2026-10-15 18:35:31,082 INFO] 24320 iteration, train/sup_loss: 0.1766, train/unsup_loss: 0.4087, train/total_loss: 0.1793, train/run_time: 0.0409, lr: 0.0000, train/prefetch_time: 0.0032 
+[2026-10-15 18:35:43,677 INFO] validating...
+[2026-10-15 18:36:02,226 INFO] model saved: ./saved_models/reproduction/nlp/rankuprda_yelp_review_lb250_s1/latest_model.pth
+[2026-10-15 18:36:02,227 INFO] [24576 iteration] USE_EMA: False, train/sup_loss: 0.1979, train/unsup_loss: 0.1359, train/total_loss: 0.1262, train/run_time: 0.0392, eval/loss: 0.2331, eval/mae: 0.9324, eval/mse: 1.2081, eval/r2: 0.3959, eval/lcc: 0.7384, eval/srcc: 0.7493, eval/ktau: 0.5943, eval/gmae: 0.6622, lr: 0.0000, train/prefetch_time: 0.0027, BEST_EVAL_MAE: 0.8374, at 5120 iters
+[2026-10-15 18:36:15,303 INFO] 24832 iteration, train/sup_loss: 0.1906, train/unsup_loss: 0.2009, train/total_loss: 0.1638, train/run_time: 0.0371, lr: 0.0000, train/prefetch_time: 0.0030 
+[2026-10-15 18:36:27,837 INFO] 25088 iteration, train/sup_loss: 0.2253, train/unsup_loss: 0.1175, train/total_loss: 0.1302, train/run_time: 0.0356, lr: 0.0000, train/prefetch_time: 0.0031 
+[2026-10-15 18:36:40,223 INFO] 25344 iteration, train/sup_loss: 0.2631, train/unsup_loss: 0.2489, train/total_loss: 0.1895, train/run_time: 0.0365, lr: 0.0000, train/prefetch_time: 0.0031 
+[2026-10-15 18:36:53,076 INFO] validating...
+[2026-10-15 18:37:11,721 INFO] model saved: ./saved_models/reproduction/nlp/rankuprda_yelp_review_lb250_s1/latest_model.pth
+[2026-10-15 18:37:11,722 INFO] [25600 iteration] USE_EMA: False, train/sup_loss: 0.2406, train/unsup_loss: 0.1544, train/total_loss: 0.1405, train/run_time: 0.0394, eval/loss: 0.2276, eval/mae: 0.9105, eval/mse: 1.1562, eval/r2: 0.4219, eval/lcc: 0.7503, eval/srcc: 0.7604, eval/ktau: 0.6047, eval/gmae: 0.6494, lr: 0.0000, train/prefetch_time: 0.0030, BEST_EVAL_MAE: 0.8374, at 5120 iters
+[2026-10-15 18:37:25,205 INFO] 25856 iteration, train/sup_loss: 0.2125, train/unsup_loss: 0.1185, train/total_loss: 0.1276, train/run_time: 0.0374, lr: 0.0000, train/prefetch_time: 0.0031 
+[2026-10-15 18:37:37,765 INFO] 26112 iteration, train/sup_loss: 0.3963, train/unsup_loss: 0.0501, train/total_loss: 0.1129, train/run_time: 0.0387, lr: 0.0000, train/prefetch_time: 0.0032 
+[2026-10-15 18:37:50,403 INFO] 26368 iteration, train/sup_loss: 0.2337, train/unsup_loss: 0.1554, train/total_loss: 0.1424, train/run_time: 0.0392, lr: 0.0000, train/prefetch_time: 0.0032 
+[2026-10-15 18:38:02,745 INFO] validating...
+[2026-10-15 18:38:21,432 INFO] model saved: ./saved_models/reproduction/nlp/rankuprda_yelp_review_lb250_s1/latest_model.pth
+[2026-10-15 18:38:21,433 INFO] [26624 iteration] USE_EMA: False, train/sup_loss: 0.2913, train/unsup_loss: 0.2229, train/total_loss: 0.1586, train/run_time: 0.0385, eval/loss: 0.2224, eval/mae: 0.8896, eval/mse: 1.1157, eval/r2: 0.4421, eval/lcc: 0.7500, eval/srcc: 0.7600, eval/ktau: 0.6041, eval/gmae: 0.6301, lr: 0.0000, train/prefetch_time: 0.0035, BEST_EVAL_MAE: 0.8374, at 5120 iters
+[2026-10-15 18:38:34,597 INFO] 26880 iteration, train/sup_loss: 0.1935, train/unsup_loss: 0.5594, train/total_loss: 0.2517, train/run_time: 0.0402, lr: 0.0000, train/prefetch_time: 0.0039 
+[2026-10-15 18:38:46,888 INFO] 27136 iteration, train/sup_loss: 0.3060, train/unsup_loss: 0.1604, train/total_loss: 0.1362, train/run_time: 0.0352, lr: 0.0000, train/prefetch_time: 0.0033 
+[2026-10-15 18:38:59,193 INFO] 27392 iteration, train/sup_loss: 0.2388, train/unsup_loss: 0.1008, train/total_loss: 0.1219, train/run_time: 0.0366, lr: 0.0000, train/prefetch_time: 0.0033 
+[2026-10-15 18:39:11,784 INFO] validating...
+[2026-10-15 18:39:30,364 INFO] model saved: ./saved_models/reproduction/nlp/rankuprda_yelp_review_lb250_s1/latest_model.pth
+[2026-10-15 18:39:30,365 INFO] [27648 iteration] USE_EMA: False, train/sup_loss: 0.2155, train/unsup_loss: 0.1624, train/total_loss: 0.1485, train/run_time: 0.0392, eval/loss: 0.2290, eval/mae: 0.9160, eval/mse: 1.1677, eval/r2: 0.4161, eval/lcc: 0.7479, eval/srcc: 0.7573, eval/ktau: 0.6011, eval/gmae: 0.6546, lr: 0.0000, train/prefetch_time: 0.0036, BEST_EVAL_MAE: 0.8374, at 5120 iters
+[2026-10-15 18:39:43,627 INFO] 27904 iteration, train/sup_loss: 0.2132, train/unsup_loss: 0.1103, train/total_loss: 0.1119, train/run_time: 0.0396, lr: 0.0000, train/prefetch_time: 0.0035 
+[2026-10-15 18:39:56,240 INFO] 28160 iteration, train/sup_loss: 0.2615, train/unsup_loss: 0.4566, train/total_loss: 0.2033, train/run_time: 0.0400, lr: 0.0000, train/prefetch_time: 0.0035 
+[2026-10-15 18:40:08,793 INFO] 28416 iteration, train/sup_loss: 0.2412, train/unsup_loss: 0.1579, train/total_loss: 0.1247, train/run_time: 0.0360, lr: 0.0000, train/prefetch_time: 0.0032 
+[2026-10-15 18:40:21,480 INFO] validating...
+[2026-10-15 18:40:40,133 INFO] model saved: ./saved_models/reproduction/nlp/rankuprda_yelp_review_lb250_s1/latest_model.pth
+[2026-10-15 18:40:40,134 INFO] [28672 iteration] USE_EMA: False, train/sup_loss: 0.1747, train/unsup_loss: 0.2263, train/total_loss: 0.1748, train/run_time: 0.0382, eval/loss: 0.2255, eval/mae: 0.9020, eval/mse: 1.1380, eval/r2: 0.4310, eval/lcc: 0.7540, eval/srcc: 0.7635, eval/ktau: 0.6076, eval/gmae: 0.6431, lr: 0.0000, train/prefetch_time: 0.0032, BEST_EVAL_MAE: 0.8374, at 5120 iters
+[2026-10-15 18:40:53,013 INFO] 28928 iteration, train/sup_loss: 0.1725, train/unsup_loss: 0.2147, train/total_loss: 0.1873, train/run_time: 0.0314, lr: 0.0000, train/prefetch_time: 0.0033 
+[2026-10-15 18:41:05,246 INFO] 29184 iteration, train/sup_loss: 0.2297, train/unsup_loss: 0.4738, train/total_loss: 0.2080, train/run_time: 0.0411, lr: 0.0000, train/prefetch_time: 0.0029 
+[2026-10-15 18:41:17,467 INFO] 29440 iteration, train/sup_loss: 0.2227, train/unsup_loss: 0.1767, train/total_loss: 0.1619, train/run_time: 0.0391, lr: 0.0000, train/prefetch_time: 0.0031 
+[2026-10-15 18:41:29,665 INFO] validating...
+[2026-10-15 18:41:48,101 INFO] model saved: ./saved_models/reproduction/nlp/rankuprda_yelp_review_lb250_s1/latest_model.pth
+[2026-10-15 18:41:48,102 INFO] [29696 iteration] USE_EMA: False, train/sup_loss: 0.2333, train/unsup_loss: 0.1805, train/total_loss: 0.1344, train/run_time: 0.0370, eval/loss: 0.2241, eval/mae: 0.8963, eval/mse: 1.1264, eval/r2: 0.4368, eval/lcc: 0.7518, eval/srcc: 0.7609, eval/ktau: 0.6053, eval/gmae: 0.6387, lr: 0.0000, train/prefetch_time: 0.0027, BEST_EVAL_MAE: 0.8374, at 5120 iters
+[2026-10-15 18:42:00,995 INFO] 29952 iteration, train/sup_loss: 0.1932, train/unsup_loss: 0.3196, train/total_loss: 0.1790, train/run_time: 0.0364, lr: 0.0000, train/prefetch_time: 0.0031 
+[2026-10-15 18:42:13,228 INFO] 30208 iteration, train/sup_loss: 0.1704, train/unsup_loss: 0.1090, train/total_loss: 0.1129, train/run_time: 0.0356, lr: 0.0000, train/prefetch_time: 0.0034 
+[2026-10-15 18:42:25,353 INFO] 30464 iteration, train/sup_loss: 0.1657, train/unsup_loss: 0.2441, train/total_loss: 0.1393, train/run_time: 0.0413, lr: 0.0000, train/prefetch_time: 0.0032 
+[2026-10-15 18:42:37,478 INFO] validating...
+[2026-10-15 18:42:56,121 INFO] model saved: ./saved_models/reproduction/nlp/rankuprda_yelp_review_lb250_s1/latest_model.pth
+[2026-10-15 18:42:56,122 INFO] [30720 iteration] USE_EMA: False, train/sup_loss: 0.2586, train/unsup_loss: 0.2421, train/total_loss: 0.1851, train/run_time: 0.0427, eval/loss: 0.2206, eval/mae: 0.8826, eval/mse: 1.0956, eval/r2: 0.4522, eval/lcc: 0.7619, eval/srcc: 0.7708, eval/ktau: 0.6161, eval/gmae: 0.6278, lr: 0.0000, train/prefetch_time: 0.0033, BEST_EVAL_MAE: 0.8374, at 5120 iters
+[2026-10-15 18:43:09,017 INFO] 30976 iteration, train/sup_loss: 0.1893, train/unsup_loss: 0.1755, train/total_loss: 0.1426, train/run_time: 0.0331, lr: 0.0000, train/prefetch_time: 0.0032 
+[2026-10-15 18:43:21,020 INFO] 31232 iteration, train/sup_loss: 0.2200, train/unsup_loss: 0.1261, train/total_loss: 0.1133, train/run_time: 0.0371, lr: 0.0000, train/prefetch_time: 0.0030 
+[2026-10-15 18:43:33,060 INFO] 31488 iteration, train/sup_loss: 0.1750, train/unsup_loss: 0.3162, train/total_loss: 0.1529, train/run_time: 0.0297, lr: 0.0000, train/prefetch_time: 0.0033 
+[2026-10-15 18:43:45,199 INFO] validating...
+[2026-10-15 18:44:03,602 INFO] model saved: ./saved_models/reproduction/nlp/rankuprda_yelp_review_lb250_s1/latest_model.pth
+[2026-10-15 18:44:03,603 INFO] [31744 iteration] USE_EMA: False, train/sup_loss: 0.1945, train/unsup_loss: 0.2209, train/total_loss: 0.1742, train/run_time: 0.0340, eval/loss: 0.2182, eval/mae: 0.8728, eval/mse: 1.0741, eval/r2: 0.4630, eval/lcc: 0.7653, eval/srcc: 0.7740, eval/ktau: 0.6183, eval/gmae: 0.6191, lr: 0.0000, train/prefetch_time: 0.0031, BEST_EVAL_MAE: 0.8374, at 5120 iters
+[2026-10-15 18:44:16,348 INFO] 32000 iteration, train/sup_loss: 0.2625, train/unsup_loss: 0.2490, train/total_loss: 0.2160, train/run_time: 0.0419, lr: 0.0000, train/prefetch_time: 0.0033 
+[2026-10-15 18:44:28,684 INFO] 32256 iteration, train/sup_loss: 0.4403, train/unsup_loss: 0.1971, train/total_loss: 0.2130, train/run_time: 0.0361, lr: 0.0000, train/prefetch_time: 0.0032 
+[2026-10-15 18:44:41,423 INFO] 32512 iteration, train/sup_loss: 0.2398, train/unsup_loss: 0.1304, train/total_loss: 0.1220, train/run_time: 0.0398, lr: 0.0000, train/prefetch_time: 0.0031 
+[2026-10-15 18:44:53,929 INFO] validating...
+[2026-10-15 18:45:12,201 INFO] model saved: ./saved_models/reproduction/nlp/rankuprda_yelp_review_lb250_s1/latest_model.pth
+[2026-10-15 18:45:12,201 INFO] [32768 iteration] USE_EMA: False, train/sup_loss: 0.2259, train/unsup_loss: 0.1422, train/total_loss: 0.1370, train/run_time: 0.0424, eval/loss: 0.2233, eval/mae: 0.8932, eval/mse: 1.1200, eval/r2: 0.4400, eval/lcc: 0.7552, eval/srcc: 0.7643, eval/ktau: 0.6087, eval/gmae: 0.6357, lr: 0.0000, train/prefetch_time: 0.0038, BEST_EVAL_MAE: 0.8374, at 5120 iters
+[2026-10-15 18:45:25,314 INFO] 33024 iteration, train/sup_loss: 0.2290, train/unsup_loss: 0.2472, train/total_loss: 0.1568, train/run_time: 0.0340, lr: 0.0000, train/prefetch_time: 0.0030 
+[2026-10-15 18:45:37,548 INFO] 33280 iteration, train/sup_loss: 0.2185, train/unsup_loss: 0.1354, train/total_loss: 0.1505, train/run_time: 0.0367, lr: 0.0000, train/prefetch_time: 0.0031 
+[2026-10-15 18:45:49,863 INFO] 33536 iteration, train/sup_loss: 0.2472, train/unsup_loss: 0.1851, train/total_loss: 0.1911, train/run_time: 0.0412, lr: 0.0000, train/prefetch_time: 0.0031 
+[2026-10-15 18:46:01,865 INFO] validating...
+[2026-10-15 18:46:20,347 INFO] model saved: ./saved_models/reproduction/nlp/rankuprda_yelp_review_lb250_s1/latest_model.pth
+[2026-10-15 18:46:20,347 INFO] [33792 iteration] USE_EMA: False, train/sup_loss: 0.2170, train/unsup_loss: 0.1023, train/total_loss: 0.1187, train/run_time: 0.0377, eval/loss: 0.2161, eval/mae: 0.8644, eval/mse: 1.0606, eval/r2: 0.4697, eval/lcc: 0.7637, eval/srcc: 0.7717, eval/ktau: 0.6160, eval/gmae: 0.6085, lr: 0.0000, train/prefetch_time: 0.0029, BEST_EVAL_MAE: 0.8374, at 5120 iters
+[2026-10-15 18:46:33,111 INFO] 34048 iteration, train/sup_loss: 0.2284, train/unsup_loss: 0.2507, train/total_loss: 0.2170, train/run_time: 0.0302, lr: 0.0000, train/prefetch_time: 0.0030 
+[2026-10-15 18:46:45,682 INFO] 34304 iteration, train/sup_loss: 0.2605, train/unsup_loss: 0.1169, train/total_loss: 0.1487, train/run_time: 0.0299, lr: 0.0000, train/prefetch_time: 0.0034 
+[2026-10-15 18:46:58,215 INFO] 34560 iteration, train/sup_loss: 0.2536, train/unsup_loss: 0.1226, train/total_loss: 0.1291, train/run_time: 0.0388, lr: 0.0000, train/prefetch_time: 0.0034 
+[2026-10-15 18:47:10,812 INFO] validating...
+[2026-10-15 18:47:29,589 INFO] model saved: ./saved_models/reproduction/nlp/rankuprda_yelp_review_lb250_s1/latest_model.pth
+[2026-10-15 18:47:29,590 INFO] [34816 iteration] USE_EMA: False, train/sup_loss: 0.2121, train/unsup_loss: 0.2659, train/total_loss: 0.1595, train/run_time: 0.0386, eval/loss: 0.2110, eval/mae: 0.8441, eval/mse: 1.0166, eval/r2: 0.4917, eval/lcc: 0.7699, eval/srcc: 0.7777, eval/ktau: 0.6228, eval/gmae: 0.5942, lr: 0.0000, train/prefetch_time: 0.0036, BEST_EVAL_MAE: 0.8374, at 5120 iters
+[2026-10-15 18:47:42,604 INFO] 35072 iteration, train/sup_loss: 0.2135, train/unsup_loss: 0.1209, train/total_loss: 0.1194, train/run_time: 0.0348, lr: 0.0000, train/prefetch_time: 0.0030 
+[2026-10-15 18:47:54,886 INFO] 35328 iteration, train/sup_loss: 0.1891, train/unsup_loss: 0.0979, train/total_loss: 0.1096, train/run_time: 0.0365, lr: 0.0000, train/prefetch_time: 0.0034 
+[2026-10-15 18:48:07,326 INFO] 35584 iteration, train/sup_loss: 0.2155, train/unsup_loss: 0.2197, train/total_loss: 0.1971, train/run_time: 0.0418, lr: 0.0000, train/prefetch_time: 0.0032 
+[2026-10-15 18:48:19,765 INFO] validating...
+[2026-10-15 18:48:38,312 INFO] model saved: ./saved_models/reproduction/nlp/rankuprda_yelp_review_lb250_s1/latest_model.pth
+[2026-10-15 18:48:38,313 INFO] [35840 iteration] USE_EMA: False, train/sup_loss: 0.2333, train/unsup_loss: 0.0705, train/total_loss: 0.1067, train/run_time: 0.0351, eval/loss: 0.2115, eval/mae: 0.8462, eval/mse: 1.0209, eval/r2: 0.4896, eval/lcc: 0.7720, eval/srcc: 0.7793, eval/ktau: 0.6240, eval/gmae: 0.5948, lr: 0.0000, train/prefetch_time: 0.0027, BEST_EVAL_MAE: 0.8374, at 5120 iters
+[2026-10-15 18:48:51,210 INFO] 36096 iteration, train/sup_loss: 0.2330, train/unsup_loss: 0.1535, train/total_loss: 0.1672, train/run_time: 0.0414, lr: 0.0000, train/prefetch_time: 0.0032 
+[2026-10-15 18:49:03,597 INFO] 36352 iteration, train/sup_loss: 0.2639, train/unsup_loss: 0.0814, train/total_loss: 0.1085, train/run_time: 0.0365, lr: 0.0000, train/prefetch_time: 0.0035 
+[2026-10-15 18:49:15,934 INFO] 36608 iteration, train/sup_loss: 0.1832, train/unsup_loss: 0.2117, train/total_loss: 0.1451, train/run_time: 0.0408, lr: 0.0000, train/prefetch_time: 0.0031 
+[2026-10-15 18:49:28,236 INFO] validating...
+[2026-10-15 18:49:47,024 INFO] model saved: ./saved_models/reproduction/nlp/rankuprda_yelp_review_lb250_s1/latest_model.pth
+[2026-10-15 18:49:47,952 INFO] model saved: ./saved_models/reproduction/nlp/rankuprda_yelp_review_lb250_s1/model_best.pth
+[2026-10-15 18:49:47,952 INFO] [36864 iteration] USE_EMA: False, train/sup_loss: 0.1704, train/unsup_loss: 0.2623, train/total_loss: 0.1748, train/run_time: 0.0345, eval/loss: 0.2013, eval/mae: 0.8054, eval/mse: 0.9377, eval/r2: 0.5312, eval/lcc: 0.7838, eval/srcc: 0.7891, eval/ktau: 0.6337, eval/gmae: 0.5619, lr: 0.0000, train/prefetch_time: 0.0029, BEST_EVAL_MAE: 0.8054, at 36864 iters
+[2026-10-15 18:50:01,054 INFO] 37120 iteration, train/sup_loss: 0.1887, train/unsup_loss: 0.0661, train/total_loss: 0.0878, train/run_time: 0.0345, lr: 0.0000, train/prefetch_time: 0.0028 
+[2026-10-15 18:50:13,382 INFO] 37376 iteration, train/sup_loss: 0.2156, train/unsup_loss: 0.3225, train/total_loss: 0.1785, train/run_time: 0.0404, lr: 0.0000, train/prefetch_time: 0.0036 
+[2026-10-15 18:50:25,902 INFO] 37632 iteration, train/sup_loss: 0.1640, train/unsup_loss: 0.0800, train/total_loss: 0.1051, train/run_time: 0.0343, lr: 0.0000, train/prefetch_time: 0.0031 
+[2026-10-15 18:50:38,360 INFO] validating...
+[2026-10-15 18:50:56,910 INFO] model saved: ./saved_models/reproduction/nlp/rankuprda_yelp_review_lb250_s1/latest_model.pth
+[2026-10-15 18:50:56,911 INFO] [37888 iteration] USE_EMA: False, train/sup_loss: 0.2576, train/unsup_loss: 0.1261, train/total_loss: 0.1362, train/run_time: 0.0425, eval/loss: 0.2048, eval/mae: 0.8194, eval/mse: 0.9710, eval/r2: 0.5145, eval/lcc: 0.7719, eval/srcc: 0.7769, eval/ktau: 0.6222, eval/gmae: 0.5716, lr: 0.0000, train/prefetch_time: 0.0030, BEST_EVAL_MAE: 0.8054, at 36864 iters
+[2026-10-15 18:51:09,993 INFO] 38144 iteration, train/sup_loss: 0.2539, train/unsup_loss: 0.1102, train/total_loss: 0.1264, train/run_time: 0.0411, lr: 0.0000, train/prefetch_time: 0.0031 
+[2026-10-15 18:51:22,566 INFO] 38400 iteration, train/sup_loss: 0.2075, train/unsup_loss: 0.1926, train/total_loss: 0.1329, train/run_time: 0.0354, lr: 0.0000, train/prefetch_time: 0.0031 
+[2026-10-15 18:51:35,237 INFO] 38656 iteration, train/sup_loss: 0.1853, train/unsup_loss: 0.3044, train/total_loss: 0.1396, train/run_time: 0.0396, lr: 0.0000, train/prefetch_time: 0.0033 
+[2026-10-15 18:51:47,945 INFO] validating...
+[2026-10-15 18:52:06,704 INFO] model saved: ./saved_models/reproduction/nlp/rankuprda_yelp_review_lb250_s1/latest_model.pth
+[2026-10-15 18:52:07,472 INFO] model saved: ./saved_models/reproduction/nlp/rankuprda_yelp_review_lb250_s1/model_best.pth
+[2026-10-15 18:52:07,473 INFO] [38912 iteration] USE_EMA: False, train/sup_loss: 0.2114, train/unsup_loss: 0.2103, train/total_loss: 0.2044, train/run_time: 0.0424, eval/loss: 0.2010, eval/mae: 0.8039, eval/mse: 0.9339, eval/r2: 0.5331, eval/lcc: 0.7859, eval/srcc: 0.7918, eval/ktau: 0.6365, eval/gmae: 0.5624, lr: 0.0000, train/prefetch_time: 0.0030, BEST_EVAL_MAE: 0.8039, at 38912 iters
+[2026-10-15 18:52:20,459 INFO] 39168 iteration, train/sup_loss: 0.2583, train/unsup_loss: 0.2206, train/total_loss: 0.2220, train/run_time: 0.0391, lr: 0.0000, train/prefetch_time: 0.0031 
+[2026-10-15 18:52:32,642 INFO] 39424 iteration, train/sup_loss: 0.2076, train/unsup_loss: 0.1853, train/total_loss: 0.1218, train/run_time: 0.0438, lr: 0.0000, train/prefetch_time: 0.0032 
+[2026-10-15 18:52:45,169 INFO] 39680 iteration, train/sup_loss: 0.2601, train/unsup_loss: 0.3038, train/total_loss: 0.2059, train/run_time: 0.0404, lr: 0.0000, train/prefetch_time: 0.0032 
+[2026-10-15 18:52:57,880 INFO] validating...
+[2026-10-15 18:53:16,389 INFO] model saved: ./saved_models/reproduction/nlp/rankuprda_yelp_review_lb250_s1/latest_model.pth
+[2026-10-15 18:53:16,390 INFO] [39936 iteration] USE_EMA: False, train/sup_loss: 0.2513, train/unsup_loss: 0.2478, train/total_loss: 0.1580, train/run_time: 0.0394, eval/loss: 0.2042, eval/mae: 0.8170, eval/mse: 0.9639, eval/r2: 0.5180, eval/lcc: 0.7794, eval/srcc: 0.7847, eval/ktau: 0.6290, eval/gmae: 0.5701, lr: 0.0000, train/prefetch_time: 0.0027, BEST_EVAL_MAE: 0.8039, at 38912 iters
+[2026-10-15 18:53:29,557 INFO] 40192 iteration, train/sup_loss: 0.3468, train/unsup_loss: 0.0889, train/total_loss: 0.1369, train/run_time: 0.0406, lr: 0.0000, train/prefetch_time: 0.0033 
+[2026-10-15 18:53:41,657 INFO] 40448 iteration, train/sup_loss: 0.2112, train/unsup_loss: 0.3121, train/total_loss: 0.2090, train/run_time: 0.0355, lr: 0.0000, train/prefetch_time: 0.0038 
+[2026-10-15 18:53:53,973 INFO] 40704 iteration, train/sup_loss: 0.2951, train/unsup_loss: 0.0418, train/total_loss: 0.1041, train/run_time: 0.0314, lr: 0.0000, train/prefetch_time: 0.0035 
+[2026-10-15 18:54:06,533 INFO] validating...
+[2026-10-15 18:54:25,090 INFO] model saved: ./saved_models/reproduction/nlp/rankuprda_yelp_review_lb250_s1/latest_model.pth
+[2026-10-15 18:54:25,091 INFO] [40960 iteration] USE_EMA: False, train/sup_loss: 0.2511, train/unsup_loss: 0.1833, train/total_loss: 0.2300, train/run_time: 0.0427, eval/loss: 0.2016, eval/mae: 0.8063, eval/mse: 0.9440, eval/r2: 0.5280, eval/lcc: 0.7764, eval/srcc: 0.7811, eval/ktau: 0.6259, eval/gmae: 0.5612, lr: 0.0000, train/prefetch_time: 0.0032, BEST_EVAL_MAE: 0.8039, at 38912 iters
+[2026-10-15 18:54:38,339 INFO] 41216 iteration, train/sup_loss: 0.2133, train/unsup_loss: 0.1464, train/total_loss: 0.1074, train/run_time: 0.0372, lr: 0.0000, train/prefetch_time: 0.0032 
+[2026-10-15 18:54:50,649 INFO] 41472 iteration, train/sup_loss: 0.1889, train/unsup_loss: 0.1181, train/total_loss: 0.1528, train/run_time: 0.0330, lr: 0.0000, train/prefetch_time: 0.0032 
+[2026-10-15 18:55:02,971 INFO] 41728 iteration, train/sup_loss: 0.3438, train/unsup_loss: 0.1784, train/total_loss: 0.1391, train/run_time: 0.0347, lr: 0.0000, train/prefetch_time: 0.0030 
+[2026-10-15 18:55:15,423 INFO] validating...
+[2026-10-15 18:55:33,890 INFO] model saved: ./saved_models/reproduction/nlp/rankuprda_yelp_review_lb250_s1/latest_model.pth
+[2026-10-15 18:55:34,836 INFO] model saved: ./saved_models/reproduction/nlp/rankuprda_yelp_review_lb250_s1/model_best.pth
+[2026-10-15 18:55:34,836 INFO] [41984 iteration] USE_EMA: False, train/sup_loss: 0.2112, train/unsup_loss: 0.1580, train/total_loss: 0.1794, train/run_time: 0.0357, eval/loss: 0.1990, eval/mae: 0.7959, eval/mse: 0.9236, eval/r2: 0.5382, eval/lcc: 0.7792, eval/srcc: 0.7843, eval/ktau: 0.6290, eval/gmae: 0.5545, lr: 0.0000, train/prefetch_time: 0.0028, BEST_EVAL_MAE: 0.7959, at 41984 iters
+[2026-10-15 18:55:48,136 INFO] 42240 iteration, train/sup_loss: 0.1919, train/unsup_loss: 0.1414, train/total_loss: 0.1241, train/run_time: 0.0398, lr: 0.0000, train/prefetch_time: 0.0033 
+[2026-10-15 18:56:00,453 INFO] 42496 iteration, train/sup_loss: 0.2290, train/unsup_loss: 0.0915, train/total_loss: 0.0946, train/run_time: 0.0351, lr: 0.0000, train/prefetch_time: 0.0031 
+[2026-10-15 18:56:13,080 INFO] 42752 iteration, train/sup_loss: 0.1622, train/unsup_loss: 0.3183, train/total_loss: 0.1995, train/run_time: 0.0408, lr: 0.0000, train/prefetch_time: 0.0031 
+[2026-10-15 18:56:25,342 INFO] validating...
+[2026-10-15 18:56:44,227 INFO] model saved: ./saved_models/reproduction/nlp/rankuprda_yelp_review_lb250_s1/latest_model.pth
+[2026-10-15 18:56:45,017 INFO] model saved: ./saved_models/reproduction/nlp/rankuprda_yelp_review_lb250_s1/model_best.pth
+[2026-10-15 18:56:45,017 INFO] [43008 iteration] USE_EMA: False, train/sup_loss: 0.2689, train/unsup_loss: 0.2390, train/total_loss: 0.1690, train/run_time: 0.0412, eval/loss: 0.1965, eval/mae: 0.7859, eval/mse: 0.9060, eval/r2: 0.5470, eval/lcc: 0.7807, eval/srcc: 0.7844, eval/ktau: 0.6292, eval/gmae: 0.5451, lr: 0.0000, train/prefetch_time: 0.0028, BEST_EVAL_MAE: 0.7859, at 43008 iters
+[2026-10-15 18:56:58,167 INFO] 43264 iteration, train/sup_loss: 0.2167, train/unsup_loss: 0.1355, train/total_loss: 0.1523, train/run_time: 0.0347, lr: 0.0000, train/prefetch_time: 0.0031 
+[2026-10-15 18:57:10,426 INFO] 43520 iteration, train/sup_loss: 0.3015, train/unsup_loss: 0.1313, train/total_loss: 0.1312, train/run_time: 0.0370, lr: 0.0000, train/prefetch_time: 0.0031 
+[2026-10-15 18:57:22,835 INFO] 43776 iteration, train/sup_loss: 0.1662, train/unsup_loss: 0.1696, train/total_loss: 0.1787, train/run_time: 0.0384, lr: 0.0000, train/prefetch_time: 0.0030 
+[2026-10-15 18:57:35,446 INFO] validating...
+[2026-10-15 18:57:54,291 INFO] model saved: ./saved_models/reproduction/nlp/rankuprda_yelp_review_lb250_s1/latest_model.pth
+[2026-10-15 18:57:55,298 INFO] model saved: ./saved_models/reproduction/nlp/rankuprda_yelp_review_lb250_s1/model_best.pth
+[2026-10-15 18:57:55,298 INFO] [44032 iteration] USE_EMA: False, train/sup_loss: 0.2311, train/unsup_loss: 0.0535, train/total_loss: 0.0972, train/run_time: 0.0439, eval/loss: 0.1953, eval/mae: 0.7812, eval/mse: 0.8953, eval/r2: 0.5524, eval/lcc: 0.7825, eval/srcc: 0.7862, eval/ktau: 0.6309, eval/gmae: 0.5414, lr: 0.0000, train/prefetch_time: 0.0043, BEST_EVAL_MAE: 0.7812, at 44032 iters
+[2026-10-15 18:58:08,637 INFO] 44288 iteration, train/sup_loss: 0.2531, train/unsup_loss: 0.0739, train/total_loss: 0.1092, train/run_time: 0.0424, lr: 0.0000, train/prefetch_time: 0.0038 
+[2026-10-15 18:58:21,304 INFO] 44544 iteration, train/sup_loss: 0.1877, train/unsup_loss: 0.2616, train/total_loss: 0.1961, train/run_time: 0.0359, lr: 0.0000, train/prefetch_time: 0.0036 
+[2026-10-15 18:58:33,940 INFO] 44800 iteration, train/sup_loss: 0.1651, train/unsup_loss: 0.1068, train/total_loss: 0.0926, train/run_time: 0.0417, lr: 0.0000, train/prefetch_time: 0.0030 
+[2026-10-15 18:58:46,493 INFO] validating...
+[2026-10-15 18:59:04,862 INFO] model saved: ./saved_models/reproduction/nlp/rankuprda_yelp_review_lb250_s1/latest_model.pth
+[2026-10-15 18:59:04,863 INFO] [45056 iteration] USE_EMA: False, train/sup_loss: 0.2023, train/unsup_loss: 0.2269, train/total_loss: 0.1163, train/run_time: 0.0317, eval/loss: 0.1966, eval/mae: 0.7863, eval/mse: 0.9050, eval/r2: 0.5475, eval/lcc: 0.7813, eval/srcc: 0.7851, eval/ktau: 0.6298, eval/gmae: 0.5465, lr: 0.0000, train/prefetch_time: 0.0029, BEST_EVAL_MAE: 0.7812, at 44032 iters
+[2026-10-15 18:59:17,756 INFO] 45312 iteration, train/sup_loss: 0.2086, train/unsup_loss: 0.1671, train/total_loss: 0.1176, train/run_time: 0.0293, lr: 0.0000, train/prefetch_time: 0.0033 
+[2026-10-15 18:59:30,495 INFO] 45568 iteration, train/sup_loss: 0.1689, train/unsup_loss: 0.0786, train/total_loss: 0.0690, train/run_time: 0.0380, lr: 0.0000, train/prefetch_time: 0.0035 
+[2026-10-15 18:59:43,097 INFO] 45824 iteration, train/sup_loss: 0.1634, train/unsup_loss: 0.2187, train/total_loss: 0.2174, train/run_time: 0.0353, lr: 0.0000, train/prefetch_time: 0.0032 
+[2026-10-15 18:59:55,460 INFO] validating...
+[2026-10-15 19:00:14,071 INFO] model saved: ./saved_models/reproduction/nlp/rankuprda_yelp_review_lb250_s1/latest_model.pth
+[2026-10-15 19:00:14,071 INFO] [46080 iteration] USE_EMA: False, train/sup_loss: 0.2903, train/unsup_loss: 0.2568, train/total_loss: 0.2606, train/run_time: 0.0380, eval/loss: 0.1956, eval/mae: 0.7825, eval/mse: 0.8979, eval/r2: 0.5510, eval/lcc: 0.7836, eval/srcc: 0.7866, eval/ktau: 0.6313, eval/gmae: 0.5412, lr: 0.0000, train/prefetch_time: 0.0035, BEST_EVAL_MAE: 0.7812, at 44032 iters
+[2026-10-15 19:00:26,885 INFO] 46336 iteration, train/sup_loss: 0.2550, train/unsup_loss: 0.0882, train/total_loss: 0.1010, train/run_time: 0.0374, lr: 0.0000, train/prefetch_time: 0.0036 
+[2026-10-15 19:00:39,214 INFO] 46592 iteration, train/sup_loss: 0.1865, train/unsup_loss: 0.0596, train/total_loss: 0.0835, train/run_time: 0.0336, lr: 0.0000, train/prefetch_time: 0.0038 
+[2026-10-15 19:00:51,732 INFO] 46848 iteration, train/sup_loss: 0.2160, train/unsup_loss: 0.1596, train/total_loss: 0.1784, train/run_time: 0.0408, lr: 0.0000, train/prefetch_time: 0.0032 
+[2026-10-15 19:01:04,108 INFO] validating...
+[2026-10-15 19:01:22,485 INFO] model saved: ./saved_models/reproduction/nlp/rankuprda_yelp_review_lb250_s1/latest_model.pth
+[2026-10-15 19:01:23,403 INFO] model saved: ./saved_models/reproduction/nlp/rankuprda_yelp_review_lb250_s1/model_best.pth
+[2026-10-15 19:01:23,404 INFO] [47104 iteration] USE_EMA: False, train/sup_loss: 0.1840, train/unsup_loss: 0.1991, train/total_loss: 0.1032, train/run_time: 0.0367, eval/loss: 0.1907, eval/mae: 0.7629, eval/mse: 0.8656, eval/r2: 0.5672, eval/lcc: 0.7817, eval/srcc: 0.7851, eval/ktau: 0.6308, eval/gmae: 0.5283, lr: 0.0000, train/prefetch_time: 0.0029, BEST_EVAL_MAE: 0.7629, at 47104 iters
+[2026-10-15 19:01:36,546 INFO] 47360 iteration, train/sup_loss: 0.2560, train/unsup_loss: 0.2286, train/total_loss: 0.1423, train/run_time: 0.0405, lr: 0.0000, train/prefetch_time: 0.0033 
+[2026-10-15 19:01:49,137 INFO] 47616 iteration, train/sup_loss: 0.1677, train/unsup_loss: 0.0847, train/total_loss: 0.1120, train/run_time: 0.0363, lr: 0.0000, train/prefetch_time: 0.0030 
+[2026-10-15 19:02:02,042 INFO] 47872 iteration, train/sup_loss: 0.2024, train/unsup_loss: 0.3270, train/total_loss: 0.2923, train/run_time: 0.0393, lr: 0.0000, train/prefetch_time: 0.0034 
+[2026-10-15 19:02:14,583 INFO] validating...
+[2026-10-15 19:02:33,265 INFO] model saved: ./saved_models/reproduction/nlp/rankuprda_yelp_review_lb250_s1/latest_model.pth
+[2026-10-15 19:02:34,115 INFO] model saved: ./saved_models/reproduction/nlp/rankuprda_yelp_review_lb250_s1/model_best.pth
+[2026-10-15 19:02:34,115 INFO] [48128 iteration] USE_EMA: False, train/sup_loss: 0.2110, train/unsup_loss: 0.2275, train/total_loss: 0.1248, train/run_time: 0.0428, eval/loss: 0.1885, eval/mae: 0.7541, eval/mse: 0.8458, eval/r2: 0.5771, eval/lcc: 0.7912, eval/srcc: 0.7942, eval/ktau: 0.6397, eval/gmae: 0.5214, lr: 0.0000, train/prefetch_time: 0.0028, BEST_EVAL_MAE: 0.7541, at 48128 iters
+[2026-10-15 19:02:46,944 INFO] 48384 iteration, train/sup_loss: 0.2108, train/unsup_loss: 0.0563, train/total_loss: 0.0774, train/run_time: 0.0352, lr: 0.0000, train/prefetch_time: 0.0032 
+[2026-10-15 19:02:59,532 INFO] 48640 iteration, train/sup_loss: 0.1633, train/unsup_loss: 0.2334, train/total_loss: 0.2114, train/run_time: 0.0402, lr: 0.0000, train/prefetch_time: 0.0032 
+[2026-10-15 19:03:12,083 INFO] 48896 iteration, train/sup_loss: 0.1858, train/unsup_loss: 0.3023, train/total_loss: 0.1178, train/run_time: 0.0414, lr: 0.0000, train/prefetch_time: 0.0032 
+[2026-10-15 19:03:24,383 INFO] validating...
+[2026-10-15 19:03:43,143 INFO] model saved: ./saved_models/reproduction/nlp/rankuprda_yelp_review_lb250_s1/latest_model.pth
+[2026-10-15 19:03:44,233 INFO] model saved: ./saved_models/reproduction/nlp/rankuprda_yelp_review_lb250_s1/model_best.pth
+[2026-10-15 19:03:44,234 INFO] [49152 iteration] USE_EMA: False, train/sup_loss: 0.2537, train/unsup_loss: 0.1425, train/total_loss: 0.1222, train/run_time: 0.0425, eval/loss: 0.1842, eval/mae: 0.7367, eval/mse: 0.8142, eval/r2: 0.5929, eval/lcc: 0.7958, eval/srcc: 0.7985, eval/ktau: 0.6443, eval/gmae: 0.5092, lr: 0.0000, train/prefetch_time: 0.0039, BEST_EVAL_MAE: 0.7367, at 49152 iters
+[2026-10-15 19:03:57,010 INFO] 49408 iteration, train/sup_loss: 0.2052, train/unsup_loss: 0.5464, train/total_loss: 0.2432, train/run_time: 0.0312, lr: 0.0000, train/prefetch_time: 0.0029 
+[2026-10-15 19:04:09,436 INFO] 49664 iteration, train/sup_loss: 0.2240, train/unsup_loss: 0.2456, train/total_loss: 0.2258, train/run_time: 0.0399, lr: 0.0000, train/prefetch_time: 0.0031 
+[2026-10-15 19:04:22,087 INFO] 49920 iteration, train/sup_loss: 0.2641, train/unsup_loss: 0.0600, train/total_loss: 0.0875, train/run_time: 0.0358, lr: 0.0000, train/prefetch_time: 0.0029 
+[2026-10-15 19:04:34,791 INFO] validating...
+[2026-10-15 19:04:53,402 INFO] model saved: ./saved_models/reproduction/nlp/rankuprda_yelp_review_lb250_s1/latest_model.pth
+[2026-10-15 19:04:53,403 INFO] [50176 iteration] USE_EMA: False, train/sup_loss: 0.2077, train/unsup_loss: 0.2420, train/total_loss: 0.1803, train/run_time: 0.0378, eval/loss: 0.1871, eval/mae: 0.7482, eval/mse: 0.8353, eval/r2: 0.5824, eval/lcc: 0.7912, eval/srcc: 0.7939, eval/ktau: 0.6385, eval/gmae: 0.5158, lr: 0.0000, train/prefetch_time: 0.0031, BEST_EVAL_MAE: 0.7367, at 49152 iters
+[2026-10-15 19:05:06,741 INFO] 50432 iteration, train/sup_loss: 0.2145, train/unsup_loss: 0.2497, train/total_loss: 0.1942, train/run_time: 0.0411, lr: 0.0000, train/prefetch_time: 0.0032 
+[2026-10-15 19:05:19,181 INFO] 50688 iteration, train/sup_loss: 0.1674, train/unsup_loss: 0.2122, train/total_loss: 0.1548, train/run_time: 0.0427, lr: 0.0000, train/prefetch_time: 0.0031 
+[2026-10-15 19:05:32,279 INFO] 50944 iteration, train/sup_loss: 0.2074, train/unsup_loss: 0.2123, train/total_loss: 0.1312, train/run_time: 0.0414, lr: 0.0000, train/prefetch_time: 0.0031 
+[2026-10-15 19:05:44,711 INFO] validating...
+[2026-10-15 19:06:03,250 INFO] model saved: ./saved_models/reproduction/nlp/rankuprda_yelp_review_lb250_s1/latest_model.pth
+[2026-10-15 19:06:03,250 INFO] [51200 iteration] USE_EMA: False, train/sup_loss: 0.1948, train/unsup_loss: 0.2701, train/total_loss: 0.1290, train/run_time: 0.0357, eval/loss: 0.1872, eval/mae: 0.7490, eval/mse: 0.8355, eval/r2: 0.5823, eval/lcc: 0.7914, eval/srcc: 0.7926, eval/ktau: 0.6369, eval/gmae: 0.5153, lr: 0.0000, train/prefetch_time: 0.0031, BEST_EVAL_MAE: 0.7367, at 49152 iters
+[2026-10-15 19:06:16,085 INFO] 51456 iteration, train/sup_loss: 0.1917, train/unsup_loss: 0.1723, train/total_loss: 0.1682, train/run_time: 0.0406, lr: 0.0000, train/prefetch_time: 0.0034 
+[2026-10-15 19:06:28,452 INFO] 51712 iteration, train/sup_loss: 0.1592, train/unsup_loss: 0.0580, train/total_loss: 0.0605, train/run_time: 0.0341, lr: 0.0000, train/prefetch_time: 0.0030 
+[2026-10-15 19:06:40,921 INFO] 51968 iteration, train/sup_loss: 0.2082, train/unsup_loss: 0.1616, train/total_loss: 0.2002, train/run_time: 0.0418, lr: 0.0000, train/prefetch_time: 0.0033 
+[2026-10-15 19:06:53,192 INFO] validating...
+[2026-10-15 19:07:11,684 INFO] model saved: ./saved_models/reproduction/nlp/rankuprda_yelp_review_lb250_s1/latest_model.pth
+[2026-10-15 19:07:11,684 INFO] [52224 iteration] USE_EMA: False, train/sup_loss: 0.1877, train/unsup_loss: 0.2610, train/total_loss: 0.1764, train/run_time: 0.0376, eval/loss: 0.1856, eval/mae: 0.7423, eval/mse: 0.8234, eval/r2: 0.5883, eval/lcc: 0.7931, eval/srcc: 0.7945, eval/ktau: 0.6393, eval/gmae: 0.5098, lr: 0.0000, train/prefetch_time: 0.0028, BEST_EVAL_MAE: 0.7367, at 49152 iters
+[2026-10-15 19:07:24,792 INFO] 52480 iteration, train/sup_loss: 0.2603, train/unsup_loss: 0.0125, train/total_loss: 0.0709, train/run_time: 0.0345, lr: 0.0000, train/prefetch_time: 0.0033 
+[2026-10-15 19:07:37,384 INFO] 52736 iteration, train/sup_loss: 0.1631, train/unsup_loss: 0.1296, train/total_loss: 0.1315, train/run_time: 0.0416, lr: 0.0000, train/prefetch_time: 0.0032 
+[2026-10-15 19:07:49,968 INFO] 52992 iteration, train/sup_loss: 0.3443, train/unsup_loss: 0.0914, train/total_loss: 0.1296, train/run_time: 0.0315, lr: 0.0000, train/prefetch_time: 0.0030 
+[2026-10-15 19:08:02,491 INFO] validating...
+[2026-10-15 19:08:21,118 INFO] model saved: ./saved_models/reproduction/nlp/rankuprda_yelp_review_lb250_s1/latest_model.pth
+[2026-10-15 19:08:21,972 INFO] model saved: ./saved_models/reproduction/nlp/rankuprda_yelp_review_lb250_s1/model_best.pth
+[2026-10-15 19:08:21,973 INFO] [53248 iteration] USE_EMA: False, train/sup_loss: 0.2604, train/unsup_loss: 0.2144, train/total_loss: 0.2115, train/run_time: 0.0400, eval/loss: 0.1842, eval/mae: 0.7367, eval/mse: 0.8121, eval/r2: 0.5939, eval/lcc: 0.7986, eval/srcc: 0.8001, eval/ktau: 0.6461, eval/gmae: 0.5068, lr: 0.0000, train/prefetch_time: 0.0031, BEST_EVAL_MAE: 0.7367, at 53248 iters
+[2026-10-15 19:08:35,111 INFO] 53504 iteration, train/sup_loss: 0.2695, train/unsup_loss: 0.1136, train/total_loss: 0.0969, train/run_time: 0.0414, lr: 0.0000, train/prefetch_time: 0.0034 
+[2026-10-15 19:08:47,445 INFO] 53760 iteration, train/sup_loss: 0.2554, train/unsup_loss: 0.1811, train/total_loss: 0.2276, train/run_time: 0.0362, lr: 0.0000, train/prefetch_time: 0.0030 
+[2026-10-15 19:08:59,708 INFO] 54016 iteration, train/sup_loss: 0.1826, train/unsup_loss: 0.1488, train/total_loss: 0.1015, train/run_time: 0.0379, lr: 0.0000, train/prefetch_time: 0.0033 
+[2026-10-15 19:09:12,047 INFO] validating...
+[2026-10-15 19:09:30,677 INFO] model saved: ./saved_models/reproduction/nlp/rankuprda_yelp_review_lb250_s1/latest_model.pth
+[2026-10-15 19:09:31,746 INFO] model saved: ./saved_models/reproduction/nlp/rankuprda_yelp_review_lb250_s1/model_best.pth
+[2026-10-15 19:09:31,747 INFO] [54272 iteration] USE_EMA: False, train/sup_loss: 0.2038, train/unsup_loss: 0.2574, train/total_loss: 0.1549, train/run_time: 0.0395, eval/loss: 0.1836, eval/mae: 0.7346, eval/mse: 0.8101, eval/r2: 0.5949, eval/lcc: 0.7948, eval/srcc: 0.7961, eval/ktau: 0.6410, eval/gmae: 0.5042, lr: 0.0000, train/prefetch_time: 0.0029, BEST_EVAL_MAE: 0.7346, at 54272 iters
+[2026-10-15 19:09:45,293 INFO] 54528 iteration, train/sup_loss: 0.2092, train/unsup_loss: 0.1006, train/total_loss: 0.1231, train/run_time: 0.0353, lr: 0.0000, train/prefetch_time: 0.0037 
+[2026-10-15 19:09:57,364 INFO] 54784 iteration, train/sup_loss: 0.2343, train/unsup_loss: 0.1486, train/total_loss: 0.0985, train/run_time: 0.0422, lr: 0.0000, train/prefetch_time: 0.0029 
+[2026-10-15 19:10:09,449 INFO] 55040 iteration, train/sup_loss: 0.1843, train/unsup_loss: 0.0816, train/total_loss: 0.0745, train/run_time: 0.0301, lr: 0.0000, train/prefetch_time: 0.0031 
+[2026-10-15 19:10:21,668 INFO] validating...
+[2026-10-15 19:10:40,340 INFO] model saved: ./saved_models/reproduction/nlp/rankuprda_yelp_review_lb250_s1/latest_model.pth
+[2026-10-15 19:10:40,341 INFO] [55296 iteration] USE_EMA: False, train/sup_loss: 0.2125, train/unsup_loss: 0.1654, train/total_loss: 0.1694, train/run_time: 0.0367, eval/loss: 0.1886, eval/mae: 0.7544, eval/mse: 0.8517, eval/r2: 0.5742, eval/lcc: 0.7886, eval/srcc: 0.7916, eval/ktau: 0.6368, eval/gmae: 0.5183, lr: 0.0000, train/prefetch_time: 0.0028, BEST_EVAL_MAE: 0.7346, at 54272 iters
+[2026-10-15 19:10:53,631 INFO] 55552 iteration, train/sup_loss: 0.2039, train/unsup_loss: 0.0123, train/total_loss: 0.0567, train/run_time: 0.0415, lr: 0.0000, train/prefetch_time: 0.0029 
+[2026-10-15 19:11:05,824 INFO] 55808 iteration, train/sup_loss: 0.2523, train/unsup_loss: 0.1757, train/total_loss: 0.1429, train/run_time: 0.0403, lr: 0.0000, train/prefetch_time: 0.0031 
+[2026-10-15 19:11:17,974 INFO] 56064 iteration, train/sup_loss: 0.2340, train/unsup_loss: 0.1003, train/total_loss: 0.1148, train/run_time: 0.0320, lr: 0.0000, train/prefetch_time: 0.0032 
+[2026-10-15 19:11:30,245 INFO] validating...
+[2026-10-15 19:11:48,793 INFO] model saved: ./saved_models/reproduction/nlp/rankuprda_yelp_review_lb250_s1/latest_model.pth
+[2026-10-15 19:11:49,737 INFO] model saved: ./saved_models/reproduction/nlp/rankuprda_yelp_review_lb250_s1/model_best.pth
+[2026-10-15 19:11:49,737 INFO] [56320 iteration] USE_EMA: False, train/sup_loss: 0.1871, train/unsup_loss: 0.0934, train/total_loss: 0.0877, train/run_time: 0.0406, eval/loss: 0.1817, eval/mae: 0.7270, eval/mse: 0.7998, eval/r2: 0.6001, eval/lcc: 0.7950, eval/srcc: 0.7971, eval/ktau: 0.6432, eval/gmae: 0.4963, lr: 0.0000, train/prefetch_time: 0.0027, BEST_EVAL_MAE: 0.7270, at 56320 iters
+[2026-10-15 19:12:02,836 INFO] 56576 iteration, train/sup_loss: 0.2093, train/unsup_loss: 0.3800, train/total_loss: 0.2690, train/run_time: 0.0423, lr: 0.0000, train/prefetch_time: 0.0030 
+[2026-10-15 19:12:15,431 INFO] 56832 iteration, train/sup_loss: 0.2030, train/unsup_loss: 0.0712, train/total_loss: 0.0715, train/run_time: 0.0425, lr: 0.0000, train/prefetch_time: 0.0033 
+[2026-10-15 19:12:28,023 INFO] 57088 iteration, train/sup_loss: 0.1833, train/unsup_loss: 0.0499, train/total_loss: 0.0707, train/run_time: 0.0425, lr: 0.0000, train/prefetch_time: 0.0030 
+[2026-10-15 19:12:40,508 INFO] validating...
+[2026-10-15 19:12:58,910 INFO] model saved: ./saved_models/reproduction/nlp/rankuprda_yelp_review_lb250_s1/latest_model.pth
+[2026-10-15 19:12:59,745 INFO] model saved: ./saved_models/reproduction/nlp/rankuprda_yelp_review_lb250_s1/model_best.pth
+[2026-10-15 19:12:59,746 INFO] [57344 iteration] USE_EMA: False, train/sup_loss: 0.2078, train/unsup_loss: 0.0871, train/total_loss: 0.0940, train/run_time: 0.0370, eval/loss: 0.1816, eval/mae: 0.7264, eval/mse: 0.8011, eval/r2: 0.5994, eval/lcc: 0.7921, eval/srcc: 0.7943, eval/ktau: 0.6402, eval/gmae: 0.4971, lr: 0.0000, train/prefetch_time: 0.0031, BEST_EVAL_MAE: 0.7264, at 57344 iters
+[2026-10-15 19:13:12,850 INFO] 57600 iteration, train/sup_loss: 0.2056, train/unsup_loss: 0.1711, train/total_loss: 0.1085, train/run_time: 0.0404, lr: 0.0000, train/prefetch_time: 0.0031 
+[2026-10-15 19:13:25,173 INFO] 57856 iteration, train/sup_loss: 0.2488, train/unsup_loss: 0.0341, train/total_loss: 0.0737, train/run_time: 0.0347, lr: 0.0000, train/prefetch_time: 0.0034 
+[2026-10-15 19:13:37,524 INFO] 58112 iteration, train/sup_loss: 0.3453, train/unsup_loss: 0.0948, train/total_loss: 0.1460, train/run_time: 0.0359, lr: 0.0000, train/prefetch_time: 0.0033 
+[2026-10-15 19:13:50,103 INFO] validating...
+[2026-10-15 19:14:08,881 INFO] model saved: ./saved_models/reproduction/nlp/rankuprda_yelp_review_lb250_s1/latest_model.pth
+[2026-10-15 19:14:09,689 INFO] model saved: ./saved_models/reproduction/nlp/rankuprda_yelp_review_lb250_s1/model_best.pth
+[2026-10-15 19:14:09,690 INFO] [58368 iteration] USE_EMA: False, train/sup_loss: 0.2476, train/unsup_loss: 0.2901, train/total_loss: 0.2229, train/run_time: 0.0453, eval/loss: 0.1786, eval/mae: 0.7143, eval/mse: 0.7812, eval/r2: 0.6094, eval/lcc: 0.7955, eval/srcc: 0.7972, eval/ktau: 0.6437, eval/gmae: 0.4901, lr: 0.0000, train/prefetch_time: 0.0034, BEST_EVAL_MAE: 0.7143, at 58368 iters
+[2026-10-15 19:14:22,760 INFO] 58624 iteration, train/sup_loss: 0.2435, train/unsup_loss: 0.2079, train/total_loss: 0.2142, train/run_time: 0.0408, lr: 0.0000, train/prefetch_time: 0.0030 
+[2026-10-15 19:14:34,925 INFO] 58880 iteration, train/sup_loss: 0.1671, train/unsup_loss: 0.3111, train/total_loss: 0.1533, train/run_time: 0.0412, lr: 0.0000, train/prefetch_time: 0.0035 
+[2026-10-15 19:14:47,096 INFO] 59136 iteration, train/sup_loss: 0.2543, train/unsup_loss: 0.4395, train/total_loss: 0.2035, train/run_time: 0.0412, lr: 0.0000, train/prefetch_time: 0.0033 
+[2026-10-15 19:14:59,603 INFO] validating...
+[2026-10-15 19:15:18,307 INFO] model saved: ./saved_models/reproduction/nlp/rankuprda_yelp_review_lb250_s1/latest_model.pth
+[2026-10-15 19:15:18,307 INFO] [59392 iteration] USE_EMA: False, train/sup_loss: 0.2543, train/unsup_loss: 0.2310, train/total_loss: 0.1198, train/run_time: 0.0413, eval/loss: 0.1812, eval/mae: 0.7246, eval/mse: 0.7949, eval/r2: 0.6025, eval/lcc: 0.7963, eval/srcc: 0.7973, eval/ktau: 0.6431, eval/gmae: 0.4967, lr: 0.0000, train/prefetch_time: 0.0035, BEST_EVAL_MAE: 0.7143, at 58368 iters
+[2026-10-15 19:15:31,469 INFO] 59648 iteration, train/sup_loss: 0.1690, train/unsup_loss: 0.0433, train/total_loss: 0.0810, train/run_time: 0.0390, lr: 0.0000, train/prefetch_time: 0.0032 
+[2026-10-15 19:15:43,839 INFO] 59904 iteration, train/sup_loss: 0.1870, train/unsup_loss: 0.0436, train/total_loss: 0.0684, train/run_time: 0.0412, lr: 0.0000, train/prefetch_time: 0.0031 
+[2026-10-15 19:15:56,141 INFO] 60160 iteration, train/sup_loss: 0.1856, train/unsup_loss: 0.2662, train/total_loss: 0.2444, train/run_time: 0.0306, lr: 0.0000, train/prefetch_time: 0.0032 
+[2026-10-15 19:16:08,720 INFO] validating...
+[2026-10-15 19:16:27,720 INFO] model saved: ./saved_models/reproduction/nlp/rankuprda_yelp_review_lb250_s1/latest_model.pth
+[2026-10-15 19:16:28,735 INFO] model saved: ./saved_models/reproduction/nlp/rankuprda_yelp_review_lb250_s1/model_best.pth
+[2026-10-15 19:16:28,735 INFO] [60416 iteration] USE_EMA: False, train/sup_loss: 0.1607, train/unsup_loss: 0.0952, train/total_loss: 0.0701, train/run_time: 0.0289, eval/loss: 0.1766, eval/mae: 0.7064, eval/mse: 0.7657, eval/r2: 0.6172, eval/lcc: 0.7999, eval/srcc: 0.8005, eval/ktau: 0.6468, eval/gmae: 0.4840, lr: 0.0000, train/prefetch_time: 0.0030, BEST_EVAL_MAE: 0.7064, at 60416 iters
+[2026-10-15 19:16:41,904 INFO] 60672 iteration, train/sup_loss: 0.2085, train/unsup_loss: 0.0288, train/total_loss: 0.0623, train/run_time: 0.0376, lr: 0.0000, train/prefetch_time: 0.0031 
+[2026-10-15 19:16:54,616 INFO] 60928 iteration, train/sup_loss: 0.1622, train/unsup_loss: 0.2139, train/total_loss: 0.0869, train/run_time: 0.0439, lr: 0.0000, train/prefetch_time: 0.0043 
+[2026-10-15 19:17:07,244 INFO] 61184 iteration, train/sup_loss: 0.1878, train/unsup_loss: 0.3533, train/total_loss: 0.1877, train/run_time: 0.0306, lr: 0.0000, train/prefetch_time: 0.0031 
+[2026-10-15 19:17:19,705 INFO] validating...
+[2026-10-15 19:17:38,380 INFO] model saved: ./saved_models/reproduction/nlp/rankuprda_yelp_review_lb250_s1/latest_model.pth
+[2026-10-15 19:17:38,381 INFO] [61440 iteration] USE_EMA: False, train/sup_loss: 0.2313, train/unsup_loss: 0.3648, train/total_loss: 0.1325, train/run_time: 0.0411, eval/loss: 0.1783, eval/mae: 0.7133, eval/mse: 0.7777, eval/r2: 0.6112, eval/lcc: 0.8007, eval/srcc: 0.8025, eval/ktau: 0.6494, eval/gmae: 0.4870, lr: 0.0000, train/prefetch_time: 0.0031, BEST_EVAL_MAE: 0.7064, at 60416 iters
+[2026-10-15 19:17:51,756 INFO] 61696 iteration, train/sup_loss: 0.2051, train/unsup_loss: 0.2664, train/total_loss: 0.1685, train/run_time: 0.0438, lr: 0.0000, train/prefetch_time: 0.0032 
+[2026-10-15 19:18:04,231 INFO] 61952 iteration, train/sup_loss: 0.3172, train/unsup_loss: 0.1765, train/total_loss: 0.2358, train/run_time: 0.0386, lr: 0.0000, train/prefetch_time: 0.0034 
+[2026-10-15 19:18:16,748 INFO] 62208 iteration, train/sup_loss: 0.1622, train/unsup_loss: 0.2827, train/total_loss: 0.1209, train/run_time: 0.0399, lr: 0.0000, train/prefetch_time: 0.0030 
+[2026-10-15 19:18:29,209 INFO] validating...
+[2026-10-15 19:18:47,934 INFO] model saved: ./saved_models/reproduction/nlp/rankuprda_yelp_review_lb250_s1/latest_model.pth
+[2026-10-15 19:18:48,774 INFO] model saved: ./saved_models/reproduction/nlp/rankuprda_yelp_review_lb250_s1/model_best.pth
+[2026-10-15 19:18:48,775 INFO] [62464 iteration] USE_EMA: False, train/sup_loss: 0.3379, train/unsup_loss: 0.0406, train/total_loss: 0.0983, train/run_time: 0.0357, eval/loss: 0.1729, eval/mae: 0.6916, eval/mse: 0.7493, eval/r2: 0.6253, eval/lcc: 0.7992, eval/srcc: 0.8003, eval/ktau: 0.6474, eval/gmae: 0.4710, lr: 0.0000, train/prefetch_time: 0.0027, BEST_EVAL_MAE: 0.6916, at 62464 iters
+[2026-10-15 19:19:01,728 INFO] 62720 iteration, train/sup_loss: 0.2528, train/unsup_loss: 0.2987, train/total_loss: 0.1897, train/run_time: 0.0417, lr: 0.0000, train/prefetch_time: 0.0030 
+[2026-10-15 19:19:14,148 INFO] 62976 iteration, train/sup_loss: 0.2084, train/unsup_loss: 0.2955, train/total_loss: 0.1221, train/run_time: 0.0319, lr: 0.0000, train/prefetch_time: 0.0033 
+[2026-10-15 19:19:26,476 INFO] 63232 iteration, train/sup_loss: 0.2046, train/unsup_loss: 0.5355, train/total_loss: 0.1832, train/run_time: 0.0430, lr: 0.0000, train/prefetch_time: 0.0036 
+[2026-10-15 19:19:38,953 INFO] validating...
+[2026-10-15 19:19:57,837 INFO] model saved: ./saved_models/reproduction/nlp/rankuprda_yelp_review_lb250_s1/latest_model.pth
+[2026-10-15 19:19:57,838 INFO] [63488 iteration] USE_EMA: False, train/sup_loss: 0.2122, train/unsup_loss: 0.1714, train/total_loss: 0.1002, train/run_time: 0.0417, eval/loss: 0.1746, eval/mae: 0.6985, eval/mse: 0.7611, eval/r2: 0.6194, eval/lcc: 0.7969, eval/srcc: 0.7988, eval/ktau: 0.6455, eval/gmae: 0.4780, lr: 0.0000, train/prefetch_time: 0.0030, BEST_EVAL_MAE: 0.6916, at 62464 iters
+[2026-10-15 19:20:10,905 INFO] 63744 iteration, train/sup_loss: 0.2586, train/unsup_loss: 0.0630, train/total_loss: 0.0889, train/run_time: 0.0422, lr: 0.0000, train/prefetch_time: 0.0034 
+[2026-10-15 19:20:23,283 INFO] 64000 iteration, train/sup_loss: 0.1896, train/unsup_loss: 0.1917, train/total_loss: 0.0907, train/run_time: 0.0359, lr: 0.0000, train/prefetch_time: 0.0029 
+[2026-10-15 19:20:35,729 INFO] 64256 iteration, train/sup_loss: 0.1825, train/unsup_loss: 0.0445, train/total_loss: 0.0665, train/run_time: 0.0345, lr: 0.0000, train/prefetch_time: 0.0034 
+[2026-10-15 19:20:47,929 INFO] validating...
+[2026-10-15 19:21:06,088 INFO] model saved: ./saved_models/reproduction/nlp/rankuprda_yelp_review_lb250_s1/latest_model.pth
+[2026-10-15 19:21:06,930 INFO] model saved: ./saved_models/reproduction/nlp/rankuprda_yelp_review_lb250_s1/model_best.pth
+[2026-10-15 19:21:06,930 INFO] [64512 iteration] USE_EMA: False, train/sup_loss: 0.2085, train/unsup_loss: 0.1298, train/total_loss: 0.1471, train/run_time: 0.0340, eval/loss: 0.1699, eval/mae: 0.6796, eval/mse: 0.7306, eval/r2: 0.6347, eval/lcc: 0.8030, eval/srcc: 0.8041, eval/ktau: 0.6518, eval/gmae: 0.4656, lr: 0.0000, train/prefetch_time: 0.0025, BEST_EVAL_MAE: 0.6796, at 64512 iters
+[2026-10-15 19:21:19,795 INFO] 64768 iteration, train/sup_loss: 0.1909, train/unsup_loss: 0.1147, train/total_loss: 0.1575, train/run_time: 0.0411, lr: 0.0000, train/prefetch_time: 0.0031 
+[2026-10-15 19:21:32,140 INFO] 65024 iteration, train/sup_loss: 0.1616, train/unsup_loss: 0.1787, train/total_loss: 0.1837, train/run_time: 0.0384, lr: 0.0000, train/prefetch_time: 0.0033 
+[2026-10-15 19:21:44,644 INFO] 65280 iteration, train/sup_loss: 0.2119, train/unsup_loss: 0.0384, train/total_loss: 0.0723, train/run_time: 0.0390, lr: 0.0000, train/prefetch_time: 0.0032 
+[2026-10-15 19:21:56,995 INFO] validating...
+[2026-10-15 19:22:15,698 INFO] model saved: ./saved_models/reproduction/nlp/rankuprda_yelp_review_lb250_s1/latest_model.pth
+[2026-10-15 19:22:15,699 INFO] [65536 iteration] USE_EMA: False, train/sup_loss: 0.2159, train/unsup_loss: 0.1733, train/total_loss: 0.1188, train/run_time: 0.0419, eval/loss: 0.1731, eval/mae: 0.6924, eval/mse: 0.7490, eval/r2: 0.6255, eval/lcc: 0.7990, eval/srcc: 0.7997, eval/ktau: 0.6467, eval/gmae: 0.4748, lr: 0.0000, train/prefetch_time: 0.0026, BEST_EVAL_MAE: 0.6796, at 64512 iters
+[2026-10-15 19:22:28,576 INFO] 65792 iteration, train/sup_loss: 0.2998, train/unsup_loss: 0.2581, train/total_loss: 0.1842, train/run_time: 0.0408, lr: 0.0000, train/prefetch_time: 0.0032 
+[2026-10-15 19:22:40,948 INFO] 66048 iteration, train/sup_loss: 0.2335, train/unsup_loss: 0.1079, train/total_loss: 0.1495, train/run_time: 0.0416, lr: 0.0000, train/prefetch_time: 0.0032 
+[2026-10-15 19:22:53,165 INFO] 66304 iteration, train/sup_loss: 0.2056, train/unsup_loss: 0.0377, train/total_loss: 0.0760, train/run_time: 0.0436, lr: 0.0000, train/prefetch_time: 0.0031 
+[2026-10-15 19:23:05,453 INFO] validating...
+[2026-10-15 19:23:23,947 INFO] model saved: ./saved_models/reproduction/nlp/rankuprda_yelp_review_lb250_s1/latest_model.pth
+[2026-10-15 19:23:23,948 INFO] [66560 iteration] USE_EMA: False, train/sup_loss: 0.2069, train/unsup_loss: 0.1567, train/total_loss: 0.1310, train/run_time: 0.0369, eval/loss: 0.1762, eval/mae: 0.7046, eval/mse: 0.7688, eval/r2: 0.6156, eval/lcc: 0.7974, eval/srcc: 0.7983, eval/ktau: 0.6453, eval/gmae: 0.4800, lr: 0.0000, train/prefetch_time: 0.0031, BEST_EVAL_MAE: 0.6796, at 64512 iters
+[2026-10-15 19:23:36,873 INFO] 66816 iteration, train/sup_loss: 0.1599, train/unsup_loss: 0.1728, train/total_loss: 0.0963, train/run_time: 0.0390, lr: 0.0000, train/prefetch_time: 0.0028 
+[2026-10-15 19:23:49,243 INFO] 67072 iteration, train/sup_loss: 0.2634, train/unsup_loss: 0.2982, train/total_loss: 0.1802, train/run_time: 0.0402, lr: 0.0000, train/prefetch_time: 0.0032 
+[2026-10-15 19:24:01,479 INFO] 67328 iteration, train/sup_loss: 0.1879, train/unsup_loss: 0.2088, train/total_loss: 0.1026, train/run_time: 0.0353, lr: 0.0000, train/prefetch_time: 0.0033 
+[2026-10-15 19:24:13,868 INFO] validating...
+[2026-10-15 19:24:32,554 INFO] model saved: ./saved_models/reproduction/nlp/rankuprda_yelp_review_lb250_s1/latest_model.pth
+[2026-10-15 19:24:32,554 INFO] [67584 iteration] USE_EMA: False, train/sup_loss: 0.1604, train/unsup_loss: 0.0299, train/total_loss: 0.0494, train/run_time: 0.0368, eval/loss: 0.1713, eval/mae: 0.6852, eval/mse: 0.7393, eval/r2: 0.6303, eval/lcc: 0.8016, eval/srcc: 0.8032, eval/ktau: 0.6504, eval/gmae: 0.4687, lr: 0.0000, train/prefetch_time: 0.0029, BEST_EVAL_MAE: 0.6796, at 64512 iters
+[2026-10-15 19:24:45,696 INFO] 67840 iteration, train/sup_loss: 0.2028, train/unsup_loss: 0.0635, train/total_loss: 0.0638, train/run_time: 0.0418, lr: 0.0000, train/prefetch_time: 0.0030 
+[2026-10-15 19:24:58,208 INFO] 68096 iteration, train/sup_loss: 0.1612, train/unsup_loss: 0.4712, train/total_loss: 0.1471, train/run_time: 0.0421, lr: 0.0000, train/prefetch_time: 0.0031 
+[2026-10-15 19:25:10,729 INFO] 68352 iteration, train/sup_loss: 0.2466, train/unsup_loss: 0.0518, train/total_loss: 0.0978, train/run_time: 0.0395, lr: 0.0000, train/prefetch_time: 0.0032 
+[2026-10-15 19:25:23,289 INFO] validating...
+[2026-10-15 19:25:41,921 INFO] model saved: ./saved_models/reproduction/nlp/rankuprda_yelp_review_lb250_s1/latest_model.pth
+[2026-10-15 19:25:41,922 INFO] [68608 iteration] USE_EMA: False, train/sup_loss: 0.2268, train/unsup_loss: 0.1437, train/total_loss: 0.1782, train/run_time: 0.0413, eval/loss: 0.1716, eval/mae: 0.6865, eval/mse: 0.7442, eval/r2: 0.6279, eval/lcc: 0.7994, eval/srcc: 0.8017, eval/ktau: 0.6491, eval/gmae: 0.4672, lr: 0.0000, train/prefetch_time: 0.0026, BEST_EVAL_MAE: 0.6796, at 64512 iters
+[2026-10-15 19:25:54,987 INFO] 68864 iteration, train/sup_loss: 0.2305, train/unsup_loss: 0.0446, train/total_loss: 0.0838, train/run_time: 0.0365, lr: 0.0000, train/prefetch_time: 0.0033 
+[2026-10-15 19:26:07,130 INFO] 69120 iteration, train/sup_loss: 0.2460, train/unsup_loss: 0.0816, train/total_loss: 0.0797, train/run_time: 0.0413, lr: 0.0000, train/prefetch_time: 0.0031 
+[2026-10-15 19:26:19,565 INFO] 69376 iteration, train/sup_loss: 0.2048, train/unsup_loss: 0.0458, train/total_loss: 0.0695, train/run_time: 0.0410, lr: 0.0000, train/prefetch_time: 0.0038 
+[2026-10-15 19:26:32,093 INFO] validating...
+[2026-10-15 19:26:50,646 INFO] model saved: ./saved_models/reproduction/nlp/rankuprda_yelp_review_lb250_s1/latest_model.pth
+[2026-10-15 19:26:50,646 INFO] [69632 iteration] USE_EMA: False, train/sup_loss: 0.2125, train/unsup_loss: 0.0282, train/total_loss: 0.0651, train/run_time: 0.0334, eval/loss: 0.1710, eval/mae: 0.6840, eval/mse: 0.7434, eval/r2: 0.6283, eval/lcc: 0.7985, eval/srcc: 0.8000, eval/ktau: 0.6473, eval/gmae: 0.4652, lr: 0.0000, train/prefetch_time: 0.0029, BEST_EVAL_MAE: 0.6796, at 64512 iters
+[2026-10-15 19:27:03,903 INFO] 69888 iteration, train/sup_loss: 0.2060, train/unsup_loss: 0.0549, train/total_loss: 0.0638, train/run_time: 0.0400, lr: 0.0000, train/prefetch_time: 0.0031 
+[2026-10-15 19:27:16,184 INFO] 70144 iteration, train/sup_loss: 0.2724, train/unsup_loss: 0.0555, train/total_loss: 0.0945, train/run_time: 0.0364, lr: 0.0000, train/prefetch_time: 0.0030 
+[2026-10-15 19:27:28,922 INFO] 70400 iteration, train/sup_loss: 0.1822, train/unsup_loss: 0.1493, train/total_loss: 0.0888, train/run_time: 0.0365, lr: 0.0000, train/prefetch_time: 0.0038 
+[2026-10-15 19:27:41,473 INFO] validating...
+[2026-10-15 19:27:59,906 INFO] model saved: ./saved_models/reproduction/nlp/rankuprda_yelp_review_lb250_s1/latest_model.pth
+[2026-10-15 19:28:00,744 INFO] model saved: ./saved_models/reproduction/nlp/rankuprda_yelp_review_lb250_s1/model_best.pth
+[2026-10-15 19:28:00,744 INFO] [70656 iteration] USE_EMA: False, train/sup_loss: 0.2324, train/unsup_loss: 0.2691, train/total_loss: 0.1322, train/run_time: 0.0323, eval/loss: 0.1682, eval/mae: 0.6730, eval/mse: 0.7246, eval/r2: 0.6377, eval/lcc: 0.8027, eval/srcc: 0.8036, eval/ktau: 0.6510, eval/gmae: 0.4574, lr: 0.0000, train/prefetch_time: 0.0026, BEST_EVAL_MAE: 0.6730, at 70656 iters
+[2026-10-15 19:28:13,843 INFO] 70912 iteration, train/sup_loss: 0.1812, train/unsup_loss: 0.1064, train/total_loss: 0.1427, train/run_time: 0.0393, lr: 0.0000, train/prefetch_time: 0.0031 
+[2026-10-15 19:28:26,419 INFO] 71168 iteration, train/sup_loss: 0.1860, train/unsup_loss: 0.1380, train/total_loss: 0.1512, train/run_time: 0.0433, lr: 0.0000, train/prefetch_time: 0.0033 
+[2026-10-15 19:28:38,928 INFO] 71424 iteration, train/sup_loss: 0.1824, train/unsup_loss: 0.1805, train/total_loss: 0.1142, train/run_time: 0.0394, lr: 0.0000, train/prefetch_time: 0.0031 
+[2026-10-15 19:28:51,369 INFO] validating...
+[2026-10-15 19:29:10,519 INFO] model saved: ./saved_models/reproduction/nlp/rankuprda_yelp_review_lb250_s1/latest_model.pth
+[2026-10-15 19:29:11,307 INFO] model saved: ./saved_models/reproduction/nlp/rankuprda_yelp_review_lb250_s1/model_best.pth
+[2026-10-15 19:29:11,308 INFO] [71680 iteration] USE_EMA: False, train/sup_loss: 0.2633, train/unsup_loss: 0.1915, train/total_loss: 0.1207, train/run_time: 0.0369, eval/loss: 0.1667, eval/mae: 0.6668, eval/mse: 0.7180, eval/r2: 0.6410, eval/lcc: 0.8029, eval/srcc: 0.8037, eval/ktau: 0.6510, eval/gmae: 0.4496, lr: 0.0000, train/prefetch_time: 0.0029, BEST_EVAL_MAE: 0.6668, at 71680 iters
+[2026-10-15 19:29:24,620 INFO] 71936 iteration, train/sup_loss: 0.1613, train/unsup_loss: 0.1223, train/total_loss: 0.1024, train/run_time: 0.0395, lr: 0.0000, train/prefetch_time: 0.0032 
+[2026-10-15 19:29:36,967 INFO] 72192 iteration, train/sup_loss: 0.1842, train/unsup_loss: 0.0249, train/total_loss: 0.0615, train/run_time: 0.0280, lr: 0.0000, train/prefetch_time: 0.0030 
+[2026-10-15 19:29:49,204 INFO] 72448 iteration, train/sup_loss: 0.2706, train/unsup_loss: 0.1888, train/total_loss: 0.1386, train/run_time: 0.0388, lr: 0.0000, train/prefetch_time: 0.0033 
+[2026-10-15 19:30:01,520 INFO] validating...
+[2026-10-15 19:30:19,993 INFO] model saved: ./saved_models/reproduction/nlp/rankuprda_yelp_review_lb250_s1/latest_model.pth
+[2026-10-15 19:30:21,048 INFO] model saved: ./saved_models/reproduction/nlp/rankuprda_yelp_review_lb250_s1/model_best.pth
+[2026-10-15 19:30:21,049 INFO] [72704 iteration] USE_EMA: False, train/sup_loss: 0.2017, train/unsup_loss: 0.1995, train/total_loss: 0.0930, train/run_time: 0.0407, eval/loss: 0.1665, eval/mae: 0.6660, eval/mse: 0.7150, eval/r2: 0.6425, eval/lcc: 0.8040, eval/srcc: 0.8052, eval/ktau: 0.6527, eval/gmae: 0.4509, lr: 0.0000, train/prefetch_time: 0.0027, BEST_EVAL_MAE: 0.6660, at 72704 iters
+[2026-10-15 19:30:33,875 INFO] 72960 iteration, train/sup_loss: 0.1822, train/unsup_loss: 0.4318, train/total_loss: 0.1395, train/run_time: 0.0355, lr: 0.0000, train/prefetch_time: 0.0035 
+[2026-10-15 19:30:46,294 INFO] 73216 iteration, train/sup_loss: 0.1636, train/unsup_loss: 0.4234, train/total_loss: 0.2467, train/run_time: 0.0358, lr: 0.0000, train/prefetch_time: 0.0031 
+[2026-10-15 19:30:58,560 INFO] 73472 iteration, train/sup_loss: 0.3334, train/unsup_loss: 0.0596, train/total_loss: 0.1103, train/run_time: 0.0368, lr: 0.0000, train/prefetch_time: 0.0030 
+[2026-10-15 19:31:11,304 INFO] validating...
+[2026-10-15 19:31:29,841 INFO] model saved: ./saved_models/reproduction/nlp/rankuprda_yelp_review_lb250_s1/latest_model.pth
+[2026-10-15 19:31:30,784 INFO] model saved: ./saved_models/reproduction/nlp/rankuprda_yelp_review_lb250_s1/model_best.pth
+[2026-10-15 19:31:30,785 INFO] [73728 iteration] USE_EMA: False, train/sup_loss: 0.1629, train/unsup_loss: 0.2455, train/total_loss: 0.1132, train/run_time: 0.0385, eval/loss: 0.1662, eval/mae: 0.6646, eval/mse: 0.7159, eval/r2: 0.6420, eval/lcc: 0.8036, eval/srcc: 0.8043, eval/ktau: 0.6517, eval/gmae: 0.4480, lr: 0.0000, train/prefetch_time: 0.0033, BEST_EVAL_MAE: 0.6646, at 73728 iters
+[2026-10-15 19:31:43,875 INFO] 73984 iteration, train/sup_loss: 0.2036, train/unsup_loss: 0.0438, train/total_loss: 0.0582, train/run_time: 0.0414, lr: 0.0000, train/prefetch_time: 0.0029 
+[2026-10-15 19:31:56,524 INFO] 74240 iteration, train/sup_loss: 0.2892, train/unsup_loss: 0.2217, train/total_loss: 0.1153, train/run_time: 0.0437, lr: 0.0000, train/prefetch_time: 0.0033 
+[2026-10-15 19:32:08,863 INFO] 74496 iteration, train/sup_loss: 0.3378, train/unsup_loss: 0.2371, train/total_loss: 0.1672, train/run_time: 0.0360, lr: 0.0000, train/prefetch_time: 0.0033 
+[2026-10-15 19:32:21,088 INFO] validating...
+[2026-10-15 19:32:39,819 INFO] model saved: ./saved_models/reproduction/nlp/rankuprda_yelp_review_lb250_s1/latest_model.pth
+[2026-10-15 19:32:39,820 INFO] [74752 iteration] USE_EMA: False, train/sup_loss: 0.1628, train/unsup_loss: 0.0991, train/total_loss: 0.0720, train/run_time: 0.0408, eval/loss: 0.1670, eval/mae: 0.6681, eval/mse: 0.7201, eval/r2: 0.6400, eval/lcc: 0.8021, eval/srcc: 0.8031, eval/ktau: 0.6507, eval/gmae: 0.4529, lr: 0.0000, train/prefetch_time: 0.0029, BEST_EVAL_MAE: 0.6646, at 73728 iters
+[2026-10-15 19:32:53,129 INFO] 75008 iteration, train/sup_loss: 0.2096, train/unsup_loss: 0.0506, train/total_loss: 0.0790, train/run_time: 0.0366, lr: 0.0000, train/prefetch_time: 0.0033 
+[2026-10-15 19:33:05,595 INFO] 75264 iteration, train/sup_loss: 0.2064, train/unsup_loss: 0.0488, train/total_loss: 0.0749, train/run_time: 0.0410, lr: 0.0000, train/prefetch_time: 0.0031 
+[2026-10-15 19:33:18,249 INFO] 75520 iteration, train/sup_loss: 0.2491, train/unsup_loss: 0.0485, train/total_loss: 0.0843, train/run_time: 0.0431, lr: 0.0000, train/prefetch_time: 0.0042 
+[2026-10-15 19:33:30,625 INFO] validating...
+[2026-10-15 19:33:49,203 INFO] model saved: ./saved_models/reproduction/nlp/rankuprda_yelp_review_lb250_s1/latest_model.pth
+[2026-10-15 19:33:49,204 INFO] [75776 iteration] USE_EMA: False, train/sup_loss: 0.2035, train/unsup_loss: 0.2136, train/total_loss: 0.1076, train/run_time: 0.0337, eval/loss: 0.1670, eval/mae: 0.6682, eval/mse: 0.7261, eval/r2: 0.6369, eval/lcc: 0.7999, eval/srcc: 0.8005, eval/ktau: 0.6482, eval/gmae: 0.4506, lr: 0.0000, train/prefetch_time: 0.0027, BEST_EVAL_MAE: 0.6646, at 73728 iters
+[2026-10-15 19:34:02,275 INFO] 76032 iteration, train/sup_loss: 0.2233, train/unsup_loss: 0.3173, train/total_loss: 0.1321, train/run_time: 0.0374, lr: 0.0000, train/prefetch_time: 0.0032 
+[2026-10-15 19:34:14,575 INFO] 76288 iteration, train/sup_loss: 0.2093, train/unsup_loss: 0.0622, train/total_loss: 0.0771, train/run_time: 0.0289, lr: 0.0000, train/prefetch_time: 0.0031 
+[2026-10-15 19:34:26,958 INFO] 76544 iteration, train/sup_loss: 0.2544, train/unsup_loss: 0.1324, train/total_loss: 0.1006, train/run_time: 0.0387, lr: 0.0000, train/prefetch_time: 0.0028 
+[2026-10-15 19:34:39,497 INFO] validating...
+[2026-10-15 19:34:58,043 INFO] model saved: ./saved_models/reproduction/nlp/rankuprda_yelp_review_lb250_s1/latest_model.pth
+[2026-10-15 19:34:58,877 INFO] model saved: ./saved_models/reproduction/nlp/rankuprda_yelp_review_lb250_s1/model_best.pth
+[2026-10-15 19:34:58,877 INFO] [76800 iteration] USE_EMA: False, train/sup_loss: 0.1837, train/unsup_loss: 0.3225, train/total_loss: 0.2228, train/run_time: 0.0408, eval/loss: 0.1644, eval/mae: 0.6575, eval/mse: 0.7140, eval/r2: 0.6430, eval/lcc: 0.8035, eval/srcc: 0.8039, eval/ktau: 0.6517, eval/gmae: 0.4380, lr: 0.0000, train/prefetch_time: 0.0029, BEST_EVAL_MAE: 0.6575, at 76800 iters
+[2026-10-15 19:35:11,816 INFO] 77056 iteration, train/sup_loss: 0.2260, train/unsup_loss: 0.2166, train/total_loss: 0.1524, train/run_time: 0.0359, lr: 0.0000, train/prefetch_time: 0.0029 
+[2026-10-15 19:35:24,447 INFO] 77312 iteration, train/sup_loss: 0.2039, train/unsup_loss: 0.1309, train/total_loss: 0.0874, train/run_time: 0.0403, lr: 0.0000, train/prefetch_time: 0.0030 
+[2026-10-15 19:35:37,024 INFO] 77568 iteration, train/sup_loss: 0.2078, train/unsup_loss: 0.0483, train/total_loss: 0.0879, train/run_time: 0.0358, lr: 0.0000, train/prefetch_time: 0.0029 
+[2026-10-15 19:35:49,523 INFO] validating...
+[2026-10-15 19:36:08,197 INFO] model saved: ./saved_models/reproduction/nlp/rankuprda_yelp_review_lb250_s1/latest_model.pth
+[2026-10-15 19:36:09,243 INFO] model saved: ./saved_models/reproduction/nlp/rankuprda_yelp_review_lb250_s1/model_best.pth
+[2026-10-15 19:36:09,243 INFO] [77824 iteration] USE_EMA: False, train/sup_loss: 0.2248, train/unsup_loss: 0.1086, train/total_loss: 0.0836, train/run_time: 0.0275, eval/loss: 0.1643, eval/mae: 0.6571, eval/mse: 0.7144, eval/r2: 0.6428, eval/lcc: 0.8021, eval/srcc: 0.8028, eval/ktau: 0.6506, eval/gmae: 0.4402, lr: 0.0000, train/prefetch_time: 0.0033, BEST_EVAL_MAE: 0.6571, at 77824 iters
+[2026-10-15 19:36:22,180 INFO] 78080 iteration, train/sup_loss: 0.1614, train/unsup_loss: 0.1693, train/total_loss: 0.1621, train/run_time: 0.0426, lr: 0.0000, train/prefetch_time: 0.0031 
+[2026-10-15 19:36:34,711 INFO] 78336 iteration, train/sup_loss: 0.3372, train/unsup_loss: 0.0676, train/total_loss: 0.0949, train/run_time: 0.0543, lr: 0.0000, train/prefetch_time: 0.0044 
+[2026-10-15 19:36:47,122 INFO] 78592 iteration, train/sup_loss: 0.1845, train/unsup_loss: 0.0493, train/total_loss: 0.0636, train/run_time: 0.0410, lr: 0.0000, train/prefetch_time: 0.0033 
+[2026-10-15 19:36:59,570 INFO] validating...
+[2026-10-15 19:37:18,083 INFO] model saved: ./saved_models/reproduction/nlp/rankuprda_yelp_review_lb250_s1/latest_model.pth
+[2026-10-15 19:37:18,083 INFO] [78848 iteration] USE_EMA: False, train/sup_loss: 0.2474, train/unsup_loss: 0.0749, train/total_loss: 0.0902, train/run_time: 0.0352, eval/loss: 0.1659, eval/mae: 0.6635, eval/mse: 0.7217, eval/r2: 0.6392, eval/lcc: 0.8008, eval/srcc: 0.8018, eval/ktau: 0.6497, eval/gmae: 0.4435, lr: 0.0000, train/prefetch_time: 0.0031, BEST_EVAL_MAE: 0.6571, at 77824 iters
+[2026-10-15 19:37:30,881 INFO] 79104 iteration, train/sup_loss: 0.2018, train/unsup_loss: 0.3735, train/total_loss: 0.1820, train/run_time: 0.0378, lr: 0.0000, train/prefetch_time: 0.0030 
+[2026-10-15 19:37:42,943 INFO] 79360 iteration, train/sup_loss: 0.2524, train/unsup_loss: 0.0371, train/total_loss: 0.0729, train/run_time: 0.0362, lr: 0.0000, train/prefetch_time: 0.0031 
+[2026-10-15 19:37:55,104 INFO] 79616 iteration, train/sup_loss: 0.2034, train/unsup_loss: 0.4569, train/total_loss: 0.1446, train/run_time: 0.0349, lr: 0.0000, train/prefetch_time: 0.0031 
+[2026-10-15 19:38:07,096 INFO] validating...
+[2026-10-15 19:38:25,590 INFO] model saved: ./saved_models/reproduction/nlp/rankuprda_yelp_review_lb250_s1/latest_model.pth
+[2026-10-15 19:38:26,351 INFO] model saved: ./saved_models/reproduction/nlp/rankuprda_yelp_review_lb250_s1/model_best.pth
+[2026-10-15 19:38:26,351 INFO] [79872 iteration] USE_EMA: False, train/sup_loss: 0.2338, train/unsup_loss: 0.7744, train/total_loss: 0.2292, train/run_time: 0.0345, eval/loss: 0.1620, eval/mae: 0.6481, eval/mse: 0.7110, eval/r2: 0.6445, eval/lcc: 0.8043, eval/srcc: 0.8051, eval/ktau: 0.6536, eval/gmae: 0.4198, lr: 0.0000, train/prefetch_time: 0.0029, BEST_EVAL_MAE: 0.6481, at 79872 iters
+[2026-10-15 19:38:39,191 INFO] 80128 iteration, train/sup_loss: 0.1993, train/unsup_loss: 0.1087, train/total_loss: 0.1254, train/run_time: 0.0379, lr: 0.0000, train/prefetch_time: 0.0031 
+[2026-10-15 19:38:51,460 INFO] 80384 iteration, train/sup_loss: 0.2007, train/unsup_loss: 0.0486, train/total_loss: 0.0621, train/run_time: 0.0408, lr: 0.0000, train/prefetch_time: 0.0032 
+[2026-10-15 19:39:03,753 INFO] 80640 iteration, train/sup_loss: 0.2504, train/unsup_loss: 0.1310, train/total_loss: 0.0932, train/run_time: 0.0408, lr: 0.0000, train/prefetch_time: 0.0036 
+[2026-10-15 19:39:16,608 INFO] validating...
+[2026-10-15 19:39:35,152 INFO] model saved: ./saved_models/reproduction/nlp/rankuprda_yelp_review_lb250_s1/latest_model.pth
+[2026-10-15 19:39:35,153 INFO] [80896 iteration] USE_EMA: False, train/sup_loss: 0.2035, train/unsup_loss: 0.0880, train/total_loss: 0.0710, train/run_time: 0.0426, eval/loss: 0.1621, eval/mae: 0.6485, eval/mse: 0.7096, eval/r2: 0.6452, eval/lcc: 0.8046, eval/srcc: 0.8058, eval/ktau: 0.6539, eval/gmae: 0.4222, lr: 0.0000, train/prefetch_time: 0.0027, BEST_EVAL_MAE: 0.6481, at 79872 iters
+[2026-10-15 19:39:48,011 INFO] 81152 iteration, train/sup_loss: 0.2453, train/unsup_loss: 0.1189, train/total_loss: 0.0905, train/run_time: 0.0421, lr: 0.0000, train/prefetch_time: 0.0031 
+[2026-10-15 19:40:00,618 INFO] 81408 iteration, train/sup_loss: 0.2018, train/unsup_loss: 0.1468, train/total_loss: 0.0848, train/run_time: 0.0382, lr: 0.0000, train/prefetch_time: 0.0033 
+[2026-10-15 19:40:12,798 INFO] 81664 iteration, train/sup_loss: 0.2102, train/unsup_loss: 0.0930, train/total_loss: 0.0741, train/run_time: 0.0362, lr: 0.0000, train/prefetch_time: 0.0031 
+[2026-10-15 19:40:25,398 INFO] validating...
+[2026-10-15 19:40:44,078 INFO] model saved: ./saved_models/reproduction/nlp/rankuprda_yelp_review_lb250_s1/latest_model.pth
+[2026-10-15 19:40:44,079 INFO] [81920 iteration] USE_EMA: False, train/sup_loss: 0.2055, train/unsup_loss: 0.1795, train/total_loss: 0.1025, train/run_time: 0.0356, eval/loss: 0.1628, eval/mae: 0.6510, eval/mse: 0.7128, eval/r2: 0.6436, eval/lcc: 0.8032, eval/srcc: 0.8042, eval/ktau: 0.6522, eval/gmae: 0.4265, lr: 0.0000, train/prefetch_time: 0.0029, BEST_EVAL_MAE: 0.6481, at 79872 iters
+[2026-10-15 19:40:57,330 INFO] 82176 iteration, train/sup_loss: 0.2042, train/unsup_loss: 0.0609, train/total_loss: 0.0636, train/run_time: 0.0378, lr: 0.0000, train/prefetch_time: 0.0033 
+[2026-10-15 19:41:09,743 INFO] 82432 iteration, train/sup_loss: 0.3146, train/unsup_loss: 0.3363, train/total_loss: 0.1422, train/run_time: 0.0380, lr: 0.0000, train/prefetch_time: 0.0039 
+[2026-10-15 19:41:22,199 INFO] 82688 iteration, train/sup_loss: 0.3177, train/unsup_loss: 0.2516, train/total_loss: 0.1311, train/run_time: 0.0344, lr: 0.0000, train/prefetch_time: 0.0032 
+[2026-10-15 19:41:34,800 INFO] validating...
+[2026-10-15 19:41:53,405 INFO] model saved: ./saved_models/reproduction/nlp/rankuprda_yelp_review_lb250_s1/latest_model.pth
+[2026-10-15 19:41:53,406 INFO] [82944 iteration] USE_EMA: False, train/sup_loss: 0.2511, train/unsup_loss: 0.0880, train/total_loss: 0.0862, train/run_time: 0.0408, eval/loss: 0.1638, eval/mae: 0.6554, eval/mse: 0.7223, eval/r2: 0.6389, eval/lcc: 0.8010, eval/srcc: 0.8026, eval/ktau: 0.6507, eval/gmae: 0.4267, lr: 0.0000, train/prefetch_time: 0.0026, BEST_EVAL_MAE: 0.6481, at 79872 iters
+[2026-10-15 19:42:06,305 INFO] 83200 iteration, train/sup_loss: 0.2169, train/unsup_loss: 0.0737, train/total_loss: 0.0810, train/run_time: 0.0370, lr: 0.0000, train/prefetch_time: 0.0031 
+[2026-10-15 19:42:18,463 INFO] 83456 iteration, train/sup_loss: 0.3473, train/unsup_loss: 0.1640, train/total_loss: 0.2055, train/run_time: 0.0395, lr: 0.0000, train/prefetch_time: 0.0032 
+[2026-10-15 19:42:30,808 INFO] 83712 iteration, train/sup_loss: 0.1648, train/unsup_loss: 0.0967, train/total_loss: 0.0769, train/run_time: 0.0397, lr: 0.0000, train/prefetch_time: 0.0031 
+[2026-10-15 19:42:42,980 INFO] validating...
+[2026-10-15 19:43:01,600 INFO] model saved: ./saved_models/reproduction/nlp/rankuprda_yelp_review_lb250_s1/latest_model.pth
+[2026-10-15 19:43:02,622 INFO] model saved: ./saved_models/reproduction/nlp/rankuprda_yelp_review_lb250_s1/model_best.pth
+[2026-10-15 19:43:02,623 INFO] [83968 iteration] USE_EMA: False, train/sup_loss: 0.1810, train/unsup_loss: 0.1956, train/total_loss: 0.0898, train/run_time: 0.0385, eval/loss: 0.1616, eval/mae: 0.6464, eval/mse: 0.7084, eval/r2: 0.6458, eval/lcc: 0.8043, eval/srcc: 0.8054, eval/ktau: 0.6537, eval/gmae: 0.4186, lr: 0.0000, train/prefetch_time: 0.0035, BEST_EVAL_MAE: 0.6464, at 83968 iters
+[2026-10-15 19:43:15,694 INFO] 84224 iteration, train/sup_loss: 0.2452, train/unsup_loss: 0.1122, train/total_loss: 0.0902, train/run_time: 0.0385, lr: 0.0000, train/prefetch_time: 0.0029 
+[2026-10-15 19:43:28,279 INFO] 84480 iteration, train/sup_loss: 0.2113, train/unsup_loss: 0.1230, train/total_loss: 0.0865, train/run_time: 0.0387, lr: 0.0000, train/prefetch_time: 0.0040 
+[2026-10-15 19:43:40,943 INFO] 84736 iteration, train/sup_loss: 0.2456, train/unsup_loss: 0.1232, train/total_loss: 0.1156, train/run_time: 0.0404, lr: 0.0000, train/prefetch_time: 0.0037 
+[2026-10-15 19:43:53,332 INFO] validating...
+[2026-10-15 19:44:11,757 INFO] model saved: ./saved_models/reproduction/nlp/rankuprda_yelp_review_lb250_s1/latest_model.pth
+[2026-10-15 19:44:11,757 INFO] [84992 iteration] USE_EMA: False, train/sup_loss: 0.2701, train/unsup_loss: 0.0391, train/total_loss: 0.0770, train/run_time: 0.0362, eval/loss: 0.1617, eval/mae: 0.6466, eval/mse: 0.7080, eval/r2: 0.6460, eval/lcc: 0.8049, eval/srcc: 0.8061, eval/ktau: 0.6547, eval/gmae: 0.4201, lr: 0.0000, train/prefetch_time: 0.0030, BEST_EVAL_MAE: 0.6464, at 83968 iters
+[2026-10-15 19:44:24,501 INFO] 85248 iteration, train/sup_loss: 0.1807, train/unsup_loss: 0.1210, train/total_loss: 0.0978, train/run_time: 0.0360, lr: 0.0000, train/prefetch_time: 0.0037 
+[2026-10-15 19:44:36,627 INFO] 85504 iteration, train/sup_loss: 0.2471, train/unsup_loss: 0.0530, train/total_loss: 0.0912, train/run_time: 0.0353, lr: 0.0000, train/prefetch_time: 0.0031 
+[2026-10-15 19:44:48,946 INFO] 85760 iteration, train/sup_loss: 0.2021, train/unsup_loss: 0.0680, train/total_loss: 0.0686, train/run_time: 0.0396, lr: 0.0000, train/prefetch_time: 0.0033 
+[2026-10-15 19:45:01,267 INFO] validating...
+[2026-10-15 19:45:20,087 INFO] model saved: ./saved_models/reproduction/nlp/rankuprda_yelp_review_lb250_s1/latest_model.pth
+[2026-10-15 19:45:20,088 INFO] [86016 iteration] USE_EMA: False, train/sup_loss: 0.1625, train/unsup_loss: 0.0405, train/total_loss: 0.0561, train/run_time: 0.0360, eval/loss: 0.1629, eval/mae: 0.6518, eval/mse: 0.7190, eval/r2: 0.6405, eval/lcc: 0.8025, eval/srcc: 0.8030, eval/ktau: 0.6507, eval/gmae: 0.4241, lr: 0.0000, train/prefetch_time: 0.0028, BEST_EVAL_MAE: 0.6464, at 83968 iters
+[2026-10-15 19:45:33,615 INFO] 86272 iteration, train/sup_loss: 0.1841, train/unsup_loss: 0.0627, train/total_loss: 0.0835, train/run_time: 0.0370, lr: 0.0000, train/prefetch_time: 0.0032 
+[2026-10-15 19:45:45,895 INFO] 86528 iteration, train/sup_loss: 0.1637, train/unsup_loss: 0.0542, train/total_loss: 0.0612, train/run_time: 0.0308, lr: 0.0000, train/prefetch_time: 0.0029 
+[2026-10-15 19:45:58,070 INFO] 86784 iteration, train/sup_loss: 0.2463, train/unsup_loss: 0.6559, train/total_loss: 0.2526, train/run_time: 0.0298, lr: 0.0000, train/prefetch_time: 0.0032 
+[2026-10-15 19:46:10,390 INFO] validating...
+[2026-10-15 19:46:28,985 INFO] model saved: ./saved_models/reproduction/nlp/rankuprda_yelp_review_lb250_s1/latest_model.pth
+[2026-10-15 19:46:28,986 INFO] [87040 iteration] USE_EMA: False, train/sup_loss: 0.2895, train/unsup_loss: 0.0499, train/total_loss: 0.0831, train/run_time: 0.0309, eval/loss: 0.1624, eval/mae: 0.6497, eval/mse: 0.7227, eval/r2: 0.6387, eval/lcc: 0.8039, eval/srcc: 0.8049, eval/ktau: 0.6530, eval/gmae: 0.4141, lr: 0.0000, train/prefetch_time: 0.0029, BEST_EVAL_MAE: 0.6464, at 83968 iters
+[2026-10-15 19:46:41,888 INFO] 87296 iteration, train/sup_loss: 0.2350, train/unsup_loss: 0.2324, train/total_loss: 0.2496, train/run_time: 0.0406, lr: 0.0000, train/prefetch_time: 0.0032 
+[2026-10-15 19:46:54,144 INFO] 87552 iteration, train/sup_loss: 0.2053, train/unsup_loss: 0.0532, train/total_loss: 0.0628, train/run_time: 0.0334, lr: 0.0000, train/prefetch_time: 0.0036 
+[2026-10-15 19:47:06,386 INFO] 87808 iteration, train/sup_loss: 0.2687, train/unsup_loss: 0.0270, train/total_loss: 0.0680, train/run_time: 0.0420, lr: 0.0000, train/prefetch_time: 0.0031 
+[2026-10-15 19:47:18,674 INFO] validating...
+[2026-10-15 19:47:37,301 INFO] model saved: ./saved_models/reproduction/nlp/rankuprda_yelp_review_lb250_s1/latest_model.pth
+[2026-10-15 19:47:37,302 INFO] [88064 iteration] USE_EMA: False, train/sup_loss: 0.1566, train/unsup_loss: 0.0553, train/total_loss: 0.0523, train/run_time: 0.0375, eval/loss: 0.1618, eval/mae: 0.6474, eval/mse: 0.7114, eval/r2: 0.6443, eval/lcc: 0.8049, eval/srcc: 0.8058, eval/ktau: 0.6536, eval/gmae: 0.4171, lr: 0.0000, train/prefetch_time: 0.0030, BEST_EVAL_MAE: 0.6464, at 83968 iters
+[2026-10-15 19:47:50,601 INFO] 88320 iteration, train/sup_loss: 0.2734, train/unsup_loss: 0.1110, train/total_loss: 0.0849, train/run_time: 0.0405, lr: 0.0000, train/prefetch_time: 0.0034 
+[2026-10-15 19:48:03,432 INFO] 88576 iteration, train/sup_loss: 0.1600, train/unsup_loss: 0.1929, train/total_loss: 0.0853, train/run_time: 0.0413, lr: 0.0000, train/prefetch_time: 0.0033 
+[2026-10-15 19:48:15,955 INFO] 88832 iteration, train/sup_loss: 0.2269, train/unsup_loss: 0.0246, train/total_loss: 0.0668, train/run_time: 0.0379, lr: 0.0000, train/prefetch_time: 0.0034 
+[2026-10-15 19:48:28,425 INFO] validating...
+[2026-10-15 19:48:47,210 INFO] model saved: ./saved_models/reproduction/nlp/rankuprda_yelp_review_lb250_s1/latest_model.pth
+[2026-10-15 19:48:47,211 INFO] [89088 iteration] USE_EMA: False, train/sup_loss: 0.1581, train/unsup_loss: 0.0301, train/total_loss: 0.0536, train/run_time: 0.0401, eval/loss: 0.1627, eval/mae: 0.6506, eval/mse: 0.7121, eval/r2: 0.6440, eval/lcc: 0.8045, eval/srcc: 0.8056, eval/ktau: 0.6536, eval/gmae: 0.4241, lr: 0.0000, train/prefetch_time: 0.0027, BEST_EVAL_MAE: 0.6464, at 83968 iters
+[2026-10-15 19:49:00,574 INFO] 89344 iteration, train/sup_loss: 0.2020, train/unsup_loss: 0.1104, train/total_loss: 0.0933, train/run_time: 0.0368, lr: 0.0000, train/prefetch_time: 0.0031 
+[2026-10-15 19:49:12,582 INFO] 89600 iteration, train/sup_loss: 0.2041, train/unsup_loss: 0.0601, train/total_loss: 0.0651, train/run_time: 0.0306, lr: 0.0000, train/prefetch_time: 0.0033 
+[2026-10-15 19:49:24,776 INFO] 89856 iteration, train/sup_loss: 0.1998, train/unsup_loss: 0.1901, train/total_loss: 0.1193, train/run_time: 0.0305, lr: 0.0000, train/prefetch_time: 0.0031 
+[2026-10-15 19:49:36,998 INFO] validating...
+[2026-10-15 19:49:55,806 INFO] model saved: ./saved_models/reproduction/nlp/rankuprda_yelp_review_lb250_s1/latest_model.pth
+[2026-10-15 19:49:56,615 INFO] model saved: ./saved_models/reproduction/nlp/rankuprda_yelp_review_lb250_s1/model_best.pth
+[2026-10-15 19:49:56,616 INFO] [90112 iteration] USE_EMA: False, train/sup_loss: 0.1596, train/unsup_loss: 0.0783, train/total_loss: 0.0562, train/run_time: 0.0371, eval/loss: 0.1615, eval/mae: 0.6461, eval/mse: 0.7175, eval/r2: 0.6413, eval/lcc: 0.8036, eval/srcc: 0.8044, eval/ktau: 0.6525, eval/gmae: 0.4113, lr: 0.0000, train/prefetch_time: 0.0034, BEST_EVAL_MAE: 0.6461, at 90112 iters
+[2026-10-15 19:50:09,538 INFO] 90368 iteration, train/sup_loss: 0.1793, train/unsup_loss: 0.0521, train/total_loss: 0.0559, train/run_time: 0.0387, lr: 0.0000, train/prefetch_time: 0.0031 
+[2026-10-15 19:50:21,819 INFO] 90624 iteration, train/sup_loss: 0.1567, train/unsup_loss: 0.0919, train/total_loss: 0.0578, train/run_time: 0.0404, lr: 0.0000, train/prefetch_time: 0.0029 
+[2026-10-15 19:50:34,344 INFO] 90880 iteration, train/sup_loss: 0.1824, train/unsup_loss: 0.2354, train/total_loss: 0.1669, train/run_time: 0.0300, lr: 0.0000, train/prefetch_time: 0.0032 
+[2026-10-15 19:50:46,649 INFO] validating...
+[2026-10-15 19:51:05,156 INFO] model saved: ./saved_models/reproduction/nlp/rankuprda_yelp_review_lb250_s1/latest_model.pth
+[2026-10-15 19:51:05,982 INFO] model saved: ./saved_models/reproduction/nlp/rankuprda_yelp_review_lb250_s1/model_best.pth
+[2026-10-15 19:51:05,983 INFO] [91136 iteration] USE_EMA: False, train/sup_loss: 0.2220, train/unsup_loss: 0.1755, train/total_loss: 0.0980, train/run_time: 0.0363, eval/loss: 0.1609, eval/mae: 0.6436, eval/mse: 0.7156, eval/r2: 0.6422, eval/lcc: 0.8027, eval/srcc: 0.8039, eval/ktau: 0.6522, eval/gmae: 0.4092, lr: 0.0000, train/prefetch_time: 0.0029, BEST_EVAL_MAE: 0.6436, at 91136 iters
+[2026-10-15 19:51:19,421 INFO] 91392 iteration, train/sup_loss: 0.2273, train/unsup_loss: 0.0217, train/total_loss: 0.0651, train/run_time: 0.0403, lr: 0.0000, train/prefetch_time: 0.0035 
+[2026-10-15 19:51:32,129 INFO] 91648 iteration, train/sup_loss: 0.2480, train/unsup_loss: 0.5853, train/total_loss: 0.1824, train/run_time: 0.0381, lr: 0.0000, train/prefetch_time: 0.0031 
+[2026-10-15 19:51:44,402 INFO] 91904 iteration, train/sup_loss: 0.1999, train/unsup_loss: 0.0698, train/total_loss: 0.0627, train/run_time: 0.0411, lr: 0.0000, train/prefetch_time: 0.0028 
+[2026-10-15 19:51:56,468 INFO] validating...
+[2026-10-15 19:52:14,890 INFO] model saved: ./saved_models/reproduction/nlp/rankuprda_yelp_review_lb250_s1/latest_model.pth
+[2026-10-15 19:52:14,890 INFO] [92160 iteration] USE_EMA: False, train/sup_loss: 0.2425, train/unsup_loss: 0.0660, train/total_loss: 0.0693, train/run_time: 0.0353, eval/loss: 0.1620, eval/mae: 0.6482, eval/mse: 0.7225, eval/r2: 0.6388, eval/lcc: 0.8022, eval/srcc: 0.8032, eval/ktau: 0.6513, eval/gmae: 0.4107, lr: 0.0000, train/prefetch_time: 0.0028, BEST_EVAL_MAE: 0.6436, at 91136 iters
+[2026-10-15 19:52:28,064 INFO] 92416 iteration, train/sup_loss: 0.2224, train/unsup_loss: 0.1357, train/total_loss: 0.0793, train/run_time: 0.0393, lr: 0.0000, train/prefetch_time: 0.0030 
+[2026-10-15 19:52:40,638 INFO] 92672 iteration, train/sup_loss: 0.1998, train/unsup_loss: 0.2629, train/total_loss: 0.1029, train/run_time: 0.0437, lr: 0.0000, train/prefetch_time: 0.0032 
+[2026-10-15 19:52:53,107 INFO] 92928 iteration, train/sup_loss: 0.2032, train/unsup_loss: 0.0919, train/total_loss: 0.0735, train/run_time: 0.0390, lr: 0.0000, train/prefetch_time: 0.0031 
+[2026-10-15 19:53:05,510 INFO] validating...
+[2026-10-15 19:53:23,940 INFO] model saved: ./saved_models/reproduction/nlp/rankuprda_yelp_review_lb250_s1/latest_model.pth
+[2026-10-15 19:53:23,941 INFO] [93184 iteration] USE_EMA: False, train/sup_loss: 0.2000, train/unsup_loss: 0.1001, train/total_loss: 0.0715, train/run_time: 0.0319, eval/loss: 0.1630, eval/mae: 0.6518, eval/mse: 0.7293, eval/r2: 0.6354, eval/lcc: 0.8010, eval/srcc: 0.8025, eval/ktau: 0.6506, eval/gmae: 0.4140, lr: 0.0000, train/prefetch_time: 0.0028, BEST_EVAL_MAE: 0.6436, at 91136 iters
+[2026-10-15 19:53:37,197 INFO] 93440 iteration, train/sup_loss: 0.2083, train/unsup_loss: 0.0495, train/total_loss: 0.0643, train/run_time: 0.0333, lr: 0.0000, train/prefetch_time: 0.0031 
+[2026-10-15 19:53:49,524 INFO] 93696 iteration, train/sup_loss: 0.2508, train/unsup_loss: 0.0850, train/total_loss: 0.0845, train/run_time: 0.0433, lr: 0.0000, train/prefetch_time: 0.0032 
+[2026-10-15 19:54:02,032 INFO] 93952 iteration, train/sup_loss: 0.2267, train/unsup_loss: 0.0215, train/total_loss: 0.0606, train/run_time: 0.0301, lr: 0.0000, train/prefetch_time: 0.0031 
+[2026-10-15 19:54:14,289 INFO] validating...
+[2026-10-15 19:54:32,976 INFO] model saved: ./saved_models/reproduction/nlp/rankuprda_yelp_review_lb250_s1/latest_model.pth
+[2026-10-15 19:54:33,896 INFO] model saved: ./saved_models/reproduction/nlp/rankuprda_yelp_review_lb250_s1/model_best.pth
+[2026-10-15 19:54:33,897 INFO] [94208 iteration] USE_EMA: False, train/sup_loss: 0.1795, train/unsup_loss: 0.1732, train/total_loss: 0.0787, train/run_time: 0.0357, eval/loss: 0.1608, eval/mae: 0.6431, eval/mse: 0.7234, eval/r2: 0.6383, eval/lcc: 0.8027, eval/srcc: 0.8038, eval/ktau: 0.6523, eval/gmae: 0.4006, lr: 0.0000, train/prefetch_time: 0.0026, BEST_EVAL_MAE: 0.6431, at 94208 iters
+[2026-10-15 19:54:46,653 INFO] 94464 iteration, train/sup_loss: 0.2438, train/unsup_loss: 0.2924, train/total_loss: 0.2063, train/run_time: 0.0408, lr: 0.0000, train/prefetch_time: 0.0030 
+[2026-10-15 19:54:58,722 INFO] 94720 iteration, train/sup_loss: 0.2295, train/unsup_loss: 0.2827, train/total_loss: 0.1914, train/run_time: 0.0330, lr: 0.0000, train/prefetch_time: 0.0033 
+[2026-10-15 19:55:10,784 INFO] 94976 iteration, train/sup_loss: 0.1591, train/unsup_loss: 0.0588, train/total_loss: 0.0545, train/run_time: 0.0399, lr: 0.0000, train/prefetch_time: 0.0032 
+[2026-10-15 19:55:22,909 INFO] validating...
+[2026-10-15 19:55:41,609 INFO] model saved: ./saved_models/reproduction/nlp/rankuprda_yelp_review_lb250_s1/latest_model.pth
+[2026-10-15 19:55:41,610 INFO] [95232 iteration] USE_EMA: False, train/sup_loss: 0.1600, train/unsup_loss: 0.1609, train/total_loss: 0.1202, train/run_time: 0.0364, eval/loss: 0.1612, eval/mae: 0.6447, eval/mse: 0.7256, eval/r2: 0.6372, eval/lcc: 0.8011, eval/srcc: 0.8023, eval/ktau: 0.6507, eval/gmae: 0.4044, lr: 0.0000, train/prefetch_time: 0.0029, BEST_EVAL_MAE: 0.6431, at 94208 iters
+[2026-10-15 19:55:54,883 INFO] 95488 iteration, train/sup_loss: 0.2003, train/unsup_loss: 0.2742, train/total_loss: 0.1895, train/run_time: 0.0361, lr: 0.0000, train/prefetch_time: 0.0030 
+[2026-10-15 19:56:07,420 INFO] 95744 iteration, train/sup_loss: 0.2501, train/unsup_loss: 0.1333, train/total_loss: 0.0915, train/run_time: 0.0417, lr: 0.0000, train/prefetch_time: 0.0032 
+[2026-10-15 19:56:19,633 INFO] 96000 iteration, train/sup_loss: 0.1820, train/unsup_loss: 0.1474, train/total_loss: 0.0823, train/run_time: 0.0352, lr: 0.0000, train/prefetch_time: 0.0029 
+[2026-10-15 19:56:31,732 INFO] validating...
+[2026-10-15 19:56:50,085 INFO] model saved: ./saved_models/reproduction/nlp/rankuprda_yelp_review_lb250_s1/latest_model.pth
+[2026-10-15 19:56:50,085 INFO] [96256 iteration] USE_EMA: False, train/sup_loss: 0.1837, train/unsup_loss: 0.1540, train/total_loss: 0.1017, train/run_time: 0.0369, eval/loss: 0.1613, eval/mae: 0.6453, eval/mse: 0.7153, eval/r2: 0.6424, eval/lcc: 0.8032, eval/srcc: 0.8042, eval/ktau: 0.6527, eval/gmae: 0.4097, lr: 0.0000, train/prefetch_time: 0.0028, BEST_EVAL_MAE: 0.6431, at 94208 iters
+[2026-10-15 19:57:03,150 INFO] 96512 iteration, train/sup_loss: 0.1794, train/unsup_loss: 0.0720, train/total_loss: 0.0593, train/run_time: 0.0372, lr: 0.0000, train/prefetch_time: 0.0032 
+[2026-10-15 19:57:15,723 INFO] 96768 iteration, train/sup_loss: 0.3112, train/unsup_loss: 0.1742, train/total_loss: 0.1060, train/run_time: 0.0357, lr: 0.0000, train/prefetch_time: 0.0032 
+[2026-10-15 19:57:27,854 INFO] 97024 iteration, train/sup_loss: 0.2010, train/unsup_loss: 0.0325, train/total_loss: 0.0626, train/run_time: 0.0409, lr: 0.0000, train/prefetch_time: 0.0033 
+[2026-10-15 19:57:39,931 INFO] validating...
+[2026-10-15 19:57:58,215 INFO] model saved: ./saved_models/reproduction/nlp/rankuprda_yelp_review_lb250_s1/latest_model.pth
+[2026-10-15 19:57:58,215 INFO] [97280 iteration] USE_EMA: False, train/sup_loss: 0.2243, train/unsup_loss: 0.0862, train/total_loss: 0.0806, train/run_time: 0.0344, eval/loss: 0.1612, eval/mae: 0.6446, eval/mse: 0.7171, eval/r2: 0.6414, eval/lcc: 0.8045, eval/srcc: 0.8054, eval/ktau: 0.6541, eval/gmae: 0.4053, lr: 0.0000, train/prefetch_time: 0.0029, BEST_EVAL_MAE: 0.6431, at 94208 iters
+[2026-10-15 19:58:11,384 INFO] 97536 iteration, train/sup_loss: 0.2908, train/unsup_loss: 0.0292, train/total_loss: 0.0786, train/run_time: 0.0338, lr: 0.0000, train/prefetch_time: 0.0033 
+[2026-10-15 19:58:23,861 INFO] 97792 iteration, train/sup_loss: 0.1563, train/unsup_loss: 0.1702, train/total_loss: 0.0775, train/run_time: 0.0368, lr: 0.0000, train/prefetch_time: 0.0031 
+[2026-10-15 19:58:36,259 INFO] 98048 iteration, train/sup_loss: 0.1589, train/unsup_loss: 0.2247, train/total_loss: 0.0913, train/run_time: 0.0423, lr: 0.0000, train/prefetch_time: 0.0033 
+[2026-10-15 19:58:48,717 INFO] validating...
+[2026-10-15 19:59:07,650 INFO] model saved: ./saved_models/reproduction/nlp/rankuprda_yelp_review_lb250_s1/latest_model.pth
+[2026-10-15 19:59:08,669 INFO] model saved: ./saved_models/reproduction/nlp/rankuprda_yelp_review_lb250_s1/model_best.pth
+[2026-10-15 19:59:08,670 INFO] [98304 iteration] USE_EMA: False, train/sup_loss: 0.3307, train/unsup_loss: 0.1604, train/total_loss: 0.1747, train/run_time: 0.0370, eval/loss: 0.1600, eval/mae: 0.6402, eval/mse: 0.7159, eval/r2: 0.6421, eval/lcc: 0.8051, eval/srcc: 0.8059, eval/ktau: 0.6546, eval/gmae: 0.3973, lr: 0.0000, train/prefetch_time: 0.0028, BEST_EVAL_MAE: 0.6402, at 98304 iters
+[2026-10-15 19:59:21,550 INFO] 98560 iteration, train/sup_loss: 0.2440, train/unsup_loss: 0.3537, train/total_loss: 0.2183, train/run_time: 0.0355, lr: 0.0000, train/prefetch_time: 0.0030 
+[2026-10-15 19:59:33,886 INFO] 98816 iteration, train/sup_loss: 0.1828, train/unsup_loss: 0.1168, train/total_loss: 0.0710, train/run_time: 0.0436, lr: 0.0000, train/prefetch_time: 0.0031 
+[2026-10-15 19:59:46,236 INFO] 99072 iteration, train/sup_loss: 0.1596, train/unsup_loss: 0.0647, train/total_loss: 0.0545, train/run_time: 0.0379, lr: 0.0000, train/prefetch_time: 0.0034 
+[2026-10-15 19:59:58,705 INFO] validating...
+[2026-10-15 20:00:17,449 INFO] model saved: ./saved_models/reproduction/nlp/rankuprda_yelp_review_lb250_s1/latest_model.pth
+[2026-10-15 20:00:17,449 INFO] [99328 iteration] USE_EMA: False, train/sup_loss: 0.1999, train/unsup_loss: 0.2640, train/total_loss: 0.1032, train/run_time: 0.0319, eval/loss: 0.1603, eval/mae: 0.6413, eval/mse: 0.7210, eval/r2: 0.6395, eval/lcc: 0.8052, eval/srcc: 0.8066, eval/ktau: 0.6554, eval/gmae: 0.3944, lr: 0.0000, train/prefetch_time: 0.0029, BEST_EVAL_MAE: 0.6402, at 98304 iters
+[2026-10-15 20:00:30,366 INFO] 99584 iteration, train/sup_loss: 0.2448, train/unsup_loss: 0.1562, train/total_loss: 0.0943, train/run_time: 0.0437, lr: 0.0000, train/prefetch_time: 0.0031 
+[2026-10-15 20:00:42,563 INFO] 99840 iteration, train/sup_loss: 0.1583, train/unsup_loss: 0.0105, train/total_loss: 0.0407, train/run_time: 0.0398, lr: 0.0000, train/prefetch_time: 0.0030 
+[2026-10-15 20:00:54,571 INFO] 100096 iteration, train/sup_loss: 0.2434, train/unsup_loss: 0.1546, train/total_loss: 0.0857, train/run_time: 0.0318, lr: 0.0000, train/prefetch_time: 0.0031 
+[2026-10-15 20:01:07,002 INFO] validating...
+[2026-10-15 20:01:25,499 INFO] model saved: ./saved_models/reproduction/nlp/rankuprda_yelp_review_lb250_s1/latest_model.pth
+[2026-10-15 20:01:26,341 INFO] model saved: ./saved_models/reproduction/nlp/rankuprda_yelp_review_lb250_s1/model_best.pth
+[2026-10-15 20:01:26,341 INFO] [100352 iteration] USE_EMA: False, train/sup_loss: 0.1809, train/unsup_loss: 0.0558, train/total_loss: 0.0563, train/run_time: 0.0364, eval/loss: 0.1600, eval/mae: 0.6400, eval/mse: 0.7252, eval/r2: 0.6374, eval/lcc: 0.8032, eval/srcc: 0.8042, eval/ktau: 0.6528, eval/gmae: 0.3916, lr: 0.0000, train/prefetch_time: 0.0028, BEST_EVAL_MAE: 0.6400, at 100352 iters
+[2026-10-15 20:01:39,323 INFO] 100608 iteration, train/sup_loss: 0.2456, train/unsup_loss: 0.0400, train/total_loss: 0.0650, train/run_time: 0.0365, lr: 0.0000, train/prefetch_time: 0.0028 
+[2026-10-15 20:01:51,639 INFO] 100864 iteration, train/sup_loss: 0.1773, train/unsup_loss: 0.1918, train/total_loss: 0.0779, train/run_time: 0.0412, lr: 0.0000, train/prefetch_time: 0.0032 
+[2026-10-15 20:02:04,032 INFO] 101120 iteration, train/sup_loss: 0.1590, train/unsup_loss: 0.1682, train/total_loss: 0.0739, train/run_time: 0.0366, lr: 0.0000, train/prefetch_time: 0.0031 
+[2026-10-15 20:02:16,392 INFO] validating...
+[2026-10-15 20:02:34,550 INFO] model saved: ./saved_models/reproduction/nlp/rankuprda_yelp_review_lb250_s1/latest_model.pth
+[2026-10-15 20:02:34,551 INFO] [101376 iteration] USE_EMA: False, train/sup_loss: 0.1809, train/unsup_loss: 0.6144, train/total_loss: 0.2505, train/run_time: 0.0404, eval/loss: 0.1607, eval/mae: 0.6428, eval/mse: 0.7289, eval/r2: 0.6356, eval/lcc: 0.8042, eval/srcc: 0.8054, eval/ktau: 0.6539, eval/gmae: 0.3945, lr: 0.0000, train/prefetch_time: 0.0028, BEST_EVAL_MAE: 0.6400, at 100352 iters
+[2026-10-15 20:02:47,380 INFO] 101632 iteration, train/sup_loss: 0.1819, train/unsup_loss: 0.0272, train/total_loss: 0.0531, train/run_time: 0.0364, lr: 0.0000, train/prefetch_time: 0.0032 
+[2026-10-15 20:02:59,524 INFO] 101888 iteration, train/sup_loss: 0.2488, train/unsup_loss: 0.2584, train/total_loss: 0.1847, train/run_time: 0.0372, lr: 0.0000, train/prefetch_time: 0.0033 
+[2026-10-15 20:03:11,711 INFO] 102144 iteration, train/sup_loss: 0.2001, train/unsup_loss: 0.0870, train/total_loss: 0.0666, train/run_time: 0.0337, lr: 0.0000, train/prefetch_time: 0.0031 
+[2026-10-15 20:03:23,688 INFO] validating...
+[2026-10-15 20:03:42,261 INFO] model saved: ./saved_models/reproduction/nlp/rankuprda_yelp_review_lb250_s1/latest_model.pth
+[2026-10-15 20:03:43,100 INFO] model saved: ./saved_models/reproduction/nlp/rankuprda_yelp_review_lb250_s1/model_best.pth
+[2026-10-15 20:03:43,101 INFO] [102400 iteration] USE_EMA: False, train/sup_loss: 0.2446, train/unsup_loss: 0.1827, train/total_loss: 0.0924, train/run_time: 0.0417, eval/loss: 0.1600, eval/mae: 0.6400, eval/mse: 0.7282, eval/r2: 0.6359, eval/lcc: 0.8044, eval/srcc: 0.8057, eval/ktau: 0.6540, eval/gmae: 0.3859, lr: 0.0000, train/prefetch_time: 0.0030, BEST_EVAL_MAE: 0.6400, at 102400 iters
+[2026-10-15 20:03:44,056 INFO] model saved: ./saved_models/reproduction/nlp/rankuprda_yelp_review_lb250_s1/latest_model.pth
+[2026-10-15 20:03:44,386 INFO] Model loaded
+[2026-10-15 20:04:19,658 INFO] Model result - eval/mae : 0.6399788400615006
+[2026-10-15 20:04:19,658 INFO] Model result - eval/best_it : 102399
+[2026-10-15 20:04:19,658 INFO] Model result - test/best_mae : 0.6395941696031624

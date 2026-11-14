@@ -1,0 +1,79 @@
+{
+  "candidate": "AMTM (Affect-Masked Token Modeling)",
+  "task_id": "RESEARCH_0013",
+  "phase": "gate0",
+  "decision": "NO_GO",
+  "gate0_pass": false,
+  "checks": {
+    "G0_1_coverage": true,
+    "G0_2_manipulation": true,
+    "G0_3_learnability": false,
+    "G0_4_gradient_budget": false
+  },
+  "corpus": {
+    "n": 6657,
+    "sha256": "b079749f7751ae718e626e0e0414ca5707ec3a7e48605074a8f79fb45ea98f05",
+    "overlap_holdout": 0
+  },
+  "word_list": {
+    "nrc_rows": 20007,
+    "single_token_words": 15397,
+    "affect_eps": 0.2,
+    "max_masks_per_sentence": 4,
+    "unique_selected_word_types": 4233,
+    "top_selected_words": {
+      "be": 280,
+      "have": 222,
+      "new": 174,
+      "will": 129,
+      "one": 114,
+      "good": 112,
+      "first": 94,
+      "like": 89,
+      "two": 82,
+      "life": 82,
+      "down": 80,
+      "million": 77,
+      "other": 77,
+      "city": 76,
+      "do": 73,
+      "see": 73,
+      "may": 72,
+      "know": 67,
+      "get": 66,
+      "way": 66
+    }
+  },
+  "coverage": {
+    "n_sentences": 6657,
+    "n_covered": 6090,
+    "fraction_covered": 0.9148264984227129,
+    "mean_masks_per_covered": 3.2417077175697866,
+    "mean_selected_abs": 0.29760981663458613,
+    "mean_random_abs": 0.01686925287356322
+  },
+  "learnability": {
+    "n_sentences": 500,
+    "n_masked_tokens": 1632,
+    "top1_accuracy": 0.0,
+    "top5_accuracy": 0.0
+  },
+  "gradient": {
+    "g_sup": 1.1268875623750743,
+    "g_aux_lambda1": 77.19928078416963,
+    "ratio_aux_over_sup": 68.50664020238298,
+    "lambda_target_5pct": 0.0007298562570327419,
+    "loss_sup": 0.028788674622774124,
+    "loss_aux": 13.567957878112793
+  },
+  "base_ckpt": "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-comp2/outputs/simcse_e0/seed0_fold0/base.pth",
+  "base_ckpt_sha256": "43db126e1887f1505c42a9637ca5ed002e9591a8ac9e12b0675ae6f0e53eb3b0",
+  "prereg_sha256": "493a3211c651af0c49122e22ad43433b1cb57d75357459f2f29785c87f61fb98",
+  "script_sha256": "2311020073b7f410f3b0cb18544ac6aacb7c12f254e2c76d9c4fbf740f86bd68",
+  "train_ids_sha256": "4375aed2a9a0d90e01788edcc39a591b8d04244d7ce15428db2c0850ca472785",
+  "holdout_ids_sha256": "671a29e86d267bfc75dc0fb8be3261a0b6fac6455c57e7e21740d06eaec63fbe",
+  "holdout_labels_used": false,
+  "dev_read": false,
+  "test_read": false,
+  "gpu_lock": "Supervisor held /root/autodl-tmp/rankup_project/supervisor_gpu.lock; Worker ran directly without re-acquiring flock."
+}

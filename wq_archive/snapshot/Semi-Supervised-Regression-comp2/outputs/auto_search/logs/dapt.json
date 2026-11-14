@@ -1,0 +1,19 @@
+{
+  "pool_sizes": [
+    7562,
+    7562,
+    7562
+  ],
+  "intersection": 6657,
+  "corpus_sha256": "7f7208f198abd34190345ae4843140dcc7396cc7c0b914c0234fed5b849fcf43",
+  "epochs": 3,
+  "lr": 5e-05,
+  "batch_size": 16,
+  "mlm_prob": 0.15,
+  "max_len": 128,
+  "loss_per_epoch": [
+    2.3081128870268808,
+    2.132749059360376,
+    1.9937797541098057
+  ]
+}

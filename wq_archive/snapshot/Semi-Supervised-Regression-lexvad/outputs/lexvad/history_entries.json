@@ -1,0 +1,101 @@
+[
+  {
+    "run_id": "R20261105-RESEARCH0008-LEXRANK-GATE0-ATTEMPT1",
+    "task_id": "RESEARCH_0008",
+    "candidate": "LexRank (external NRC-VAD human lexicon as a scale-free pairwise ranking prior on unlabeled text)",
+    "info_source": "NRC-VAD v2 English human V/A/D word norms applied to 6657 unlabeled EmoBank train sentences; no EmoBank labels, no pseudo-labels, no DEV/TEST",
+    "level": "offline_gate",
+    "status": "invalidated",
+    "exit_code": 0,
+    "ts": "2026-11-05T22:53:30+08:00",
+    "command": "/root/autodl-tmp/rankup_project/envs/rankup/bin/python -u scripts/vad_research/lexvad_gate0.py --device cuda (first invocation)",
+    "config_hash": "sha256:6cf816f62e26ce73cbdc5847f946aab33a95aa3bf0abd507167e0d3865638729",
+    "prereg_sha256": "sha256:6cf816f62e26ce73cbdc5847f946aab33a95aa3bf0abd507167e0d3865638729",
+    "script_sha256": "sha256:84004211f84b75481ee2974e7a1c3cce00e98cbc0712b2f6f04ce9554ba3e240",
+    "gate0_json_sha256": "sha256:cd2e0f46bba94eb16207c6dab93bcea61785c031f3e50b660aaaf8b6b1e1d694",
+    "metrics": {
+      "coverage": {"sentence_cov_ge1": 0.9412648340093135, "mean_token_cov": 0.3637823550741087},
+      "spearman": {"V": 0.46554222120341654, "A": 0.13461293298772484, "D": 0.1442151283786566},
+      "active_dims": ["V"],
+      "ridge_with_label_trained_features": {
+        "uvr": {"macro_mae": 0.019980853497982023, "macro_ccc": 0.9938779219413846},
+        "uvr_lex": {"macro_mae": 0.019961852406462716, "macro_ccc": 0.9938599117388097},
+        "uvr_lex_shuf": {"macro_mae": 0.02007742428856901, "macro_ccc": 0.9938329119509132}
+      },
+      "checks": {"G1_coverage": false, "G2_rank_signal_ge2dims": false, "G3_incremental_ridge": false, "G4_grad_ratio": true},
+      "gate0_pass": false
+    },
+    "stop_reason": "Invalidated: the G3 ridge probe used features from outputs/simcse_e0/seed0_fold0/base.pth, which was trained for 1600 supervised steps on the same 400 labels; the resulting MAE 0.01998 is leakage. G1/G2 coverage and Spearman metrics are valid. No decision was based on the invalid G3. A corrected invocation with the label-free pretrained SimCSE encoder followed; thresholds and criteria were unchanged.",
+    "superseded_by": "R20261105-RESEARCH0008-LEXRANK-GATE0",
+    "artifacts": [
+      "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-lexvad/outputs/lexvad/lexvad_gate0_attempt1_basefeatures_INVALID.json",
+      "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-lexvad/outputs/lexvad/logs/lexvad_gate0.log",
+      "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-lexvad/scripts/vad_research/lexvad_gate0.py"
+    ],
+    "dev_read": false,
+    "test_read": false,
+    "holdout_labels_used": false
+  },
+  {
+    "run_id": "R20261105-RESEARCH0008-LEXRANK-GATE0",
+    "task_id": "RESEARCH_0008",
+    "candidate": "LexRank (external NRC-VAD human lexicon as a scale-free pairwise ranking prior on unlabeled text)",
+    "info_source": "NRC-VAD v2 English human V/A/D word norms applied to 6657 unlabeled EmoBank train sentences; no EmoBank labels, no pseudo-labels, no DEV/TEST",
+    "level": "offline_gate",
+    "status": "no_go",
+    "exit_code": 0,
+    "ts": "2026-11-05T22:54:24+08:00",
+    "command": "/root/autodl-tmp/rankup_project/envs/rankup/bin/python -u scripts/vad_research/lexvad_gate0.py --device cuda",
+    "config_hash": "sha256:6cf816f62e26ce73cbdc5847f946aab33a95aa3bf0abd507167e0d3865638729",
+    "prereg_sha256": "sha256:6cf816f62e26ce73cbdc5847f946aab33a95aa3bf0abd507167e0d3865638729",
+    "script_sha256": "sha256:f4a9a141008ee870353369d2ea4359bc5370addb6f5f7e4bb5cb417ee1e75311",
+    "gate0_json_sha256": "sha256:d54933d35a7bf60153fd812b7bb598c46396010980501c40ed6f45109ab587f7",
+    "weak_scores_sha256": "sha256:497d81deb9af0a3f7632818a688a332c86e35baeb6e72283c8994e406466a962",
+    "lexicon_sha256": {
+      "valence": "sha256:87cbe36f625255dbcd029424ee60fd8b15e9e25803ea261a00831f377656b797",
+      "arousal": "sha256:81bc172685e0fa220c3a0f48732c6dd0efdd80ed850af17ceeff9d3bbb8bb0c1",
+      "dominance": "sha256:15bc47e784453192548986f859e0dcbd983e41e683f644c66ff612875713f09a"
+    },
+    "base_ckpt_sha256": "sha256:43db126e1887f1505c42a9637ca5ed002e9591a8ac9e12b0675ae6f0e53eb3b0",
+    "git_commit": "8cd2a34 (worktree m1/lexvad, new branch; prereg and scripts uncommitted but hashed)",
+    "metrics": {
+      "n_train": 400,
+      "n_holdout": 100,
+      "n_corpus": 6657,
+      "coverage": {"sentence_cov_ge1": 0.9412648340093135, "mean_token_cov": 0.3637823550741087},
+      "spearman": {"V": 0.46554222120341654, "A": 0.13461293298772484, "D": 0.1442151283786566},
+      "pearson": {"V": 0.4886755126951544, "A": 0.16619932775420942, "D": 0.15671907534423424},
+      "active_dims": ["V"],
+      "ridge_5fold_within_400_label_free_simcse": {
+        "uvr": {"macro_mae": 0.19184076438347497, "macro_ccc": 0.2748219437313952},
+        "lex": {"macro_mae": 0.1990635983234024, "macro_ccc": 0.14712310141062432},
+        "uvr_lex": {"macro_mae": 0.19133220689968802, "macro_ccc": 0.2818253042762345},
+        "uvr_lex_shuf": {"macro_mae": 0.1919082518973878, "macro_ccc": 0.27474047215749514}
+      },
+      "incremental": {"d_mae": -0.0005085574837869478, "d_ccc": 0.007003360544839299, "d_r2": 0.006675776111221832, "d_pearson": 0.006976340901078515},
+      "specificity_vs_shuf": {"d_mae": -0.0005760449976997817, "d_ccc": 0.007084832118739337},
+      "grad": {"g_sup": 1.1913277484725118, "g_aux_lambda1": 10.062558174691558, "ratio": 8.446507006651611},
+      "checks": {"G1_coverage": false, "G2_rank_signal_ge2dims": false, "G3_incremental_ridge": false, "G4_grad_ratio": true},
+      "gate0_pass": false
+    },
+    "matched_control": "ctrl: same frozen UVR base.pth (sha256 43db126e...), same 96 steps, lr 5e-6, bs 16, wd 0.01, same seed/data order, lambda_u=0, same dummy unlabeled forward. Defined but NOT trained because Gate 0 failed before the pilot.",
+    "negative_control": "shuf: identical lexicon score matrix with rows permuted across unlabeled sentences (seed 20261105), same loss form and independently calibrated lambda. Defined but NOT trained because Gate 0 failed.",
+    "stop_reason": "Gate 0 NO-GO. G1 failed: mean token coverage 0.3638 < 0.50 (sentence coverage 0.9413). G2 failed: only V reached |Spearman|>=0.30 (V 0.4655; A 0.1346; D 0.1442), so the lexicon cannot support the frozen >=2-dimension macro signal. G3 failed: incremental ridge dMAE -0.000509 vs required <=-0.0015 (dCCC +0.007003 passed; specificity dMAE -0.000576 vs required <=-0.0010, dCCC +0.007085 passed). G4 passed (ratio 8.45). Per prereg: no GPU pilot, no matched-control training, no seeds 1/2, no five-fold, no lexicon/margin/temperature/dimension/lambda scan.",
+    "interpretation": "NRC-VAD is a real but V-dominant external signal (V rho 0.466, A/D 0.135/0.144). The small V-driven CCC gain (+0.0070) is not enough to satisfy the pre-registered MAE condition, and selecting V post hoc would violate the frozen rule. A V-only LexRank would be a new preregistration.",
+    "artifacts": [
+      "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-lexvad/outputs/lexvad/lexvad_gate0.json",
+      "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-lexvad/outputs/lexvad/weak_scores.parquet",
+      "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-lexvad/outputs/lexvad/logs/lexvad_gate0.log",
+      "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-lexvad/docs/M1_LEXRANK_PREREG_20261105.md",
+      "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-lexvad/docs/M1_LEXRANK_RESULT_20261105.md",
+      "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-lexvad/scripts/vad_research/lexvad_gate0.py",
+      "/root/autodl-tmp/rankup_project/data/nrc_vad/NRC-VAD_valence_English.tsv",
+      "/root/autodl-tmp/rankup_project/data/nrc_vad/NRC-VAD_arousal_English.tsv",
+      "/root/autodl-tmp/rankup_project/data/nrc_vad/NRC-VAD_dominance_English.tsv"
+    ],
+    "dev_read": false,
+    "test_read": false,
+    "holdout_labels_used": false,
+    "gpu_lock": "Supervisor held /root/autodl-tmp/rankup_project/supervisor_gpu.lock; Worker did not re-acquire it. Gate 0 ran directly on the idle RTX 4090 (label-free encoding and forward/backward probe only, no optimizer step)."
+  }
+]

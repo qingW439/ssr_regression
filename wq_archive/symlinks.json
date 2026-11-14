@@ -1,0 +1,30 @@
+[
+  {
+    "path": "experiment_records",
+    "target": "/hy-netdisk/rankup_experiments"
+  },
+  {
+    "path": "Semi-Supervised-Regression-comp2/outputs/rankup_m1/acc_fix1_fold0/_inputs/b2_sup_fold0.parquet",
+    "target": "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-comp2/outputs/simcse_e0/seed0_fold0/sup_predictions.parquet"
+  },
+  {
+    "path": "Semi-Supervised-Regression-comp2/outputs/rankup_m1/acc_fix1_fold0/_inputs/b2_sup_fold1.parquet",
+    "target": "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-comp2/outputs/simcse_e0/seed0_fold1/sup_predictions.parquet"
+  },
+  {
+    "path": "Semi-Supervised-Regression-comp2/outputs/rankup_m1/acc_fix1_fold0/_inputs/b2_sup_fold2.parquet",
+    "target": "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-comp2/outputs/simcse_e0/seed0_fold2/sup_predictions.parquet"
+  },
+  {
+    "path": "Semi-Supervised-Regression-comp2/outputs/rankup_m1/acc_fix1_fold0/_inputs/b2_sup_fold3.parquet",
+    "target": "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-comp2/outputs/simcse_e0/seed0_fold3/sup_predictions.parquet"
+  },
+  {
+    "path": "Semi-Supervised-Regression-comp2/outputs/rankup_m1/acc_fix1_fold0/_inputs/b2_sup_fold4.parquet",
+    "target": "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-comp2/outputs/simcse_e0/seed0_fold4/sup_predictions.parquet"
+  },
+  {
+    "path": "Semi-Supervised-Regression-lcrankup/saved_models/vad_research/lcrankup_m1_s0/model_best.pth",
+    "target": "../lcrankup_c0_s0/model_best.pth"
+  }
+]

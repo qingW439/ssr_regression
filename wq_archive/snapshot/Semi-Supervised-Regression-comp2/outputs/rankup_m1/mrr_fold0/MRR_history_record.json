@@ -1,0 +1,119 @@
+{
+  "run_id": "R20261111-RESEARCH0022-MRR",
+  "task_id": "RESEARCH_0022",
+  "candidate": "MRR (Manifold-Regularized Readout)",
+  "level": "seed0_fold0_pilot",
+  "status": "no_go",
+  "exit_code": 0,
+  "ts": "2026-11-11T12:39:25+08:00",
+  "command": "python outputs/rankup_m1/mrr_fold0/scripts/mrr_lap.py (amendment 1: exact closed-form L2 Laplacian-regularised readout; frozen B2 hidden states)",
+  "config_hash": "sha256:1ac49856c895617a4ac8688dc92c778a8bc62aa6743fdfa1e3c56233a4644e14",
+  "metrics": {
+    "control_C0_mae": 0.15186463912328083,
+    "control_C1_mae": 0.3877887932820608,
+    "candidate_C2_mae": 0.26837912434579114,
+    "delta_C2_vs_C1": -0.11940966893626964,
+    "delta_C2_vs_C0": 0.11651448522251032,
+    "delta_pearson_C2_vs_C1": -0.10325656192612925,
+    "min_per_dim_r2_C2": -1.091898150073718,
+    "checks": {
+      "delta_mae_leq_-0.0020": true,
+      "delta_pearson_geq_+0.0050": false,
+      "min_per_dim_r2_geq_-0.10": false,
+      "guard_C2_not_worse_than_C0_plus_0.0020": false,
+      "primary_pass": false,
+      "min_per_dim_r2_C2": -1.091898150073718
+    },
+    "arms_macro": {
+      "C0": {
+        "mae": 0.15186463912328083,
+        "pearson": 0.5893438248704164,
+        "ccc": 0.4777572823756679,
+        "r2": 0.32912806138597267,
+        "sd_ratio": 0.5208439907237385,
+        "bias": -0.0053680141766866045
+      },
+      "C1": {
+        "mae": 0.3877887932820608,
+        "pearson": 0.310446554346477,
+        "ccc": 0.26040322176178193,
+        "r2": -3.184799326924921,
+        "sd_ratio": 2.0118096027006476,
+        "bias": 0.020754376406724444
+      },
+      "C2": {
+        "mae": 0.26837912434579114,
+        "pearson": 0.20718999242034775,
+        "ccc": 0.17336850390662903,
+        "r2": -0.63784913195594,
+        "sd_ratio": 0.8273462894242614,
+        "bias": -0.12415765204516012
+      },
+      "C3": {
+        "mae": 0.262124142537567,
+        "pearson": 0.0274706513774229,
+        "ccc": 0.01952948637544846,
+        "r2": -0.6467498946390092,
+        "sd_ratio": 0.5299409058221677,
+        "bias": -0.1559650700358461
+      },
+      "C4": {
+        "mae": 0.3589390816360001,
+        "pearson": 0.2529136808389658,
+        "ccc": 0.22439773403538762,
+        "r2": -2.486397301932166,
+        "sd_ratio": 1.767075569113099,
+        "bias": 0.010464670492813473
+      }
+    },
+    "paired_bootstrap_C2_vs_C1": {
+      "delta_mae": -0.11940966893626966,
+      "ci95": [
+        -0.16923428916243777,
+        -0.07046317869157853
+      ],
+      "p_boot_two_sided": 0.0,
+      "improved": 69,
+      "worsened": 31,
+      "sign_p": 0.00018314322488235366
+    },
+    "paired_bootstrap_C2_vs_C0": {
+      "delta_mae": 0.1165144847320137,
+      "ci95": [
+        0.0942057821888378,
+        0.1401366625951305
+      ],
+      "p_boot_two_sided": 0.0,
+      "improved": 17,
+      "worsened": 83,
+      "sign_p": 1.3097998650070218e-11
+    },
+    "random_graph_C3_mae": 0.262124142537567,
+    "labeled_only_C4_mae": 0.3589390816360001
+  },
+  "artifacts": [
+    "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-comp2/outputs/rankup_m1/mrr_fold0/MRR_PREREG_20261111.md",
+    "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-comp2/outputs/rankup_m1/mrr_fold0/MRR_PREREG_AMENDMENT_20261111.md",
+    "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-comp2/outputs/rankup_m1/mrr_fold0/MRR_20261111.md",
+    "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-comp2/outputs/rankup_m1/mrr_fold0/MRR_run_config.json",
+    "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-comp2/outputs/rankup_m1/mrr_fold0/MRR_metrics.json",
+    "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-comp2/outputs/rankup_m1/mrr_fold0/MRR_metrics_adam_failed.json",
+    "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-comp2/outputs/rankup_m1/mrr_fold0/MRR_predictions.parquet",
+    "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-comp2/outputs/rankup_m1/mrr_fold0/MRR_graph_diag.json",
+    "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-comp2/outputs/rankup_m1/mrr_fold0/features/feature_meta.json",
+    "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-comp2/outputs/rankup_m1/mrr_fold0/scripts/mrr_extract.py",
+    "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-comp2/outputs/rankup_m1/mrr_fold0/scripts/mrr_pilot.py",
+    "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-comp2/outputs/rankup_m1/mrr_fold0/scripts/mrr_lap.py",
+    "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-comp2/outputs/rankup_m1/mrr_fold0/logs/extract.log",
+    "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-comp2/outputs/rankup_m1/mrr_fold0/logs/pilot_adam_failed.log",
+    "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-comp2/outputs/rankup_m1/mrr_fold0/logs/pilot_lap.log",
+    "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-comp2/outputs/rankup_m1/mrr_fold0/RUN_DONE"
+  ],
+  "gpu_lock": "Supervisor holds /root/autodl-tmp/rankup_project/supervisor_gpu.lock (flock -n reports LOCK_HELD); nvidia-smi compute-apps empty; protected GPU commands were run directly per the task instruction, no second flock.",
+  "gpu_seconds": null,
+  "gpu_note": "GPU used only for frozen feature extraction; final readout is closed-form CPU linear algebra.",
+  "info_source": "EmoBank lb500 seed0 fold0: 400 train labels (folds 1-4) for readout fit; 100 fold0 holdout labels only after predictions were frozen; 7562 unlabeled texts only as graph nodes (no VAD); no DEV/TEST.",
+  "dev_read": false,
+  "test_read": false,
+  "stop_reason": "MRR is NO-GO. C2 0.268379 vs C1 0.387789 (delta -0.119410) but C2 is far worse than C0 B2 0.151865 (delta +0.116514); delta_pearson C2-vs-C1 -0.103257; min per-dim R2 -1.0919; guard C2<=C0+0.0020 fails. Random-graph C3 0.262124 is not worse than C2 in MAE (Pearson 0.0275), and labeled-only C4 0.358939, so the unlabeled UVR geometry shows no usable incremental signal. Dominant failure is cross-fold readout transfer/overfitting (C1 correction std 0.09-0.13 vs residual scale ~0.04). The original Adam/L1 run diverged and is retained only as MRR_metrics_adam_failed.json; the final judgement uses the pre-registered amendment-1 closed-form L2 LapRLS result. No seeds/folds/alpha-lambda-k sweeps, no post-hoc dimension selection."
+}

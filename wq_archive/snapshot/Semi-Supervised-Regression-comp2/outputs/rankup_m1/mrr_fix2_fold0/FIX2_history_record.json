@@ -1,0 +1,56 @@
+{
+  "record": {
+    "run_id": "R20261111-RESEARCH0022-MRR-FIX2",
+    "task_id": "RESEARCH_0022_FIX2",
+    "candidate": "MRR (Manifold-Regularized Readout)",
+    "level": "seed0_fold0_fix2_residual_target_pilot",
+    "status": "failed",
+    "verdict": "FAILED",
+    "exit_code": 0,
+    "ts": "2026-11-11T13:03:29+08:00",
+    "command": "python outputs/rankup_m1/mrr_fix2_fold0/scripts/mrr_fix2.py (CPU closed-form; 7962-node inductive graph; residual-only graph penalty)",
+    "config_hash": "sha256:b4841a84c47c62cf4541d81e1d3522fe7962874c75acd3bcab0db119a2e29c77",
+    "single_factor": "graph penalty target: absolute prediction (p_all + Za w) -> residual correction (Za w); remove -gamma*Za'L p_all cross term only",
+    "metrics": {
+      "control_mae": 0.15186463912328083,
+      "candidate_mae": 0.1705892297561408,
+      "delta_mae": 0.018724590632859972,
+      "delta_pearson": -0.05849510377380163,
+      "min_per_dim_r2": 0.08464175398327312,
+      "c1_mae": 0.3877887932820608,
+      "c2p_pred_target_mae": 0.26837912332543057,
+      "c2r_resid_target_mae": 0.1705892297561408,
+      "c3r_random_resid_mae": 0.1691918852988995,
+      "c2r_minus_c2p_delta_mae": -0.09778989356928977,
+      "c3r_minus_c2r_delta_mae": -0.0013973444572412952,
+      "checks": {
+        "delta_mae_leq_-0.0020": false,
+        "delta_pearson_geq_+0.0050": false,
+        "min_per_dim_r2_geq_-0.10": true,
+        "guard_candidate_not_worse_than_control_plus_0.0020": false,
+        "literal_pass": false,
+        "primary_pass": false
+      },
+      "reproduction": {
+        "C1_matches_research": true,
+        "C2P_matches_research": true,
+        "C0_matches_research": true
+      }
+    },
+    "artifacts": [
+      "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-comp2/outputs/rankup_m1/mrr_fix2_fold0/RESEARCH_0022_FIX2_metrics.json",
+      "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-comp2/outputs/rankup_m1/mrr_fix2_fold0/FIX2_predictions.parquet",
+      "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-comp2/outputs/rankup_m1/mrr_fix2_fold0/FIX2_readout_weights.npz",
+      "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-comp2/outputs/rankup_m1/mrr_fix2_fold0/FIX2_run_config.json",
+      "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-comp2/outputs/rankup_m1/mrr_fix2_fold0/logs/fix2.log",
+      "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-comp2/outputs/rankup_m1/mrr_fix2_fold0/RESEARCH_0022_FIX2_PREREG_20261111.md"
+    ],
+    "diagnostic_recommendation": "F2 FAILED: removing the absolute-prediction cross term fixes the catastrophic compression but still leaves C2R +0.018725 MAE worse than B2; random graph is equivalent. Close MRR.",
+    "notes": "Only the graph penalty target changed (p_all + Za w -> Za w); the 7962-node inductive graph, lambda/alpha/k, features, readout dimension and clip were held fixed. fold0 labels were not used in the fit. C0/C1/C2P reproduce the research run exactly. No hyperparameter sweep; no DEV/TEST."
+  },
+  "already_present": false,
+  "history_path": "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-comp2/outputs/auto_search/run_history.jsonl",
+  "lines_before": 55,
+  "lines_after": 56,
+  "sha256_after": "885bea871fa7ecc6fd07e639ca7f50743fa60cef5b8e399cbe2fec9e4c92f441"
+}

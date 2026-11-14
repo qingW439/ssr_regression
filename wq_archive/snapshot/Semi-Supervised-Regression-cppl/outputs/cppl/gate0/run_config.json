@@ -1,0 +1,6 @@
+{
+  "out_dir": "outputs/cppl/gate0",
+  "device": "cuda",
+  "teacher_steps": 96,
+  "bootstrap": 10000
+}

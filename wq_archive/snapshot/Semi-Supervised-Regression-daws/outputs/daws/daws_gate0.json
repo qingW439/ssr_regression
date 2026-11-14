@@ -1,0 +1,91 @@
+{
+  "candidate": "DAWS (Document-Anchored Weak Supervision)",
+  "run": "RESEARCH_0002-GATE0",
+  "timestamp": "2026-11-05T21:20:48.046702+08:00",
+  "seed": 0,
+  "fold": 0,
+  "gap_max_chars": 512,
+  "n_labeled_total": 500,
+  "n_train_labels": 400,
+  "n_holdout_untouched": 100,
+  "n_unlabeled": 7562,
+  "excluded_non_span_train": 45,
+  "excluded_non_span_unlabeled": 898,
+  "coverage_train_labels": 0.305,
+  "n_covered_train_labels": 122,
+  "coverage_unlabeled": 0.3286167680507802,
+  "n_unlabeled_with_target": 2485,
+  "gap_stats_unlabeled": {
+    "mean": 193.94728370221327,
+    "p50": 173.0,
+    "p90": 432.0
+  },
+  "docs_with_unlabeled_target": 87,
+  "per_dim": {
+    "V": {
+      "n": 122,
+      "pearson": 0.13032830795524775,
+      "spearman": 0.21269383563316216,
+      "mae_original": 0.3329508148255895,
+      "global_mean_mae_original": 0.242164420211681,
+      "neighbor_pred_mean_norm": 0.49786884960581046,
+      "neighbor_pred_std_norm": 0.08583943526637709,
+      "true_mean_norm": 0.49909835711854406,
+      "true_std_norm": 0.08681114168282848
+    },
+    "A": {
+      "n": 122,
+      "pearson": 0.21602739764832632,
+      "spearman": 0.27972640795140796,
+      "mae_original": 0.2568032819716657,
+      "global_mean_mae_original": 0.20841529529122815,
+      "neighbor_pred_mean_norm": 0.5134426199021886,
+      "neighbor_pred_std_norm": 0.06819866824509042,
+      "true_mean_norm": 0.5117827834653073,
+      "true_std_norm": 0.06703504134718684
+    },
+    "D": {
+      "n": 122,
+      "pearson": -0.1307217730304128,
+      "spearman": -0.11976134959096264,
+      "mae_original": 0.2213114773640867,
+      "global_mean_mae_original": 0.1436377713838861,
+      "neighbor_pred_mean_norm": 0.5148770447637214,
+      "neighbor_pred_std_norm": 0.04709257058958896,
+      "true_mean_norm": 0.5140573724371488,
+      "true_std_norm": 0.04696236706560368
+    }
+  },
+  "permutation_null": {
+    "V": {
+      "mean": -0.0025311251019449078,
+      "p95": 0.1485508970473127,
+      "max": 0.25837766348455127
+    },
+    "A": {
+      "mean": -0.00010708684066031538,
+      "p95": 0.14493953110711502,
+      "max": 0.3191767024403966
+    },
+    "D": {
+      "mean": -0.0048675516016543656,
+      "p95": 0.13586715344049,
+      "max": 0.2538969681111352
+    }
+  },
+  "permutation_B": 1000,
+  "permutation_seed": 20261105,
+  "conditions": {
+    "coverage_ge_0.50": false,
+    "at_least_2_dims_r_ge_0.30": false,
+    "at_least_2_dims_margin_ge_0.10": true,
+    "at_least_2_dims_neighbor_mae_lt_global_mean": false
+  },
+  "gate0_pass": false,
+  "decision": "NO_GO",
+  "dev_read": false,
+  "test_read": false,
+  "holdout_labels_used": false,
+  "manifest_sha256": "83ced6c60813c729c42d84396ef843ac2cd9ee288336c2c1869e457a733e4311",
+  "code_note": "corrected span tuple layout before any Gate 0 decision was recorded"
+}

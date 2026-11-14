@@ -1,0 +1,12 @@
+comparison_id,left,right,level,fold_coverage,key_controls,known_differences,allowed_claim
+C1,B0_raw_1600,B1_raw_arc_matched,PARTIALLY_MATCHED,"B0 5 folds, B1 fold0 only","same data/manifest/seed0, same 1600+96, same lr/bs/optimizer, raw encoder",B1 adds ARC classifier and unlabeled updates; B0 only 5-fold,fold0 only: ARC effect on raw; no 5-fold claim
+C2,B2_uvr_1600,B3_uvr_arc_matched,PARTIALLY_MATCHED,"B2 5 folds, B3 fold0 only","same UVR, data/manifest/seed0, 1600+96, optimizer",B3 extra ARC/unlabeled updates; no 5-fold,fold0 only: ARC effect on UVR; no full validation
+C3,B1_raw_arc_matched,B3_uvr_arc_matched,PARTIALLY_MATCHED,"B1 fold0, B3 fold0",same ARC/data/recipe; encoder differs by design,fold coverage same fold0; encoder is treatment,fold0: UVR vs raw under ARC
+C4,B0_raw_1600,B2_uvr_1600,MATCHED,both 5 folds; compare same folds/seeds,same data/recipe/head/optimizer; encoder is treatment,encoder only,UVR representation effect under 1600+96
+C5,B2_uvr_official,B3_uvr_arc_official,PARTIALLY_MATCHED,"B2 5 folds, B3 2 folds","same official recipe, UVR, data",B3 only folds0-1; no B4 official,2-fold ARC signal only; not full validation
+C6,B0_raw_official,B1_raw_arc_official,PARTIALLY_MATCHED,both fold0,same official recipe/raw encoder,ARC adds unlabeled compute; only fold0,fold0 only
+C7,B2_uvr_1600,B2_uvr_official,NOT_COMPARABLE,"B2 1600 5 folds, official 5 folds",same data/encoder,"lr 1e-4 vs 1e-5, 1600 vs 3200, layer decay 1 vs .75, bs 64 vs 16",none for method; recipe effect only
+C8,B3_uvr_arc_matched,B3_rrc_official,NOT_COMPARABLE,fold0 both,same UVR/data,different recipe + RRC loss,none; confounded
+C9,RankUp3D_hist,B3_uvr_arc_official,NOT_COMPARABLE,historical dev split vs OOF folds,none at comparable level,"BERT-4 vs RoBERTa, dev checkpoint, 1575 vs 3296 updates, label metric range",none
+C10,B3_uvr_arc_matched,B4_uvr_labeled_arc_matched,MATCHED,both fold0,same UVR/recipe/ARC classifier; B4 removes unlabeled ranking,B3 additional unlabeled updates; labels same,fold0: independent unlabeled ranking contribution (negative)
+C11,Final_M1,B3_uvr_arc_official,NOT_YET_AVAILABLE,no final M1,not available,not available,none

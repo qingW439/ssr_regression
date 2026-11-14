@@ -1,0 +1,105 @@
+{
+  "arm": "cw",
+  "corpus_n": 6657,
+  "ids_sha256": "b079749f7751ae718e626e0e0414ca5707ec3a7e48605074a8f79fb45ea98f05",
+  "top50": [
+    "the",
+    "and",
+    "to",
+    "of",
+    "a",
+    "in",
+    "is",
+    "i",
+    "that",
+    "for",
+    "it",
+    "you",
+    "on",
+    "with",
+    "as",
+    "was",
+    "this",
+    "he",
+    "be",
+    "at",
+    "from",
+    "are",
+    "s",
+    "but",
+    "by",
+    "we",
+    "not",
+    "have",
+    "an",
+    "will",
+    "your",
+    "his",
+    "one",
+    "or",
+    "they",
+    "said",
+    "all",
+    "my",
+    "more",
+    "had",
+    "me",
+    "our",
+    "has",
+    "her",
+    "can",
+    "their",
+    "no",
+    "up",
+    "would",
+    "were"
+  ],
+  "function_token_coverage": 0.3724586991361845,
+  "epochs": 1,
+  "lr": 3e-05,
+  "batch_size": 64,
+  "temp": 0.05,
+  "mask_rate": 0.1,
+  "seed": 20261105,
+  "loss_per_epoch": [
+    0.1088384083060581
+  ],
+  "mean_masked_fraction": 0.09104837165233694,
+  "mean_masked_count": 1.3569175304191077,
+  "n_sentences_changed": 4539,
+  "mean_eligible_function_words": 8.31891242301337,
+  "examples": [
+    {
+      "full": "Goodwill helps people get off of public assistance.",
+      "masked": "Goodwill helps people get off of <mask> assistance."
+    },
+    {
+      "full": "Had the boy's mother not been shipped to a \"welfare to work\" program, she might at least have had some time to spend with her son.",
+      "masked": "Had the boy's mother not been shipped to a \"welfare to work\" <mask>, she <mask> at least have had some time to <mask> with her son."
+    },
+    {
+      "full": "I think when used properly they can be terrific.",
+      "masked": "I <mask> when used properly they can be terrific."
+    },
+    {
+      "full": "\u201cThat should help,\u201d he said.",
+      "masked": "\u201cThat should help,\u201d he said."
+    },
+    {
+      "full": "'Made in China' irks some Burberry shoppers",
+      "masked": "'Made in China' irks some Burberry shoppers"
+    },
+    {
+      "full": "A ride on the Peak Tram is sure to provide a thrill, and in the Peak Tower they\u2019ll enjoy the Peak Explorer ride and Ripley\u2019s Believe it or Not! Ocean Park (see page 32) is popular with children of all ages.",
+      "masked": "A ride on the Peak Tram is sure to provide a thrill, and in the Peak <mask> they\u2019ll enjoy the Peak <mask> ride and Ripley\u2019s Believe it or Not! Ocean <mask> (see page 32) is popular with children of all <mask>."
+    },
+    {
+      "full": "You'll impoverish yourself.\"",
+      "masked": "You'll impoverish yourself.\""
+    },
+    {
+      "full": "No longer grounded.\u201d",
+      "masked": "No longer grounded.\u201d"
+    }
+  ]
+}

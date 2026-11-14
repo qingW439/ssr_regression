@@ -1,0 +1,37 @@
+{
+  "run_id": "R20261105-RESEARCH0010-ZSPA-PILOT-ATTEMPT1",
+  "task_id": "RESEARCH_0010",
+  "candidate": "ZSPA (Zero-Shot Profile Augmentation)",
+  "level": "seed0_fold0_pilot",
+  "status": "invalidated_implementation_deviation",
+  "exit_code": 0,
+  "ts": "2026-11-05T16:29:00Z",
+  "command": "python scripts/vad_research/train_zspa_fold.py --arm {ctrl,zspa} --out-dir outputs/zspa/seed0_fold0/<arm>",
+  "config_hash": "sha256:8160bebbf35f277c5289b27153b8892d3c0602a2fdf91f32c568c4132d3d84f8",
+  "prereg_sha256": "sha256:8160bebbf35f277c5289b27153b8892d3c0602a2fdf91f32c568c4132d3d84f8",
+  "side_features_sha256": "sha256:2daa2c25c54586428611198998852ba71068243345071efc97934f3e954fe28e",
+  "code_hash": "sha256:65b9ad36bb77f2baf387e0659184fb991cd01dd079ab5b1e18f9af9ba01e0248",
+  "git_commit": "8cd2a34 (worktree m1/zspa)",
+  "metrics": {
+    "ctrl": {"macro_mae": 0.150793, "macro_pearson": 0.587577, "macro_ccc": 0.482822, "macro_r2": 0.341357},
+    "zspa": {"macro_mae": 0.158643, "macro_pearson": 0.564835, "macro_ccc": 0.469953, "macro_r2": 0.316463},
+    "d_zspa_minus_ctrl": {"d_mae": 0.007850, "d_ccc": -0.012869, "d_r2": -0.024894},
+    "side_w_norm_end": 0.010950,
+    "side_holdout_column_std": [6.194, 4.761, 3.621, 2.802, 2.900, 2.295, 2.369, 2.164, 1.834, 1.578, 1.622, 1.354, 1.046, 0.921, 1.167, 0.921, 1.140, 0.974, 1.068, 1.038, 0.971]
+  },
+  "matched_control": "ctrl: zero side vector, same 96 steps/lr/data order",
+  "negative_control": "shuf not run in attempt 1",
+  "stop_reason": "Implementation deviation from the frozen pre-registration: the 12 PCA side components were not divided by their corpus standard deviation, so the 21 side columns were not standardized (first column std 6.19 on holdout instead of ~1). The attempt is reported and preserved, but it does not test the pre-registered standardized candidate. The zspa arm degraded the matched control (dMAE +0.00785, dCCC -0.01287), so the candidate was not expanded to shuf/seeds. One compliance rerun with the standardized side vector follows; the pre-registration, thresholds and side lr are unchanged.",
+  "artifacts": [
+    "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-zspa/outputs/zspa/seed0_fold0/ctrl/zspa_metrics.json",
+    "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-zspa/outputs/zspa/seed0_fold0/ctrl/oof_predictions.parquet",
+    "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-zspa/outputs/zspa/seed0_fold0/zspa/zspa_metrics.json",
+    "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-zspa/outputs/zspa/seed0_fold0/zspa/oof_predictions.parquet",
+    "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-zspa/outputs/zspa/logs/ctrl_full.log",
+    "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-zspa/outputs/zspa/logs/zspa_full.log"
+  ],
+  "dev_read": false,
+  "test_read": false,
+  "holdout_labels_used": false,
+  "gpu_lock": "Supervisor holds /root/autodl-tmp/rankup_project/supervisor_gpu.lock; the Worker did not acquire or wrap GPU commands in flock."
+}

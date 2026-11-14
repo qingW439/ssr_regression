@@ -1,0 +1,11 @@
+{
+  "fold": 0,
+  "data_seed": 0,
+  "alpha": 1.0,
+  "manifest": "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-avrrc/outputs/p0/fold_manifest.json",
+  "out_dir": "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-interp/outputs/interp/a100_seed0_fold0",
+  "steps": 1600,
+  "batch_size": 64,
+  "lr": 0.0001,
+  "device": "cuda"
+}

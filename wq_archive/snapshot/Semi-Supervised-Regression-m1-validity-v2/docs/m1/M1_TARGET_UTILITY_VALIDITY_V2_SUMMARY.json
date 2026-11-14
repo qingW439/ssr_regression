@@ -1,0 +1,132 @@
+{
+  "status": "NOT_SUPPORTED",
+  "reason": "In this fixed 320-fit reference state, head-only utility shows 18/36 sign agreement and pooled Spearman 0.119; fixed permuted-row control has higher mean per-repeat Spearman. No generalization claim beyond this setting.",
+  "rows": 36,
+  "per_repeat": [
+    {
+      "repeat": 0,
+      "sign_match_9": 0.4444444444444444,
+      "spearman_9": 0.0,
+      "random_permutation_spearman_9": 0.48333333333333334,
+      "per_target_spearman": {
+        "V": -1.0,
+        "A": -0.5,
+        "D": 0.5
+      }
+    },
+    {
+      "repeat": 1,
+      "sign_match_9": 0.5555555555555556,
+      "spearman_9": 0.11666666666666665,
+      "random_permutation_spearman_9": 0.35,
+      "per_target_spearman": {
+        "V": 0.5,
+        "A": -0.5,
+        "D": -1.0
+      }
+    },
+    {
+      "repeat": 2,
+      "sign_match_9": 0.5555555555555556,
+      "spearman_9": 0.09999999999999999,
+      "random_permutation_spearman_9": 0.43333333333333335,
+      "per_target_spearman": {
+        "V": -0.5,
+        "A": -0.5,
+        "D": 1.0
+      }
+    },
+    {
+      "repeat": 3,
+      "sign_match_9": 0.4444444444444444,
+      "spearman_9": 0.5666666666666667,
+      "random_permutation_spearman_9": 0.2833333333333333,
+      "per_target_spearman": {
+        "V": 1.0,
+        "A": 0.5,
+        "D": -1.0
+      }
+    }
+  ],
+  "sign_match_all": 0.5,
+  "spearman_all": 0.11866151866151867,
+  "ci_excludes_zero_positive": 0,
+  "ci_excludes_zero_negative": 9,
+  "result_csv_sha256": "550c0f4cd69a31d5c967acc91458b0c7ed48c06a536086484b6716c76547dcf7",
+  "checkpoint_sha256": "834ca1c0234c8f26bdc63e5a597015128b18388a51984aebd8ead2ab4c1f86a0",
+  "source_sha256_before_after": [
+    "c02e487b9a470ac1686213b981361e1b119b7780ea16208a2922942b4b842847",
+    "c02e487b9a470ac1686213b981361e1b119b7780ea16208a2922942b4b842847"
+  ],
+  "git_commit": "8e678f9eb0ca5551502fe79593755c29a1fa0e01",
+  "actual_positive_cells": 3,
+  "actual_negative_cells": 33,
+  "estimated_positive_cells": 19,
+  "estimated_negative_cells": 17,
+  "mean_by_unlabeled_and_target": {
+    "V": {
+      "A": {
+        "head_cosine": -0.0074924572309839,
+        "full_adam_incremental_benefit": -2.1503125253730104e-06
+      },
+      "D": {
+        "head_cosine": 0.029657269233139424,
+        "full_adam_incremental_benefit": -4.428627349284398e-07
+      },
+      "V": {
+        "head_cosine": -0.11176943885967255,
+        "full_adam_incremental_benefit": -2.0324398519733222e-05
+      }
+    },
+    "A": {
+      "A": {
+        "head_cosine": 0.38987761138598714,
+        "full_adam_incremental_benefit": -1.3854224562237505e-05
+      },
+      "D": {
+        "head_cosine": -0.010425392212483401,
+        "full_adam_incremental_benefit": -2.0468214856350642e-07
+      },
+      "V": {
+        "head_cosine": -0.00045532882706190037,
+        "full_adam_incremental_benefit": -5.963539933873108e-06
+      }
+    },
+    "D": {
+      "A": {
+        "head_cosine": -0.005829047249666276,
+        "full_adam_incremental_benefit": -1.7882353233744652e-06
+      },
+      "D": {
+        "head_cosine": 0.7949238267064324,
+        "full_adam_incremental_benefit": -1.2615283004890898e-06
+      },
+      "V": {
+        "head_cosine": -0.005034226673737549,
+        "full_adam_incremental_benefit": -6.316387612059771e-06
+      }
+    }
+  },
+  "repeat_bootstrap_95ci": {
+    "sign_match_9": {
+      "mean": 0.5,
+      "low": 0.4444444444444444,
+      "high": 0.5555555555555556
+    },
+    "spearman_9": {
+      "mean": 0.19583333333333333,
+      "low": 0.029166666666666664,
+      "high": 0.45
+    },
+    "random_permutation_spearman_9": {
+      "mean": 0.38749999999999996,
+      "low": 0.31666666666666665,
+      "high": 0.45833333333333337
+    },
+    "spearman_minus_random": {
+      "mean": -0.19166666666666668,
+      "low": -0.42083333333333334,
+      "high": 0.12916666666666665
+    }
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "task_id": "RESEARCH_0001",
+  "candidate": "LAWS (Lexicon-Anchored Weak Supervision)",
+  "decision": "NO_GO",
+  "gate": {
+    "rule": ">=2/3 dims |rho|>=0.30 and real >= control+0.10",
+    "real_spearman": {
+      "V": 0.094462552183733,
+      "A": -0.0659653682571023,
+      "D": 0.05727260565870066
+    },
+    "control_spearman": {
+      "V": -0.03641045304901278,
+      "A": -0.07167826310322876,
+      "D": 0.04929571347556806
+    },
+    "dims_abs_ge_0.30": 0,
+    "dims_margin_ge_0.10": 0
+  },
+  "control_seed0_fold0_sup96": {
+    "student_raw": {
+      "mae": 0.1510353668530782,
+      "pearson": 0.5929985283557183,
+      "sd_ratio": 0.550724830019223,
+      "ccc": 0.49841081967604756,
+      "r2": 0.3469173190189719
+    },
+    "student_final_vrr": {
+      "mae": 0.15114186843236288,
+      "pearson": 0.6018870506819075,
+      "sd_ratio": 0.6098543702383171,
+      "ccc": 0.5315442588309427,
+      "r2": 0.35987400074505516
+    }
+  },
+  "probe": {
+    "n_ulb": 7562,
+    "n_lb": 500,
+    "coverage_real": 0.914
+  },
+  "not_run": [
+    "96-step neural branch (Gate 0 failed before GPU)"
+  ],
+  "hashes": {
+    "probe_lexicon.py": "8c0f459337a98be0d7edebc96a13aa8404bb257e00b7ae990d03d00917c36c80",
+    "laws_gate0.json": "cc184fe7c0fa9aec256217731c218c89d222e17ddf9a1365d26cedeec715e07e"
+  },
+  "ts": "2026-11-05T21:08:03+0800"
+}

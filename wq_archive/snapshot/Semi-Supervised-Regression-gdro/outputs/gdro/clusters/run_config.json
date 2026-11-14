@@ -1,0 +1,19 @@
+{
+  "G_final": 8,
+  "data_root": "/root/autodl-tmp/rankup_project/data/emobank_processed",
+  "data_seed": 0,
+  "device": "cuda",
+  "feature_sha256": "bcaf1a253469826ae1d56fea964e933b3b14105a6a1263ec69fe6576f50d131b",
+  "fold": 0,
+  "ids_sha256": "b079749f7751ae718e626e0e0414ca5707ec3a7e48605074a8f79fb45ea98f05",
+  "k": 8,
+  "kmeans_seed": 20261106,
+  "manifest": "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-avrrc/outputs/p0/fold_manifest.json",
+  "min_fit_per_group": 10,
+  "min_ulb_per_group": 100,
+  "out_dir": "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-gdro/outputs/gdro/clusters",
+  "prereg": "docs/M1_GDRO_PREREG_20261106.md",
+  "prereg_sha256": "d3fce3cf75e1e9f7bf035ce5503565842d5f379fab990a4260185235b456b3d0",
+  "pretrain_path": "/root/autodl-tmp/rankup_project/pretrained/roberta-base-simcse",
+  "ts": "2026-11-06T03:24:16+08:00"
+}

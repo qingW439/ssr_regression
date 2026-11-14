@@ -1,0 +1,53 @@
+{
+  "record": {
+    "run_id": "R20261111-RESEARCH0022-MRR-FIX1",
+    "task_id": "RESEARCH_0022_FIX1",
+    "candidate": "MRR (Manifold-Regularized Readout)",
+    "level": "seed0_fold0_fix1_transductive_pilot",
+    "status": "failed",
+    "verdict": "FAILED",
+    "exit_code": 0,
+    "ts": "2026-11-11T12:55:41+08:00",
+    "command": "python outputs/rankup_m1/mrr_fix1_fold0/scripts/mrr_fix1.py (CPU closed-form; transductive graph 400 train + 7562 unlabeled + 100 fold0 texts)",
+    "config_hash": "sha256:6e6fd38e85cc9134e1e334f3d3d0742683f429e2f3a0eaffe10402025a02febb",
+    "single_factor": "graph nodes 400 train + 7562 unlabeled -> +100 fold0 holdout texts (unlabeled); inductive -> transductive",
+    "metrics": {
+      "control_mae": 0.15186463912328083,
+      "candidate_mae": 0.2670902853921848,
+      "delta_mae": 0.115225646268904,
+      "delta_pearson": -0.39103243790363484,
+      "min_per_dim_r2": -1.074319708078248,
+      "c1_mae": 0.3877887932820608,
+      "c2_inductive_mae": 0.26837912332543057,
+      "c3t_random_mae": 0.2646053454550135,
+      "checks": {
+        "delta_mae_leq_-0.0020": false,
+        "delta_pearson_geq_+0.0050": false,
+        "min_per_dim_r2_geq_-0.10": false,
+        "guard_candidate_not_worse_than_control_plus_0.0020": false,
+        "literal_pass": false,
+        "primary_pass": false
+      },
+      "reproduction": {
+        "C1_matches_research": true,
+        "C2_inductive_matches_research": true,
+        "C0_matches_research": true
+      }
+    },
+    "artifacts": [
+      "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-comp2/outputs/rankup_m1/mrr_fix1_fold0/RESEARCH_0022_FIX1_metrics.json",
+      "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-comp2/outputs/rankup_m1/mrr_fix1_fold0/FIX1_predictions.parquet",
+      "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-comp2/outputs/rankup_m1/mrr_fix1_fold0/FIX1_readout_weights.npz",
+      "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-comp2/outputs/rankup_m1/mrr_fix1_fold0/FIX1_run_config.json",
+      "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-comp2/outputs/rankup_m1/mrr_fix1_fold0/logs/fix1.log",
+      "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-comp2/outputs/rankup_m1/mrr_fix1_fold0/RESEARCH_0022_FIX1_PREREG_20261111.md"
+    ],
+    "diagnostic_recommendation": "F1 FAILED: close MRR and do not run FIX2; do not treat 'better than C1' as a gain over B2.",
+    "notes": "Only the graph node set changed (inductive -> transductive). fold0 labels were not used in the graph or the fit; they were read only after all readout weights were frozen. C0/C1/C2 reproduction matches the research run exactly."
+  },
+  "already_present": false,
+  "history_path": "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-comp2/outputs/auto_search/run_history.jsonl",
+  "lines_before": 54,
+  "lines_after": 55,
+  "sha256_after": "f1af26d1078df9b967a17d27011aad6d4d0421235e3582b8f462999cdf3b4c63"
+}

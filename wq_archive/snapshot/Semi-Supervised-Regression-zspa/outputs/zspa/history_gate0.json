@@ -1,0 +1,54 @@
+{
+  "run_id": "R20261105-RESEARCH0010-ZSPA-GATE0",
+  "task_id": "RESEARCH_0010",
+  "candidate": "ZSPA (Zero-Shot Profile Augmentation)",
+  "info_source": "label-free 24-adjective x 3-template roberta-base MLM log-probability profile; per-column z-score + PCA-12 fit on the 6657 unlabeled corpus + 9 z-scored pole aggregates; 21 side dimensions; no VAD labels, no pseudo-labels, no teacher, no DEV/TEST",
+  "level": "gate0_offline",
+  "status": "diagnostic_pass",
+  "exit_code": 0,
+  "ts": "2026-11-05T16:18:17Z",
+  "command": "/root/autodl-tmp/rankup_project/envs/rankup/bin/python -u scripts/vad_research/zspa_gate0.py --device cuda",
+  "config_hash": "sha256:8160bebbf35f277c5289b27153b8892d3c0602a2fdf91f32c568c4132d3d84f8",
+  "prereg_sha256": "sha256:8160bebbf35f277c5289b27153b8892d3c0602a2fdf91f32c568c4132d3d84f8",
+  "script_sha256": "sha256:7a3da273440fe9d834235ed305c652a6d8a79145ddc7af1a0f83eb3f53ee63bc",
+  "side_features_sha256": "sha256:2daa2c25c54586428611198998852ba71068243345071efc97934f3e954fe28e",
+  "gate0_json_sha256": "sha256:5a45d4c75abf84c147ae9b8f5f3f3a69b270a58aeccd1e5945aa9f926f5e0999",
+  "git_commit": "8cd2a34 (worktree m1/zspa, new branch; prereg and scripts uncommitted but hashed)",
+  "metrics": {
+    "n_train": 400,
+    "feature_encoder": "label-free pretrained/roberta-base-simcse mean-pool L2",
+    "macro": {
+      "base": {"mae": 0.191841, "pearson": 0.3547, "ccc": 0.2748, "r2": 0.1256},
+      "zspa": {"mae": 0.187688, "pearson": 0.4008, "ccc": 0.3195, "r2": 0.1667},
+      "shuf": {"mae": 0.192708, "pearson": 0.3469, "ccc": 0.2694, "r2": 0.1186}
+    },
+    "d_zspa_minus_base": {"d_mae": -0.004153, "d_ccc": 0.044715, "d_r2": 0.041062, "d_pearson": 0.046056},
+    "d_zspa_minus_shuf": {"d_mae": -0.005020, "d_ccc": 0.050180, "d_r2": 0.048103, "d_pearson": 0.053831},
+    "per_dim_ccc_delta_vs_base": {"V": 0.069395, "A": 0.015205, "D": 0.049543},
+    "per_dim_mae_delta_vs_base": {"V": -0.007887, "A": -0.001555, "D": -0.003017},
+    "pca_explained_variance_ratio_12": 0.797489,
+    "side_max_abs_offdiag_corr_400": 0.786348,
+    "checks": {
+      "G1_gain_mae_le_-0.0015_and_ccc_ge_0.0030": true,
+      "G2_specificity_vs_shuf": true,
+      "G3_non_degeneracy": true,
+      "gate0_pass": true
+    }
+  },
+  "matched_control": "ctrl: same UVR base.pth, same 96-step pure-supervision readout, lambda_u=0, zero side vector (side branch stays exactly zero)",
+  "negative_control": "shuf: identical 21-d side rows permuted among the 400 train rows, same folds/alpha/ridge",
+  "stop_reason": null,
+  "artifacts": [
+    "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-zspa/outputs/zspa/zspa_gate0.json",
+    "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-zspa/outputs/zspa/side_features.parquet",
+    "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-zspa/outputs/zspa/zspa_meta.json",
+    "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-zspa/outputs/zspa/logs/zspa_gate0.log",
+    "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-zspa/docs/M1_ZSPA_PREREG_20261105.md",
+    "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-zspa/scripts/vad_research/zspa_gate0.py",
+    "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-zspa/scripts/vad_research/zspa_score.py"
+  ],
+  "dev_read": false,
+  "test_read": false,
+  "holdout_labels_used": false,
+  "gpu_lock": "Supervisor holds /root/autodl-tmp/rankup_project/supervisor_gpu.lock; the Worker did not acquire or wrap GPU commands in flock. Gate 0 ran directly on the idle RTX 4090; no optimizer step."
+}

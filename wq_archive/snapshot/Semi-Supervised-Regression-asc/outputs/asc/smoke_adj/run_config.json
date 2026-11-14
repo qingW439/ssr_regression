@@ -1,0 +1,35 @@
+{
+  "fold": 0,
+  "manifest": "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-comp2/outputs/p0/fold_manifest.json",
+  "data_seed": 0,
+  "data_root": "/root/autodl-tmp/rankup_project/data/emobank_processed",
+  "pretrain_path": "/root/autodl-tmp/rankup_project/pretrained/roberta-base-simcse",
+  "base_ckpt": "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-comp2/outputs/simcse_e0/seed0_fold0/base.pth",
+  "out_dir": "outputs/asc/smoke_adj",
+  "arm": "adj",
+  "steps": 2,
+  "batch_size": 16,
+  "lr": 5e-06,
+  "weight_decay": 0.01,
+  "clip_grad_norm": 1.0,
+  "max_length": 128,
+  "contrastive_steps": 2,
+  "contrastive_epochs": 1.0,
+  "contrastive_batch_size": 64,
+  "contrastive_lr": 1e-05,
+  "contrastive_wd": 0.01,
+  "temperature": 0.05,
+  "pair_seed": 20261105,
+  "smoke": true,
+  "device": "cuda",
+  "train_ids_sha256": "4375aed2a9a0d90e01788edcc39a591b8d04244d7ce15428db2c0850ca472785",
+  "holdout_ids_sha256": "671a29e86d267bfc75dc0fb8be3261a0b6fac6455c57e7e21740d06eaec63fbe",
+  "contrastive_losses": [
+    4.070301532745361,
+    4.034407615661621
+  ],
+  "sup_losses": [
+    0.02775777503848076,
+    0.025694213807582855
+  ]
+}

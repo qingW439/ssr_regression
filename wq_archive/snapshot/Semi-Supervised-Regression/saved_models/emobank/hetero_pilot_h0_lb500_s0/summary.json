@@ -1,0 +1,12 @@
+{
+  "mode": "h0",
+  "best_dev_mae": 0.20564789895216626,
+  "best_epoch": 0,
+  "initial_dev_mae": 0.20564789895216626,
+  "total_steps": 256,
+  "unlabeled_items_processed": 3072,
+  "unlabeled_pool_size": 7562,
+  "meta_steps": 0,
+  "best_checkpoint": "/hy-tmp/rankup_project/Semi-Supervised-Regression/saved_models/emobank/hetero_pilot_h0_lb500_s0/model_best.pth",
+  "test_accessed": false
+}

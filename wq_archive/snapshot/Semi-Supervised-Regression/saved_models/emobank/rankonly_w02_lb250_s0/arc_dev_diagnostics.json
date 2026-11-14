@@ -1,0 +1,208 @@
+{
+  "sampling": {
+    "num_draws": 30000,
+    "seed": 12345,
+    "sampling_with_replacement": true,
+    "test_accessed": false
+  },
+  "V": {
+    "valid_pair_draws": 27262,
+    "gold_tie_fraction": 0.09126666666666672,
+    "pair_accuracy_all": 0.649145330496662,
+    "score_tie_fraction": 0.0,
+    "confidence_quantiles_raw": {
+      "0.5": 0.6044097542762756,
+      "0.9": 0.7422142505645752,
+      "0.95": 0.7845322161912917,
+      "0.99": 0.8619168716669081
+    },
+    "raw_softmax_thresholds": {
+      "0.60": {
+        "coverage": 0.516726579121121,
+        "accepted": 14087,
+        "accuracy": 0.7261304749059416
+      },
+      "0.70": {
+        "coverage": 0.18406573252145844,
+        "accepted": 5018,
+        "accuracy": 0.7941410920685532
+      },
+      "0.80": {
+        "coverage": 0.03668109456386179,
+        "accepted": 1000,
+        "accuracy": 0.872
+      },
+      "0.90": {
+        "coverage": 0.0027877631868534957,
+        "accepted": 76,
+        "accuracy": 0.9473684210526315
+      },
+      "0.95": {
+        "coverage": 0.00014672437825544713,
+        "accepted": 4,
+        "accuracy": 1.0
+      }
+    },
+    "temperature_0.5_thresholds": {
+      "0.60": {
+        "coverage": 0.7453965226322353,
+        "accepted": 20321,
+        "accuracy": 0.6876630087102013
+      },
+      "0.70": {
+        "coverage": 0.5002934487565109,
+        "accepted": 13639,
+        "accuracy": 0.7289390717794559
+      },
+      "0.80": {
+        "coverage": 0.2719536350964713,
+        "accepted": 7414,
+        "accuracy": 0.7746155921230106
+      },
+      "0.90": {
+        "coverage": 0.08880492993910938,
+        "accepted": 2421,
+        "accuracy": 0.825691862866584
+      },
+      "0.95": {
+        "coverage": 0.028171080625045853,
+        "accepted": 768,
+        "accuracy": 0.8893229166666666
+      }
+    }
+  },
+  "A": {
+    "valid_pair_draws": 27522,
+    "gold_tie_fraction": 0.0826,
+    "pair_accuracy_all": 0.6040258702129205,
+    "score_tie_fraction": 0.0,
+    "confidence_quantiles_raw": {
+      "0.5": 0.611766129732132,
+      "0.9": 0.7539344131946564,
+      "0.95": 0.7901833981275558,
+      "0.99": 0.8516910564899447
+    },
+    "raw_softmax_thresholds": {
+      "0.60": {
+        "coverage": 0.5481796381076957,
+        "accepted": 15087,
+        "accuracy": 0.6603698548419169
+      },
+      "0.70": {
+        "coverage": 0.21241188867088148,
+        "accepted": 5846,
+        "accuracy": 0.715360930550804
+      },
+      "0.80": {
+        "coverage": 0.04105806264079646,
+        "accepted": 1130,
+        "accuracy": 0.779646017699115
+      },
+      "0.90": {
+        "coverage": 0.0013807136109294383,
+        "accepted": 38,
+        "accuracy": 0.8157894736842105
+      },
+      "0.95": {
+        "coverage": 0.0,
+        "accepted": 0,
+        "accuracy": null
+      }
+    },
+    "temperature_0.5_thresholds": {
+      "0.60": {
+        "coverage": 0.7653150207107041,
+        "accepted": 21063,
+        "accuracy": 0.6302521008403361
+      },
+      "0.70": {
+        "coverage": 0.5289586512608095,
+        "accepted": 14558,
+        "accuracy": 0.6625910152493475
+      },
+      "0.80": {
+        "coverage": 0.31044255504687157,
+        "accepted": 8544,
+        "accuracy": 0.6982677902621723
+      },
+      "0.90": {
+        "coverage": 0.10667829372865344,
+        "accepted": 2936,
+        "accuracy": 0.7496594005449592
+      },
+      "0.95": {
+        "coverage": 0.02997601918465228,
+        "accepted": 825,
+        "accuracy": 0.7757575757575758
+      }
+    }
+  },
+  "D": {
+    "valid_pair_draws": 26837,
+    "gold_tie_fraction": 0.10543333333333338,
+    "pair_accuracy_all": 0.5783060699780155,
+    "score_tie_fraction": 0.0,
+    "confidence_quantiles_raw": {
+      "0.5": 0.5933834314346313,
+      "0.9": 0.7175902247428895,
+      "0.95": 0.7544969201087951,
+      "0.99": 0.8146671605110168
+    },
+    "raw_softmax_thresholds": {
+      "0.60": {
+        "coverage": 0.46942653798859785,
+        "accepted": 12598,
+        "accuracy": 0.6182727417050325
+      },
+      "0.70": {
+        "coverage": 0.13377054067146105,
+        "accepted": 3590,
+        "accuracy": 0.6504178272980501
+      },
+      "0.80": {
+        "coverage": 0.01598539330029437,
+        "accepted": 429,
+        "accuracy": 0.634032634032634
+      },
+      "0.90": {
+        "coverage": 0.00014904795617990088,
+        "accepted": 4,
+        "accuracy": 0.5
+      },
+      "0.95": {
+        "coverage": 0.0,
+        "accepted": 0,
+        "accuracy": null
+      }
+    },
+    "temperature_0.5_thresholds": {
+      "0.60": {
+        "coverage": 0.7182248388418974,
+        "accepted": 19275,
+        "accuracy": 0.5976134889753567
+      },
+      "0.70": {
+        "coverage": 0.4497894697618959,
+        "accepted": 12071,
+        "accuracy": 0.6204125590257642
+      },
+      "0.80": {
+        "coverage": 0.22047918917911838,
+        "accepted": 5917,
+        "accuracy": 0.6391752577319587
+      },
+      "0.90": {
+        "coverage": 0.0548869098632485,
+        "accepted": 1473,
+        "accuracy": 0.6449422946367956
+      },
+      "0.95": {
+        "coverage": 0.010582404888772963,
+        "accepted": 284,
+        "accuracy": 0.6373239436619719
+      }
+    }
+  },
+  "checkpoint": "saved_models/emobank/rankonly_w02_lb250_s0/model_best.pth",
+  "best_epoch": 8
+}

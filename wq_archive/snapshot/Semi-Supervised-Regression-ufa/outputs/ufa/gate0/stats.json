@@ -1,0 +1,17 @@
+{
+  "n": 6657,
+  "dim": 768,
+  "corpus_sha256": "7f7208f198abd34190345ae4843140dcc7396cc7c0b914c0234fed5b849fcf43",
+  "ids_sha256": "b079749f7751ae718e626e0e0414ca5707ec3a7e48605074a8f79fb45ea98f05",
+  "source": "/root/autodl-tmp/rankup_project/pretrained/roberta-base-simcse",
+  "pooling": "attention-mask mean, eval mode, no normalization",
+  "norm_mean": 17.150249481201172,
+  "norm_min": 10.661225318908691,
+  "norm_max": 20.484844207763672,
+  "mean_pairwise_cosine_2000": 0.10258423537015915,
+  "perm_seed": 777,
+  "perm_fixed_points": 0,
+  "dev_read": false,
+  "test_read": false,
+  "labels_used": false
+}

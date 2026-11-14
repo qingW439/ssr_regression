@@ -1,0 +1,135 @@
+{
+  "config_equal": {
+    "model_type": true,
+    "architectures": false,
+    "hidden_size": true,
+    "num_hidden_layers": true,
+    "num_attention_heads": true,
+    "vocab_size": true,
+    "intermediate_size": true
+  },
+  "raw_config": {
+    "model_type": "roberta",
+    "architectures": [
+      "RobertaForMaskedLM"
+    ],
+    "hidden_size": 768,
+    "num_hidden_layers": 12,
+    "num_attention_heads": 12,
+    "vocab_size": 50265,
+    "intermediate_size": 3072
+  },
+  "uvr_config": {
+    "model_type": "roberta",
+    "architectures": [
+      "RobertaModel"
+    ],
+    "hidden_size": 768,
+    "num_hidden_layers": 12,
+    "num_attention_heads": 12,
+    "vocab_size": 50265,
+    "intermediate_size": 3072
+  },
+  "n_keys": 199,
+  "missing_in_raw": [],
+  "missing_in_uvr": [],
+  "shape_mismatch": [],
+  "dtype_mismatch": [],
+  "alpha1_bitwise_equal_uvr": true,
+  "tokenizer_vocab_equal": true,
+  "tokenizer_vocab_sha_raw": "97344192e9fec9f3b09a8230cced259fafb36fa761532c606eeae50146df3e7b",
+  "tokenizer_vocab_sha_uvr": "97344192e9fec9f3b09a8230cced259fafb36fa761532c606eeae50146df3e7b",
+  "raw_model_sha256": "5bde1d28afb363d0103324efeb5afc8b2b397fe5e04beabb9b1ef355255ade81",
+  "uvr_model_sha256": "5f42264fc2e7dfe7201e4e05fde01b402ee16a10e3eaabcf67116381cddbf499",
+  "diff_summary": {
+    "mean_rel_l2": 41900726.685133725,
+    "max_rel_l2": 8338244608.0,
+    "min_rel_l2": 0.0
+  },
+  "largest_diffs": [
+    [
+      "embeddings.token_type_embeddings.weight",
+      {
+        "rel_l2": 8338244608.0,
+        "max_abs": 0.0008867236319929361
+      }
+    ],
+    [
+      "pooler.dense.weight",
+      {
+        "rel_l2": 1.412550926208496,
+        "max_abs": 0.12855009734630585
+      }
+    ],
+    [
+      "encoder.layer.11.attention.self.value.bias",
+      {
+        "rel_l2": 0.029940443113446236,
+        "max_abs": 0.0009571285336278379
+      }
+    ],
+    [
+      "encoder.layer.6.attention.self.value.bias",
+      {
+        "rel_l2": 0.017676256597042084,
+        "max_abs": 0.0009337556548416615
+      }
+    ],
+    [
+      "encoder.layer.10.attention.self.value.bias",
+      {
+        "rel_l2": 0.01683228090405464,
+        "max_abs": 0.0008203424513339996
+      }
+    ],
+    [
+      "encoder.layer.5.attention.self.value.bias",
+      {
+        "rel_l2": 0.016367416828870773,
+        "max_abs": 0.0007821619510650635
+      }
+    ],
+    [
+      "encoder.layer.8.attention.self.value.bias",
+      {
+        "rel_l2": 0.016011137515306473,
+        "max_abs": 0.0008534267544746399
+      }
+    ],
+    [
+      "encoder.layer.9.attention.self.value.bias",
+      {
+        "rel_l2": 0.015406365506350994,
+        "max_abs": 0.0011116028763353825
+      }
+    ],
+    [
+      "encoder.layer.11.output.LayerNorm.bias",
+      {
+        "rel_l2": 0.01443878561258316,
+        "max_abs": 0.0016979575157165527
+      }
+    ],
+    [
+      "encoder.layer.11.output.dense.weight",
+      {
+        "rel_l2": 0.014372359961271286,
+        "max_abs": 0.0020498596131801605
+      }
+    ],
+    [
+      "encoder.layer.11.output.dense.bias",
+      {
+        "rel_l2": 0.013810492120683193,
+        "max_abs": 0.001727016642689705
+      }
+    ],
+    [
+      "encoder.layer.7.attention.self.value.bias",
+      {
+        "rel_l2": 0.013195650652050972,
+        "max_abs": 0.0008104541338980198
+      }
+    ]
+  ]
+}

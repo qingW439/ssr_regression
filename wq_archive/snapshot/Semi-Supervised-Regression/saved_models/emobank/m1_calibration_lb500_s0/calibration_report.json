@@ -1,0 +1,204 @@
+{
+  "purpose": "M1 calibration pilot, numerical pseudo-target quality (NOT a proposed novelty)",
+  "source_teacher_checkpoint": "/hy-tmp/rankup_project/Semi-Supervised-Regression/saved_models/emobank/supervised_lb500_s0/model_best.pth",
+  "oof_file_sha256": "24acee6f0bd6a40bd7f6ca6e8b5f3249ad358c83db9f6f610425adaafb04fb94",
+  "teacher_cache_sha256": "ad967781a5b7107475498636c3ffaf74e158b747db9f04af64aa7706f2b560de",
+  "teacher_sha256": "173568fa0f09abb7d73e6e52505b9925f05d2f4080a2a89384d5fd5e5b0c3054",
+  "train_gold_used_for_fitting": true,
+  "dev_labels_used_for_fitting": false,
+  "test_accessed": false,
+  "oof_teacher_training_labels": 400,
+  "full_teacher_training_labels": 500,
+  "warning": "OOF teacher trained with 400 labels; full teacher has 500. Calibration transfer and error-probability accuracy unverified.",
+  "per_dimension": {
+    "V": {
+      "affine_fit": {
+        "train_pred_mean": 2.9961497868,
+        "train_gold_mean": 2.9819599988,
+        "slope": 0.6750962523651125,
+        "unclipped_slope": 0.6750962523651125,
+        "n_train": 500
+      },
+      "oof_crossfit_raw": {
+        "mae": 0.25165460559999997,
+        "rmse": 0.3348003835886617,
+        "ccc": 0.40123716394271164,
+        "pearson": 0.4492270143096822,
+        "r2": 0.17197429268732334,
+        "std": 0.2272261509793666,
+        "bias": 0.014189788
+      },
+      "oof_crossfit_corrected": {
+        "mae": 0.2408325270126106,
+        "rmse": 0.3300659097691179,
+        "ccc": 0.3270287252749954,
+        "pearson": 0.44186982551324855,
+        "r2": 0.19522723756063964,
+        "std": 0.16281797138034226,
+        "bias": 0.0016970754334707757
+      },
+      "dev_raw": {
+        "mae": 0.2292151625,
+        "rmse": 0.3116929967193709,
+        "ccc": 0.4059857886806397,
+        "pearson": 0.44548016352519576,
+        "r2": 0.15836262057664108,
+        "std": 0.21935381013402444,
+        "bias": 0.0019164458999999974
+      },
+      "dev_corrected": {
+        "mae": 0.2190978298037778,
+        "rmse": 0.3047774806830411,
+        "ccc": 0.340422522665931,
+        "pearson": 0.44275154662106003,
+        "r2": 0.1952950437016231,
+        "std": 0.15935423092823464,
+        "bias": -0.002238763608211842
+      },
+      "dev_train_median": {
+        "mae": 0.2328200005,
+        "rmse": 0.3418768784138538,
+        "ccc": 0.0,
+        "pearson": null,
+        "r2": -0.01253579750557443,
+        "std": 0.0,
+        "bias": 0.0380400011
+      },
+      "dev_corrected_error_auc": 0.5606836160582089,
+      "dev_corrected_gt_error_rate": 0.307,
+      "dev_uncalibrated_prediction_mean": 2.9638764448000003,
+      "dev_mean_absolute_correction": 0.0510045460379158,
+      "oof_corrected_error_rate": 0.368
+    },
+    "A": {
+      "affine_fit": {
+        "train_pred_mean": 3.0448884679999995,
+        "train_gold_mean": 3.0589599968,
+        "slope": 0.5,
+        "unclipped_slope": 0.37854733534416873,
+        "n_train": 500
+      },
+      "oof_crossfit_raw": {
+        "mae": 0.2101128704,
+        "rmse": 0.2687941097138148,
+        "ccc": 0.2775368440464188,
+        "pearson": 0.2963404988820996,
+        "r2": -0.07599639078088538,
+        "std": 0.18072119639063022,
+        "bias": -0.014071528799999997
+      },
+      "oof_crossfit_corrected": {
+        "mae": 0.19347249602025002,
+        "rmse": 0.2503943936908436,
+        "ccc": 0.2130730896568074,
+        "pearson": 0.29270191084547537,
+        "r2": 0.0662717012033679,
+        "std": 0.11191119018912592,
+        "bias": -0.0014942390527500269
+      },
+      "dev_raw": {
+        "mae": 0.19816466030000002,
+        "rmse": 0.25535496078680076,
+        "ccc": 0.2756769878889266,
+        "pearson": 0.30205479078423175,
+        "r2": -0.035571676813665354,
+        "std": 0.16371440310264898,
+        "bias": 0.015963829500000012
+      },
+      "dev_corrected": {
+        "mae": 0.18691103230240008,
+        "rmse": 0.24259279743831733,
+        "ccc": 0.19264248250619004,
+        "pearson": 0.2923495465079363,
+        "r2": 0.06535352947048911,
+        "std": 0.09570956454195895,
+        "bias": 0.027695260844000317
+      },
+      "dev_train_median": {
+        "mae": 0.18245000010000004,
+        "rmse": 0.25286933446347654,
+        "ccc": 0.0,
+        "pearson": null,
+        "r2": -0.015509279492327721,
+        "std": 0.0,
+        "bias": -0.03125000049999999
+      },
+      "dev_corrected_error_auc": 0.5660423415497434,
+      "dev_corrected_gt_error_rate": 0.269,
+      "dev_uncalibrated_prediction_mean": 3.0472138299999996,
+      "dev_mean_absolute_correction": 0.060026795074400056,
+      "oof_corrected_error_rate": 0.284
+    },
+    "D": {
+      "affine_fit": {
+        "train_pred_mean": 3.0211687073999998,
+        "train_gold_mean": 3.06244,
+        "slope": 0.5,
+        "unclipped_slope": 0.2568805969928659,
+        "n_train": 500
+      },
+      "oof_crossfit_raw": {
+        "mae": 0.18173576780000003,
+        "rmse": 0.2405651345731575,
+        "ccc": 0.20029637114029405,
+        "pearson": 0.2161039476738349,
+        "r2": -0.24588861749351953,
+        "std": 0.15560502295198395,
+        "bias": -0.04127129260000001
+      },
+      "oof_crossfit_corrected": {
+        "mae": 0.15910125985100007,
+        "rmse": 0.21757325645472456,
+        "ccc": 0.14585410047053196,
+        "pearson": 0.1984512301880329,
+        "r2": -0.01911893939783149,
+        "std": 0.09449759159189236,
+        "bias": -0.006461163358999704
+      },
+      "dev_raw": {
+        "mae": 0.16678452780000003,
+        "rmse": 0.22110517952540115,
+        "ccc": 0.12839248895136338,
+        "pearson": 0.1455985587920643,
+        "r2": -0.20040244290212095,
+        "std": 0.12254453089089383,
+        "bias": 0.018595845599999987
+      },
+      "dev_corrected": {
+        "mae": 0.15283413394870005,
+        "rmse": 0.20508489754336767,
+        "ccc": 0.08487612042337497,
+        "pearson": 0.14632662765327575,
+        "r2": -0.03275284046136062,
+        "std": 0.06605172316287669,
+        "bias": 0.02953020550350015
+      },
+      "dev_train_median": {
+        "mae": 0.15263999830000005,
+        "rmse": 0.20294235421419743,
+        "ccc": 3.323185043649264e-30,
+        "pearson": null,
+        "r2": -0.011287003737582513,
+        "std": 4.440892098500626e-16,
+        "bias": -0.021440001699999975
+      },
+      "dev_corrected_error_auc": 0.5854619820216284,
+      "dev_corrected_gt_error_rate": 0.191,
+      "dev_uncalibrated_prediction_mean": 3.0800358472999996,
+      "dev_mean_absolute_correction": 0.047275632656100026,
+      "oof_corrected_error_rate": 0.208
+    }
+  },
+  "summary": {
+    "dev_raw_macro_mae": 0.19805478353333336,
+    "dev_corrected_macro_mae": 0.18628099868495931,
+    "dev_median_macro_mae": 0.1893033329666667,
+    "dev_raw_macro_ccc": 0.2700184218403099,
+    "dev_corrected_macro_ccc": 0.20598037519849868,
+    "unlabeled_error_weight_mean_by_dim": {
+      "V": 0.6333690763730296,
+      "A": 0.719188352038124,
+      "D": 0.8024269424414764
+    }
+  }
+}

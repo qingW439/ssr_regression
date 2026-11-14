@@ -1,0 +1,324 @@
+{
+  "task_id": "RESEARCH_0023",
+  "candidate": "RAPA (Retrieval-based Affect-Preserving Augmentation)",
+  "status": "NO-GO",
+  "level": "seed0_fold0_pilot",
+  "config_hash": "sha256:d83b820c5dc9fefbbaa8b7308faea32e94a9692a0d9e0244a4e6b110944dfa59",
+  "metrics": {
+    "orig_raw": {
+      "macro": {
+        "mae": 0.15175190448760986,
+        "pearson": 0.5842551939986186,
+        "ccc": 0.4834465006565047,
+        "r2": 0.3417937207765534,
+        "sd_ratio": 0.5302221990064874,
+        "bias": -0.015929779211680095
+      },
+      "per_dim": {
+        "V": {
+          "mae": 0.18335745573043824,
+          "pearson": 0.781327072695488,
+          "ccc": 0.69663980590486,
+          "r2": 0.5794988361689704,
+          "sd_ratio": 0.6179509819710515,
+          "bias": -0.02554070472717285
+        },
+        "A": {
+          "mae": 0.13270875096321105,
+          "pearson": 0.48970873156563444,
+          "ccc": 0.41273679270386854,
+          "r2": 0.2348994254934319,
+          "sd_ratio": 0.5490236811478449,
+          "bias": 0.007953952550888061
+        },
+        "D": {
+          "mae": 0.1391895067691803,
+          "pearson": 0.4817297777347333,
+          "ccc": 0.34096290336078544,
+          "r2": 0.2109829006672579,
+          "sd_ratio": 0.42369193390056586,
+          "bias": -0.030202585458755492
+        }
+      },
+      "min_per_dim_r2": 0.2109829006672579
+    },
+    "orig_vrr": {
+      "macro": {
+        "mae": 0.1520753512779872,
+        "pearson": 0.5885198563965811,
+        "ccc": 0.5174519965522487,
+        "r2": 0.35540116151918366,
+        "sd_ratio": 0.596308571951918,
+        "bias": -0.003285495638847351
+      },
+      "per_dim": {
+        "V": {
+          "mae": 0.18236927688121796,
+          "pearson": 0.783386088047504,
+          "ccc": 0.7370764501031918,
+          "r2": 0.6072028924370876,
+          "sd_ratio": 0.702822212844332,
+          "bias": 0.00022508680820465087
+        },
+        "A": {
+          "mae": 0.13555343866348266,
+          "pearson": 0.4883664874120713,
+          "ccc": 0.43255870860486867,
+          "r2": 0.2226104211509523,
+          "sd_ratio": 0.6067181534606193,
+          "bias": 0.00923774003982544
+        },
+        "D": {
+          "mae": 0.13830333828926086,
+          "pearson": 0.4938069937301679,
+          "ccc": 0.38272083094868586,
+          "r2": 0.2363901709695111,
+          "sd_ratio": 0.4793853495508028,
+          "bias": -0.019319313764572143
+        }
+      },
+      "min_per_dim_r2": 0.2226104211509523
+    },
+    "rapa_raw": {
+      "macro": {
+        "mae": 0.16247995098431903,
+        "pearson": 0.5049430560199311,
+        "ccc": 0.42742513717809844,
+        "r2": 0.26076902600851193,
+        "sd_ratio": 0.5444395339688853,
+        "bias": -0.012564518054326373
+      },
+      "per_dim": {
+        "V": {
+          "mae": 0.19235580563545226,
+          "pearson": 0.7382989860133247,
+          "ccc": 0.6717264528005477,
+          "r2": 0.5356950907867546,
+          "sd_ratio": 0.6434244668442566,
+          "bias": 0.007699905633926391
+        },
+        "A": {
+          "mae": 0.14536749720573425,
+          "pearson": 0.41500201140633153,
+          "ccc": 0.3369179924365706,
+          "r2": 0.16227337327643732,
+          "sd_ratio": 0.5128366834712325,
+          "bias": -0.004157553911209106
+        },
+        "D": {
+          "mae": 0.14971655011177062,
+          "pearson": 0.361528170640137,
+          "ccc": 0.2736309662971771,
+          "r2": 0.08433861396234388,
+          "sd_ratio": 0.47705745159116686,
+          "bias": -0.04123590588569641
+        }
+      },
+      "min_per_dim_r2": 0.08433861396234388
+    },
+    "rapa_vrr": {
+      "macro": {
+        "mae": 0.16442975560824077,
+        "pearson": 0.5099631608551228,
+        "ccc": 0.45330193854253364,
+        "r2": 0.26411672743102155,
+        "sd_ratio": 0.6050162760575564,
+        "bias": 0.0019340240955352782
+      },
+      "per_dim": {
+        "V": {
+          "mae": 0.19651309728622438,
+          "pearson": 0.7369633106426673,
+          "ccc": 0.6996019780583427,
+          "r2": 0.5369690967315703,
+          "sd_ratio": 0.7316242209086251,
+          "bias": 0.030529518127441407
+        },
+        "A": {
+          "mae": 0.14674469947814942,
+          "pearson": 0.4226980974457012,
+          "ccc": 0.36283460271537676,
+          "r2": 0.15697706688523216,
+          "sd_ratio": 0.5678525967667231,
+          "bias": 0.005327847003936768
+        },
+        "D": {
+          "mae": 0.1500314700603485,
+          "pearson": 0.3702280744770002,
+          "ccc": 0.2974692348538814,
+          "r2": 0.09840401867626214,
+          "sd_ratio": 0.5155720104973208,
+          "bias": -0.03005529284477234
+        }
+      },
+      "min_per_dim_r2": 0.09840401867626214
+    },
+    "rand_raw": {
+      "macro": {
+        "mae": 0.17415058771769207,
+        "pearson": 0.3814654258341738,
+        "ccc": 0.2911866850884532,
+        "r2": 0.13565787305727858,
+        "sd_ratio": 0.4600814421741611,
+        "bias": -0.01978263775507609
+      },
+      "per_dim": {
+        "V": {
+          "mae": 0.2085810661315918,
+          "pearson": 0.618300996817056,
+          "ccc": 0.4817279839250263,
+          "r2": 0.3616476196317703,
+          "sd_ratio": 0.4798159222701232,
+          "bias": -0.014967706203460693
+        },
+        "A": {
+          "mae": 0.15636273026466369,
+          "pearson": 0.29593134535702165,
+          "ccc": 0.23080508591205715,
+          "r2": 0.051085616131594014,
+          "sd_ratio": 0.48107748985941357,
+          "bias": -0.010005806684494018
+        },
+        "D": {
+          "mae": 0.1575079667568207,
+          "pearson": 0.2301639353284436,
+          "ccc": 0.16102698542827623,
+          "r2": -0.005759616591528571,
+          "sd_ratio": 0.41935091439294664,
+          "bias": -0.03437440037727356
+        }
+      },
+      "min_per_dim_r2": -0.005759616591528571
+    },
+    "rand_vrr": {
+      "macro": {
+        "mae": 0.17579779227574666,
+        "pearson": 0.3859032011314694,
+        "ccc": 0.31368055430688085,
+        "r2": 0.1357564516037543,
+        "sd_ratio": 0.5074437820981799,
+        "bias": -0.006516261895497641
+      },
+      "per_dim": {
+        "V": {
+          "mae": 0.20963122963905334,
+          "pearson": 0.61373873953968,
+          "ccc": 0.5104712858869379,
+          "r2": 0.3693734454222398,
+          "sd_ratio": 0.5357372799222954,
+          "bias": 0.013620275259017944
+        },
+        "A": {
+          "mae": 0.1594903838634491,
+          "pearson": 0.3016746325335202,
+          "ccc": 0.24808763613933782,
+          "r2": 0.039744352294230345,
+          "sd_ratio": 0.5251168777696508,
+          "bias": -0.007780803442001343
+        },
+        "D": {
+          "mae": 0.15827176332473755,
+          "pearson": 0.24229623132120812,
+          "ccc": 0.18248274089436675,
+          "r2": -0.0018484429052072482,
+          "sd_ratio": 0.4614771886025935,
+          "bias": -0.025388257503509523
+        }
+      },
+      "min_per_dim_r2": -0.0018484429052072482
+    }
+  },
+  "comparisons": {
+    "rapa_vs_orig": {
+      "delta_mae": 0.010728046496709184,
+      "bootstrap": {
+        "mean": 0.01072804649670919,
+        "ci95": [
+          0.0027385160923004185,
+          0.018922709157069523
+        ],
+        "p_boot": 0.0106,
+        "improved": 43,
+        "worsened": 57,
+        "sign_p": 0.1933479044956428
+      },
+      "delta_pearson": -0.07931213797868752,
+      "delta_ccc": -0.05602136347840625,
+      "delta_r2": -0.08102469476804147
+    },
+    "rapa_vs_rand": {
+      "delta_mae": -0.011670636733373013,
+      "bootstrap": {
+        "mean": -0.011670636733373006,
+        "ci95": [
+          -0.023994326512018844,
+          -2.7786791324731105e-06
+        ],
+        "p_boot": 0.05,
+        "improved": 53,
+        "worsened": 47,
+        "sign_p": 0.6172994135892521
+      },
+      "delta_pearson": 0.12347763018575725,
+      "delta_ccc": 0.13623845208964525,
+      "delta_r2": 0.12511115295123335
+    },
+    "rand_vs_orig": {
+      "delta_mae": 0.022398683230082195,
+      "bootstrap": {
+        "mean": 0.022398683230082195,
+        "ci95": [
+          0.01129297967751821,
+          0.03375939412911732
+        ],
+        "p_boot": 0.0,
+        "improved": 29,
+        "worsened": 71,
+        "sign_p": 3.2160015295666335e-05
+      },
+      "delta_pearson": -0.20278976816444477,
+      "delta_ccc": -0.1922598155680515,
+      "delta_r2": -0.20613584771927482
+    }
+  },
+  "gates": {
+    "primary_delta_mae": false,
+    "primary_delta_pearson": false,
+    "guardrail_vs_B2": false,
+    "negative_control_specific": true,
+    "b2_fold0_reference": 0.151864639,
+    "delta_mae_threshold": -0.002,
+    "delta_pearson_threshold": 0.005,
+    "min_r2_threshold": -0.1,
+    "negative_delta_mae_threshold": -0.001,
+    "negative_delta_ccc_threshold": 0.003
+  },
+  "data": {
+    "n_fold0": 100,
+    "n_train": 400,
+    "n_rapa": 602,
+    "n_rand": 602,
+    "unlabeled_pool": 7562,
+    "fold": 0,
+    "seed": 0
+  },
+  "remote_artifacts": [
+    "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-comp2/outputs/rankup_m1/rapa_fold0/gate0.json",
+    "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-comp2/outputs/rankup_m1/rapa_fold0/rapa_aug.jsonl",
+    "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-comp2/outputs/rankup_m1/rapa_fold0/RAPA_metrics.json",
+    "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-comp2/outputs/rankup_m1/rapa_fold0/RAPA_predictions.parquet",
+    "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-comp2/outputs/rankup_m1/rapa_fold0/orig/base.pth",
+    "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-comp2/outputs/rankup_m1/rapa_fold0/orig/readout/oof_predictions.parquet",
+    "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-comp2/outputs/rankup_m1/rapa_fold0/rapa/base.pth",
+    "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-comp2/outputs/rankup_m1/rapa_fold0/rapa/readout/oof_predictions.parquet",
+    "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-comp2/outputs/rankup_m1/rapa_fold0/rand/base.pth",
+    "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-comp2/outputs/rankup_m1/rapa_fold0/rand/readout/oof_predictions.parquet"
+  ],
+  "label_isolation": {
+    "holdout_labels_used_in_fit": false,
+    "holdout_text_used_in_retrieval": false,
+    "dev_read": false,
+    "test_read": false,
+    "unlabeled_labels_used": false
+  }
+}

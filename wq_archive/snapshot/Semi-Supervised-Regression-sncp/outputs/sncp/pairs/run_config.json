@@ -1,0 +1,13 @@
+{
+  "candidate": "SNCP (Semantic-Neighbor Contrastive Pretraining)",
+  "config_hash": "sha256:3b2da2e08c9f3055629f3290dcfc7d41964c7ebe1c701f6e3e12d0007e53c4b0",
+  "hub_cap": 10,
+  "ids_sha256": "b079749f7751ae718e626e0e0414ca5707ec3a7e48605074a8f79fb45ea98f05",
+  "min_cos": 0.35,
+  "n": 6657,
+  "pretrain_path": "/root/autodl-tmp/rankup_project/pretrained/roberta-base-simcse",
+  "seed": 20261106,
+  "task_id": "RESEARCH_0020",
+  "tau": 0.2,
+  "ts": "2026-11-06T04:13:25+08:00"
+}

@@ -1,0 +1,22 @@
+{
+  "arm": "ctrl",
+  "z0_dir": "outputs/fscv/gate0",
+  "out_dir": "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-fscv/outputs/fscv/seed0_fold0/fw",
+  "fold": 0,
+  "data_seed": 0,
+  "data_root": "/root/autodl-tmp/rankup_project/data/emobank_processed",
+  "manifest": "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-avrrc/outputs/p0/fold_manifest.json",
+  "pretrain_path": "outputs/fscv/encoders/fw",
+  "lambda_anchor": 0.05,
+  "steps": 1600,
+  "batch_size": 64,
+  "ulb_batch_size": 64,
+  "lr": 0.0001,
+  "weight_decay": 0.01,
+  "clip_grad_norm": 1.0,
+  "device": "cuda",
+  "git_commit": "4755cbd4266fb6f2733c39e7519c0e8829e4b2bd",
+  "base_sha256": "4347b2c49cd31e2c7d8840f4b081318370ec4697e73b5e918aebdca0ab77f9e3",
+  "train_ids_sha256": "4375aed2a9a0d90e01788edcc39a591b8d04244d7ce15428db2c0850ca472785",
+  "unlabeled_ids_sha256": "b079749f7751ae718e626e0e0414ca5707ec3a7e48605074a8f79fb45ea98f05"
+}

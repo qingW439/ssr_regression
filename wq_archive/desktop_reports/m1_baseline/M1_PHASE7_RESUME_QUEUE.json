@@ -1,0 +1,24 @@
+{
+  "status": "M1_NOT_BUILT",
+  "reason": "all three A candidates are MITIGATION_ONLY; no A reached integration gate",
+  "reference": {
+    "R_v2_formal_macro_mae": 0.186333,
+    "P1_v2_seed0_fold0": 0.189408,
+    "P2_iso_seed0_fold0": 0.197288,
+    "P2_original_contaminated": 0.199865
+  },
+  "A_candidates": [
+    {"id": "A1_UVC", "result": "MITIGATION_ONLY", "macro_mae": 0.193435, "delta_vs_P1": 0.004027, "resume": false},
+    {"id": "A2_UCR", "result": "MITIGATION_ONLY", "macro_mae": 0.190961, "delta_vs_P1": 0.001553, "resume": false},
+    {"id": "A3_RDA", "result": "MITIGATION_ONLY", "macro_mae": 0.191855, "delta_vs_P1": 0.002447, "resume": false,
+     "note": "implementation guard deterministic test not completed; result is not promoted"}
+  ],
+  "B": {"status": "NOT_STARTED", "reason": "A did not reach A_READY_FOR_INTEGRATION"},
+  "formal_oof": {"status": "NOT_STARTED"},
+  "next_permitted_action": "new authorization for a different unlabeled A mechanism; no parameter search on UVC/UCR/RDA",
+  "artifacts": {
+    "results_csv": "M1_PHASE7_A_RESULTS.csv",
+    "final_report": "M1_PHASE7_FINAL.md",
+    "manifest": "M1_PHASE7_RUN_MANIFEST.json"
+  }
+}

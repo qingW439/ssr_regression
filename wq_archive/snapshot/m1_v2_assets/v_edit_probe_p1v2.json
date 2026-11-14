@@ -1,0 +1,53 @@
+{
+  "margin_v_norm": 0.008500003814697265,
+  "margin_original": 0.03400001525878906,
+  "overall": {
+    "n": 69.0,
+    "dir_acc": 0.9710144927536232,
+    "signed": 0.0698806401612102,
+    "hinge_rate": 0.11594202898550725,
+    "abs_delta": 0.06989280134439468
+  },
+  "by_type": [
+    {
+      "edit_type": "attributive",
+      "n": 36.0,
+      "dir_acc": 0.9722222222222222,
+      "signed": 0.07369437482621935,
+      "hinge_rate": 0.1111111111111111,
+      "abs_delta": 0.07369515299797058
+    },
+    {
+      "edit_type": "explicit",
+      "n": 24.0,
+      "dir_acc": 0.9583333333333334,
+      "signed": 0.07531498745083809,
+      "hinge_rate": 0.125,
+      "abs_delta": 0.07534876465797424
+    },
+    {
+      "edit_type": "negation_inserted",
+      "n": 3.0,
+      "dir_acc": 1.0,
+      "signed": 0.05408568183581034,
+      "hinge_rate": 0.0,
+      "abs_delta": 0.054085683077573776
+    },
+    {
+      "edit_type": "negation_litotes",
+      "n": 4.0,
+      "dir_acc": 1.0,
+      "signed": 0.04260769486427307,
+      "hinge_rate": 0.25,
+      "abs_delta": 0.04260769486427307
+    },
+    {
+      "edit_type": "negation_removed",
+      "n": 2.0,
+      "dir_acc": 1.0,
+      "signed": 0.014259576797485352,
+      "hinge_rate": 0.0,
+      "abs_delta": 0.014259576797485352
+    }
+  ]
+}

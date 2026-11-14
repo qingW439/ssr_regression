@@ -1,0 +1,467 @@
+[
+  {
+    "branch": "rankup-reproduction",
+    "repo_dir": "Semi-Supervised-Regression-rankup-repro",
+    "tag": "weights-rankup-reproduction-20261104",
+    "commit": "b5b1747baa7ee6e8a502039066ccafedca130715",
+    "stage": "/root/autodl-tmp/rankup_project/release_upload_staging/rankup-reproduction",
+    "assets": [
+      {
+        "asset": "9ebb0b0d4a068e0f__rankup_yelp_review_lb250_s0__latest_model.pth",
+        "source": "Semi-Supervised-Regression/saved_models/reproduction/nlp/rankup_yelp_review_lb250_s0/latest_model.pth",
+        "bytes": 462475895,
+        "sha256": "9ebb0b0d4a068e0f50fa55dcf3d464bb4f85d687875d3cd7325fe08c2bdaa9a0"
+      },
+      {
+        "asset": "7cf08821e2378281__rankup_yelp_review_lb250_s0__model_best.pth",
+        "source": "Semi-Supervised-Regression/saved_models/reproduction/nlp/rankup_yelp_review_lb250_s0/model_best.pth",
+        "bytes": 462475129,
+        "sha256": "7cf08821e2378281045784f6bb96e370ca7ba385b731d1805b4a1f3da1ef8938"
+      },
+      {
+        "asset": "00dfe46dbcbefac6__rankup_yelp_review_lb250_s1__latest_model.pth",
+        "source": "Semi-Supervised-Regression/saved_models/reproduction/nlp/rankup_yelp_review_lb250_s1/latest_model.pth",
+        "bytes": 462475895,
+        "sha256": "00dfe46dbcbefac6c182cdc63a039cd8c3eae64b05c808384a413a2398f164b2"
+      },
+      {
+        "asset": "e303611c96ea0074__rankup_yelp_review_lb250_s1__model_best.pth",
+        "source": "Semi-Supervised-Regression/saved_models/reproduction/nlp/rankup_yelp_review_lb250_s1/model_best.pth",
+        "bytes": 462475129,
+        "sha256": "e303611c96ea007422ab12d6eca47a3c621185369bbb483ccb16d051109252c6"
+      },
+      {
+        "asset": "1b970041c19cb173__rankup_yelp_review_lb250_s2__latest_model.pth",
+        "source": "Semi-Supervised-Regression/saved_models/reproduction/nlp/rankup_yelp_review_lb250_s2/latest_model.pth",
+        "bytes": 462475895,
+        "sha256": "1b970041c19cb1736b3d015e6b77fceaba4e46d7fb0696c6cf86590094b22940"
+      },
+      {
+        "asset": "aa5546aa7e402ded__rankup_yelp_review_lb250_s2__model_best.pth",
+        "source": "Semi-Supervised-Regression/saved_models/reproduction/nlp/rankup_yelp_review_lb250_s2/model_best.pth",
+        "bytes": 462475129,
+        "sha256": "aa5546aa7e402dede04e4d614f77e0b9f19651f7feb40f79f69f3371773c7419"
+      },
+      {
+        "asset": "bec6ffec0e9c5919__rankuprda_yelp_review_lb250_s0__latest_model.pth",
+        "source": "Semi-Supervised-Regression/saved_models/reproduction/nlp/rankuprda_yelp_review_lb250_s0/latest_model.pth",
+        "bytes": 462475895,
+        "sha256": "bec6ffec0e9c59193e6681502016f78c5a0757f291b9c7f12946b352591bb691"
+      },
+      {
+        "asset": "01224412b0cf0f88__rankuprda_yelp_review_lb250_s0__model_best.pth",
+        "source": "Semi-Supervised-Regression/saved_models/reproduction/nlp/rankuprda_yelp_review_lb250_s0/model_best.pth",
+        "bytes": 462475129,
+        "sha256": "01224412b0cf0f8801882bc34209a5dbaa5d581b698ef272ea6e4155299f37a0"
+      },
+      {
+        "asset": "742abc5473cca5f3__rankuprda_yelp_review_lb250_s1__latest_model.pth",
+        "source": "Semi-Supervised-Regression/saved_models/reproduction/nlp/rankuprda_yelp_review_lb250_s1/latest_model.pth",
+        "bytes": 462475895,
+        "sha256": "742abc5473cca5f34f74b84ef5c721d618882f1f3e0ae6bcbec848b912981757"
+      },
+      {
+        "asset": "31bfdaf72bb353e9__rankuprda_yelp_review_lb250_s1__model_best.pth",
+        "source": "Semi-Supervised-Regression/saved_models/reproduction/nlp/rankuprda_yelp_review_lb250_s1/model_best.pth",
+        "bytes": 462475129,
+        "sha256": "31bfdaf72bb353e9c57875ca14ebbdf642dc944d2c339359cd1c3a0268b314cf"
+      },
+      {
+        "asset": "1cb862e36671afe1__rankuprda_yelp_review_lb250_s2__latest_model.pth",
+        "source": "Semi-Supervised-Regression/saved_models/reproduction/nlp/rankuprda_yelp_review_lb250_s2/latest_model.pth",
+        "bytes": 462475895,
+        "sha256": "1cb862e36671afe1c300f75f6c1fbd16bc5d6ed0bc6ccc358144e45344f9517f"
+      },
+      {
+        "asset": "a8814497d4275823__rankuprda_yelp_review_lb250_s2__model_best.pth",
+        "source": "Semi-Supervised-Regression/saved_models/reproduction/nlp/rankuprda_yelp_review_lb250_s2/model_best.pth",
+        "bytes": 462475129,
+        "sha256": "a8814497d4275823064216aa2237490ea3b9af7a94a7383c19fdfc6984f5e96d"
+      },
+      {
+        "asset": "c0f6cb2097bcfd97__supervised_yelp_review_lb250_s0__latest_model.pth",
+        "source": "Semi-Supervised-Regression/saved_models/reproduction/nlp/supervised_yelp_review_lb250_s0/latest_model.pth",
+        "bytes": 462453465,
+        "sha256": "c0f6cb2097bcfd971945165b5b8e7c36d7925c7fb9c6e7086bf0f30b0f9278dd"
+      },
+      {
+        "asset": "6ecc8153673188ed__supervised_yelp_review_lb250_s0__model_best.pth",
+        "source": "Semi-Supervised-Regression/saved_models/reproduction/nlp/supervised_yelp_review_lb250_s0/model_best.pth",
+        "bytes": 462452719,
+        "sha256": "6ecc8153673188ed9d8c6ce214f8f6c76ec04f91fd940e6917c9ff188c87678b"
+      },
+      {
+        "asset": "d0c4f6bebc7df766__supervised_yelp_review_lb250_s1__latest_model.pth",
+        "source": "Semi-Supervised-Regression/saved_models/reproduction/nlp/supervised_yelp_review_lb250_s1/latest_model.pth",
+        "bytes": 462453465,
+        "sha256": "d0c4f6bebc7df766288bbf787b92bca8b3803e82765bd7fc6129a00feaa47e4e"
+      },
+      {
+        "asset": "87379d3b037511ed__supervised_yelp_review_lb250_s1__model_best.pth",
+        "source": "Semi-Supervised-Regression/saved_models/reproduction/nlp/supervised_yelp_review_lb250_s1/model_best.pth",
+        "bytes": 462452719,
+        "sha256": "87379d3b037511ede9d8b28ecb0d5c7c859a4a063dbccd64a6422a8668dc9021"
+      },
+      {
+        "asset": "9481b9e93aacea5d__supervised_yelp_review_lb250_s2__latest_model.pth",
+        "source": "Semi-Supervised-Regression/saved_models/reproduction/nlp/supervised_yelp_review_lb250_s2/latest_model.pth",
+        "bytes": 462453465,
+        "sha256": "9481b9e93aacea5de433a9d28e03d2475b65c6d909a76e0b86723e0bd95f91ca"
+      },
+      {
+        "asset": "0dce5565cc1f18a8__supervised_yelp_review_lb250_s2__model_best.pth",
+        "source": "Semi-Supervised-Regression/saved_models/reproduction/nlp/supervised_yelp_review_lb250_s2/model_best.pth",
+        "bytes": 462452719,
+        "sha256": "0dce5565cc1f18a8351500eba55f5cd709f0dd4da35455ef0447a1fc1556c7c1"
+      }
+    ]
+  },
+  {
+    "branch": "emobank-rankup-3d",
+    "repo_dir": "Semi-Supervised-Regression-rank3d",
+    "tag": "weights-emobank-rankup-3d-20261104",
+    "commit": "73fb3669fc35f405dcc7166cbc46875ec242410f",
+    "stage": "/root/autodl-tmp/rankup_project/release_upload_staging/emobank-rankup-3d",
+    "assets": [
+      {
+        "asset": "ebd94be0f03824bd__p1a_rank3d_norm_lb500_s0__model_best.pth",
+        "source": "Semi-Supervised-Regression-rank3d/saved_models/emobank/p1a_rank3d_norm_lb500_s0/model_best.pth",
+        "bytes": 116158754,
+        "sha256": "ebd94be0f03824bd96cdc49851d746afe9d82b50846eb02935d9b296ff062810"
+      },
+      {
+        "asset": "522c832c5665c7aa__p1b_arc002_lb500_s0__model_best.pth",
+        "source": "Semi-Supervised-Regression-rank3d/saved_models/emobank/p1b_arc002_lb500_s0/model_best.pth",
+        "bytes": 116158754,
+        "sha256": "522c832c5665c7aa04e82fae865d809a0fc965cac3b294c96083dc4db3558212"
+      },
+      {
+        "asset": "978d41be3f3e84a3__p1c_rank3d_norm_arc002_lb500_s0__model_best.pth",
+        "source": "Semi-Supervised-Regression-rank3d/saved_models/emobank/p1c_rank3d_norm_arc002_lb500_s0/model_best.pth",
+        "bytes": 116158754,
+        "sha256": "978d41be3f3e84a33f4b17640963b0a11b36e2fd86c81c4c20f3e516827146e3"
+      },
+      {
+        "asset": "616450202157f062__rank3d_lb500_s0__model_best.pth",
+        "source": "Semi-Supervised-Regression-rank3d/saved_models/emobank/rank3d_lb500_s0/model_best.pth",
+        "bytes": 116158626,
+        "sha256": "616450202157f062219fe52f8e6da9bdf6cc8fee2b43e562cbb443ef366f83bc"
+      },
+      {
+        "asset": "d45addac51283c0a__rank3d_supervised_arc_lb500_s0__model_best.pth",
+        "source": "Semi-Supervised-Regression-rank3d/saved_models/emobank/rank3d_supervised_arc_lb500_s0/model_best.pth",
+        "bytes": 116158626,
+        "sha256": "d45addac51283c0aee353908c46ea6256c3ba20e7c3a13e789a4d3f1d3db43c9"
+      },
+      {
+        "asset": "253e63bf6d26d94a__rank3d_supervised_control_lb500_s0__model_best.pth",
+        "source": "Semi-Supervised-Regression-rank3d/saved_models/emobank/rank3d_supervised_control_lb500_s0/model_best.pth",
+        "bytes": 116158626,
+        "sha256": "253e63bf6d26d94a2d5938a112bc51367fccc8e3e19f946ba5ba2db2f4886ebb"
+      }
+    ]
+  },
+  {
+    "branch": "emobank-ssr-rcus-3d",
+    "repo_dir": "Semi-Supervised-Regression-rcus3d",
+    "tag": "weights-emobank-ssr-rcus-3d-20261104",
+    "commit": "6dbfd83fe476e178e3a0858133d7978ddeabd3c5",
+    "stage": "/root/autodl-tmp/rankup_project/release_upload_staging/emobank-ssr-rcus-3d",
+    "assets": [
+      {
+        "asset": "ec896eff782a9bfd__rcus3d_r0_lb500_s0__model_best.pth",
+        "source": "Semi-Supervised-Regression-rcus3d/saved_models/emobank/rcus3d_r0_lb500_s0/model_best.pth",
+        "bytes": 116158882,
+        "sha256": "ec896eff782a9bfdeead86d50e254e9ab0a15d7b36c2937c4c24f5f58dd4362f"
+      },
+      {
+        "asset": "0faf7b03648292ff__rcus3d_r1_lb500_s0__model_best.pth",
+        "source": "Semi-Supervised-Regression-rcus3d/saved_models/emobank/rcus3d_r1_lb500_s0/model_best.pth",
+        "bytes": 116158882,
+        "sha256": "0faf7b03648292ff4b7b05eb8f7229e2457341fd2423a1f04e7545e00b8c29cc"
+      },
+      {
+        "asset": "620140f1353ba8a2__a0_lb500_s0__model_best.pth",
+        "source": "Semi-Supervised-Regression-rcus3d-adapt/saved_models/emobank/rcus3d_adapt/a0_lb500_s0/model_best.pth",
+        "bytes": 116159330,
+        "sha256": "620140f1353ba8a2cb4ae09df7082dcbf3b36fb10f600f802be3f8c576ffb979"
+      },
+      {
+        "asset": "dd3216f6569f8816__a1_lb500_s0__model_best.pth",
+        "source": "Semi-Supervised-Regression-rcus3d-adapt/saved_models/emobank/rcus3d_adapt/a1_lb500_s0/model_best.pth",
+        "bytes": 116159330,
+        "sha256": "dd3216f6569f88169003e9044caff27ec0c814cd408c85491808beaadbf41436"
+      },
+      {
+        "asset": "f4b8c138cdb67e9f__a2_lb500_s0__model_best.pth",
+        "source": "Semi-Supervised-Regression-rcus3d-adapt/saved_models/emobank/rcus3d_adapt/a2_lb500_s0/model_best.pth",
+        "bytes": 116159522,
+        "sha256": "f4b8c138cdb67e9f6a444fb23ad368392b3fb0e8dea0547829c1ffe391d940e3"
+      },
+      {
+        "asset": "4e86bcdd64595f96__fold_0__model.pth",
+        "source": "Semi-Supervised-Regression-rcus3d-adapt/saved_models/emobank/rcus3d_adapt/oof/fold_0/model.pth",
+        "bytes": 116167565,
+        "sha256": "4e86bcdd64595f96b8466729025c42b3b59e8b22c6e1dddd7d8dfbe868987486"
+      },
+      {
+        "asset": "2000f43a54763f29__fold_1__model.pth",
+        "source": "Semi-Supervised-Regression-rcus3d-adapt/saved_models/emobank/rcus3d_adapt/oof/fold_1/model.pth",
+        "bytes": 116167565,
+        "sha256": "2000f43a54763f29c12fd8cd235cbac06b200a729c69e897085ad722eac07bd6"
+      },
+      {
+        "asset": "dd0cbe7f24b4940b__fold_2__model.pth",
+        "source": "Semi-Supervised-Regression-rcus3d-adapt/saved_models/emobank/rcus3d_adapt/oof/fold_2/model.pth",
+        "bytes": 116167565,
+        "sha256": "dd0cbe7f24b4940bc0eab2048e5a35ded71aa52d74848b1d5c4cfb47fd71ce21"
+      },
+      {
+        "asset": "85bfc7d49603a218__fold_3__model.pth",
+        "source": "Semi-Supervised-Regression-rcus3d-adapt/saved_models/emobank/rcus3d_adapt/oof/fold_3/model.pth",
+        "bytes": 116167565,
+        "sha256": "85bfc7d49603a2181112d1bbb262b61dfbcb135985e80026c9ce7294b8415349"
+      },
+      {
+        "asset": "c1ba3cc0f9104560__fold_4__model.pth",
+        "source": "Semi-Supervised-Regression-rcus3d-adapt/saved_models/emobank/rcus3d_adapt/oof/fold_4/model.pth",
+        "bytes": 116167565,
+        "sha256": "c1ba3cc0f910456048d4197e590e86b12512a9185c5fbec81b1323817c4aa09a"
+      }
+    ]
+  },
+  {
+    "branch": "emobank-strong-supervised",
+    "repo_dir": "Semi-Supervised-Regression-strong-supervised",
+    "tag": "weights-emobank-strong-supervised-20261104",
+    "commit": "be669b6b3eb3e2dc1837e53f64e0964341a42a9d",
+    "stage": "/root/autodl-tmp/rankup_project/release_upload_staging/emobank-strong-supervised",
+    "assets": [
+      {
+        "asset": "ded8403b94c616e4__p1_roberta_lb500_s0__model_best.pth",
+        "source": "Semi-Supervised-Regression/saved_models/vad_research/p1_roberta_lb500_s0/model_best.pth",
+        "bytes": 501039945,
+        "sha256": "ded8403b94c616e4d187e11cbb34b25026d589b9a296468fdbb04645c99d0cb1"
+      },
+      {
+        "asset": "bd4fe3b918dd3a50__p1_roberta_lb500_s1__model_best.pth",
+        "source": "Semi-Supervised-Regression/saved_models/vad_research/p1_roberta_lb500_s1/model_best.pth",
+        "bytes": 501039945,
+        "sha256": "bd4fe3b918dd3a50a95c82256d1927d4412d20eddd7e54995e14d0296d58bb77"
+      },
+      {
+        "asset": "8ca2212b6b965a98__p1_roberta_lb500_s2__model_best.pth",
+        "source": "Semi-Supervised-Regression/saved_models/vad_research/p1_roberta_lb500_s2/model_best.pth",
+        "bytes": 501039945,
+        "sha256": "8ca2212b6b965a985108235f1c957acf0b4efb21735775e4348a2dd68b89f335"
+      },
+      {
+        "asset": "4bafb988b8f27c14__p2_control_lb500_s0__model_best.pth",
+        "source": "Semi-Supervised-Regression/saved_models/vad_research/p2_control_lb500_s0/model_best.pth",
+        "bytes": 501040393,
+        "sha256": "4bafb988b8f27c149d14655f7540d1b063f2186f0b5f082f4b250c1476631d34"
+      },
+      {
+        "asset": "4ce55da3397c7fcd__p2_control_lb500_s1__model_best.pth",
+        "source": "Semi-Supervised-Regression/saved_models/vad_research/p2_control_lb500_s1/model_best.pth",
+        "bytes": 501040393,
+        "sha256": "4ce55da3397c7fcd66fb832aff2b80c50fb18ba8713fef3c3ab1c0cafbc35ad4"
+      },
+      {
+        "asset": "06c6aa87928ce8d4__p2_control_lb500_s2__model_best.pth",
+        "source": "Semi-Supervised-Regression/saved_models/vad_research/p2_control_lb500_s2/model_best.pth",
+        "bytes": 501040393,
+        "sha256": "06c6aa87928ce8d492fbe0689e899fddbcd47cdc03b0647fdef0de85f2cfe9f0"
+      },
+      {
+        "asset": "bff82772f65805d5__s1_lb500_s0__model_best.pth",
+        "source": "Semi-Supervised-Regression-strong-supervised/saved_models/emobank/strong_supervised/s1_lb500_s0/model_best.pth",
+        "bytes": 115091234,
+        "sha256": "bff82772f65805d53f4b1ea12ed4712695692037abf23162f347c106bc7377ae"
+      },
+      {
+        "asset": "bff82772f65805d5__s2_lb500_s0__model_best.pth",
+        "source": "Semi-Supervised-Regression-strong-supervised/saved_models/emobank/strong_supervised/s2_lb500_s0/model_best.pth",
+        "bytes": 115091234,
+        "sha256": "bff82772f65805d53f4b1ea12ed4712695692037abf23162f347c106bc7377ae"
+      }
+    ]
+  },
+  {
+    "branch": "m1/avrrc-oof",
+    "repo_dir": "Semi-Supervised-Regression-avrrc",
+    "tag": "weights-m1-avrrc-oof-20261104",
+    "commit": "44c247aa9507a3acf8ee2ddb7371f1112de9285b",
+    "stage": "/root/autodl-tmp/rankup_project/release_upload_staging/m1-avrrc-oof",
+    "assets": [
+      {
+        "asset": "a5618855db7f34c9__fold0__jacf_final.pth",
+        "source": "Semi-Supervised-Regression-avrrc/outputs/oof/fold0/jacf_final.pth",
+        "bytes": 501039305,
+        "sha256": "a5618855db7f34c9041224df0a4603b2712f4a349820294bd1c932afadd7ca58"
+      },
+      {
+        "asset": "3bc56aaa9a688461__fold0__p1_final.pth",
+        "source": "Semi-Supervised-Regression-avrrc/outputs/oof/fold0/p1_final.pth",
+        "bytes": 501038059,
+        "sha256": "3bc56aaa9a68846113cf4845cf223370cf40c5e68c72ab31d88cb5d9604ac093"
+      },
+      {
+        "asset": "ae5c6cb5e499314f__fold1__jacf_final.pth",
+        "source": "Semi-Supervised-Regression-avrrc/outputs/oof/fold1/jacf_final.pth",
+        "bytes": 501039305,
+        "sha256": "ae5c6cb5e499314f3b31124db42de51a155d4d404d5f017708725880fe55d3df"
+      },
+      {
+        "asset": "dfa057885a9700c4__fold1__p1_final.pth",
+        "source": "Semi-Supervised-Regression-avrrc/outputs/oof/fold1/p1_final.pth",
+        "bytes": 501038059,
+        "sha256": "dfa057885a9700c446ec69f976d7a9fa783b694567cf533e30b04622987e1089"
+      },
+      {
+        "asset": "2313a362917ad875__fold2__jacf_final.pth",
+        "source": "Semi-Supervised-Regression-avrrc/outputs/oof/fold2/jacf_final.pth",
+        "bytes": 501039305,
+        "sha256": "2313a362917ad8755b32df2b3fbf1ee982ee43c974368f3fc0fcbfcb816f8dbb"
+      },
+      {
+        "asset": "a301c12102149ad7__fold2__p1_final.pth",
+        "source": "Semi-Supervised-Regression-avrrc/outputs/oof/fold2/p1_final.pth",
+        "bytes": 501038059,
+        "sha256": "a301c12102149ad7daa582481dbb352cb9d6f35906aad3ade9caa88562aed00d"
+      },
+      {
+        "asset": "d33046a74e7c6e18__fold3__jacf_final.pth",
+        "source": "Semi-Supervised-Regression-avrrc/outputs/oof/fold3/jacf_final.pth",
+        "bytes": 501039305,
+        "sha256": "d33046a74e7c6e18dc94e30556c976652eb40c73c8530204739787a1490caf9f"
+      },
+      {
+        "asset": "0847d100733150ed__fold3__p1_final.pth",
+        "source": "Semi-Supervised-Regression-avrrc/outputs/oof/fold3/p1_final.pth",
+        "bytes": 501038059,
+        "sha256": "0847d100733150edec80304fd1918b3438d0ba58a24cbb84cca69defa4465ce8"
+      },
+      {
+        "asset": "c9d972c3609aa6e5__fold4__jacf_final.pth",
+        "source": "Semi-Supervised-Regression-avrrc/outputs/oof/fold4/jacf_final.pth",
+        "bytes": 501039305,
+        "sha256": "c9d972c3609aa6e5b94bfe6a51450f5263c44a9fa059e5774767cd14d96eb411"
+      },
+      {
+        "asset": "9b570d176eb6d7db__fold4__p1_final.pth",
+        "source": "Semi-Supervised-Regression-avrrc/outputs/oof/fold4/p1_final.pth",
+        "bytes": 501038059,
+        "sha256": "9b570d176eb6d7db06df014fa2d01de0c22b14a78e518d6866c24cd749f0f2cd"
+      },
+      {
+        "asset": "1453c7d90dc43315__a0.75_s0__model_step96.pth",
+        "source": "Semi-Supervised-Regression-avrrc/saved_models/vad_research/alpha_sweep/a0.75_s0/model_step96.pth",
+        "bytes": 501039591,
+        "sha256": "1453c7d90dc433152a95f0da3216aa0f9df6f70fce6b8ca78b3f746f16a902b3"
+      },
+      {
+        "asset": "076d0be5c2198c8d__a0.75_s1__model_step96.pth",
+        "source": "Semi-Supervised-Regression-avrrc/saved_models/vad_research/alpha_sweep/a0.75_s1/model_step96.pth",
+        "bytes": 501039591,
+        "sha256": "076d0be5c2198c8d340a1ee60932f7743440d3ed29ff32bd4ba5530fbc602b7e"
+      },
+      {
+        "asset": "5664bb50ee804571__a0.75_s2__model_step96.pth",
+        "source": "Semi-Supervised-Regression-avrrc/saved_models/vad_research/alpha_sweep/a0.75_s2/model_step96.pth",
+        "bytes": 501039591,
+        "sha256": "5664bb50ee804571012422da714d8eedaed710e3295dd878649b6e00c31625bc"
+      },
+      {
+        "asset": "2f427237b3f33a88__sup_s0__model_step96.pth",
+        "source": "Semi-Supervised-Regression-avrrc/saved_models/vad_research/alpha_sweep/sup_s0/model_step96.pth",
+        "bytes": 501039591,
+        "sha256": "2f427237b3f33a88ae5396c466421b9049cd4151b5134543edb95cdd882f755b"
+      },
+      {
+        "asset": "2996446412d3dafe__sup_s1__model_step96.pth",
+        "source": "Semi-Supervised-Regression-avrrc/saved_models/vad_research/alpha_sweep/sup_s1/model_step96.pth",
+        "bytes": 501039591,
+        "sha256": "2996446412d3dafe526310b044437c16ef7f2efa2204af61eda2b513d3d83ace"
+      },
+      {
+        "asset": "791b7812e0030354__sup_s2__model_step96.pth",
+        "source": "Semi-Supervised-Regression-avrrc/saved_models/vad_research/alpha_sweep/sup_s2/model_step96.pth",
+        "bytes": 501039591,
+        "sha256": "791b7812e00303542d12110df906e34b9b06c290a1bc4e6d8b84bc77c334895e"
+      },
+      {
+        "asset": "195e0269c240e65f__attr_jacf_s0__model_best.pth",
+        "source": "Semi-Supervised-Regression-avrrc/saved_models/vad_research/attr_jacf_s0/model_best.pth",
+        "bytes": 501039177,
+        "sha256": "195e0269c240e65fad6a7a2572b36b164d1df1969debaee746389fb149938549"
+      },
+      {
+        "asset": "7d19d7af77015223__attr_jacf_s1__model_best.pth",
+        "source": "Semi-Supervised-Regression-avrrc/saved_models/vad_research/attr_jacf_s1/model_best.pth",
+        "bytes": 501039177,
+        "sha256": "7d19d7af77015223f2a6867e46a11c1a6ba37baa1eb16243e75c940ba740443d"
+      },
+      {
+        "asset": "2480de23e4694fae__attr_jacf_s2__model_best.pth",
+        "source": "Semi-Supervised-Regression-avrrc/saved_models/vad_research/attr_jacf_s2/model_best.pth",
+        "bytes": 501039177,
+        "sha256": "2480de23e4694faed4eb16919d16c09807445bcf750ffa8fc6358ad815d36e3a"
+      },
+      {
+        "asset": "dc2f5398d486f22a__attr_sup_s0__model_best.pth",
+        "source": "Semi-Supervised-Regression-avrrc/saved_models/vad_research/attr_sup_s0/model_best.pth",
+        "bytes": 501039177,
+        "sha256": "dc2f5398d486f22a277ed56eb49f97044e4528876625b6373975c98e3895e5c4"
+      },
+      {
+        "asset": "d045e6cfb0a121c0__attr_sup_s1__model_best.pth",
+        "source": "Semi-Supervised-Regression-avrrc/saved_models/vad_research/attr_sup_s1/model_best.pth",
+        "bytes": 501039177,
+        "sha256": "d045e6cfb0a121c0eabf2f4639583eb2922ce42c7a9c9402795ae229696db59e"
+      },
+      {
+        "asset": "fc6baaadd302047b__attr_sup_s2__model_best.pth",
+        "source": "Semi-Supervised-Regression-avrrc/saved_models/vad_research/attr_sup_s2/model_best.pth",
+        "bytes": 501039177,
+        "sha256": "fc6baaadd302047b9cf8b6b13e7963dd63f333182ddd7f967c7620a90331ddfa"
+      },
+      {
+        "asset": "2114e4d2210ebe22__diff_d5s_s0__model_step96.pth",
+        "source": "Semi-Supervised-Regression-avrrc/saved_models/vad_research/diff_d5s_s0/model_step96.pth",
+        "bytes": 501039591,
+        "sha256": "2114e4d2210ebe22c835daeafb9d99a92b9fb4e272254efc2183ee1b918ff2fa"
+      },
+      {
+        "asset": "c13a2cca5641a751__diff_s005_s0__model_step96.pth",
+        "source": "Semi-Supervised-Regression-avrrc/saved_models/vad_research/diff_s005_s0/model_step96.pth",
+        "bytes": 501039591,
+        "sha256": "c13a2cca5641a751b02c18ccf84ed6e0025379f9d954240cf04eed3bf67cf39b"
+      },
+      {
+        "asset": "5ea6187b7f938280__diff_s5_s1__model_step96.pth",
+        "source": "Semi-Supervised-Regression-avrrc/saved_models/vad_research/diff_s5_s1/model_step96.pth",
+        "bytes": 501039591,
+        "sha256": "5ea6187b7f93828029bfb07076bd90d929a95f1b9b1de9a5d9a35a9394558df8"
+      },
+      {
+        "asset": "fc935de29128e966__diff_s5_s2__model_step96.pth",
+        "source": "Semi-Supervised-Regression-avrrc/saved_models/vad_research/diff_s5_s2/model_step96.pth",
+        "bytes": 501039591,
+        "sha256": "fc935de29128e966aeb60e63a5e9c66f1b205a77cd04c7a9a829bf1c4a624f69"
+      },
+      {
+        "asset": "195e0269c240e65f__alpha_fixed075_s0__model_best.pth",
+        "source": "Semi-Supervised-Regression-source/saved_models/vad_research/alpha_fixed075_s0/model_best.pth",
+        "bytes": 501039177,
+        "sha256": "195e0269c240e65fad6a7a2572b36b164d1df1969debaee746389fb149938549"
+      },
+      {
+        "asset": "b5c9a4e49857723c__alpha_shift05_s0__model_best.pth",
+        "source": "Semi-Supervised-Regression-source/saved_models/vad_research/alpha_shift05_s0/model_best.pth",
+        "bytes": 501039177,
+        "sha256": "b5c9a4e49857723c9a70063c3a0758341da5f4cc8d17742178db5160e8273820"
+      }
+    ]
+  }
+]

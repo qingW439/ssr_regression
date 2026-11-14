@@ -1,0 +1,12 @@
+{
+  "out_dir": "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-jsr/outputs/jsr/gate0",
+  "data_root": "/root/autodl-tmp/rankup_project/data/emobank_processed",
+  "pretrain_path": "/root/autodl-tmp/rankup_project/pretrained/roberta-base-simcse",
+  "base_ckpt": "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-comp2/outputs/simcse_e0/seed0_fold0/base.pth",
+  "manifest": "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-avrrc/outputs/p0/fold_manifest.json",
+  "contrast_tau": 0.05,
+  "batch_size": 64,
+  "device": "cuda",
+  "seed": 20261106,
+  "git_commit": "e137843bdbbd52ef5a94570561c0b5c689d030e5"
+}

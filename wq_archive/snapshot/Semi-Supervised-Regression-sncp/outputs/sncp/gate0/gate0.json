@@ -1,0 +1,60 @@
+{
+  "candidate": "SNCP (Semantic-Neighbor Contrastive Pretraining)",
+  "checks": {
+    "G0_1_corpus_integrity": true,
+    "G0_2_pair_quality": true,
+    "G0_3_hub_diversity": true,
+    "G0_4_objective_sanity": true,
+    "G0_5_label_isolation": true
+  },
+  "corpus": {
+    "ids_sha256": "b079749f7751ae718e626e0e0414ca5707ec3a7e48605074a8f79fb45ea98f05",
+    "n": 6657
+  },
+  "decision": "PASS",
+  "dev_read": false,
+  "git_commit": "388f486be198e4df23779b4ee07a296fc78d2935",
+  "labels_read": false,
+  "objective": {
+    "loss_gap": 2.4251656532287598,
+    "metric_note": "top1_retrieval_acc is rank-based (> diagonal); argmax_acc is the InfoNCE classification accuracy and is depressed by shared positives, so it is diagnostic only.",
+    "n_eval": 512,
+    "nn_argmax_acc": 0.888671875,
+    "nn_loss": 3.9113340377807617,
+    "nn_mrr": 0.9690755605697632,
+    "nn_top1_retrieval_acc": 0.939453125,
+    "nn_top5_retrieval_acc": 1.0,
+    "rnd_argmax_acc": 0.001953125,
+    "rnd_loss": 6.3364996910095215,
+    "rnd_mrr": 0.013779055327177048,
+    "rnd_top1_retrieval_acc": 0.001953125,
+    "rnd_top5_retrieval_acc": 0.013671875,
+    "tau": 0.2
+  },
+  "pairs": {
+    "dropped_duplicate_candidates": 249,
+    "dropped_low_cos_candidates": 40,
+    "duplicate_pairs": 0,
+    "hub_cap": 10,
+    "low_cos_fraction": 0.0,
+    "max_cos": 0.991881251335144,
+    "max_in_degree": 10,
+    "mean_cos": 0.579762876033783,
+    "min_cos": 0.35017114877700806,
+    "n_directed": 6626,
+    "q05_cos": 0.4120462238788605,
+    "q50_cos": 0.5600491762161255,
+    "q95_cos": 0.8223262131214142,
+    "unique_positives": 3808
+  },
+  "pairs_sha256": "7ea91f43ce034786d0e8509199156da43afba042546ca79c9a20837566834d9b",
+  "prereg_sha256": "cb17cbe2e75a09b336bd0f3b10e6e21f9849d8e749aa8f65992e56ac39efdce5",
+  "random_control": {
+    "mean_cos": 0.08388470858335495,
+    "q05_cos": -0.05548296868801117,
+    "q95_cos": 0.23497850820422173
+  },
+  "task_id": "RESEARCH_0020",
+  "test_read": false,
+  "ts": "2026-11-06T04:13:25+08:00"
+}

@@ -1,0 +1,78 @@
+{
+  "run_id": "R20261105-RESEARCH0005-ASC-GATE0",
+  "candidate": "ASC (Adjacent-Sentence Contrastive)",
+  "level": "offline_gate",
+  "n_corpus": 6657,
+  "n_corpus_parsed": 5876,
+  "n_adj_pairs": 5741,
+  "coverage": 0.882529668018627,
+  "n_train_labels": 400,
+  "n_same_doc_labeled_pairs": 268,
+  "n_random_cross_doc_pairs": 268,
+  "affect_locality": {
+    "V": {
+      "adj_mean": 0.0864925357276824,
+      "rand_mean": 0.09756529814939001,
+      "diff_rand_minus_adj": 0.011072762421707613,
+      "ci95_diff": [
+        -0.0023229956362785615,
+        0.024851681645125575
+      ],
+      "n_adj": 268,
+      "n_rand": 268
+    },
+    "A": {
+      "adj_mean": 0.06889925441190378,
+      "rand_mean": 0.07562500104975345,
+      "diff_rand_minus_adj": 0.006725746637849667,
+      "ci95_diff": [
+        -0.003470615025109329,
+        0.016959188720072373
+      ],
+      "n_adj": 268,
+      "n_rand": 268
+    },
+    "D": {
+      "adj_mean": 0.05719216523775414,
+      "rand_mean": 0.05420709078881278,
+      "diff_rand_minus_adj": -0.0029850744489413605,
+      "ci95_diff": [
+        -0.011679339219829927,
+        0.005914179722208585
+      ],
+      "n_adj": 268,
+      "n_rand": 268
+    }
+  },
+  "affect_checks": {
+    "positive_dims": 2,
+    "macro_diff": 0.004937811536871973,
+    "max_reverse_dim": 0.0029850744489413605
+  },
+  "repr_locality": {
+    "adj_mean_cos": 0.9635721926405919,
+    "rand_mean_cos": 0.9529777856949542,
+    "diff_adj_minus_rand": 0.010594406945637735,
+    "ci95_diff": [
+      0.009447437688576015,
+      0.01170843804657122
+    ],
+    "n_adj": 5741,
+    "n_rand": 5741
+  },
+  "checks": {
+    "G1_coverage_ge_0.85": true,
+    "G2_affect_locality": true,
+    "G3_repr_locality": true
+  },
+  "gate0_pass": true,
+  "base_ckpt": "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-comp2/outputs/simcse_e0/seed0_fold0/base.pth",
+  "base_ckpt_sha256": "43db126e1887f1505c42a9637ca5ed002e9591a8ac9e12b0675ae6f0e53eb3b0",
+  "corpus_sha256": "b079749f7751ae718e626e0e0414ca5707ec3a7e48605074a8f79fb45ea98f05",
+  "prereg_sha256": "aa9fe2a0d836162d40ffca260638101f406ea46087d09b0cce415f60056be74f",
+  "script_sha256": "daefbd8e8045f6c8e0692e4e753dc6eb5c092d30703b2a3550cd6459beff95a7",
+  "device": "cuda",
+  "dev_read": false,
+  "test_read": false,
+  "holdout_labels_used": false
+}

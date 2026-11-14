@@ -1,0 +1,77 @@
+{
+  "run_id": "R20261106-RESEARCH0014-JSR-FINALIZE",
+  "task_id": "RESEARCH_0014",
+  "candidate": "JSR (Joint SimCSE Rehearsal)",
+  "info_source": {
+    "n": 6657,
+    "ids_sha256": "b079749f7751ae718e626e0e0414ca5707ec3a7e48605074a8f79fb45ea98f05"
+  },
+  "level": "result_finalize",
+  "status": "no_go",
+  "exit_code": 0,
+  "ts": "2026-11-06T01:20:31+08:00",
+  "command": "result documentation only; no additional GPU run",
+  "prereg_sha256": "4961e2b06ef8a0bec0ed52552982ef11ca514fd0f9730b3a780931e3c006fb4d",
+  "gate0_sha256": "957bdddd0f5825849f7cab8753c8cda856dc50f6c547df61bee0277c9c6101ac",
+  "result_doc_sha256": "4963944abd566c36ef64f78d748b730cf18f202c1b7655e0c61eabcc7d4fa081",
+  "git_commit": "e137843bdbbd52ef5a94570561c0b5c689d030e5",
+  "gpu_seconds": 0.0,
+  "metrics": {
+    "gate0_decision": "NO-GO",
+    "gate0_checks": {
+      "G0_1_drift_room": true,
+      "G0_2_gradient_budget": false,
+      "G0_3_no_conflict": true
+    },
+    "drift": {
+      "n_sentences": 2000,
+      "nn_overlap_at10": 0.19690000000000002,
+      "linear_cka": 0.24007853179379948,
+      "thresholds": {
+        "nn_overlap_max": 0.85,
+        "cka_max": 0.95
+      },
+      "dropout_view_alignment": {
+        "simcse": 0.8534427881240845,
+        "base": 0.9817267060279846
+      }
+    },
+    "gradient": {
+      "n_sup_enc": 5.2130022048950195,
+      "n_aux_enc": 0.013007438741624355,
+      "ratio_aux_over_sup": 0.0024951914905024103,
+      "cos_sup_aux": -0.05676311254501343,
+      "loss_sup": 0.4801565110683441,
+      "loss_aux": 0.00016465751104988158,
+      "thresholds": {
+        "ratio_min": 0.01,
+        "ratio_max": 10.0,
+        "cos_min": -0.3
+      },
+      "lambda_c_5pct_budget": null
+    }
+  },
+  "pilot_trained": false,
+  "stop_reason": "Gate 0 failed G0_2_gradient_budget (ratio 0.002495 < 0.01); per the frozen stop rule no optimizer step, no ctrl/jsr/shuf fit, no 96-step readout, no seeds 1/2 and no five-fold. G0.1 (drift) and G0.3 (conflict) passed.",
+  "artifacts": [
+    "outputs/jsr/gate0/gate0.json",
+    "docs/M1_JSR_RESULT_20261106.md",
+    "outputs/jsr/gate0/finalize_record.json",
+    "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-comp2/outputs/auto_search/run_history.jsonl",
+    "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-jsr/outputs/jsr/gate0/run_config.json",
+    "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-jsr/outputs/jsr/logs/jsr_gate0.log",
+    "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-jsr/outputs/jsr/gate0/history_record.json",
+    "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-jsr/scripts/vad_research/sfcr_gate0.py",
+    "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-jsr/scripts/vad_research/train_jsr_fit.py",
+    "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-jsr/scripts/vad_research/jsr_summarize.py",
+    "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-jsr/docs/M1_JSR_PREREG_20261106.md"
+  ],
+  "dev_read": false,
+  "test_read": false,
+  "gpu_lock": "Supervisor holds /root/autodl-tmp/rankup_project/supervisor_gpu.lock; the Worker did not re-acquire it",
+  "history": {
+    "path": "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-comp2/outputs/auto_search/run_history.jsonl",
+    "lines_after_append": 25,
+    "sha256_after_append": "cc7eb09e780d6986ebab0698cf3f9e9b503c70f37ebf41cc1ae556d3205f8e13"
+  }
+}

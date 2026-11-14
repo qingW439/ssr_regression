@@ -1,0 +1,126 @@
+{
+  "record": {
+    "run_id": "R20261111-RESEARCH0023-RAPA",
+    "task_id": "RESEARCH_0023",
+    "candidate": "RAPA (Retrieval-based Affect-Preserving Augmentation)",
+    "level": "seed0_fold0_pilot",
+    "status": "no-go",
+    "exit_code": 0,
+    "ts": "2026-11-11T13:27:30+08:00",
+    "command": "python scripts/vad_research/train_rapa.py (orig/rapa/rand, 1600 steps) + readout_rapa.py (96 steps); CPU Gate 0 retrieval + NRC filter",
+    "config_hash": "sha256:d83b820c5dc9fefbbaa8b7308faea32e94a9692a0d9e0244a4e6b110944dfa59",
+    "metrics": {
+      "orig_raw_macro": {
+        "mae": 0.15175190448760986,
+        "pearson": 0.5842551939986186,
+        "ccc": 0.4834465006565047,
+        "r2": 0.3417937207765534,
+        "sd_ratio": 0.5302221990064874,
+        "bias": -0.015929779211680095
+      },
+      "rapa_raw_macro": {
+        "mae": 0.16247995098431903,
+        "pearson": 0.5049430560199311,
+        "ccc": 0.42742513717809844,
+        "r2": 0.26076902600851193,
+        "sd_ratio": 0.5444395339688853,
+        "bias": -0.012564518054326373
+      },
+      "rand_raw_macro": {
+        "mae": 0.17415058771769207,
+        "pearson": 0.3814654258341738,
+        "ccc": 0.2911866850884532,
+        "r2": 0.13565787305727858,
+        "sd_ratio": 0.4600814421741611,
+        "bias": -0.01978263775507609
+      },
+      "rapa_vs_orig": {
+        "delta_mae": 0.010728046496709184,
+        "bootstrap": {
+          "mean": 0.01072804649670919,
+          "ci95": [
+            0.0027385160923004185,
+            0.018922709157069523
+          ],
+          "p_boot": 0.0106,
+          "improved": 43,
+          "worsened": 57,
+          "sign_p": 0.1933479044956428
+        },
+        "delta_pearson": -0.07931213797868752,
+        "delta_ccc": -0.05602136347840625,
+        "delta_r2": -0.08102469476804147
+      },
+      "rapa_vs_rand": {
+        "delta_mae": -0.011670636733373013,
+        "bootstrap": {
+          "mean": -0.011670636733373006,
+          "ci95": [
+            -0.023994326512018844,
+            -2.7786791324731105e-06
+          ],
+          "p_boot": 0.05,
+          "improved": 53,
+          "worsened": 47,
+          "sign_p": 0.6172994135892521
+        },
+        "delta_pearson": 0.12347763018575725,
+        "delta_ccc": 0.13623845208964525,
+        "delta_r2": 0.12511115295123335
+      },
+      "rand_vs_orig": {
+        "delta_mae": 0.022398683230082195,
+        "bootstrap": {
+          "mean": 0.022398683230082195,
+          "ci95": [
+            0.01129297967751821,
+            0.03375939412911732
+          ],
+          "p_boot": 0.0,
+          "improved": 29,
+          "worsened": 71,
+          "sign_p": 3.2160015295666335e-05
+        },
+        "delta_pearson": -0.20278976816444477,
+        "delta_ccc": -0.1922598155680515,
+        "delta_r2": -0.20613584771927482
+      },
+      "gates": {
+        "primary_delta_mae": false,
+        "primary_delta_pearson": false,
+        "guardrail_vs_B2": false,
+        "negative_control_specific": true,
+        "b2_fold0_reference": 0.151864639,
+        "delta_mae_threshold": -0.002,
+        "delta_pearson_threshold": 0.005,
+        "min_r2_threshold": -0.1,
+        "negative_delta_mae_threshold": -0.001,
+        "negative_delta_ccc_threshold": 0.003
+      }
+    },
+    "artifacts": [
+      "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-comp2/outputs/rankup_m1/rapa_fold0/gate0.json",
+      "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-comp2/outputs/rankup_m1/rapa_fold0/rapa_aug.jsonl",
+      "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-comp2/outputs/rankup_m1/rapa_fold0/RAPA_metrics.json",
+      "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-comp2/outputs/rankup_m1/rapa_fold0/RAPA_predictions.parquet",
+      "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-comp2/outputs/rankup_m1/rapa_fold0/orig/base.pth",
+      "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-comp2/outputs/rankup_m1/rapa_fold0/orig/readout/oof_predictions.parquet",
+      "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-comp2/outputs/rankup_m1/rapa_fold0/rapa/base.pth",
+      "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-comp2/outputs/rankup_m1/rapa_fold0/rapa/readout/oof_predictions.parquet",
+      "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-comp2/outputs/rankup_m1/rapa_fold0/rand/base.pth",
+      "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-comp2/outputs/rankup_m1/rapa_fold0/rand/readout/oof_predictions.parquet"
+    ],
+    "prereg": "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-comp2/outputs/rankup_m1/rapa_fold0/RAPA_PREREG_20261111.md",
+    "label_isolation": {
+      "holdout_labels_used_in_fit": false,
+      "holdout_text_used_in_retrieval": false,
+      "dev_read": false,
+      "test_read": false,
+      "unlabeled_labels_used": false
+    }
+  },
+  "lines_before": 56,
+  "lines_after": 57,
+  "sha256_before": "885bea871fa7ecc6fd07e639ca7f50743fa60cef5b8e399cbe2fec9e4c92f441",
+  "sha256_after": "5c66660ca0968cbe97f97da8be1d6a7f540647720b16c3265a35f9530cee07ed"
+}

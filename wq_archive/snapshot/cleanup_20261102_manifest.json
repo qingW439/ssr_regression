@@ -1,0 +1,354 @@
+{
+  "created_utc": "2026-11-02T02:47:25.320795+00:00",
+  "root": "/root/autodl-tmp/rankup_project",
+  "purpose": "remove obsolete failed-experiment model weights while retaining configs, metrics, logs, code and baseline reference weights",
+  "git_heads": {
+    "SSR-simregmatch": "c01a992d91892dfdff80c18d3060aef04494fdde",
+    "Semi-Supervised-Regression": "e45575d642b301e0410642054cef6ee0999bdc7d",
+    "Semi-Supervised-Regression-relstudy": "f13e7895eb3238eddf866f35d723fb0e1d1c13db"
+  },
+  "files": [
+    {
+      "group": "simreg_last",
+      "path": "SSR-simregmatch/saved_models/vad_research/simregmatch3d_seed0_20261028T102435Z/calibration_only/model_last.pth",
+      "bytes": 1498394916,
+      "sha256": "031291e1f4536e6f1141834587563ceeebd1731ae8cfd21baeb54058d908e78c"
+    },
+    {
+      "group": "simreg_last",
+      "path": "SSR-simregmatch/saved_models/vad_research/simregmatch3d_seed0_20261028T102435Z/consistency_only/model_last.pth",
+      "bytes": 1498394916,
+      "sha256": "c2b91c93a13aed208c703a7976c342d71f2408185c3a78ff3726b8b5b3b8220a"
+    },
+    {
+      "group": "simreg_last",
+      "path": "SSR-simregmatch/saved_models/vad_research/simregmatch3d_seed0_20261028T102435Z/filtering_only/model_last.pth",
+      "bytes": 1498394916,
+      "sha256": "a97894dcd7c844468093038be0af4606322901530f23104dca82dc8f715a2bc7"
+    },
+    {
+      "group": "simreg_last",
+      "path": "SSR-simregmatch/saved_models/vad_research/simregmatch3d_seed0_20261028T102435Z/simregmatch_full/model_last.pth",
+      "bytes": 1498394916,
+      "sha256": "5f3d74b2ae5c93b716be5f14eff38fca45cf4676841c6457a7f5a3b6a0c8b74f"
+    },
+    {
+      "group": "simreg_last",
+      "path": "SSR-simregmatch/saved_models/vad_research/simregmatch3d_seed0_20261028T102435Z/supervised_only/model_last.pth",
+      "bytes": 1498394916,
+      "sha256": "5d7e9dfc29dd530cebb63006212fe35cec19c8f628700c8a4aa64cc05f0f0393"
+    },
+    {
+      "group": "m1_hpl_weights",
+      "path": "Semi-Supervised-Regression/saved_models/vad_research/m1/hpl_crossdim_ggr_lb500_s0_20261027T122815255707Z/model_best.pth",
+      "bytes": 501044557,
+      "sha256": "772729a03b414fd0e026c5b82e950e0132a62ebe7b5f81d2f021b5d31bc0286a"
+    },
+    {
+      "group": "m1_hpl_weights",
+      "path": "Semi-Supervised-Regression/saved_models/vad_research/m1/hpl_crossdim_ggr_lb500_s0_20261027T122815255707Z/model_last.pth",
+      "bytes": 501044494,
+      "sha256": "25d910d56dd57bd893ed8b6921fdbde033f8a3d79a0fa4e8c1422dbbd44f15f2"
+    },
+    {
+      "group": "m1_hpl_weights",
+      "path": "Semi-Supervised-Regression/saved_models/vad_research/m1/hpl_crossdim_ggr_lb500_s0_20261027T130558628422Z/model_best.pth",
+      "bytes": 501044557,
+      "sha256": "d9dbae4f747ec45ef4e6f03204c87f9c42cf28859651cf537a593e4675d03c04"
+    },
+    {
+      "group": "m1_hpl_weights",
+      "path": "Semi-Supervised-Regression/saved_models/vad_research/m1/hpl_crossdim_ggr_lb500_s0_20261027T130558628422Z/model_last.pth",
+      "bytes": 501044494,
+      "sha256": "1bc5926a4926e2612ab701b669631fb1abd838e09b8ff621e887d0041e224d56"
+    },
+    {
+      "group": "m1_hpl_weights",
+      "path": "Semi-Supervised-Regression/saved_models/vad_research/m1/hpl_crossdim_ggr_lb500_s0_20261027T133210796926Z/model_best.pth",
+      "bytes": 501044557,
+      "sha256": "d22de28743c456010fa4f70b78af79b0277b0537d68fecd4107161b54868531d"
+    },
+    {
+      "group": "m1_hpl_weights",
+      "path": "Semi-Supervised-Regression/saved_models/vad_research/m1/hpl_crossdim_ggr_lb500_s0_20261027T133210796926Z/model_last.pth",
+      "bytes": 501044494,
+      "sha256": "7c5a42bf20388afb96ce1f6bc563e2bbeec1988f27645d7e58186ad14bbbc6db"
+    },
+    {
+      "group": "m1_hpl_weights",
+      "path": "Semi-Supervised-Regression/saved_models/vad_research/m1/hpl_crossdim_lb500_s0_20261027T123007718792Z/model_best.pth",
+      "bytes": 501044557,
+      "sha256": "8c4bddc3041ff04c2a3a348e9f2e1218cfc1e56a237c8cc783743d276f5a2317"
+    },
+    {
+      "group": "m1_hpl_weights",
+      "path": "Semi-Supervised-Regression/saved_models/vad_research/m1/hpl_crossdim_lb500_s0_20261027T123007718792Z/model_last.pth",
+      "bytes": 501044494,
+      "sha256": "cd364f479bd4f0ab70ebdb2241934498cfb85f99387a7bfe2962c607eeef4c7c"
+    },
+    {
+      "group": "m1_hpl_weights",
+      "path": "Semi-Supervised-Regression/saved_models/vad_research/m1/hpl_crossdim_lb500_s0_20261027T133109882515Z/model_best.pth",
+      "bytes": 501044557,
+      "sha256": "c14b2d540c6a3f95e0c5a6a300af93d8e07993cdae230aae01d8a43b8b922c56"
+    },
+    {
+      "group": "m1_hpl_weights",
+      "path": "Semi-Supervised-Regression/saved_models/vad_research/m1/hpl_crossdim_lb500_s0_20261027T133109882515Z/model_last.pth",
+      "bytes": 501044494,
+      "sha256": "f311722d61d5e653005f8f74bd3736de9ddd0063fa34395d2028c3b58fafc24f"
+    },
+    {
+      "group": "m1_hpl_weights",
+      "path": "Semi-Supervised-Regression/saved_models/vad_research/m1/hpl_crossdim_lb500_s0_20261027T142024762235Z/model_best.pth",
+      "bytes": 501044749,
+      "sha256": "a26e93a33c3daf7a127e75ceba14f100f49e122f4c02a42287158ba2d5ddad06"
+    },
+    {
+      "group": "m1_hpl_weights",
+      "path": "Semi-Supervised-Regression/saved_models/vad_research/m1/hpl_crossdim_lb500_s0_20261027T142024762235Z/model_last.pth",
+      "bytes": 501044622,
+      "sha256": "3dfb287b6d00fa23656bf5b3063d67d620ab2069640ff96bf8ea329b9875992d"
+    },
+    {
+      "group": "m1_hpl_weights",
+      "path": "Semi-Supervised-Regression/saved_models/vad_research/m1/hpl_diagonal_lb500_s0_20261027T122920179185Z/model_best.pth",
+      "bytes": 501044557,
+      "sha256": "6e3adcb945c408d11d590f9d5d7a03ef0bcb01c509eee322316d9f1f25be31cc"
+    },
+    {
+      "group": "m1_hpl_weights",
+      "path": "Semi-Supervised-Regression/saved_models/vad_research/m1/hpl_diagonal_lb500_s0_20261027T122920179185Z/model_last.pth",
+      "bytes": 501044494,
+      "sha256": "d0efec6ffc22daf84ddf2d5892c4ea6d55f4de44c9607b31ea33a9da3486cf60"
+    },
+    {
+      "group": "m1_hpl_weights",
+      "path": "Semi-Supervised-Regression/saved_models/vad_research/m1/hpl_diagonal_lb500_s0_20261027T133009025467Z/model_best.pth",
+      "bytes": 501044557,
+      "sha256": "91204b65add161a9397e4c868196e888df29178cee8e040665bd784d65e27732"
+    },
+    {
+      "group": "m1_hpl_weights",
+      "path": "Semi-Supervised-Regression/saved_models/vad_research/m1/hpl_diagonal_lb500_s0_20261027T133009025467Z/model_last.pth",
+      "bytes": 501044494,
+      "sha256": "b691f37b4dfda26bc8594bf46ef8d6f227e54116339a61381c98125a5754691e"
+    },
+    {
+      "group": "m1_hpl_weights",
+      "path": "Semi-Supervised-Regression/saved_models/vad_research/m1/hpl_diagonal_lb500_s0_20261027T142010832641Z/model_best.pth",
+      "bytes": 501044749,
+      "sha256": "8cc881460b80025690d84ab6bd942ae7bb99d059f8d9fc38e4994e5b22083085"
+    },
+    {
+      "group": "m1_hpl_weights",
+      "path": "Semi-Supervised-Regression/saved_models/vad_research/m1/hpl_diagonal_lb500_s0_20261027T142010832641Z/model_last.pth",
+      "bytes": 501044622,
+      "sha256": "cbb2c7885d2724ff433c4192ae0287c16b1a2d34886d06de2c2bb9d01c7fb8fb"
+    },
+    {
+      "group": "m1_hpl_weights",
+      "path": "Semi-Supervised-Regression/saved_models/vad_research/m1/hpl_ggr_lb500_s0_20261027T122706166540Z/model_best.pth",
+      "bytes": 501044429,
+      "sha256": "44048ed944a34979cd3350608157217ac37441e3d0b986392ee9486839161169"
+    },
+    {
+      "group": "m1_hpl_weights",
+      "path": "Semi-Supervised-Regression/saved_models/vad_research/m1/hpl_ggr_lb500_s0_20261027T122706166540Z/model_last.pth",
+      "bytes": 501043981,
+      "sha256": "0b4bbcb4f50b1e2ffa854c14c201588955608a5833705f0980d53d2169f881dc"
+    },
+    {
+      "group": "m1_hpl_weights",
+      "path": "Semi-Supervised-Regression/saved_models/vad_research/m1/hpl_ggr_lb500_s0_20261027T123242917344Z/model_best.pth",
+      "bytes": 501044429,
+      "sha256": "e32327af1b95c98f7813eec5ab44ee5492d09de1b5a045917f89104994964b79"
+    },
+    {
+      "group": "m1_hpl_weights",
+      "path": "Semi-Supervised-Regression/saved_models/vad_research/m1/hpl_ggr_lb500_s0_20261027T123242917344Z/model_last.pth",
+      "bytes": 501043981,
+      "sha256": "8036302df3f0a93a6d98294d8cfad23d92a8603f7a306fed90ee36b815de21c1"
+    },
+    {
+      "group": "m1_hpl_weights",
+      "path": "Semi-Supervised-Regression/saved_models/vad_research/m1/hpl_ggr_lb500_s0_20261027T131952943479Z/model_best.pth",
+      "bytes": 501044429,
+      "sha256": "e88dfd9ff58e036e6b5ec335b65adb5c117159056a3a870f3f9e9451b2064efc"
+    },
+    {
+      "group": "m1_hpl_weights",
+      "path": "Semi-Supervised-Regression/saved_models/vad_research/m1/hpl_ggr_lb500_s0_20261027T131952943479Z/model_last.pth",
+      "bytes": 501043981,
+      "sha256": "a5bcb5977c3a6fcf7b49a083fd7fa189f315bcbb216d28e0d38403fd768c2991"
+    },
+    {
+      "group": "m1_hpl_weights",
+      "path": "Semi-Supervised-Regression/saved_models/vad_research/m1/hpl_original_lb500_s0_20261027T122616828133Z/model_best.pth",
+      "bytes": 501044493,
+      "sha256": "7273119a0720623f3e37531ec4f27ab8dacbf911edf534d82419706c161f5930"
+    },
+    {
+      "group": "m1_hpl_weights",
+      "path": "Semi-Supervised-Regression/saved_models/vad_research/m1/hpl_original_lb500_s0_20261027T122616828133Z/model_last.pth",
+      "bytes": 501043981,
+      "sha256": "af145fa156253473fecb37e592240b3cace940bd2eec2be4ae9fb1a73baf0fdc"
+    },
+    {
+      "group": "m1_hpl_weights",
+      "path": "Semi-Supervised-Regression/saved_models/vad_research/m1/hpl_original_lb500_s0_20261027T123036858433Z/model_best.pth",
+      "bytes": 501044493,
+      "sha256": "40b7b40636bea33c88a24e2fdcfa21813b91dcc54b704ab1d665506f7cbee386"
+    },
+    {
+      "group": "m1_hpl_weights",
+      "path": "Semi-Supervised-Regression/saved_models/vad_research/m1/hpl_original_lb500_s0_20261027T123036858433Z/model_last.pth",
+      "bytes": 501043981,
+      "sha256": "56a0c5455ace6c301949e1439069e39846ba911603c71c5b9f7590094f27a81d"
+    },
+    {
+      "group": "m1_hpl_weights",
+      "path": "Semi-Supervised-Regression/saved_models/vad_research/m1/hpl_original_lb500_s0_20261027T125331473259Z/model_best.pth",
+      "bytes": 501044493,
+      "sha256": "55a25533570550e6f02557f491cd4b01f4b4211fa26b6627a3f9c6b6ad25601f"
+    },
+    {
+      "group": "m1_hpl_weights",
+      "path": "Semi-Supervised-Regression/saved_models/vad_research/m1/hpl_original_lb500_s0_20261027T125331473259Z/model_last.pth",
+      "bytes": 501043981,
+      "sha256": "1076e56d9fe9186db46c2e6a6bad88a569729e2025c0df8b98d155694ee68603"
+    },
+    {
+      "group": "m1_hpl_weights",
+      "path": "Semi-Supervised-Regression/saved_models/vad_research/m1/hpl_original_lb500_s0_20261027T131823100275Z/model_best.pth",
+      "bytes": 501044493,
+      "sha256": "92e380e7007dfec75ec13af645fa1b91169e19e4b576d7915b5c048ad85e54c1"
+    },
+    {
+      "group": "m1_hpl_weights",
+      "path": "Semi-Supervised-Regression/saved_models/vad_research/m1/hpl_original_lb500_s0_20261027T131823100275Z/model_last.pth",
+      "bytes": 501043981,
+      "sha256": "b18a89eb8727d977e7f2cad58f28259a8085f7dc68d6d9aa7fe06bcf2b32ffc0"
+    },
+    {
+      "group": "m1_hpl_weights",
+      "path": "Semi-Supervised-Regression/saved_models/vad_research/m1/hpl_original_lb500_s0_20261027T141956835582Z/model_best.pth",
+      "bytes": 501044621,
+      "sha256": "5ae8cc217aad60b8c805f333fddf64576ed60d79498bce84950b63e1a55009b7"
+    },
+    {
+      "group": "m1_hpl_weights",
+      "path": "Semi-Supervised-Regression/saved_models/vad_research/m1/hpl_original_lb500_s0_20261027T141956835582Z/model_last.pth",
+      "bytes": 501044173,
+      "sha256": "6ee260920f7b0533db391c4efabae1326a9c883692b78d641b9319d066fa38cf"
+    },
+    {
+      "group": "reliability_weights",
+      "path": "Semi-Supervised-Regression-relstudy/saved_models/vad_research/oracle_filter_s0/model_best.pth",
+      "bytes": 501039177,
+      "sha256": "75a27e949d3a4398d99a3a266706bfd6e0939c9505d5813c45438c770a5e0813"
+    },
+    {
+      "group": "reliability_weights",
+      "path": "Semi-Supervised-Regression-relstudy/saved_models/vad_research/oracle_inv_dimnorm_s0/model_best.pth",
+      "bytes": 501039177,
+      "sha256": "7e258291960428dee6c033bd351d2c73a1032f08f5101713f80ff46fa0e89125"
+    },
+    {
+      "group": "reliability_weights",
+      "path": "Semi-Supervised-Regression-relstudy/saved_models/vad_research/oracle_inv_dimnorm_s1/model_best.pth",
+      "bytes": 501039177,
+      "sha256": "218284e8ddea9225af0186afab94f4e18fa162e231802866e91155c24072b106"
+    },
+    {
+      "group": "reliability_weights",
+      "path": "Semi-Supervised-Regression-relstudy/saved_models/vad_research/oracle_inv_dimnorm_s2/model_best.pth",
+      "bytes": 501039177,
+      "sha256": "40c099aab32ea19d4818c945bc3757cfa98d68997a65e478049de8ddf2060917"
+    },
+    {
+      "group": "reliability_weights",
+      "path": "Semi-Supervised-Regression-relstudy/saved_models/vad_research/oracle_inv_s0/model_best.pth",
+      "bytes": 501039177,
+      "sha256": "f570089672bc5b8d0dad42a7192b24b542f3a6208e1501b367abd6931c056e91"
+    },
+    {
+      "group": "reliability_weights",
+      "path": "Semi-Supervised-Regression-relstudy/saved_models/vad_research/rel_anchor_dimnorm_s0/model_best.pth",
+      "bytes": 501039177,
+      "sha256": "2c13de6da607f35bb6b4dc50a2acc2d0b6961259de7404092569c37f9b2c914f"
+    },
+    {
+      "group": "reliability_weights",
+      "path": "Semi-Supervised-Regression-relstudy/saved_models/vad_research/rel_anchor_filter_s0/model_best.pth",
+      "bytes": 501039177,
+      "sha256": "0649d9b3382c2646ef6498b72dd96fbbd29d670cdb66a328f1fc34da677d90b8"
+    },
+    {
+      "group": "reliability_weights",
+      "path": "Semi-Supervised-Regression-relstudy/saved_models/vad_research/rel_anchor_var_s0/model_best.pth",
+      "bytes": 501039177,
+      "sha256": "8196e84e5bc03ed4e4becbf9e7427dda55ea55ca129ea566439ffda13229a04d"
+    },
+    {
+      "group": "reliability_weights",
+      "path": "Semi-Supervised-Regression-relstudy/saved_models/vad_research/rel_none_s0/model_best.pth",
+      "bytes": 501039177,
+      "sha256": "195e0269c240e65fad6a7a2572b36b164d1df1969debaee746389fb149938549"
+    },
+    {
+      "group": "reliability_weights",
+      "path": "Semi-Supervised-Regression-relstudy/saved_models/vad_research/rel_none_s1/model_best.pth",
+      "bytes": 501039177,
+      "sha256": "7d19d7af77015223f2a6867e46a11c1a6ba37baa1eb16243e75c940ba740443d"
+    },
+    {
+      "group": "reliability_weights",
+      "path": "Semi-Supervised-Regression-relstudy/saved_models/vad_research/rel_none_s2/model_best.pth",
+      "bytes": 501039177,
+      "sha256": "2480de23e4694faed4eb16919d16c09807445bcf750ffa8fc6358ad815d36e3a"
+    },
+    {
+      "group": "reliability_weights",
+      "path": "Semi-Supervised-Regression-relstudy/saved_models/vad_research/rel_prop_dimnorm_s0/model_best.pth",
+      "bytes": 501039177,
+      "sha256": "112269d735247b7ab9f428d2d7f70521e1cd6e8b8fac33f8c3edff322a2761f8"
+    },
+    {
+      "group": "reliability_weights",
+      "path": "Semi-Supervised-Regression-relstudy/saved_models/vad_research/rel_prop_dimnorm_s1/model_best.pth",
+      "bytes": 501039177,
+      "sha256": "9ba17a2d3b9fb3df56960bb62fb49615dab5f9b70d1f777cbe455280df0f7328"
+    },
+    {
+      "group": "reliability_weights",
+      "path": "Semi-Supervised-Regression-relstudy/saved_models/vad_research/rel_prop_dimnorm_s2/model_best.pth",
+      "bytes": 501039177,
+      "sha256": "39e3810979f4a32cdfc982847baa683188d57c73b0a086b0f2e38577649aea7c"
+    },
+    {
+      "group": "reliability_weights",
+      "path": "Semi-Supervised-Regression-relstudy/saved_models/vad_research/rel_prop_var_s0/model_best.pth",
+      "bytes": 501039177,
+      "sha256": "5f7903294579337e2dc85baca25c05757228be0eda210619e70563ddca39db94"
+    },
+    {
+      "group": "reliability_weights",
+      "path": "Semi-Supervised-Regression-relstudy/saved_models/vad_research/steps320_none_s0/model_best.pth",
+      "bytes": 501039177,
+      "sha256": "195e0269c240e65fad6a7a2572b36b164d1df1969debaee746389fb149938549"
+    },
+    {
+      "group": "reliability_weights",
+      "path": "Semi-Supervised-Regression-relstudy/saved_models/vad_research/steps320_oracle_s0/model_best.pth",
+      "bytes": 501039177,
+      "sha256": "f570089672bc5b8d0dad42a7192b24b542f3a6208e1501b367abd6931c056e91"
+    },
+    {
+      "group": "reliability_weights",
+      "path": "Semi-Supervised-Regression-relstudy/outputs/smoke_rel/model_best.pth",
+      "bytes": 501039177,
+      "sha256": "8fd4455748420aff62237a61e4b0318cd09ce2b1daabeb68512453473fcd3c96"
+    }
+  ]
+}

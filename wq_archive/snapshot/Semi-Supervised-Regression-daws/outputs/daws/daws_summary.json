@@ -1,0 +1,65 @@
+{
+  "task_id": "RESEARCH_0002",
+  "candidate": "DAWS (Document-Anchored Weak Supervision)",
+  "run": "RESEARCH_0002-GATE0",
+  "timestamp": "2026-11-05T21:21:03+08:00",
+  "decision": "NO_GO",
+  "gpu_pilot_launched": false,
+  "gate0": {
+    "seed": 0,
+    "fold": 0,
+    "gap_max_chars": 512,
+    "n_train_labels": 400,
+    "n_covered_train_labels": 122,
+    "coverage_train_labels": 0.305,
+    "n_unlabeled_with_target": 2484,
+    "coverage_unlabeled": 0.3286167680507802,
+    "per_dim": {
+      "V": {
+        "n": 122,
+        "pearson": 0.13032830795524775,
+        "spearman": 0.21269383563316216,
+        "mae_original": 0.3329508148255895,
+        "global_mean_mae_original": 0.242164420211681
+      },
+      "A": {
+        "n": 122,
+        "pearson": 0.21602739764832632,
+        "spearman": 0.27972640795140796,
+        "mae_original": 0.2568032819716657,
+        "global_mean_mae_original": 0.20841529529122815
+      },
+      "D": {
+        "n": 122,
+        "pearson": -0.1307217730304128,
+        "spearman": -0.11976134959096264,
+        "mae_original": 0.2213114773640867,
+        "global_mean_mae_original": 0.1436377713838861
+      }
+    },
+    "conditions": {
+      "coverage_ge_0.50": false,
+      "at_least_2_dims_r_ge_0.30": false,
+      "at_least_2_dims_margin_ge_0.10": true,
+      "at_least_2_dims_neighbor_mae_lt_global_mean": false
+    },
+    "gate0_pass": false
+  },
+  "matched_control": "UVR-SimCSE base.pth + 96-step pure supervision (existing sup96 at outputs/simcse_e0/seed0_fold0/sup96); not run because Gate 0 failed",
+  "negative_control": "permuted weak-target pairing (seed 20261105); not run because Gate 0 failed",
+  "stop_reason": "Gate 0 failed: labeled coverage 122/400=30.5% (<50%), only 1/3 dims with Pearson>=0.30 (V 0.130, A 0.216, D -0.131), and neighbor MAE worse than the global-mean predictor in all 3 dims. The pre-registered weak target would inject more noise than signal; no GPU pilot launched.",
+  "code_note": "The first Gate 0 run had a span-tuple indexing bug (coverage miscomputed as 0.5%). It was found and fixed before any run_history/result decision was written; the recorded result is the corrected run with unchanged pre-registered rules and data.",
+  "limitation": "This NO-GO is about the pre-registered local rule (same document, gap<=512 chars, nearest labeled neighbor, human-label transfer) on seed0/fold0. It does not prove that document structure is uninformative; a document-level or paragraph-level propagation would be a different candidate requiring a new preregistration.",
+  "no_dev_test_access": true,
+  "holdout_labels_used": false,
+  "config_hash": "sha256:5b150ec926fff6032817cdfdb9ec794f11c0d8a8130758affce1724704cd50ac",
+  "prereg_sha256": "17c202ce579c243d2ec42197fdaecff083c54ba55022ea11a3855e50bbf7e1e3",
+  "gate0_sha256": "1fdb28567a22f900b3e7c4357dad35910d5b0a5212d40cab155d15525f8aa00f",
+  "artifacts": [
+    "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-daws/outputs/daws/daws_gate0.json",
+    "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-daws/docs/M1_DAWS_PREREG_20261105.md",
+    "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-daws/scripts/vad_research/gate_daws.py",
+    "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-daws/outputs/daws/daws_summary.json",
+    "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-comp2/outputs/auto_search/run_history.jsonl"
+  ]
+}

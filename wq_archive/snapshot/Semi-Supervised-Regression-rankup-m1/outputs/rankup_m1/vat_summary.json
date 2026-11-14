@@ -1,0 +1,12 @@
+{
+  "run_id": "R20261105-RANKUP-VAT",
+  "recipe": "Strong 1600+96, lr1e-4, bs64",
+  "variants": {
+    "labeled_arc_plus_vat": {"mae": 0.15329, "pearson": 0.5733, "ccc": 0.5028, "r2": 0.3234},
+    "vat_only_no_arc": {"mae": 0.15544, "pearson": 0.5509, "ccc": 0.4817, "r2": 0.3094},
+    "b2_uvr_supervised": {"mae": 0.15104, "pearson": 0.593, "ccc": 0.4984, "r2": 0.3469},
+    "b4_labeled_arc": {"mae": 0.15716, "pearson": 0.5653, "ccc": 0.49, "r2": 0.3149}
+  },
+  "decision": "NO_GO",
+  "reason": "VAT improves over labeled-only ARC but remains worse than B2 UVR on MAE/Pearson/R2; VAT-only also worse. No component-one candidate."
+}

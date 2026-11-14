@@ -1,0 +1,85 @@
+{
+  "decision": "PASS",
+  "checks": {
+    "G0_1_coverage": true,
+    "G0_2_lexicon_preservation": true,
+    "G0_3_stability": true,
+    "G0_4_diversity": true,
+    "G0_5_fluency": true
+  },
+  "stats": {
+    "n_train": 400,
+    "n_accepted": 811,
+    "coverage": 0.66,
+    "mean_accepted_per_covered": 3.071969696969697,
+    "dmax_mean": 0.025723555415826677,
+    "dmax_max": 0.04999999999999993,
+    "diversity": {
+      "cos_mean": 0.9060244560241699,
+      "cos_min": 0.28974947333335876,
+      "cos_max": 0.9991508722305298,
+      "frac_below_0_95": 0.5388409371146733
+    },
+    "stability": {
+      "macro_mae": 0.00784551165997982,
+      "per_dim_mae": [
+        0.008331846445798874,
+        0.008080486208200455,
+        0.007124208379536867
+      ],
+      "pearson": [
+        0.9815103706984737,
+        0.9813788762981258,
+        0.9760848501533592
+      ],
+      "pearson_min": 0.9760848501533592
+    },
+    "fluency": {
+      "orig_loss": 7.41492016071456,
+      "gen_loss": 7.405215410357192,
+      "delta": -0.009704750357368397
+    }
+  },
+  "thresholds": {
+    "coverage_min": 0.6,
+    "mean_accepted_min": 1.0,
+    "dmax_mean_max": 0.03,
+    "stability_mae_max": 0.05,
+    "stability_pearson_min": 0.9,
+    "cos_mean_range": [
+      0.8,
+      0.98
+    ],
+    "frac_below_0_95_min": 0.2,
+    "fluency_delta_max": 0.5
+  },
+  "generator": {
+    "dapt": "/root/autodl-tmp/rankup_project/pretrained/roberta-base-dapt",
+    "lm_head": "/root/autodl-tmp/rankup_project/pretrained/roberta-base",
+    "topk": 20,
+    "temp": 1.0,
+    "max_attempts": 6,
+    "max_accepted": 4,
+    "profile_tol": 0.05,
+    "max_masks": 2
+  },
+  "corpus": {
+    "n_unlabeled": 6657,
+    "note": "DAPT generator was adapted on this corpus; no EmoBank labels"
+  },
+  "hashes": {
+    "base_ckpt": "43db126e1887f1505c42a9637ca5ed002e9591a8ac9e12b0675ae6f0e53eb3b0",
+    "train_lb": "c7c67afd9c62b71cc7dfd5a31e4958072805f157dc7bf92fa06d52f3ba9fb094",
+    "script": "587a3a74f5b418b21d238818f71e286a87762c942f165038776259d400f90548",
+    "prereg": "678c0a34c92b3c6bb8c5f2e020096d97b6a5495d18edcfa928287f748a795276"
+  },
+  "git_commit": "f28bc2ea229b8f93d952b0bae76a02c80cd6eb45",
+  "device": "cuda",
+  "label_isolation": {
+    "holdout_labels_used": false,
+    "holdout_text_used": false,
+    "dev_read": false,
+    "test_read": false,
+    "generator_uses_emobank_labels": false
+  }
+}

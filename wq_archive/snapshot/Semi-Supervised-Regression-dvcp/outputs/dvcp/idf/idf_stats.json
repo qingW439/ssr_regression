@@ -1,0 +1,96 @@
+{
+  "candidate": "DVCP (Dual-View Corpus Pooling)",
+  "corpus": {
+    "ids_sha256": "b079749f7751ae718e626e0e0414ca5707ec3a7e48605074a8f79fb45ea98f05",
+    "n_fit": 400,
+    "n_holdout": 100,
+    "n_ulb": 6657
+  },
+  "dvc": {
+    "df_max": 4541,
+    "df_min": 1,
+    "high_weight_tokens": [
+      "ĠTerran",
+      "Memory",
+      "Factory",
+      "Launch",
+      "edient",
+      "Hig",
+      "ĠFrie",
+      "Beh",
+      "Oracle",
+      "iths",
+      "vantage",
+      "Awesome",
+      "ĠMilitia",
+      "Ġ);",
+      "ĠTrump"
+    ],
+    "low_weight_tokens": [
+      ".",
+      ",",
+      "Ġthe",
+      "Ġto",
+      "Ġand",
+      "Ġof",
+      "Ġa",
+      "Ġin",
+      "âĢ",
+      "Ġis",
+      "Ġthat",
+      "Ġfor",
+      "-",
+      "Ġon",
+      "Ġit"
+    ],
+    "n_observed": 16112,
+    "occurrence_mean": 5.384644627755835,
+    "ratio_corpus_mean": 1.0142443868211708,
+    "ratio_fit_mean": 0.9857125208632115,
+    "ratio_fit_q05": 0.7891109533286486,
+    "ratio_fit_q95": 1.2640474297606117,
+    "weight_max": 1.6919272983428042,
+    "weight_mean_occ": 1.0000000000000002,
+    "weight_min": 0.2567396348393065,
+    "weight_q05": 1.273832520648112,
+    "weight_q50": 1.6166270443542416,
+    "weight_q95": 1.6919272983428042
+  },
+  "isolation": {
+    "dev_read": false,
+    "holdout_text_read": false,
+    "labels_read": false,
+    "note": "only id/text of train_lb and train_ulb were read; no VAD column",
+    "test_read": false
+  },
+  "lbidf": {
+    "fit_token_occurrence_seen_fraction": 1.0,
+    "n_observed": 3094,
+    "occurrence_mean": 4.603647805384,
+    "ratio_fit_mean": 1.0102625610272857,
+    "unused_var_note": "all weights finite; unobserved tokens are neutral 1.0",
+    "weight_max": 1.3686568810450215,
+    "weight_min": 0.29994330133239216
+  },
+  "level": "idf_build",
+  "perm": {
+    "multiset_equal": true,
+    "ratio_fit_mean": 1.5523444268432,
+    "seed": 20261109,
+    "weight_mean_occ": 1.5853377702349472
+  },
+  "task_id": "RESEARCH_0019",
+  "tokenizer": {
+    "max_length": 128,
+    "path": "/root/autodl-tmp/rankup_project/pretrained/roberta-base-simcse",
+    "special_ids": [
+      0,
+      1,
+      2,
+      3,
+      50264
+    ],
+    "vocab_size": 50265
+  },
+  "ts": "2026-11-06T03:47:07+08:00"
+}

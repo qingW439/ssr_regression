@@ -1,0 +1,77 @@
+[
+  {
+    "run_id": "R20261105-RESEARCH0007-ZSL-PILOT",
+    "task_id": "RESEARCH_0007",
+    "candidate": "ZSL (Zero-shot Semantic Labeler)",
+    "info_source": "6657 unlabeled train sentences scored by the frozen local roberta-base MLM with a fixed 24-adjective V/A/D list and 3 cloze templates; no EmoBank VAD labels, no pseudo-labels, no DEV/TEST",
+    "level": "seed0_fold0_pilot",
+    "status": "no_go",
+    "exit_code": 0,
+    "ts": "2026-11-05T22:39:36+08:00",
+    "command": "python scripts/vad_research/train_zsl_fold.py --arm {ctrl,zsl,shuf} --out-dir outputs/zsl/seed0_fold0/<arm>; python scripts/vad_research/zsl_summarize.py",
+    "config_hash": "sha256:145ef60d1568232fb5271208b91b7aec5258214e94e37f477a1392be57d185d1",
+    "prereg_sha256": "sha256:145ef60d1568232fb5271208b91b7aec5258214e94e37f477a1392be57d185d1",
+    "code_hash": "sha256:a4729c48162b11f1e1e4a6607140a395c5c5574247ee8e6f9e347e3c3cd32844",
+    "summary_sha256": "sha256:f5d48abb05216990adb081ef307995a03af85d29797d3320fbf14c72d298b279",
+    "git_commit": "8cd2a3498bfde784c2c9793e6acc873dfe446fc9 (worktree m1/zsl, new branch; scripts/prereg untracked but hashed)",
+    "metrics": {
+      "raw": {
+        "ctrl": {"macro_mae": 0.1494179383913676, "macro_pearson": 0.600750768624058, "macro_ccc": 0.5012426338671347, "macro_r2": 0.3589502438823873},
+        "zsl": {"macro_mae": 0.14948864142100016, "macro_pearson": 0.5964467692044465, "macro_ccc": 0.4796588613717094, "macro_r2": 0.3501135136133861},
+        "shuf": {"macro_mae": 0.14998655875523884, "macro_pearson": 0.5951045029483534, "macro_ccc": 0.4660155857190267, "macro_r2": 0.34114001388629833}
+      },
+      "vrr": {
+        "ctrl": {"macro_mae": 0.15037531097729998, "macro_ccc": 0.5309217625741778, "macro_r2": 0.364831482550052},
+        "zsl": {"macro_mae": 0.14978986183802287, "macro_ccc": 0.5131183031360328, "macro_r2": 0.3627516148072892},
+        "shuf": {"macro_mae": 0.14867276469866436, "macro_ccc": 0.5012825895376068, "macro_r2": 0.3566275463331053}
+      },
+      "delta_zsl_vs_ctrl": {"d_mae": 7.07030296325517e-05, "d_ccc": -0.02158377249542537, "d_r2": -0.00883673026900117, "d_pearson": -0.0043039994196114595},
+      "delta_shuf_vs_ctrl": {"d_mae": 0.0005686203638712306, "d_ccc": -0.035227048148108064, "d_r2": -0.017810229996088944},
+      "delta_zsl_minus_shuf": {"d_mae": -0.0004979173342386713, "d_ccc": 0.013643186629683126, "d_r2": 0.008973499672168139},
+      "paired_bootstrap_zsl_vs_ctrl": {
+        "d_mae": {"mean": 6.779706645011904e-05, "ci95": [-0.002074579457441963, 0.0023937638600667445]},
+        "d_ccc": {"mean": -0.021024418418960057, "ci95": [-0.030850077510165545, -0.011579642667861599]},
+        "d_r2": {"mean": -0.007817722075787239, "ci95": [-0.022401028302152858, 0.0103388522393359]}
+      },
+      "lambda": {"ctrl": 0.0, "zsl": 1.956721053157966, "shuf": 1.2758290202635962},
+      "target_std": {"V": 0.05939999967813492, "A": 0.01269999984651804, "D": 0.018200000748038292},
+      "true_std": {"V": 0.09758418053388596, "A": 0.05320250615477562, "D": 0.056734442710876465},
+      "gate1_checks": {
+        "zsl_mae_improve_ge_0.0020": false,
+        "zsl_ccc_improve_ge_0.0050": false,
+        "bootstrap_mae_ci_upper_lt_0": false,
+        "bootstrap_ccc_ci_lower_gt_0": false,
+        "no_zsl_dim_r2_below_-0.10": true,
+        "zsl_specific_vs_shuf": true
+      },
+      "gate1_pass": false
+    },
+    "matched_control": "ctrl: same frozen UVR base.pth, same 96 steps/lr/optimizer/data order, lambda_u=0, same dummy unlabeled forward",
+    "negative_control": "shuf: identical weak scores with text-score rows randomly permuted, lambda independently calibrated by the same 10% rule",
+    "stop_reason": "Gate 1 failed: zsl Student Raw dMAE +0.00007 (no improvement) and dCCC -0.02158 with paired-bootstrap CI [-0.03085,-0.01158] entirely negative; dR2 -0.00884. Affine-calibrated weak targets are under-dispersed (std V/A/D 0.059/0.013/0.018 vs true 0.098/0.053/0.057), so MSE distillation shrinks predictions and hurts CCC. Per prereg no seeds 1/2, no five-fold, no lambda/prompt/word-list scan.",
+    "artifacts": [
+      "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-zsl/outputs/zsl/zsl_summary.json",
+      "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-zsl/outputs/zsl/zsl_gate0.json",
+      "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-zsl/outputs/zsl/seed0_fold0/ctrl/oof_predictions.parquet",
+      "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-zsl/outputs/zsl/seed0_fold0/zsl/oof_predictions.parquet",
+      "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-zsl/outputs/zsl/seed0_fold0/shuf/oof_predictions.parquet",
+      "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-zsl/outputs/zsl/seed0_fold0/ctrl/zsl_metrics.json",
+      "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-zsl/outputs/zsl/seed0_fold0/zsl/zsl_metrics.json",
+      "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-zsl/outputs/zsl/seed0_fold0/shuf/zsl_metrics.json",
+      "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-zsl/outputs/zsl/logs/ctrl_full.log",
+      "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-zsl/outputs/zsl/logs/zsl_full.log",
+      "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-zsl/outputs/zsl/logs/shuf_full.log",
+      "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-zsl/outputs/zsl/logs/summary.log",
+      "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-zsl/docs/M1_ZSL_PREREG_20261105.md",
+      "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-zsl/docs/M1_ZSL_RESULT_20261105.md",
+      "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-zsl/scripts/vad_research/train_zsl_fold.py",
+      "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-zsl/scripts/vad_research/zsl_gate0.py",
+      "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-zsl/scripts/vad_research/zsl_summarize.py",
+      "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-comp2/outputs/auto_search/run_history.jsonl"
+    ],
+    "dev_read": false,
+    "test_read": false,
+    "holdout_labels_used": false,
+    "gpu_lock": "Supervisor held /root/autodl-tmp/rankup_project/supervisor_gpu.lock; Worker did not acquire or wrap commands in flock"
+  }
+]

@@ -1,0 +1,17 @@
+{
+  "fold": 2,
+  "data_seed": 0,
+  "manifest": "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-avrrc/outputs/p0/fold_manifest.json",
+  "pretrain_path": "/root/autodl-tmp/rankup_project/pretrained/roberta-base-simcse",
+  "out_dir": "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-gate3/outputs/gate3/freeze6_seed0_fold2",
+  "steps": 1600,
+  "batch_size": 64,
+  "lr": 0.0001,
+  "sup_steps": 96,
+  "sup_lr": 5e-06,
+  "freeze_until": 6,
+  "freeze_embeddings": true,
+  "bottom_layers": 6,
+  "bottom_lr_scale": 1.0,
+  "device": "cuda"
+}

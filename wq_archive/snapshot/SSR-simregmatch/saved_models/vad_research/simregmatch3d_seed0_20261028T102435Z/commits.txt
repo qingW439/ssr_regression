@@ -1,0 +1,2 @@
+acd1b63206d769b21c5855c2a58d39f3dfea66ed chore(simregmatch3d): add guarded AutoDL seed-0 runner
+f1e0ff1382ae961060cecacec1ec8c68120e56bb feat(simregmatch3d): add controlled EmoBank adaptation and tests

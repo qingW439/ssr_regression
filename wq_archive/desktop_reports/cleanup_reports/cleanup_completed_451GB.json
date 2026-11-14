@@ -1,0 +1,371 @@
+{
+  "started_at": "2026-11-14T19:59:13.641791+08:00",
+  "status": "COMPLETED",
+  "before": {
+    "total": 310311387136,
+    "used": 283922497536,
+    "available": 26388889600
+  },
+  "records": [
+    {
+      "path": "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-rankup-m1/outputs/rankup_m1/off_b2_seed1_fold0_pre_reuse_1794395632/base.pth",
+      "bytes": 501024303,
+      "allocated_bytes": 501026816,
+      "sha256": "06c8c86a8cf0820d86858b5d59f6dd7005758529d2264595ec90892f6b6cd026",
+      "signature": [
+        2304,
+        16648729974,
+        501024303,
+        1794395581203043509,
+        1
+      ],
+      "status": "DELETED"
+    },
+    {
+      "path": "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-rankup-m1/outputs/rankup_m1/off_b2_seed1_fold0_retry_20261111_190938/base.pth",
+      "bytes": 501024303,
+      "allocated_bytes": 501026816,
+      "sha256": "06c8c86a8cf0820d86858b5d59f6dd7005758529d2264595ec90892f6b6cd026",
+      "signature": [
+        2304,
+        1615732145,
+        501024303,
+        1794395358835695494,
+        1
+      ],
+      "status": "DELETED"
+    },
+    {
+      "path": "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-rankup-m1/outputs/rankup_m1/gcr_c0_repro/base.pth",
+      "bytes": 501024303,
+      "allocated_bytes": 501026816,
+      "sha256": "061857ca86293d9981c4ea998b8a707b9fb46cd7c09f56c0dff4ac75b645dc3e",
+      "signature": [
+        2304,
+        14500559911,
+        501024303,
+        1794361533878813054,
+        1
+      ],
+      "status": "DELETED"
+    },
+    {
+      "path": "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-rankup-m1/outputs/rankup_m1/smoke_b2/base.pth",
+      "bytes": 501024303,
+      "allocated_bytes": 501026816,
+      "sha256": "a88b786b6c1b185df4a13a68676b4d3c52bb6c3b2b9d8f0fe40c6b88068bfe46",
+      "signature": [
+        2304,
+        548950216,
+        501024303,
+        1793876737640037401,
+        1
+      ],
+      "status": "DELETED"
+    },
+    {
+      "path": "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-rankup-m1/outputs/rankup_m1/smoke_b3/base.pth",
+      "bytes": 501024303,
+      "allocated_bytes": 501026816,
+      "sha256": "ff8b88be6f97b94cb391c46bf954839c2fa64e5475fdd5c1fec915ac46d3d8f3",
+      "signature": [
+        2304,
+        2687089427,
+        501024303,
+        1793876747135788630,
+        1
+      ],
+      "status": "DELETED"
+    },
+    {
+      "path": "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-rankup-m1/outputs/rankup_m1/smoke_rrc/base.pth",
+      "bytes": 501024303,
+      "allocated_bytes": 501026816,
+      "sha256": "80bf8520cbb9bc45e9f3abb96766880529e668a733340dc7b28857691ae19a09",
+      "signature": [
+        2304,
+        5374301692,
+        501024303,
+        1793879791872668113,
+        1
+      ],
+      "status": "DELETED"
+    },
+    {
+      "path": "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-asc/outputs/asc/smoke_ctrl/base_after_sup.pth",
+      "bytes": 501039237,
+      "allocated_bytes": 501043200,
+      "sha256": "ef5fcf38e0dd3713592708bb092909b7d35b3ea1c4cb3351678879760ad8f9a7",
+      "signature": [
+        2304,
+        7523818606,
+        501039237,
+        1793887415798400929,
+        1
+      ],
+      "status": "DELETED"
+    },
+    {
+      "path": "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-asc/outputs/asc/smoke_adj/encoder_after_contrastive.pth",
+      "bytes": 498665258,
+      "allocated_bytes": 498671616,
+      "sha256": "5a79b54f4e803fdfec52d2e3afea2c4fc2fb46b631d179e9a2693c0f3a701065",
+      "signature": [
+        2304,
+        12352578056,
+        498665258,
+        1793887430426030397,
+        1
+      ],
+      "status": "DELETED"
+    },
+    {
+      "path": "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-asc/outputs/asc/smoke_adj/base_after_sup.pth",
+      "bytes": 501039237,
+      "allocated_bytes": 501047296,
+      "sha256": "fdd74a9f1db06640a623ba66dce5eaa244d1caa9fc7274b5f1188a4fa69a9572",
+      "signature": [
+        2304,
+        12352578063,
+        501039237,
+        1793887435197909448,
+        1
+      ],
+      "status": "DELETED"
+    }
+  ],
+  "retained_duplicates": {
+    "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-rankup-m1/outputs/rankup_m1/off_b2_seed1_fold0/base.pth": {
+      "signature": [
+        2304,
+        16113116549,
+        501024303,
+        1794395632804802646,
+        1
+      ],
+      "sha256": "06c8c86a8cf0820d86858b5d59f6dd7005758529d2264595ec90892f6b6cd026"
+    },
+    "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-rankup-m1/outputs/rankup_m1/gcr_c0_seed0_fold0/base.pth": {
+      "signature": [
+        2304,
+        15035346949,
+        501024303,
+        1794360361235249992,
+        1
+      ],
+      "sha256": "061857ca86293d9981c4ea998b8a707b9fb46cd7c09f56c0dff4ac75b645dc3e"
+    }
+  },
+  "sidecars": {
+    "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-rankup-m1/outputs/rankup_m1/off_b2_seed1_fold0_retry_20261111_190938/run_config.json": {
+      "signature": [
+        2304,
+        1615732146,
+        521,
+        1794395358835695494,
+        1
+      ],
+      "sha256": "91b287c862e2b5508d780558e936d85560127fd4f581e2e8f56cfce808cce61b"
+    },
+    "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-rankup-m1/outputs/rankup_m1/off_b2_seed1_fold0_retry_20261111_190938/sup_predictions.parquet": {
+      "signature": [
+        2304,
+        1615732147,
+        8493,
+        1794395358187674740,
+        1
+      ],
+      "sha256": "af72f6d510d655c237d7ce3759dfe9dab8cd78644db2d57e78d17e9916b0bd1f"
+    },
+    "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-asc/outputs/asc/smoke_adj/oof_predictions.parquet": {
+      "signature": [
+        2304,
+        12352578059,
+        11717,
+        1793887433897942402,
+        1
+      ],
+      "sha256": "dda42b62a33b3beaa87cef66b10925387c156018f1f94e1c24810adcb6dcd5d5"
+    },
+    "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-asc/outputs/asc/smoke_adj/asc_metrics.json": {
+      "signature": [
+        2304,
+        12352578060,
+        3272,
+        1793887434541926078,
+        1
+      ],
+      "sha256": "e87217893879214b7568afc612c86a58517dd5637a37deac4b1a33638b5f67fa"
+    },
+    "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-asc/outputs/asc/smoke_adj/run_config.json": {
+      "signature": [
+        2304,
+        12352578061,
+        1155,
+        1793887434541926078,
+        1
+      ],
+      "sha256": "cd3a74a74be7a93f759025a27278ce95940429d8cd4af8cfefd111b168920248"
+    },
+    "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-asc/outputs/asc/smoke_adj/label_isolation.json": {
+      "signature": [
+        2304,
+        12352578062,
+        238,
+        1793887434541926078,
+        1
+      ],
+      "sha256": "bc0b4c78a140eb0703fdf3c5392e54bc24a888ea0f8d9feb5f556ddf34b54280"
+    },
+    "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-rankup-m1/outputs/rankup_m1/smoke_b3/sup_predictions.parquet": {
+      "signature": [
+        2304,
+        2686445272,
+        8642,
+        1793876746579803200,
+        1
+      ],
+      "sha256": "ac9903753e26a9a2e4e234fa2098b4b1cca43d6a4c703296f45555091b7f9cfe"
+    },
+    "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-rankup-m1/outputs/rankup_m1/smoke_b3/run_config.json": {
+      "signature": [
+        2304,
+        2687089428,
+        462,
+        1793876747139788525,
+        1
+      ],
+      "sha256": "33d26d3438eb36a7596672c7d43042ae44b66896b7a00657376a44130c777117"
+    },
+    "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-rankup-m1/outputs/rankup_m1/smoke_rrc/sup_predictions.parquet": {
+      "signature": [
+        2304,
+        5374301691,
+        8642,
+        1793879791240677059,
+        1
+      ],
+      "sha256": "ee326d4f73a0b9154e3cbd4a0c2ec72c02219fa002bd336e1351339b0108a5f3"
+    },
+    "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-rankup-m1/outputs/rankup_m1/smoke_rrc/run_config.json": {
+      "signature": [
+        2304,
+        5374301693,
+        506,
+        1793879791872668113,
+        1
+      ],
+      "sha256": "ef45d8d85aeb7ebbaf37409d6d1bb18ae82a0e531c3f18d6ab8662e92f82ca97"
+    },
+    "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-rankup-m1/outputs/rankup_m1/off_b2_seed1_fold0_pre_reuse_1794395632/run_config.json": {
+      "signature": [
+        2304,
+        16648729975,
+        521,
+        1794395581203043509,
+        1
+      ],
+      "sha256": "91b287c862e2b5508d780558e936d85560127fd4f581e2e8f56cfce808cce61b"
+    },
+    "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-rankup-m1/outputs/rankup_m1/off_b2_seed1_fold0_pre_reuse_1794395632/sup_predictions.parquet": {
+      "signature": [
+        2304,
+        16648729976,
+        8493,
+        1794395580507019901,
+        1
+      ],
+      "sha256": "af72f6d510d655c237d7ce3759dfe9dab8cd78644db2d57e78d17e9916b0bd1f"
+    },
+    "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-asc/outputs/asc/smoke_ctrl/oof_predictions.parquet": {
+      "signature": [
+        2304,
+        7523818602,
+        11717,
+        1793887414542432727,
+        1
+      ],
+      "sha256": "007ab8ef9095d33b07e6f3672b64cb701dd02719afb7ffaa7bd578dd992a1171"
+    },
+    "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-asc/outputs/asc/smoke_ctrl/asc_metrics.json": {
+      "signature": [
+        2304,
+        7523818603,
+        3245,
+        1793887415178416625,
+        1
+      ],
+      "sha256": "b80f5f3ca72ef8ff29d7b5df1fcaadceaf7aec563fc69d74c9f92f808960cf2f"
+    },
+    "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-asc/outputs/asc/smoke_ctrl/run_config.json": {
+      "signature": [
+        2304,
+        7523818604,
+        1109,
+        1793887415178416625,
+        1
+      ],
+      "sha256": "0d5c610aee32047dee427e8420564390333b4d81b08239222b8d30e83d9c2913"
+    },
+    "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-asc/outputs/asc/smoke_ctrl/label_isolation.json": {
+      "signature": [
+        2304,
+        7523818605,
+        238,
+        1793887415178416625,
+        1
+      ],
+      "sha256": "bc0b4c78a140eb0703fdf3c5392e54bc24a888ea0f8d9feb5f556ddf34b54280"
+    },
+    "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-rankup-m1/outputs/rankup_m1/smoke_b2/sup_predictions.parquet": {
+      "signature": [
+        2304,
+        548950215,
+        8642,
+        1793876736980054684,
+        1
+      ],
+      "sha256": "26da225eb732c3cde7a7522de6e6bcb9553c0b58fa564079b942b31ed597172f"
+    },
+    "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-rankup-m1/outputs/rankup_m1/smoke_b2/run_config.json": {
+      "signature": [
+        2304,
+        548950217,
+        462,
+        1793876737640037401,
+        1
+      ],
+      "sha256": "b3f41d74a92050f28ec00f803baf8e90e8695c58367125321e579c077837bab7"
+    },
+    "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-rankup-m1/outputs/rankup_m1/gcr_c0_repro/run_config.json": {
+      "signature": [
+        2304,
+        14500559912,
+        1351,
+        1794361533882813163,
+        1
+      ],
+      "sha256": "14c6092301e01d370714319c3d4809962bef356975a9ec9657c1b8fce36d7892"
+    },
+    "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-rankup-m1/outputs/rankup_m1/gcr_c0_repro/sup_predictions.parquet": {
+      "signature": [
+        2304,
+        14500559913,
+        8642,
+        1794361533206794714,
+        1
+      ],
+      "sha256": "970f3efff05c24c3a5845f46d3f7c91465cee02aea5c56223f73e6fb278476b7"
+    }
+  },
+  "journal_path": "/root/autodl-tmp/cleanup_451GB_20261114_195913",
+  "ended_at": "2026-11-14T19:59:14.748715+08:00",
+  "after": {
+    "total": 310311387136,
+    "used": 279415582720,
+    "available": 30895804416
+  },
+  "deleted_bytes": 4506889550,
+  "deleted_allocated_bytes": 4506923008,
+  "verification": "9 targets absent; retained duplicate copies and sidecars unchanged"
+}

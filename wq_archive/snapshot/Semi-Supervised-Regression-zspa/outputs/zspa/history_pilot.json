@@ -1,0 +1,86 @@
+{
+  "run_id": "R20261105-RESEARCH0010-ZSPA-PILOT",
+  "task_id": "RESEARCH_0010",
+  "candidate": "ZSPA (Zero-Shot Profile Augmentation)",
+  "info_source": "label-free 24-adjective x 3-template roberta-base MLM log-probability profile; 12 whitened PCA components + 9 z-scored pole aggregates = 21 side dims; PCA + scaling fit on the 6657 unlabeled corpus only; no VAD labels, no pseudo-labels, no teacher, no DEV/TEST",
+  "level": "seed0_fold0_pilot",
+  "status": "no_go",
+  "exit_code": 0,
+  "ts": "2026-11-05T16:25:31Z",
+  "command": "python scripts/vad_research/train_zspa_fold.py --arm {ctrl,zspa,shuf} --side-features outputs/zspa_fix1/side_features.parquet --out-dir outputs/zspa/seed0_fold0_fix1/<arm>; python scripts/vad_research/zspa_summarize.py --base outputs/zspa/seed0_fold0_fix1 --out outputs/zspa/zspa_summary.json",
+  "config_hash": "sha256:8160bebbf35f277c5289b27153b8892d3c0602a2fdf91f32c568c4132d3d84f8",
+  "prereg_sha256": "sha256:8160bebbf35f277c5289b27153b8892d3c0602a2fdf91f32c568c4132d3d84f8",
+  "code_hash": "sha256:65b9ad36bb77f2baf387e0659184fb991cd01dd079ab5b1e18f9af9ba01e0248",
+  "summarize_sha256": "sha256:0a7088bf755011283a84492f228387d6b946cda86168e6e8f883b37aadcfe13a",
+  "side_features_sha256": "sha256:37a90504c15987bae7e478d981fa9f50a3afcf9be9b1abf35d5fcff9f19a2224",
+  "summary_sha256": "sha256:4444ed753e7c384f49dddfd957f16e44d372b2ffc729df460cc624d1a88a4d30",
+  "git_commit": "8cd2a34 (worktree m1/zspa, new branch; prereg and scripts uncommitted but hashed)",
+  "metrics": {
+    "raw": {
+      "ctrl": {"macro_mae": 0.150793, "macro_pearson": 0.587577, "macro_ccc": 0.482822, "macro_r2": 0.341357},
+      "zspa": {"macro_mae": 0.153386, "macro_pearson": 0.572506, "macro_ccc": 0.472888, "macro_r2": 0.322096},
+      "shuf": {"macro_mae": 0.152146, "macro_pearson": 0.591615, "macro_ccc": 0.491396, "macro_r2": 0.342305}
+    },
+    "vrr": {
+      "ctrl": {"macro_mae": 0.151721, "macro_pearson": 0.588635, "macro_ccc": 0.516047, "macro_r2": 0.350298},
+      "zspa": {"macro_mae": 0.152921, "macro_pearson": 0.583588, "macro_ccc": 0.511724, "macro_r2": 0.342227},
+      "shuf": {"macro_mae": 0.152259, "macro_pearson": 0.594852, "macro_ccc": 0.523329, "macro_r2": 0.354566}
+    },
+    "d_zspa_minus_ctrl_raw": {"d_mae": 0.002593, "d_ccc": -0.009934, "d_r2": -0.019261, "d_pearson": -0.015071},
+    "d_zspa_minus_shuf_raw": {"d_mae": 0.001239, "d_ccc": -0.018508, "d_r2": -0.020209, "d_pearson": -0.019087},
+    "d_shuf_minus_ctrl_raw": {"d_mae": 0.001353, "d_ccc": 0.008574, "d_r2": 0.000948},
+    "per_dim_zspa_mae_delta_vs_ctrl": {"V": 0.003946, "A": 0.001622, "D": 0.002209},
+    "per_dim_zspa_ccc_delta_vs_ctrl": {"V": -0.012950, "A": -0.016117, "D": -0.000737},
+    "per_dim_zspa_r2": {"V": 0.549354, "A": 0.200908, "D": 0.216026},
+    "sd_ratio_delta_vs_ctrl": {"V": -0.002938, "A": 0.010015, "D": 0.015218},
+    "sup_loss_last": {"ctrl": 0.009496, "zspa": 0.013110, "shuf": 0.012959},
+    "side_w_norm_end": {"ctrl": 0.0, "zspa": 0.014053, "shuf": 0.011136},
+    "paired_bootstrap_zspa_minus_ctrl": {
+      "d_mae": {"mean": 0.002591, "ci95": [-0.000499, 0.005699]},
+      "d_ccc": {"mean": -0.010522, "ci95": [-0.028839, 0.005038]},
+      "d_r2": {"mean": -0.020639, "ci95": [-0.045596, -0.000564]}
+    },
+    "gate1_checks": {
+      "zspa_mae_improve_ge_0.0020": false,
+      "zspa_ccc_improve_ge_0.0050": false,
+      "zspa_specific_vs_shuf": false,
+      "no_zspa_dim_r2_below_-0.10": true,
+      "sd_ratio_not_lower_by_gt_0.03": true
+    }
+  },
+  "gate0": {
+    "decision": "PASS",
+    "zspa_minus_base_ridge_400_oof": {"d_mae": -0.004153, "d_ccc": 0.044715, "d_r2": 0.041062},
+    "zspa_minus_shuf_ridge_400_oof": {"d_mae": -0.005020, "d_ccc": 0.050180},
+    "note": "strong linear information on the label-free SimCSE feature; does not transfer to the fine-tuned UVR readout"
+  },
+  "matched_control": "ctrl: exact same stage-2 base.pth, 96 steps, lr 5e-6, wd 0.01, batch 16, data order and dropout seed; zero side vector so the side branch stays exactly zero, lambda_u=0",
+  "negative_control": "shuf: identical 21-d side matrix with rows permuted within the 400 train rows and within the 100 holdout rows (seed 20261105), same model/parameters/compute",
+  "stop_reason": "Gate 1 failed on all three decision conditions: zspa Student Raw dMAE +0.00259 (required <= -0.0020), dCCC -0.00993 (required >= +0.0050), and zspa is worse than the row-permuted negative control (dMAE +0.00124, dCCC -0.01851). The side branch also raises the final training L1 (0.01311 vs 0.00950), not merely held-out error. Per the frozen stop rule: no seeds 1/2, no five-fold, no side-lr / PCA-k / alpha / word-list / template / weight scan. A first standardized-vector attempt was invalidated before decision because the PCA columns were unwhitened; the pre-registration, thresholds and side lr were unchanged and the standardized compliance rerun reported here is the decision run.",
+  "artifacts": [
+    "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-zspa/outputs/zspa/zspa_summary.json",
+    "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-zspa/outputs/zspa/zspa_gate0.json",
+    "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-zspa/outputs/zspa_fix1/side_features.parquet",
+    "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-zspa/outputs/zspa_fix1/zspa_meta.json",
+    "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-zspa/outputs/zspa/seed0_fold0_fix1/ctrl/zspa_metrics.json",
+    "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-zspa/outputs/zspa/seed0_fold0_fix1/zspa/zspa_metrics.json",
+    "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-zspa/outputs/zspa/seed0_fold0_fix1/shuf/zspa_metrics.json",
+    "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-zspa/outputs/zspa/seed0_fold0_fix1/ctrl/oof_predictions.parquet",
+    "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-zspa/outputs/zspa/seed0_fold0_fix1/zspa/oof_predictions.parquet",
+    "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-zspa/outputs/zspa/seed0_fold0_fix1/shuf/oof_predictions.parquet",
+    "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-zspa/outputs/zspa/logs/ctrl_fix1.log",
+    "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-zspa/outputs/zspa/logs/zspa_fix1.log",
+    "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-zspa/outputs/zspa/logs/shuf_fix1.log",
+    "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-zspa/docs/M1_ZSPA_PREREG_20261105.md",
+    "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-zspa/docs/M1_ZSPA_RESULT_20261105.md",
+    "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-zspa/scripts/vad_research/zspa_score.py",
+    "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-zspa/scripts/vad_research/zspa_gate0.py",
+    "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-zspa/scripts/vad_research/train_zspa_fold.py",
+    "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-zspa/scripts/vad_research/zspa_summarize.py",
+    "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-comp2/outputs/auto_search/run_history.jsonl"
+  ],
+  "dev_read": false,
+  "test_read": false,
+  "holdout_labels_used": false,
+  "gpu_lock": "Supervisor holds /root/autodl-tmp/rankup_project/supervisor_gpu.lock; the Worker did not acquire or wrap GPU commands in flock. All arms ran directly on the idle RTX 4090."
+}

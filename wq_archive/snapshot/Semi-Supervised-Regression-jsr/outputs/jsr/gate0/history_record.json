@@ -1,0 +1,77 @@
+{
+  "run_id": "R20261106-RESEARCH0014-JSR-GATE0",
+  "task_id": "RESEARCH_0014",
+  "candidate": "JSR (Joint SimCSE Rehearsal)",
+  "info_source": "6657 unlabeled EmoBank train sentences (three-seed train_ulb intersection), same corpus as component-1 SimCSE; no VAD labels, no pseudo-labels, no teacher, no lexicon, no DEV/TEST",
+  "level": "offline_gate",
+  "status": "no_go",
+  "exit_code": 0,
+  "ts": "2026-11-06T01:19:11+08:00",
+  "command": "/root/autodl-tmp/rankup_project/envs/rankup/bin/python -u scripts/vad_research/sfcr_gate0.py --out-dir outputs/jsr/gate0 --device cuda",
+  "prereg_sha256": "4961e2b06ef8a0bec0ed52552982ef11ca514fd0f9730b3a780931e3c006fb4d",
+  "code_hash": {
+    "gate0_script": "b9a3aedb179267b5c0870e11599568622b275b107c9f58b170fa190d7cafa372",
+    "fit_script": "028f571cfeaf94bd8031ac405b99a565b1f5d42be6c780a341913f145f5bf096",
+    "summarize_script": "67608754886bddbb1e6a718501a449a99053c059a9c4d2d0844a61c7ddf773d2"
+  },
+  "gate0_sha256": "957bdddd0f5825849f7cab8753c8cda856dc50f6c547df61bee0277c9c6101ac",
+  "git_commit": "e137843bdbbd52ef5a94570561c0b5c689d030e5",
+  "gpu_seconds": 15.0,
+  "matched_control": "ctrl: identical SimCSE init, 400 labels, 1600 steps, lr 1e-4, bs 64, same data-order generator, contrast_weight=0; same 96-step pure-supervision readout (lambda_u=0)",
+  "negative_control": "shuf: same lambda_c/loss/compute, but the second dropout view is deranged by a fixed per-step permutation so the positive pair is a different sentence",
+  "gpu_lock": "Supervisor holds /root/autodl-tmp/rankup_project/supervisor_gpu.lock; the Worker did not re-acquire it and ran the protected commands directly",
+  "dev_read": false,
+  "test_read": false,
+  "metrics": {
+    "gate0": {
+      "decision": "NO-GO",
+      "checks": {
+        "G0_1_drift_room": true,
+        "G0_2_gradient_budget": false,
+        "G0_3_no_conflict": true
+      },
+      "drift": {
+        "n_sentences": 2000,
+        "nn_overlap_at10": 0.19690000000000002,
+        "linear_cka": 0.24007853179379948,
+        "thresholds": {
+          "nn_overlap_max": 0.85,
+          "cka_max": 0.95
+        },
+        "dropout_view_alignment": {
+          "simcse": 0.8534427881240845,
+          "base": 0.9817267060279846
+        }
+      },
+      "gradient": {
+        "n_sup_enc": 5.2130022048950195,
+        "n_aux_enc": 0.013007438741624355,
+        "ratio_aux_over_sup": 0.0024951914905024103,
+        "cos_sup_aux": -0.05676311254501343,
+        "loss_sup": 0.4801565110683441,
+        "loss_aux": 0.00016465751104988158,
+        "thresholds": {
+          "ratio_min": 0.01,
+          "ratio_max": 10.0,
+          "cos_min": -0.3
+        },
+        "lambda_c_5pct_budget": null
+      },
+      "corpus": {
+        "n": 6657,
+        "ids_sha256": "b079749f7751ae718e626e0e0414ca5707ec3a7e48605074a8f79fb45ea98f05"
+      }
+    }
+  },
+  "stop_reason": "Gate 0 failed; no optimizer step, no pilot, no matched-control training. checks={'G0_1_drift_room': True, 'G0_2_gradient_budget': False, 'G0_3_no_conflict': True}",
+  "artifacts": [
+    "outputs/jsr/gate0/gate0.json",
+    "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-comp2/outputs/auto_search/run_history.jsonl",
+    "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-jsr/docs/M1_JSR_PREREG_20261106.md"
+  ],
+  "history": {
+    "path": "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-comp2/outputs/auto_search/run_history.jsonl",
+    "lines_after_append": 24,
+    "sha256_after_append": "b3cccae8c649f4524fefb77c6b1525325b9408bb92924de67d190171d35df012"
+  }
+}

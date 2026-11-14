@@ -1,0 +1,596 @@
+{
+  "status": "IMPLEMENTATION_ERROR",
+  "bug": "labeled soft_rank_loss did not construct pair logits; p0 [B,B,3] broadcast against logp [B,3,2]",
+  "v1_rank_acc": {
+    "P1": 0.387377,
+    "P2": 0.36955
+  },
+  "v1_arc_head_saved": false,
+  "rank_metric_synthetic": {
+    "correct": 1.0,
+    "reversed": 0.0
+  },
+  "unit_tests": {
+    "labels": [
+      [
+        0.800000011920929,
+        0.699999988079071,
+        0.6000000238418579
+      ],
+      [
+        0.5,
+        0.4000000059604645,
+        0.30000001192092896
+      ],
+      [
+        0.20000000298023224,
+        0.10000000149011612,
+        0.0
+      ]
+    ],
+    "shape_pair_expected": [
+      3,
+      3,
+      3,
+      2
+    ],
+    "broken_labeled_loss_shape": "scalar",
+    "good_acc": 1.0,
+    "bad_acc": 0.0,
+    "good_fixed_loss": 0.090668685734272,
+    "bad_fixed_loss": 2.7573354244232178,
+    "broken_loss_good": 1.9460749626159668,
+    "broken_loss_bad": 0.6127417087554932,
+    "swap_good_acc": 1.0,
+    "swap_fixed_loss": 0.090668685734272,
+    "tie_fixed_loss": 1.4240020513534546,
+    "tie_acc": 1.0,
+    "unlabeled_loss": 0.018149958923459053,
+    "unlabeled_coverage": 0.2222222238779068,
+    "unlabeled_pairs": 6,
+    "p0_shape": [
+      3,
+      3,
+      3
+    ],
+    "logp_shape": [
+      3,
+      3,
+      2
+    ],
+    "broadcast_shape": [
+      3,
+      3,
+      3
+    ],
+    "broken_is_pairwise": false,
+    "fixed_is_pairwise": true
+  },
+  "pair_stats": {
+    "seed0_fold0": {
+      "seed": 0,
+      "fold": 0,
+      "n": 320,
+      "total_pairs_per_dim": 102080,
+      "V": {
+        "non_tie": 47304,
+        "ties": 3736,
+        "tie_rate": 0.0731974921630094,
+        "positive": 4948,
+        "negative": 42356
+      },
+      "A": {
+        "non_tie": 47909,
+        "ties": 3131,
+        "tie_rate": 0.061344043887147336,
+        "positive": 23022,
+        "negative": 24887
+      },
+      "D": {
+        "non_tie": 45722,
+        "ties": 5318,
+        "tie_rate": 0.10419278996865204,
+        "positive": 15752,
+        "negative": 29970
+      }
+    },
+    "seed0_fold1": {
+      "seed": 0,
+      "fold": 1,
+      "n": 320,
+      "total_pairs_per_dim": 102080,
+      "V": {
+        "non_tie": 46682,
+        "ties": 4358,
+        "tie_rate": 0.08538401253918496,
+        "positive": 4752,
+        "negative": 41930
+      },
+      "A": {
+        "non_tie": 47577,
+        "ties": 3463,
+        "tie_rate": 0.06784874608150471,
+        "positive": 23086,
+        "negative": 24491
+      },
+      "D": {
+        "non_tie": 45762,
+        "ties": 5278,
+        "tie_rate": 0.10340909090909091,
+        "positive": 15755,
+        "negative": 30007
+      }
+    },
+    "seed1_fold0": {
+      "seed": 1,
+      "fold": 0,
+      "n": 320,
+      "total_pairs_per_dim": 102080,
+      "V": {
+        "non_tie": 46697,
+        "ties": 4343,
+        "tie_rate": 0.08509012539184953,
+        "positive": 4359,
+        "negative": 42338
+      },
+      "A": {
+        "non_tie": 47024,
+        "ties": 4016,
+        "tie_rate": 0.0786833855799373,
+        "positive": 20999,
+        "negative": 26025
+      },
+      "D": {
+        "non_tie": 45273,
+        "ties": 5767,
+        "tie_rate": 0.11298981191222571,
+        "positive": 15751,
+        "negative": 29522
+      }
+    },
+    "seed1_fold1": {
+      "seed": 1,
+      "fold": 1,
+      "n": 320,
+      "total_pairs_per_dim": 102080,
+      "V": {
+        "non_tie": 46863,
+        "ties": 4177,
+        "tie_rate": 0.08183777429467085,
+        "positive": 4689,
+        "negative": 42174
+      },
+      "A": {
+        "non_tie": 47169,
+        "ties": 3871,
+        "tie_rate": 0.07584247648902821,
+        "positive": 22679,
+        "negative": 24490
+      },
+      "D": {
+        "non_tie": 46020,
+        "ties": 5020,
+        "tie_rate": 0.09835423197492163,
+        "positive": 15324,
+        "negative": 30696
+      }
+    },
+    "seed2_fold0": {
+      "seed": 2,
+      "fold": 0,
+      "n": 320,
+      "total_pairs_per_dim": 102080,
+      "V": {
+        "non_tie": 46870,
+        "ties": 4170,
+        "tie_rate": 0.08170062695924765,
+        "positive": 4668,
+        "negative": 42202
+      },
+      "A": {
+        "non_tie": 46500,
+        "ties": 4540,
+        "tie_rate": 0.0889498432601881,
+        "positive": 21663,
+        "negative": 24837
+      },
+      "D": {
+        "non_tie": 46203,
+        "ties": 4837,
+        "tie_rate": 0.09476880877742946,
+        "positive": 16318,
+        "negative": 29885
+      }
+    },
+    "seed2_fold1": {
+      "seed": 2,
+      "fold": 1,
+      "n": 320,
+      "total_pairs_per_dim": 102080,
+      "V": {
+        "non_tie": 46373,
+        "ties": 4667,
+        "tie_rate": 0.09143808777429467,
+        "positive": 4185,
+        "negative": 42188
+      },
+      "A": {
+        "non_tie": 47322,
+        "ties": 3718,
+        "tie_rate": 0.0728448275862069,
+        "positive": 21435,
+        "negative": 25887
+      },
+      "D": {
+        "non_tie": 46037,
+        "ties": 5003,
+        "tie_rate": 0.09802115987460815,
+        "positive": 15829,
+        "negative": 30208
+      }
+    }
+  },
+  "gradient": {
+    "P1": {
+      "n_steps": 36,
+      "l1_mean": 1.721534025337961,
+      "arc_mean": 2.937183790736728,
+      "ratio_of_means": 1.7061433276987472,
+      "ratio_mean": 2.795265271621115,
+      "ratio_median": 2.292389370187055,
+      "cos_mean": 0.08060170064628538
+    },
+    "P2": {
+      "n_steps": 18,
+      "l1_mean": 1.8271137409740024,
+      "arc_mean": 10.400232712427774,
+      "ratio_of_means": 5.692164904240495,
+      "ratio_mean": 10.251878265933371,
+      "ratio_median": 5.93217523894357,
+      "cos_mean": 0.012999061546805833
+    }
+  },
+  "gradient_note": "2.80/10.25 are mean per-step ratios; ratio-of-means is 1.71/5.69",
+  "token_masking_semantics": "INSUFFICIENT_EVIDENCE",
+  "decision": "Branch B; create RankUp-3D-adapted-v2; rerun affected arms",
+  "v2": {
+    "status": "CORRECTED_PAIR_LOGITS",
+    "P0": {
+      "n_units": 6,
+      "mae": [
+        0.182307,
+        0.007639
+      ],
+      "ccc": [
+        0.409365,
+        0.049905
+      ],
+      "pearson": [
+        0.465452,
+        0.055131
+      ],
+      "r2": [
+        0.211297,
+        0.066972
+      ],
+      "srcc": [
+        0.431776,
+        0.051693
+      ],
+      "sd_ratio": [
+        0.590919,
+        0.021411
+      ],
+      "mid_mae": [
+        0.109898,
+        0.007782
+      ],
+      "tail_mae": [
+        0.28221,
+        0.021064
+      ],
+      "bias": [
+        0.019254,
+        0.017911
+      ],
+      "per_dim": {
+        "V": {
+          "mae": 0.192143,
+          "ccc": 0.671951,
+          "pearson": 0.715598,
+          "r2": 0.507972
+        },
+        "A": {
+          "mae": 0.19289,
+          "ccc": 0.269526,
+          "pearson": 0.324588,
+          "r2": 0.028932
+        },
+        "D": {
+          "mae": 0.161887,
+          "ccc": 0.286617,
+          "pearson": 0.356171,
+          "r2": 0.096987
+        }
+      },
+      "rank_acc": null,
+      "margin": null
+    },
+    "P1": {
+      "n_units": 6,
+      "mae": [
+        0.177573,
+        0.006613
+      ],
+      "ccc": [
+        0.448493,
+        0.035119
+      ],
+      "pearson": [
+        0.506732,
+        0.037715
+      ],
+      "r2": [
+        0.25418,
+        0.040417
+      ],
+      "srcc": [
+        0.471183,
+        0.04878
+      ],
+      "sd_ratio": [
+        0.608295,
+        0.041027
+      ],
+      "mid_mae": [
+        0.104187,
+        0.014791
+      ],
+      "tail_mae": [
+        0.276723,
+        0.023517
+      ],
+      "bias": [
+        -0.000183,
+        0.021636
+      ],
+      "per_dim": {
+        "V": {
+          "mae": 0.187601,
+          "ccc": 0.689593,
+          "pearson": 0.739574,
+          "r2": 0.528029
+        },
+        "A": {
+          "mae": 0.187203,
+          "ccc": 0.308906,
+          "pearson": 0.366824,
+          "r2": 0.076851
+        },
+        "D": {
+          "mae": 0.157916,
+          "ccc": 0.346981,
+          "pearson": 0.413797,
+          "r2": 0.157661
+        }
+      },
+      "rank_acc": [
+        0.708122,
+        0.015772
+      ],
+      "margin": [
+        4.305884,
+        0.340405
+      ],
+      "grad": {
+        "n_steps": 36,
+        "l1_mean": 1.796,
+        "arc_mean": 4.5909,
+        "ratio_of_means": 2.5562,
+        "ratio_mean": 3.7847,
+        "ratio_median": 3.5695,
+        "cos_mean": 0.0871
+      }
+    },
+    "P2": {
+      "n_units": 6,
+      "mae": [
+        0.18603,
+        0.008288
+      ],
+      "ccc": [
+        0.486996,
+        0.03795
+      ],
+      "pearson": [
+        0.507727,
+        0.038491
+      ],
+      "r2": [
+        0.178778,
+        0.065144
+      ],
+      "srcc": [
+        0.470993,
+        0.058654
+      ],
+      "sd_ratio": [
+        0.780615,
+        0.04063
+      ],
+      "mid_mae": [
+        0.12611,
+        0.015313
+      ],
+      "tail_mae": [
+        0.258972,
+        0.015054
+      ],
+      "bias": [
+        0.006767,
+        0.029452
+      ],
+      "per_dim": {
+        "V": {
+          "mae": 0.190954,
+          "ccc": 0.731623,
+          "pearson": 0.744575,
+          "r2": 0.523405
+        },
+        "A": {
+          "mae": 0.200391,
+          "ccc": 0.340474,
+          "pearson": 0.363255,
+          "r2": -0.057401
+        },
+        "D": {
+          "mae": 0.166744,
+          "ccc": 0.388889,
+          "pearson": 0.415352,
+          "r2": 0.07033
+        }
+      },
+      "rank_acc": [
+        0.709757,
+        0.017997
+      ],
+      "margin": [
+        5.541467,
+        0.397324
+      ],
+      "grad": {
+        "n_steps": 36,
+        "l1_mean": 1.881,
+        "arc_mean": 10.5152,
+        "ratio_of_means": 5.5901,
+        "ratio_mean": 8.835,
+        "ratio_median": 7.3861,
+        "cos_mean": 0.0311
+      }
+    },
+    "paired": {
+      "P1_minus_P0": {
+        "n": 6,
+        "per_pair": [
+          {
+            "seed": 0,
+            "fold": 0,
+            "delta_mae": -0.007419
+          },
+          {
+            "seed": 0,
+            "fold": 1,
+            "delta_mae": -0.004927
+          },
+          {
+            "seed": 1,
+            "fold": 0,
+            "delta_mae": -0.009832
+          },
+          {
+            "seed": 1,
+            "fold": 1,
+            "delta_mae": -0.00642
+          },
+          {
+            "seed": 2,
+            "fold": 0,
+            "delta_mae": 0.000588
+          },
+          {
+            "seed": 2,
+            "fold": 1,
+            "delta_mae": -0.00039
+          }
+        ],
+        "mean": -0.004733,
+        "sd": 0.004081,
+        "worse": 1
+      },
+      "P2_minus_P1": {
+        "n": 6,
+        "per_pair": [
+          {
+            "seed": 0,
+            "fold": 0,
+            "delta_mae": 0.010457
+          },
+          {
+            "seed": 0,
+            "fold": 1,
+            "delta_mae": 0.009352
+          },
+          {
+            "seed": 1,
+            "fold": 0,
+            "delta_mae": 0.005033
+          },
+          {
+            "seed": 1,
+            "fold": 1,
+            "delta_mae": 0.010981
+          },
+          {
+            "seed": 2,
+            "fold": 0,
+            "delta_mae": 0.000403
+          },
+          {
+            "seed": 2,
+            "fold": 1,
+            "delta_mae": 0.014512
+          }
+        ],
+        "mean": 0.008456,
+        "sd": 0.004989,
+        "worse": 6
+      },
+      "P2_minus_P0": {
+        "n": 6,
+        "per_pair": [
+          {
+            "seed": 0,
+            "fold": 0,
+            "delta_mae": 0.003037
+          },
+          {
+            "seed": 0,
+            "fold": 1,
+            "delta_mae": 0.004425
+          },
+          {
+            "seed": 1,
+            "fold": 0,
+            "delta_mae": -0.004799
+          },
+          {
+            "seed": 1,
+            "fold": 1,
+            "delta_mae": 0.004562
+          },
+          {
+            "seed": 2,
+            "fold": 0,
+            "delta_mae": 0.000991
+          },
+          {
+            "seed": 2,
+            "fold": 1,
+            "delta_mae": 0.014122
+          }
+        ],
+        "mean": 0.003723,
+        "sd": 0.006163,
+        "worse": 5
+      }
+    },
+    "v2_R_full": "BLOCKED_RESOURCE; not complete"
+  },
+  "v1": {
+    "status": "INVALIDATED_BY_PAIR_LOGIT_BUG",
+    "rank_acc": {
+      "P1": 0.387377,
+      "P2": 0.36955
+    }
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "arm": "ufa",
+  "lambda_anchor": 0.05,
+  "loss_first": 0.5078545212745667,
+  "loss_last": 0.00967575702816248,
+  "loss_mean_last_16": 0.009314012189861387,
+  "anchor_first": 1.6763806343078613e-08,
+  "anchor_last": 0.025575578212738037,
+  "anchor_mean_last_16": 0.027207684936001897,
+  "final_cos_to_reference_512_mean": 0.973274827003479,
+  "final_cos_to_reference_512_min": 0.843979001045227
+}

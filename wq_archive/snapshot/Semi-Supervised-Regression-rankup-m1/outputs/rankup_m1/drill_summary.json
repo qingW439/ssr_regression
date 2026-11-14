@@ -1,0 +1,15 @@
+{
+  "run_id": "R20261110-DRILL-VARIANTS",
+  "method": "DRILL-lite ordinal bucket distillation; teacher variants",
+  "recipe": "Strong 1600+96, lr1e-4, bs64, ulb32",
+  "seed": 0,
+  "fold": 0,
+  "results": {
+    "B2_uvr_supervised": {"mae": 0.15104, "pearson": 0.5930, "ccc": 0.4984, "r2": 0.3469},
+    "DRILL_B2_teacher": {"mae": 0.15073, "pearson": 0.5834, "ccc": 0.4895, "r2": 0.3264},
+    "DRILL_soup_teacher": {"mae": 0.15782, "pearson": 0.5445, "ccc": 0.4234, "r2": 0.2737},
+    "DRILL_self_from_B2": {"mae": 0.15325, "pearson": 0.5676, "ccc": 0.4620, "r2": 0.3111}
+  },
+  "decision": "NO_GO",
+  "reason": "B2-teacher DRILL improves MAE by only -0.00031 while Pearson drops -0.0096; soup/self teachers are worse. Not a component-one pass."
+}

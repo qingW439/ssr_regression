@@ -1,0 +1,30 @@
+{
+  "fold": 4,
+  "data_seed": 0,
+  "manifest": "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-avrrc/outputs/p0/fold_manifest.json",
+  "pretrain_path": "/root/autodl-tmp/rankup_project/pretrained/roberta-base-simcse",
+  "out_dir": "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-diag2/outputs/diag2/ncct_seed0_fold4",
+  "steps": 1600,
+  "batch_size": 64,
+  "pairs_per_step": 32,
+  "lr": 0.0001,
+  "weight_decay": 0.01,
+  "clip_grad_norm": 1.0,
+  "graph_mode": "neighbor",
+  "rho": 0.1,
+  "aux_temp": 0.1,
+  "sup_steps": 96,
+  "sup_lr": 5e-06,
+  "sup_batch_size": 16,
+  "device": "cuda",
+  "lambda": 0.02097056784869784,
+  "diag": [
+    {
+      "step": 0,
+      "grad_sup": 4.810901165008545,
+      "grad_aux": 22.941205978393555,
+      "aux_loss": 4.463507175445557,
+      "lambda": 0.02097056784869784
+    }
+  ]
+}

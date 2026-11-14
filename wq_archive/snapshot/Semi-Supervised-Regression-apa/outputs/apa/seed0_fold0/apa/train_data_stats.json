@@ -1,0 +1,8 @@
+{
+  "n_original": 400,
+  "n_augmented": 811,
+  "n_total": 1211,
+  "loss_first": 0.5324274301528931,
+  "loss_last": 0.005035881884396076,
+  "loss_mean_last_16": 0.005528727546334267
+}

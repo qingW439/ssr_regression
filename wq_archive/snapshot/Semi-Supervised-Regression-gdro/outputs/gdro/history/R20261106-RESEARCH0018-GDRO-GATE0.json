@@ -1,0 +1,63 @@
+{
+  "artifacts": [
+    "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-gdro/outputs/gdro/gate0_full.json",
+    "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-gdro/outputs/gdro/clusters/gate0.json",
+    "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-gdro/outputs/gdro/clusters/clusters.npz",
+    "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-gdro/outputs/gdro/seed0_fold0/ctrl/ctrl_diagnostics.json",
+    "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-comp2/outputs/auto_search/run_history.jsonl"
+  ],
+  "candidate": "UG-DRO (Unlabeled-Group Distributionally Robust Optimization)",
+  "command": "gdro_cluster.py (label-free k-means) + gdro_postgate.py",
+  "config_hash": "sha256:8e0541290f8523ddf42ff417ae4dc5e5783de26859d9377782a75b5190c47a94",
+  "dev_read": false,
+  "exit_code": 3,
+  "git_commit": "c10c1f2fbb91cb6140af80a1249d62d8d0c44ba7",
+  "gpu_lock": "Supervisor holds /root/autodl-tmp/rankup_project/supervisor_gpu.lock; the Worker did not re-acquire it and ran the protected GPU commands directly",
+  "gpu_seconds": 0.0,
+  "info_source": "6,657 unlabeled EmoBank train sentences (lb500_s0/s1/s2 train_ulb intersection, ids sha256 b079749f...); frozen RoBERTa-SimCSE mean-pool features; k-means cluster membership only; no labels of unlabeled text, no pseudo-labels, no teacher, no lexicon, no DEV/TEST",
+  "level": "offline_gate",
+  "metrics": {
+    "G0_4": {
+      "group_l1_fit": {
+        "0": 0.006818358724315961,
+        "1": 0.005941535587664004,
+        "2": 0.0058144146693501495,
+        "3": 0.00592780247919977,
+        "4": 0.0058357580652776755,
+        "5": 0.005198792687484196,
+        "6": 0.0070801111667052555,
+        "7": 0.005488909189663236
+      },
+      "spread": 0.0018813184792210594,
+      "threshold": 0.0005
+    },
+    "G0_5": {
+      "q_dry_final": [
+        0.1251510070936316,
+        0.12498651234405288,
+        0.12496268201578593,
+        0.12498393769057554,
+        0.12496668277182538,
+        0.12484734061806442,
+        0.12520015461402384,
+        0.12490168285204042
+      ],
+      "q_dry_max_ratio": 1.0016012369121907,
+      "threshold": 1.05
+    },
+    "checks": {
+      "G0_1_corpus_integrity": true,
+      "G0_2_cluster_coverage": true,
+      "G0_3_label_isolation": true,
+      "G0_4_group_loss_signal": true,
+      "G0_5_dro_sanity": false
+    },
+    "decision": "FAIL"
+  },
+  "run_id": "R20261106-RESEARCH0018-GDRO-GATE0",
+  "status": "no_go",
+  "stop_reason": "Gate-0 failure",
+  "task_id": "RESEARCH_0018",
+  "test_read": false,
+  "ts": "2026-11-06T03:31:46+08:00"
+}

@@ -1,0 +1,18 @@
+{
+  "model": "frozen pretrained RoBERTa-base, mask-aware mean pooling",
+  "pretrain_path": "/hy-tmp/rankup_project/pretrained/roberta-base",
+  "pretrain_sha256": "5bde1d28afb363d0103324efeb5afc8b2b397fe5e04beabb9b1ef355255ade81",
+  "split_sha256": {
+    "lb": "c7c67afd9c62b71cc7dfd5a31e4958072805f157dc7bf92fa06d52f3ba9fb094",
+    "ulb": "2d85de9048c5f2de6f4b15220d81e2d77169fd265e4aa64eb336c2ddf2740bf0",
+    "dev": "e8c39e896b067a3afcd4ef25686eb8f7ad10bccf8c2afe98847111aa40560d9c"
+  },
+  "budget": 500,
+  "seed": 0,
+  "max_length": 128,
+  "counts": {
+    "lb": 500,
+    "ulb": 7562,
+    "dev": 1000
+  }
+}

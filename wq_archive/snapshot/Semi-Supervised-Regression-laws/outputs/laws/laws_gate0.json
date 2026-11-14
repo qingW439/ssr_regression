@@ -1,0 +1,50 @@
+{
+  "n_ulb": 7562,
+  "n_lb": 500,
+  "seed_words": {
+    "V+": "good happy joy love wonderful great pleasant enjoy beautiful grateful nice amazing fun brilliant delightful",
+    "V-": "bad sad hate terrible awful angry pain worse horrible afraid angry miserable poor disappointing",
+    "A+": "excited alert tense aroused intense surprised energetic angry wild loud shocked",
+    "A-": "calm relaxed peaceful quiet sleepy tired dull bored gentle slow still",
+    "D+": "confident strong control powerful proud certain dominant brave bold sure",
+    "D-": "weak helpless afraid anxious small powerless uncertain shy fragile dependent"
+  },
+  "real": {
+    "vocab": 13810,
+    "coverage": 0.914,
+    "V": {
+      "pearson": 0.10253531926869378,
+      "spearman": 0.094462552183733,
+      "n": 457
+    },
+    "A": {
+      "pearson": -0.01396466762252518,
+      "spearman": -0.0659653682571023,
+      "n": 457
+    },
+    "D": {
+      "pearson": 0.0802382011982632,
+      "spearman": 0.05727260565870066,
+      "n": 457
+    }
+  },
+  "control": {
+    "vocab": 13810,
+    "coverage": 0.918,
+    "V": {
+      "pearson": -0.042569425432398174,
+      "spearman": -0.03641045304901278,
+      "n": 459
+    },
+    "A": {
+      "pearson": -0.05752341735029499,
+      "spearman": -0.07167826310322876,
+      "n": 459
+    },
+    "D": {
+      "pearson": 0.0856193006994716,
+      "spearman": 0.04929571347556806,
+      "n": 459
+    }
+  }
+}

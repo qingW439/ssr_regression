@@ -1,0 +1,210 @@
+{
+  "decision": "NO-GO",
+  "runs": {
+    "supervised_only": {
+      "mode": "supervised_only",
+      "seed": 0,
+      "best_step": 128,
+      "best_macro_mae": 0.1755433047215144,
+      "last_step": 160,
+      "last_metrics": {
+        "V": {
+          "mae": 0.1843616633415222,
+          "rmse": 0.2509444306784598,
+          "pearson": 0.6820242642805243,
+          "srcc": 0.6666587191451948,
+          "ccc": 0.6625863950341481,
+          "r2": 0.4544606786801729
+        },
+        "A": {
+          "mae": 0.1876501363515854,
+          "rmse": 0.2384887528670915,
+          "pearson": 0.43449469072584107,
+          "srcc": 0.3770620870062346,
+          "ccc": 0.39899987649836444,
+          "r2": 0.09670963494680651
+        },
+        "D": {
+          "mae": 0.1595810500383377,
+          "rmse": 0.20574301230888167,
+          "pearson": 0.2862785250405643,
+          "srcc": 0.26006784183939324,
+          "ccc": 0.25820343183601524,
+          "r2": -0.03939162720582989
+        },
+        "macro_mae_original_scale": 0.17719761657714841,
+        "out_of_range_count": 0
+      },
+      "duration_sec": 12.905661273747683,
+      "unique_unlabeled_ids": 0,
+      "mean_filter_pass_fraction": 0.0,
+      "mean_effective_unlabeled_grad_norm": 0.0,
+      "peak_gpu_bytes": 2555460096,
+      "git_commit": "acd1b63206d769b21c5855c2a58d39f3dfea66ed"
+    },
+    "consistency_only": {
+      "mode": "consistency_only",
+      "seed": 0,
+      "best_step": 128,
+      "best_macro_mae": 0.17605163331826532,
+      "last_step": 160,
+      "last_metrics": {
+        "V": {
+          "mae": 0.1849858636856079,
+          "rmse": 0.2521596094341628,
+          "pearson": 0.6826057101366767,
+          "srcc": 0.6660432804097732,
+          "ccc": 0.6607016299116084,
+          "r2": 0.4491644234109292
+        },
+        "A": {
+          "mae": 0.18830285894870757,
+          "rmse": 0.23932026669837514,
+          "pearson": 0.437240661609192,
+          "srcc": 0.380838980831322,
+          "ccc": 0.4030766667169689,
+          "r2": 0.09039983784821815
+        },
+        "D": {
+          "mae": 0.16086368429660797,
+          "rmse": 0.2066487472865193,
+          "pearson": 0.2829085484394871,
+          "srcc": 0.256622019337569,
+          "ccc": 0.2507121748281347,
+          "r2": -0.048563122427084826
+        },
+        "macro_mae_original_scale": 0.1780508023103078,
+        "out_of_range_count": 0
+      },
+      "duration_sec": 43.62338897585869,
+      "unique_unlabeled_ids": 7562,
+      "mean_filter_pass_fraction": 1.0,
+      "mean_effective_unlabeled_grad_norm": 0.0007914466674792678,
+      "peak_gpu_bytes": 7176610816,
+      "git_commit": "acd1b63206d769b21c5855c2a58d39f3dfea66ed"
+    },
+    "calibration_only": {
+      "mode": "calibration_only",
+      "seed": 0,
+      "best_step": 160,
+      "best_macro_mae": 0.17786306564013163,
+      "last_step": 160,
+      "last_metrics": {
+        "V": {
+          "mae": 0.18752934062480928,
+          "rmse": 0.2553000128131386,
+          "pearson": 0.6800447922573452,
+          "srcc": 0.6637724072138734,
+          "ccc": 0.65243096443614,
+          "r2": 0.4353587414746204
+        },
+        "A": {
+          "mae": 0.18403724455833434,
+          "rmse": 0.23412983692734055,
+          "pearson": 0.442410502249378,
+          "srcc": 0.3880436122075494,
+          "ccc": 0.411785245814244,
+          "r2": 0.12942719186942941
+        },
+        "D": {
+          "mae": 0.16202261173725127,
+          "rmse": 0.20789111250204825,
+          "pearson": 0.28880834597983185,
+          "srcc": 0.2631863830768206,
+          "ccc": 0.2585188127340482,
+          "r2": -0.0612088728200042
+        },
+        "macro_mae_original_scale": 0.17786306564013163,
+        "out_of_range_count": 0
+      },
+      "duration_sec": 44.00808484107256,
+      "unique_unlabeled_ids": 7562,
+      "mean_filter_pass_fraction": 1.0,
+      "mean_effective_unlabeled_grad_norm": 0.001883990787277234,
+      "peak_gpu_bytes": 7176610816,
+      "git_commit": "acd1b63206d769b21c5855c2a58d39f3dfea66ed"
+    },
+    "filtering_only": {
+      "mode": "filtering_only",
+      "seed": 0,
+      "best_step": 128,
+      "best_macro_mae": 0.17574661634365718,
+      "last_step": 160,
+      "last_metrics": {
+        "V": {
+          "mae": 0.18784758925437928,
+          "rmse": 0.25556935389891333,
+          "pearson": 0.6817927495519616,
+          "srcc": 0.6643456791907734,
+          "ccc": 0.6565521086071459,
+          "r2": 0.4341667218533506
+        },
+        "A": {
+          "mae": 0.18679598820209503,
+          "rmse": 0.2373697141449615,
+          "pearson": 0.4369452886341853,
+          "srcc": 0.3807919653413488,
+          "ccc": 0.4056151531636329,
+          "r2": 0.10516659907926806
+        },
+        "D": {
+          "mae": 0.1614877051115036,
+          "rmse": 0.20732211535984066,
+          "pearson": 0.2873523242988255,
+          "srcc": 0.26202084892914623,
+          "ccc": 0.2584858430137626,
+          "r2": -0.055407773623301626
+        },
+        "macro_mae_original_scale": 0.1787104275226593,
+        "out_of_range_count": 0
+      },
+      "duration_sec": 43.60233201738447,
+      "unique_unlabeled_ids": 7562,
+      "mean_filter_pass_fraction": 0.9370703127235174,
+      "mean_effective_unlabeled_grad_norm": 0.0007864773635395787,
+      "peak_gpu_bytes": 7176610816,
+      "git_commit": "acd1b63206d769b21c5855c2a58d39f3dfea66ed"
+    },
+    "simregmatch_full": {
+      "mode": "simregmatch_full",
+      "seed": 0,
+      "best_step": 128,
+      "best_macro_mae": 0.17587840561072032,
+      "last_step": 160,
+      "last_metrics": {
+        "V": {
+          "mae": 0.18508276218175887,
+          "rmse": 0.2519104852052175,
+          "pearson": 0.6814293926730955,
+          "srcc": 0.666426943424712,
+          "ccc": 0.6600409743998432,
+          "r2": 0.4502522955034618
+        },
+        "A": {
+          "mae": 0.185204358458519,
+          "rmse": 0.23556418032042642,
+          "pearson": 0.44021023733707176,
+          "srcc": 0.38622793751614687,
+          "ccc": 0.4076515428290889,
+          "r2": 0.11872778412312002
+        },
+        "D": {
+          "mae": 0.16060472667217254,
+          "rmse": 0.20648907204979988,
+          "pearson": 0.28746806136604075,
+          "srcc": 0.2617153457721957,
+          "ccc": 0.25816919488776047,
+          "r2": -0.04694332185741579
+        },
+        "macro_mae_original_scale": 0.17696394910415014,
+        "out_of_range_count": 0
+      },
+      "duration_sec": 43.435305315069854,
+      "unique_unlabeled_ids": 7562,
+      "mean_filter_pass_fraction": 0.9360937502235174,
+      "mean_effective_unlabeled_grad_norm": 0.0018500215624955678,
+      "peak_gpu_bytes": 7176610816,
+      "git_commit": "acd1b63206d769b21c5855c2a58d39f3dfea66ed"
+    }
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "started_at": "2026-11-14T21:55:22.341137+08:00",
+  "journal": "/root/autodl-tmp/cleanup_two_categories_20261114_215333",
+  "before": {
+    "total": 310311387136,
+    "used": 288437379072,
+    "available": 21874008064
+  },
+  "status": "COMPLETED",
+  "weights_deleted": 7,
+  "weight_bytes": 3507169673,
+  "caches_deleted": 3361,
+  "cache_bytes": 10638376,
+  "cache_skipped": 0,
+  "missing_source_preserved": 39,
+  "weight_records": [
+    {
+      "path": "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-rankup-m1/outputs/rankup_m1/smoke_cpmd/base.pth",
+      "bytes": 501024239,
+      "sha256": "9c576b5a7a55b4eef4f492e918af9283e258d2ce9f7c6d56a9bec7514f10fdaa",
+      "status": "DELETED"
+    },
+    {
+      "path": "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-rankup-m1/outputs/rankup_m1/smoke_dda/base.pth",
+      "bytes": 501024239,
+      "sha256": "c1cade4bab529cd2dbdc27e0ae9c1cf473e18a8868f155a66dfb6cb0ddf8acd8",
+      "status": "DELETED"
+    },
+    {
+      "path": "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-rankup-m1/outputs/rankup_m1/smoke_drill/base.pth",
+      "bytes": 501024239,
+      "sha256": "74b7de1f26a9770c653694f6896a1810f984b987bcd399d7c9143a1376114219",
+      "status": "DELETED"
+    },
+    {
+      "path": "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-rankup-m1/outputs/rankup_m1/smoke_gparc/base.pth",
+      "bytes": 501024239,
+      "sha256": "ce2648ad7060630f5033563a8f7c61f62355649139ca77e8acc90ebc51ffd5b5",
+      "status": "DELETED"
+    },
+    {
+      "path": "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-rankup-m1/outputs/rankup_m1/smoke_qpa/base.pth",
+      "bytes": 501024239,
+      "sha256": "e37f626c13e45d85aff011b5d2df7befc34323d0bcf3b8b70e0b935c7de6ba30",
+      "status": "DELETED"
+    },
+    {
+      "path": "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-rankup-m1/outputs/rankup_m1/smoke_self/base.pth",
+      "bytes": 501024239,
+      "sha256": "d54d90f36e1dd4515a4a1e00bf3ead658760d922921e042ae0897e5b3555625b",
+      "status": "DELETED"
+    },
+    {
+      "path": "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-rankup-m1/outputs/rankup_m1/smoke_vat/base.pth",
+      "bytes": 501024239,
+      "sha256": "9d0c2af26af60d3d228de3980ad90c9711edb4ab8bcc1b69e7c7f8c0e55e8ffe",
+      "status": "DELETED"
+    }
+  ],
+  "sources_unchanged": 3361,
+  "sidecars_unchanged": 7,
+  "after": {
+    "total": 310311387136,
+    "used": 284911099904,
+    "available": 25400287232
+  },
+  "ended_at": "2026-11-14T21:55:23.507890+08:00",
+  "deleted_bytes": 3517808049
+}

@@ -1,0 +1,7 @@
+method,seed,fold,n,macro_mae,macro_ccc,mid_mae,tail_mae,V_mae,A_mae,D_mae,V_ccc,A_ccc,D_ccc,score_spearman_val,note
+SDRC-A,0,0,80,0.185916,0.336912,0.081976,0.335279,0.221868,0.178411,0.157469,0.4456,0.284,0.2811,-0.4396,labeled ranking only
+SDRC-B,0,0,80,0.30903,0.373879,0.230424,0.339751,0.340338,0.324416,0.262336,0.5781,0.2523,0.2913,-0.4183,labeled+unlabeled ARC
+SDRC-C,0,0,80,0.198186,0.191159,0.075126,0.378512,0.234849,0.186662,0.173046,0.2774,0.1821,0.114,-0.3315,shuffled unlabeled pairs
+S+iso,0,0,80,0.16716,0.373974,,,0.198294,0.147498,0.155689,0.603,0.3138,0.2051,,recalibrated baseline fold0
+R+iso,0,0,80,0.168099,0.508298,,,0.189687,0.152436,0.162174,0.771,0.4122,0.3417,,recalibrated baseline fold0
+R_full+iso,0,0,80,0.163261,0.519143,,,0.186129,0.150623,0.153032,0.7535,0.4354,0.3685,,recalibrated baseline fold0

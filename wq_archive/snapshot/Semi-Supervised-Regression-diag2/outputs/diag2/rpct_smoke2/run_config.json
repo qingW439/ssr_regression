@@ -1,0 +1,31 @@
+{
+  "fold": 0,
+  "data_seed": 0,
+  "manifest": "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-avrrc/outputs/p0/fold_manifest.json",
+  "pretrain_path": "/root/autodl-tmp/rankup_project/pretrained/roberta-base-simcse",
+  "out_dir": "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-diag2/outputs/diag2/rpct_smoke2",
+  "steps": 2,
+  "batch_size": 64,
+  "lr": 0.0001,
+  "weight_decay": 0.01,
+  "clip_grad_norm": 1.0,
+  "aux_mode": "simcse",
+  "rho": 0.1,
+  "aux_temp": 0.05,
+  "sup_steps": 1,
+  "sup_lr": 5e-06,
+  "sup_batch_size": 16,
+  "device": "cuda",
+  "lambda": 26.872356414794922,
+  "diag": [
+    {
+      "step": 0,
+      "grad_sup": 4.407979488372803,
+      "grad_aux": 0.016403397545218468,
+      "aux_loss": 0.00016830203821882606,
+      "lambda": 26.872356414794922
+    }
+  ],
+  "mae": 0.3935074508190155,
+  "n_corpus": 6657
+}

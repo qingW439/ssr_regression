@@ -1,0 +1,15 @@
+{
+  "run_id": "R20261110-NOISY-STUDENT-S0",
+  "method": "Noisy-student regression: B2 teacher pseudo-labels, student initialised from B2, labelled ARC, token-masked unlabeled view",
+  "recipe": "Strong 1600+96, lr1e-4, bs64",
+  "seed": 0,
+  "folds": 5,
+  "results": {
+    "B2": {"mae": 0.16762, "pearson": 0.54349, "ccc": 0.43767, "r2": 0.30421},
+    "SELF": {"mae": 0.17085, "pearson": 0.51305, "ccc": 0.39718, "r2": 0.26981},
+    "d_mae": 0.003234,
+    "d_mae_ci95": [0.000792, 0.005686]
+  },
+  "decision": "NO_GO",
+  "reason": "Fold0 MAE gain did not replicate; five-fold self-training is worse by +0.00323 MAE and Pearson -0.030. No component-one pass."
+}

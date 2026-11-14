@@ -1,0 +1,77 @@
+{
+  "artifacts": [
+    "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-gdro/outputs/gdro/clusters/clusters.npz",
+    "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-gdro/outputs/gdro/clusters/gate0.json",
+    "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-gdro/outputs/gdro/clusters/run_config.json"
+  ],
+  "candidate": "UG-DRO (Unlabeled-Group Distributionally Robust Optimization)",
+  "checks": {
+    "G0_1_corpus_integrity": true,
+    "G0_2_cluster_coverage": true,
+    "G0_3_label_isolation": true
+  },
+  "clusters": {
+    "G_final": 8,
+    "fit_sizes": {
+      "0": 40,
+      "1": 63,
+      "2": 69,
+      "3": 59,
+      "4": 53,
+      "5": 28,
+      "6": 46,
+      "7": 42
+    },
+    "k_requested": 8,
+    "kmeans_seed": 20261106,
+    "max_fit_share": 0.1725,
+    "merge_log": [],
+    "n_init": 20,
+    "ulb_sizes": {
+      "0": 623,
+      "1": 910,
+      "2": 1150,
+      "3": 1032,
+      "4": 966,
+      "5": 563,
+      "6": 719,
+      "7": 694
+    }
+  },
+  "config_hash": "sha256:be799bd316030c814c50a8894920b8e2c23aa3c002442cb246141cec3433d2e5",
+  "corpus": {
+    "holdout_ids_sha256": "671a29e86d267bfc75dc0fb8be3261a0b6fac6455c57e7e21740d06eaec63fbe",
+    "ids_sha256": "b079749f7751ae718e626e0e0414ca5707ec3a7e48605074a8f79fb45ea98f05",
+    "n_fit": 400,
+    "n_holdout": 100,
+    "n_ulb": 6657
+  },
+  "decision": "PASS",
+  "features": {
+    "encoder": "/root/autodl-tmp/rankup_project/pretrained/roberta-base-simcse",
+    "feature_sha256": "bcaf1a253469826ae1d56fea964e933b3b14105a6a1263ec69fe6576f50d131b",
+    "fit_norm_mean": 1.0,
+    "ulb_norm_max": 1.0000001192092896,
+    "ulb_norm_mean": 1.0,
+    "ulb_norm_min": 0.9999998807907104
+  },
+  "isolation": {
+    "data_seed": 0,
+    "dev_read": false,
+    "fold": 0,
+    "holdout_labels_read": false,
+    "holdout_text_read": false,
+    "read_lb_columns": [
+      "id",
+      "text"
+    ],
+    "test_read": false,
+    "unlabeled_labels_read": false,
+    "vad_labels_read_in_gate0": false
+  },
+  "level": "gate0",
+  "prereg_path": "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-gdro/docs/M1_GDRO_PREREG_20261106.md",
+  "prereg_sha256": "d3fce3cf75e1e9f7bf035ce5503565842d5f379fab990a4260185235b456b3d0",
+  "task_id": "RESEARCH_0018",
+  "ts": "2026-11-06T03:24:16+08:00"
+}

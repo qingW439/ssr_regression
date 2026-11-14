@@ -1,0 +1,12 @@
+{
+  "arm": "ctrl",
+  "lambda_anchor": 0.05,
+  "loss_first": 0.5127317309379578,
+  "loss_last": 0.005582944955676794,
+  "loss_mean_last_16": 0.005490326264407486,
+  "anchor_first": null,
+  "anchor_last": null,
+  "anchor_mean_last_16": null,
+  "final_cos_to_reference_512_mean": null,
+  "final_cos_to_reference_512_min": null
+}

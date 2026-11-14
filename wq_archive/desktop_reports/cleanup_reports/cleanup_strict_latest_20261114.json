@@ -1,0 +1,265 @@
+{
+  "snapshot": "2026-11-14T21:18:52.635850+08:00",
+  "host": "autodl-container-10be4ca793-fcf61227",
+  "mode": "READ_ONLY_NO_NEW_DELETIONS",
+  "disk": {
+    "total": 310311387136,
+    "used": 288435150848,
+    "available": 21876236288
+  },
+  "text_files_scanned": 24646,
+  "model_metadata_scanned": 567,
+  "new_candidates": [
+    {
+      "path": "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-rankup-m1/outputs/rankup_m1/smoke_cpmd/base.pth",
+      "bytes": 501024239,
+      "allocated_bytes": 501026816,
+      "inode": 12351961397,
+      "mtime_ns": 1794312577439539385,
+      "nlink": 1,
+      "sha256": "9c576b5a7a55b4eef4f492e918af9283e258d2ce9f7c6d56a9bec7514f10fdaa",
+      "checkpoint_metadata": {
+        "steps": 2,
+        "lr": 0.0001,
+        "batch_size": 64,
+        "fold": 0
+      },
+      "preserve": [
+        "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-rankup-m1/outputs/rankup_m1/smoke_cpmd/sup_predictions.parquet"
+      ],
+      "external_text_references_found": 0,
+      "classification": "可清理的两步试跑权重；保留同目录其他文件",
+      "evidence": "ZIP data.pkl经pickletools静态解析，未反序列化执行；steps=2、lr=0.0001、batch_size=64；跨24646个项目文本文件未找到目录外引用。"
+    },
+    {
+      "path": "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-rankup-m1/outputs/rankup_m1/smoke_dda/base.pth",
+      "bytes": 501024239,
+      "allocated_bytes": 501026816,
+      "inode": 12890768768,
+      "mtime_ns": 1794308598812568917,
+      "nlink": 1,
+      "sha256": "c1cade4bab529cd2dbdc27e0ae9c1cf473e18a8868f155a66dfb6cb0ddf8acd8",
+      "checkpoint_metadata": {
+        "steps": 2,
+        "lr": 0.0001,
+        "batch_size": 64,
+        "fold": 0
+      },
+      "preserve": [
+        "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-rankup-m1/outputs/rankup_m1/smoke_dda/sup_predictions.parquet"
+      ],
+      "external_text_references_found": 0,
+      "classification": "可清理的两步试跑权重；保留同目录其他文件",
+      "evidence": "ZIP data.pkl经pickletools静态解析，未反序列化执行；steps=2、lr=0.0001、batch_size=64；跨24646个项目文本文件未找到目录外引用。"
+    },
+    {
+      "path": "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-rankup-m1/outputs/rankup_m1/smoke_drill/base.pth",
+      "bytes": 501024239,
+      "allocated_bytes": 501026816,
+      "inode": 1411524,
+      "mtime_ns": 1794305700327195946,
+      "nlink": 1,
+      "sha256": "74b7de1f26a9770c653694f6896a1810f984b987bcd399d7c9143a1376114219",
+      "checkpoint_metadata": {
+        "steps": 2,
+        "lr": 0.0001,
+        "batch_size": 64,
+        "fold": 0
+      },
+      "preserve": [
+        "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-rankup-m1/outputs/rankup_m1/smoke_drill/sup_predictions.parquet"
+      ],
+      "external_text_references_found": 0,
+      "classification": "可清理的两步试跑权重；保留同目录其他文件",
+      "evidence": "ZIP data.pkl经pickletools静态解析，未反序列化执行；steps=2、lr=0.0001、batch_size=64；跨24646个项目文本文件未找到目录外引用。"
+    },
+    {
+      "path": "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-rankup-m1/outputs/rankup_m1/smoke_gparc/base.pth",
+      "bytes": 501024239,
+      "allocated_bytes": 501026816,
+      "inode": 9680634159,
+      "mtime_ns": 1793883782147550534,
+      "nlink": 1,
+      "sha256": "ce2648ad7060630f5033563a8f7c61f62355649139ca77e8acc90ebc51ffd5b5",
+      "checkpoint_metadata": {
+        "steps": 2,
+        "lr": 0.0001,
+        "batch_size": 64,
+        "fold": 0
+      },
+      "preserve": [
+        "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-rankup-m1/outputs/rankup_m1/smoke_gparc/sup_predictions.parquet"
+      ],
+      "external_text_references_found": 0,
+      "classification": "可清理的两步试跑权重；保留同目录其他文件",
+      "evidence": "ZIP data.pkl经pickletools静态解析，未反序列化执行；steps=2、lr=0.0001、batch_size=64；跨24646个项目文本文件未找到目录外引用。"
+    },
+    {
+      "path": "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-rankup-m1/outputs/rankup_m1/smoke_qpa/base.pth",
+      "bytes": 501024239,
+      "allocated_bytes": 501026816,
+      "inode": 14497387667,
+      "mtime_ns": 1794321506676881100,
+      "nlink": 1,
+      "sha256": "e37f626c13e45d85aff011b5d2df7befc34323d0bcf3b8b70e0b935c7de6ba30",
+      "checkpoint_metadata": {
+        "steps": 2,
+        "lr": 0.0001,
+        "batch_size": 64,
+        "fold": 0
+      },
+      "preserve": [
+        "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-rankup-m1/outputs/rankup_m1/smoke_qpa/sup_predictions.parquet"
+      ],
+      "external_text_references_found": 0,
+      "classification": "可清理的两步试跑权重；保留同目录其他文件",
+      "evidence": "ZIP data.pkl经pickletools静态解析，未反序列化执行；steps=2、lr=0.0001、batch_size=64；跨24646个项目文本文件未找到目录外引用。"
+    },
+    {
+      "path": "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-rankup-m1/outputs/rankup_m1/smoke_self/base.pth",
+      "bytes": 501024239,
+      "allocated_bytes": 501026816,
+      "inode": 15035346956,
+      "mtime_ns": 1794313276965935644,
+      "nlink": 1,
+      "sha256": "d54d90f36e1dd4515a4a1e00bf3ead658760d922921e042ae0897e5b3555625b",
+      "checkpoint_metadata": {
+        "steps": 2,
+        "lr": 0.0001,
+        "batch_size": 64,
+        "fold": 0
+      },
+      "preserve": [
+        "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-rankup-m1/outputs/rankup_m1/smoke_self/sup_predictions.parquet"
+      ],
+      "external_text_references_found": 0,
+      "classification": "可清理的两步试跑权重；保留同目录其他文件",
+      "evidence": "ZIP data.pkl经pickletools静态解析，未反序列化执行；steps=2、lr=0.0001、batch_size=64；跨24646个项目文本文件未找到目录外引用。"
+    },
+    {
+      "path": "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-rankup-m1/outputs/rankup_m1/smoke_vat/base.pth",
+      "bytes": 501024239,
+      "allocated_bytes": 501026816,
+      "inode": 9143123437,
+      "mtime_ns": 1793884722471307248,
+      "nlink": 1,
+      "sha256": "9d0c2af26af60d3d228de3980ad90c9711edb4ab8bcc1b69e7c7f8c0e55e8ffe",
+      "checkpoint_metadata": {
+        "steps": 2,
+        "lr": 0.0001,
+        "batch_size": 64,
+        "fold": 0
+      },
+      "preserve": [
+        "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-rankup-m1/outputs/rankup_m1/smoke_vat/sup_predictions.parquet"
+      ],
+      "external_text_references_found": 0,
+      "classification": "可清理的两步试跑权重；保留同目录其他文件",
+      "evidence": "ZIP data.pkl经pickletools静态解析，未反序列化执行；steps=2、lr=0.0001、batch_size=64；跨24646个项目文本文件未找到目录外引用。"
+    }
+  ],
+  "total_candidate_bytes": 3507169673,
+  "pyc_with_source_count": 3361,
+  "pyc_with_source_bytes": 10638376,
+  "broken_links": [
+    "experiment_records",
+    "Semi-Supervised-Regression-lcrankup/saved_models/vad_research/lcrankup_m1_s0/model_best.pth"
+  ],
+  "duplicate_audit": {
+    "sampled": 572,
+    "groups": [
+      {
+        "sha256": "bff82772f65805d53f4b1ea12ed4712695692037abf23162f347c106bc7377ae",
+        "rows": [
+          {
+            "path": "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-strong-supervised/saved_models/emobank/strong_supervised/s1_lb500_s0/model_best.pth",
+            "inode": 11288038362,
+            "nlink": 1,
+            "bytes": 115091234,
+            "allocated_bytes": 115093504
+          },
+          {
+            "path": "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-strong-supervised/saved_models/emobank/strong_supervised/s2_lb500_s0/model_best.pth",
+            "inode": 11826552051,
+            "nlink": 1,
+            "bytes": 115091234,
+            "allocated_bytes": 115093504
+          }
+        ],
+        "duplicate_bytes": 115091234
+      },
+      {
+        "sha256": "43db126e1887f1505c42a9637ca5ed002e9591a8ac9e12b0675ae6f0e53eb3b0",
+        "rows": [
+          {
+            "path": "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-comp2/outputs/simcse_e0/seed0_fold0/base.pth",
+            "inode": 571297730,
+            "nlink": 1,
+            "bytes": 501024239,
+            "allocated_bytes": 501030912
+          },
+          {
+            "path": "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-apa/outputs/apa/seed0_fold0/ctrl/base.pth",
+            "inode": 1636122468,
+            "nlink": 1,
+            "bytes": 501024239,
+            "allocated_bytes": 501030912
+          }
+        ],
+        "duplicate_bytes": 501024239
+      },
+      {
+        "sha256": "195e0269c240e65fad6a7a2572b36b164d1df1969debaee746389fb149938549",
+        "rows": [
+          {
+            "path": "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-source/saved_models/vad_research/alpha_fixed075_s0/model_best.pth",
+            "inode": 4846532555,
+            "nlink": 1,
+            "bytes": 501039177,
+            "allocated_bytes": 501043200
+          },
+          {
+            "path": "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-avrrc/saved_models/vad_research/attr_jacf_s0/model_best.pth",
+            "inode": 8053919863,
+            "nlink": 1,
+            "bytes": 501039177,
+            "allocated_bytes": 501043200
+          }
+        ],
+        "duplicate_bytes": 501039177
+      },
+      {
+        "sha256": "c28e524929b052a2345c2cbd3e3ea9ffa790f301aedb7dde54fe835557b85c99",
+        "rows": [
+          {
+            "path": "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-rankup-m1/outputs/rankup_m1/soup_seed0_fold0.pth",
+            "inode": 16109958607,
+            "nlink": 1,
+            "bytes": 501022051,
+            "allocated_bytes": 501022720
+          },
+          {
+            "path": "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-rankup-m1/outputs/rankup_m1/soup_seed0_fold0/base.pth",
+            "inode": 13962991455,
+            "nlink": 1,
+            "bytes": 501022051,
+            "allocated_bytes": 501022720
+          }
+        ],
+        "duplicate_bytes": 501022051
+      }
+    ],
+    "duplicate_bytes": 1618176701
+  },
+  "latest_wq": {
+    "title": "完善M1方案",
+    "thread_id": "6af808ad-1248-83ea-b0d6-99a5d4cdf5bd",
+    "established": "正式60/60已完成；raw是L1+普通伪标签；direct/graph的base/readout资产还用于M2诊断。",
+    "next": "P1_v2+raw两折组合训练、V编辑训练、现有ARC逐对诊断。"
+  },
+  "protected_five_step_reference": {
+    "path": "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression/saved_models/vad_research/m1/m0_a1_ref_s0_steps5_20261027T1235Z",
+    "bytes": 1002087066,
+    "reason": "虽只训练5步，但历史cleanup_20261103/assets.jsonl及archive/assets.jsonl均将best/last标为P0；不纳入明确无用范围。"
+  }
+}

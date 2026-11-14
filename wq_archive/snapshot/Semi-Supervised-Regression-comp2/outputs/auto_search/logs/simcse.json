@@ -1,0 +1,10 @@
+{
+  "corpus": 6657,
+  "epochs": 1,
+  "lr": 3e-05,
+  "batch_size": 64,
+  "temp": 0.05,
+  "loss_per_epoch": [
+    0.10492853123301063
+  ]
+}

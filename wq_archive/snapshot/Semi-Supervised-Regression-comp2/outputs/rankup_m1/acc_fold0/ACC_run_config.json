@@ -1,0 +1,50 @@
+{
+  "task_id": "RESEARCH_0021",
+  "candidate": "ACC (Atypicality-Conditional Calibration)",
+  "level": "seed0_fold0_pilot",
+  "timestamp": "2026-11-11T11:57:00+08:00",
+  "base_control": "B2 UVR-SimCSE supervised, 1600 steps, seed0 fold0, sup_predictions.parquet",
+  "calibration_train": "B2 base OOF predictions of folds 1-4 (400 fold0-training samples); no fold0 holdout labels",
+  "density": {
+    "encoder": "frozen pretrained/roberta-base-simcse, mean-pool, L2-normalized",
+    "unlabeled_corpus": "data/emobank_processed/lb500_s0/train_ulb.parquet (7562 texts)",
+    "k": 50,
+    "statistic": "mean cosine distance to k nearest unlabeled texts",
+    "transform": "z-score over the 500 labeled texts"
+  },
+  "calibrator": {
+    "form": "per-dimension OLS: y_d = a_d + b_d*p_d + c_d*z + e_d*(p_d*z)",
+    "features": [
+      "intercept",
+      "p_d",
+      "z",
+      "p_d*z"
+    ],
+    "clip": [
+      0.0,
+      1.0
+    ]
+  },
+  "thresholds": {
+    "delta_mae_leq": -0.002,
+    "delta_pearson_geq": 0.005,
+    "min_per_dim_r2_geq": -0.1
+  },
+  "negative_control": "permute density across texts (100 fixed-seed permutations), refit and re-evaluate",
+  "hashes": {
+    "b2_fold0": "16b076a35290fe6007e0498e724c931d51545ad1c81836e837f308eba878f3a1",
+    "b2_fold1": "bc30d36fdaa17c763c22a6f69c14e9ac1517d7a2f02c2675b34c504829433a23",
+    "b2_fold2": "249bf252a8926c1e2890d103ad5682542f57c8eaa141706938146dd55202e6d3",
+    "b2_fold3": "e13623838af16b941c77e49fca3a808a3d7d66a247d88a61f3efa9a30e55803c",
+    "b2_fold4": "1420306ca764f836239eac2a3c66c64c4265b634b2345a43fc385daecbfb6d7e",
+    "density": "1d9c82486ae14e00ffeefc6c1d11c81a9bb912deb237d21f0c3eadebdca278aa",
+    "gate0": "cbe09dcee5634462dd9ac4a81871825709b8f83c473aa17cc71b6adeef834012",
+    "pilot_metrics": "54e5c4b821ea34ac57c74fe8e83a4c86ec639ccfd32fff548912e2d670a44412",
+    "pilot_predictions": "44d54fd0bf4bf56e30d99e6812e8994a4f731ccdd3ffd7d5d714edab55baf815",
+    "diagnostics": "4bf4e2fb61cdfc0df602a5a98b0fa8901614dfcb25009b51d7f91878926e9ec4",
+    "gate0_script": "c10982e73b7b2ce3c1ae6a966ebbed632bb52e4f672afaefe1b3736c9728563a",
+    "pilot_script": "3f7e52aa8c2726e218de4f9798e2a7b7825295e26498001eb21864ace78f8d43",
+    "diag_script": "0772e5b2ca686906cde043fa6ed93b1207bdce5b87e9a3a47a8be06651851f85"
+  },
+  "config_hash": "sha256:20b9699e059c16f6711137b1562454e2cb15623efa4a0d8196e93c7b924343fc"
+}

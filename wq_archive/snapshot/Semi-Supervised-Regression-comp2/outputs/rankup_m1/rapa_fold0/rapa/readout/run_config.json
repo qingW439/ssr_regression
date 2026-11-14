@@ -1,0 +1,22 @@
+{
+  "fold": 0,
+  "data_seed": 0,
+  "manifest": "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-avrrc/outputs/p0/fold_manifest.json",
+  "data_root": "/root/autodl-tmp/rankup_project/data/emobank_processed",
+  "pretrain_path": "/root/autodl-tmp/rankup_project/pretrained/roberta-base-simcse",
+  "init_ckpt": "outputs/rankup_m1/rapa_fold0/rapa/base.pth",
+  "out_dir": "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-comp2/outputs/rankup_m1/rapa_fold0/rapa/readout",
+  "steps": 96,
+  "batch_size": 16,
+  "lr": 5e-06,
+  "weight_decay": 0.01,
+  "clip_grad_norm": 1.0,
+  "knn_k": 20,
+  "knn_tau": 0.1,
+  "knn_alpha": 0.4,
+  "knn_c0": 0.3,
+  "eval_scale": 1.2,
+  "device": "cuda",
+  "readout_loss_first": 0.031178899109363556,
+  "readout_loss_last": 0.008493002504110336
+}

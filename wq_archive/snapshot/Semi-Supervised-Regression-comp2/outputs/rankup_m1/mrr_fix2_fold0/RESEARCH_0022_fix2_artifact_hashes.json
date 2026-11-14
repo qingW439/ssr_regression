@@ -1,0 +1,81 @@
+{
+  "task_id": "RESEARCH_0022_FIX2",
+  "candidate": "MRR (Manifold-Regularized Readout)",
+  "status": "FAILED",
+  "config_hash": "sha256:b4841a84c47c62cf4541d81e1d3522fe7962874c75acd3bcab0db119a2e29c77",
+  "note": "Local and remote copies were byte-identical at the time of this manifest.",
+  "files": [
+    {
+      "local": "work\\m1_failure\\RESEARCH_0022_fix2_metrics.json",
+      "remote": "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-comp2/outputs/rankup_m1/mrr_fix2_fold0/RESEARCH_0022_FIX2_metrics.json",
+      "bytes": 17464,
+      "sha256": "264c66d17ad15e2db1485abe6566ede452bac25a72e7afd253a6a72f818155c2"
+    },
+    {
+      "local": "work\\m1_failure\\RESEARCH_0022_fix2_predictions.parquet",
+      "remote": "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-comp2/outputs/rankup_m1/mrr_fix2_fold0/FIX2_predictions.parquet",
+      "bytes": 26602,
+      "sha256": "126db4a46aaf16e21b5f843fbf5ed297099521dd2123773b1e8d9951161fee8b"
+    },
+    {
+      "local": "work\\m1_failure\\RESEARCH_0022_fix2_readout_weights.npz",
+      "remote": "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-comp2/outputs/rankup_m1/mrr_fix2_fold0/FIX2_readout_weights.npz",
+      "bytes": 138838,
+      "sha256": "23e9a87174063cb4bda5c765bd18177bd65d1985fe2b14246250ffde6079360d"
+    },
+    {
+      "local": "work\\m1_failure\\RESEARCH_0022_fix2_run_config.json",
+      "remote": "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-comp2/outputs/rankup_m1/mrr_fix2_fold0/FIX2_run_config.json",
+      "bytes": 4001,
+      "sha256": "6862523fd52740d2f6b23c0acc00089c3d40f4148549ccf713c0567e989c75ba"
+    },
+    {
+      "local": "work\\m1_failure\\RESEARCH_0022_fix2_history_record.json",
+      "remote": "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-comp2/outputs/rankup_m1/mrr_fix2_fold0/FIX2_history_record.json",
+      "bytes": 3307,
+      "sha256": "33f4e9232f5945ae9e2b212bd6f174513a6bcbf8f5da9468df8936312c2b16ee"
+    },
+    {
+      "local": "work\\m1_failure\\RESEARCH_0022_fix2_20261111.md",
+      "remote": "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-comp2/outputs/rankup_m1/mrr_fix2_fold0/RESEARCH_0022_fix2_20261111.md",
+      "bytes": 26464,
+      "sha256": "70be6d33579bfe331f4e11acb042bf254ecaa22593c722cd78360717a1d11c9e"
+    },
+    {
+      "local": "work\\m1_failure\\RESEARCH_0022_FIX2_PREREG_20261111.md",
+      "remote": "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-comp2/outputs/rankup_m1/mrr_fix2_fold0/RESEARCH_0022_FIX2_PREREG_20261111.md",
+      "bytes": 7467,
+      "sha256": "bc34a21b6ed12df1f565f075c40f236502353f047650e4ee2a80bb30190653d8"
+    },
+    {
+      "local": "work\\m1_failure\\RESEARCH_0022_fix2_diag.json",
+      "remote": "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-comp2/outputs/rankup_m1/mrr_fix2_fold0/RESEARCH_0022_fix2_diag.json",
+      "bytes": 8311,
+      "sha256": "341040a6d40c5c0c6d91795e4a522b8192c5d72b07db61d261118ebcd734e390"
+    },
+    {
+      "local": "work\\m1_failure\\RESEARCH_0022_fix2_run.log",
+      "remote": "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-comp2/outputs/rankup_m1/mrr_fix2_fold0/logs/fix2.log",
+      "bytes": 979,
+      "sha256": "0deb94b3f02362a0aacf7f9aeee80e4f0dea73fcb8ff8fc8f7f9f87f6deceb5c"
+    },
+    {
+      "local": "work\\m1_failure\\mrr_fix2.py",
+      "remote": "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-comp2/outputs/rankup_m1/mrr_fix2_fold0/scripts/mrr_fix2.py",
+      "bytes": 20467,
+      "sha256": "d099624e68debc6bf9cd2001388db5fc3e2a9a05a5da3d331652a300f90c41a9"
+    },
+    {
+      "local": "work\\m1_failure\\append_history_mrr_fix2.py",
+      "remote": "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-comp2/outputs/rankup_m1/mrr_fix2_fold0/scripts/append_history_mrr_fix2.py",
+      "bytes": 4574,
+      "sha256": "3aca6e87e4ff99336ca5d1ea01bfc9dd708ce32683a6bcfeac40148b01481b2d"
+    },
+    {
+      "local": "work\\m1_failure\\diag_mrr_fix2.py",
+      "remote": "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-comp2/outputs/rankup_m1/mrr_fix2_fold0/scripts/diag_mrr_fix2.py",
+      "bytes": 3454,
+      "sha256": "c8a187b809e25e1893339d58c076a110721c9152b31a3e2839459338ee7afb3e"
+    }
+  ]
+}

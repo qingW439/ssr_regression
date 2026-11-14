@@ -1,0 +1,21 @@
+{
+  "dropped_duplicate_candidates": 249,
+  "dropped_low_cos_candidates": 40,
+  "duplicate_pairs": 0,
+  "hub_cap": 10,
+  "low_cos_fraction": 0.0,
+  "max_cos": 0.991881251335144,
+  "max_in_degree": 10,
+  "mean_cos": 0.579762876033783,
+  "min_cos": 0.35017114877700806,
+  "n_directed": 6626,
+  "q05_cos": 0.4120462238788605,
+  "q50_cos": 0.5600491762161255,
+  "q95_cos": 0.8223262131214142,
+  "random_control": {
+    "mean_cos": 0.08388470858335495,
+    "q05_cos": -0.05548296868801117,
+    "q95_cos": 0.23497850820422173
+  },
+  "unique_positives": 3808
+}

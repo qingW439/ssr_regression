@@ -1,0 +1,78 @@
+{
+  "run_id": "R20261111-CDCH-REPRO",
+  "task_id": "CDCH_REPRO",
+  "candidate": "CDCH",
+  "arm": "cdch_c2_fold0",
+  "fold": 0,
+  "seed": 1000,
+  "script": {
+    "path": "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-rankup-m1/scripts/vad_research/train_cdch_v4.py",
+    "sha256": "8313859ed06dfde97d1ef6e6a4b5e9e2412b302035f52aa1c521c27819150fa3"
+  },
+  "command": "/root/autodl-tmp/rankup_project/envs/rankup/bin/python -u scripts/vad_research/train_cdch_v4.py --fold 0 --manifest /root/autodl-tmp/rankup_project/Semi-Supervised-Regression-avrrc/outputs/p0/fold_manifest.json --out-dir outputs/rankup_m1/cdch_c2_fold0 --steps 1600 --batch-size 64 --lr 1e-4 --cons-weight 0.0",
+  "args": {
+    "steps": 1600,
+    "batch_size": 64,
+    "ulb_batch_size": 32,
+    "lr": 0.0001,
+    "cons_weight": 0.0,
+    "dropout": 0.1,
+    "weight_decay": 0.01
+  },
+  "data": {
+    "manifest": "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-avrrc/outputs/p0/fold_manifest.json",
+    "manifest_sha256": "83ced6c60813c729c42d84396ef843ac2cd9ee288336c2c1869e457a733e4311",
+    "train_labels": "/root/autodl-tmp/rankup_project/data/emobank_processed/lb500_s0/train_lb.parquet",
+    "train_labels_sha256": "c7c67afd9c62b71cc7dfd5a31e4958072805f157dc7bf92fa06d52f3ba9fb094",
+    "n_train": 400,
+    "n_holdout": 100,
+    "ulb_corpus_n": 6657,
+    "ulb_corpus_ids_sha256": "b079749f7751ae718e626e0e0414ca5707ec3a7e48605074a8f79fb45ea98f05"
+  },
+  "artifacts": {
+    "pred.parquet": {
+      "path": "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-rankup-m1/outputs/rankup_m1/cdch_c2_fold0/pred.parquet",
+      "sha256": "7ff11b7b432b0ccfd4e088385cc5f6e11b84a6b35627d9f50535ab99554221a0",
+      "bytes": 8642
+    },
+    "metrics.json": {
+      "path": "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-rankup-m1/outputs/rankup_m1/cdch_c2_fold0/metrics.json",
+      "sha256": "531b9f4d4d0efd14096b905ca75639b4fc7c2f4f5dd5843c3b70801d4882398c",
+      "bytes": 425
+    }
+  },
+  "started_at": "2026-11-11T10:57:58+08:00",
+  "finished_at": "2026-11-11T11:00:18+08:00",
+  "wall_seconds": 140,
+  "gpu": "NVIDIA GeForce RTX 4090, 24564 MiB",
+  "env": {
+    "torch": "2.4.1+cu121",
+    "transformers": "4.46.3",
+    "python": "3.10.22"
+  },
+  "gpu_lock": "Supervisor holds /root/autodl-tmp/rankup_project/supervisor_gpu.lock; the worker did not re-acquire it and ran protected GPU commands directly",
+  "provenance": "Reconstructed post-run from the executed command, transcript timestamps, step logs, and artifact hashes; the pre-staged training script emits pred.parquet and metrics.json but not run_config.json.",
+  "metrics": {
+    "mae": 0.15981976687908173,
+    "pearson": 0.5393785187527982,
+    "ccc": 0.458567194717596,
+    "r2": 0.2832176784674327,
+    "per_dim": {
+      "V": [
+        0.7758992385357032,
+        0.6816465778840278,
+        0.569109171628952
+      ],
+      "A": [
+        0.4385021445588688,
+        0.3881180002965304,
+        0.16434407234191895
+      ],
+      "D": [
+        0.4037341731638224,
+        0.3059370059722297,
+        0.116199791431427
+      ]
+    }
+  }
+}

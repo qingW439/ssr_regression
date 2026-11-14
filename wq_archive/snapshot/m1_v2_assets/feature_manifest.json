@@ -1,0 +1,12 @@
+{
+  "encoder": "/root/autodl-tmp/rankup_project/pretrained/roberta-base-simcse",
+  "normalized": true,
+  "pooling": "attention-mask mean",
+  "u_count": 6657,
+  "u_unique_texts": 6579,
+  "label_counts": {
+    "0": 500,
+    "1": 500,
+    "2": 500
+  }
+}

@@ -1,0 +1,116 @@
+{
+  "phase": "M1_PHASE7",
+  "started_at": "2026-11-14T12:50:17+08:00",
+  "absolute_deadline": "2026-11-15T12:50:17+08:00",
+  "gpu_budget_hours": 12,
+  "training_start_budget": {
+    "A": 24,
+    "B_and_integration": 16,
+    "formal": 60,
+    "total": 100
+  },
+  "baseline": {
+    "name": "RankUp-3D ARC v2 R",
+    "formal_macro_mae": 0.186333,
+    "protocol": "400/100, 3 seeds x 5 folds, UVR, 3200/16, 96-step readout"
+  },
+  "internal_single_fold": {
+    "seed": 0,
+    "fold": 0,
+    "n_train": 320,
+    "n_val": 80,
+    "P1_v2": 0.189408,
+    "P2_v2": 0.199865,
+    "reference_code_sha256": "c9d3680aa3dc1c0b1249d904484b1bf9d06e6d3d667e8309b634fdccae76bf2f"
+  },
+  "candidates_A": [
+    {
+      "id": "A1_UVC",
+      "name": "Unlabeled VAD weak-strong Consistency",
+      "mechanism": "Use the unlabeled weak-view VAD prediction as a detached anchor; penalize strong-view VAD regression deviation. No pseudo-rank directions and no ARC classifier margin.",
+      "unlabeled_information": "VAD prediction stability across token-masked strong view",
+      "path": "VAD regression head; weak target detached; no extra parameters",
+      "loss": "mean((pred_strong - detach(pred_weak))^2), all 3 dims, batch unlabeled 16",
+      "coefficient": "inside existing 0.2 ARC group with 1.0 unlabeled ratio: L1 + 0.2*(labeled_ARC + 1.0*UVC)",
+      "target_subset": "all VAD dimensions; mid-range checked, no hard filter",
+      "first_unit": "seed0/fold0",
+      "confirm_units": [
+        "seed1/fold0",
+        "seed2/fold0"
+      ],
+      "controls": [
+        "P1_v2 (labeled ARC, no unlabeled)",
+        "P2_v2 (original unlabeled ARC)"
+      ],
+      "promotion": "PILOT_POSITIVE or BORDERLINE_RECHECK by section 3 rules"
+    },
+    {
+      "id": "A2_URCR",
+      "name": "Unlabeled Rank-Contrastive Regularization (ConR-style)",
+      "mechanism": "Feature-space rank contrastive regularization on high-confidence weak-view pairs; no pseudo-scale regression and no ARC classifier margin.",
+      "unlabeled_information": "weak-view pairwise rank order only",
+      "path": "pooled encoder feature before VAD head",
+      "loss": "ConR-style feature contrastive, relation-weighted",
+      "coefficient": "one pre-registered weight; exact value fixed before first run",
+      "first_unit": "seed0/fold0",
+      "confirm_units": [
+        "seed1/fold0",
+        "seed2/fold0"
+      ],
+      "controls": [
+        "P1_v2",
+        "P2_v2",
+        "shuffled-pair control at confirmation"
+      ],
+      "note": "only attempted if A1 does not pass; no parameter search"
+    }
+  ],
+  "candidates_B": [
+    {
+      "id": "B1_PENDING",
+      "name": "to be selected from A residual error after A_CONFIRM",
+      "note": "no B candidate is selected before A confirmation; max two B combinations"
+    }
+  ],
+  "hard_limits": {
+    "wall_clock_hours": 24,
+    "gpu_hours": 12,
+    "task_stall_minutes": 10,
+    "single_run_max_minutes": 30,
+    "gpu_wait_minutes": 30,
+    "A_units_max": 24,
+    "B_units_max": 16,
+    "formal_units_max": 60,
+    "total_units_max": 100,
+    "backup_combination_rollbacks": 1
+  },
+  "status": "M1_NOT_BUILT",
+  "precheck_finding": {
+    "val_text_in_original_ulb": 3,
+    "isolated_pool": "data/emobank_processed/lb500_s0/train_ulb_iso.parquet",
+    "isolated_rows": 7558,
+    "val_overlap_after": 0,
+    "P2_iso_added": true
+  },
+  "A_completed": {
+    "A1_UVC": {
+      "macro_mae": 0.193435,
+      "delta_vs_P1": 0.004027,
+      "decision": "MITIGATION_ONLY"
+    },
+    "A2_UCR": {
+      "macro_mae": 0.190961,
+      "delta_vs_P1": 0.001553,
+      "decision": "MITIGATION_ONLY"
+    },
+    "A3_RDA": {
+      "macro_mae": 0.191855,
+      "delta_vs_P1": 0.002447,
+      "decision": "MITIGATION_ONLY"
+    }
+  },
+  "B": "NOT_STARTED",
+  "formal_oof": "NOT_STARTED",
+  "training_units_used": 4,
+  "gpu_hours_used_estimate": 0.4
+}

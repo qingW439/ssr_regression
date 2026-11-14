@@ -1,0 +1,109 @@
+{
+  "run_id": "R20261111-CDCH-FIX1",
+  "task_id": "CDCH_FIX1",
+  "candidate": "CDCH (Cross-Dimensional Conditional Head)",
+  "level": "seed0_fold0_pilot",
+  "status": "failed",
+  "exit_code": 0,
+  "ts": "2026-11-11T11:37:00+08:00",
+  "command": "train_cdch_fix1.py --arm ctrl|res --fold 0 --seed 0 --steps 1600 --batch-size 64 --lr 1e-4 --readout-steps 96 --readout-batch-size 16 --readout-lr 5e-6 (matched B2 recipe; candidate adds zero-init conditional D residual)",
+  "config_hash": "sha256:9eeb4b8a9b2663b7338c22c1fb6155015b97e49b40f6a9489aed5be4f0d2a9c4 (ctrl); sha256:4b8b690a9e7fb39c83739755c670b8ef2457343b31e6f9ac3ae9e264ac366f46 (res)",
+  "metrics": {
+    "control_mae": 0.1505852198600769,
+    "candidate_mae": 0.1501700743039449,
+    "delta_mae": -0.00041514555613197945,
+    "delta_pearson": -0.014416940057635608,
+    "min_per_dim_r2": 0.1900100330014317,
+    "checks": {
+      "delta_mae_pass": false,
+      "delta_pearson_pass": false,
+      "min_per_dim_r2_pass": true
+    },
+    "control_base_mae": 0.15116212328275044,
+    "candidate_base_mae": 0.15234795729319253,
+    "delta_mae_base": 0.0011858340104420884,
+    "control_per_dim_mae": {
+      "V": 0.18400118231773377,
+      "A": 0.1301827037334442,
+      "D": 0.13757177352905273
+    },
+    "candidate_per_dim_mae": {
+      "V": 0.18185495734214782,
+      "A": 0.12876145482063295,
+      "D": 0.13989381074905397
+    },
+    "delta_per_dim_mae": {
+      "V": -0.0021462249755859475,
+      "A": -0.001421248912811257,
+      "D": 0.0023220372200012385
+    },
+    "control_per_dim_r2": {
+      "V": 0.5726187118475774,
+      "A": 0.24297452961429256,
+      "D": 0.22685320388152785
+    },
+    "candidate_per_dim_r2": {
+      "V": 0.5589997160969384,
+      "A": 0.2591219467181035,
+      "D": 0.1900100330014317
+    },
+    "paired_bootstrap_macro": {
+      "mean": -0.0004151455561320015,
+      "ci95": [
+        -0.004558484584093096,
+        0.003600539624691001
+      ],
+      "p_boot": 0.8536,
+      "improved": 43,
+      "worse": 57,
+      "p_sign": 0.19334790449564246
+    },
+    "paired_bootstrap_D": {
+      "mean": 0.0023220372200012207,
+      "ci95": [
+        -0.0032116340100765226,
+        0.007968201547861098
+      ],
+      "p_boot": 0.424
+    },
+    "probe": {
+      "candidate_D_with_residual": 0.13987489342689513,
+      "candidate_D_residual_off": 0.141439129114151,
+      "control_D": 0.137571781873703,
+      "candidate_shared_head_D_mae": 0.14143912494182587,
+      "residual_mean_normalized": 0.004015777260065079,
+      "residual_std_normalized": 7.459464541170746e-05,
+      "residual_std_over_abs_mean": 0.01857539414223467,
+      "corr_centered_with_true_D": -0.20749369009007623,
+      "delta_D_mae_constant_minus_on": -1.891732215883457e-05,
+      "residual_last_weight_norm": 0.005859909113496542
+    },
+    "diagnostic_thresholds_from_root_cause": {
+      "d_mae_le_0.1391": false,
+      "macro_mae_le_0.1539": true
+    }
+  },
+  "artifacts": [
+    "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-rankup-m1/outputs/rankup_m1/cdch_fix1/ctrl/base.pth",
+    "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-rankup-m1/outputs/rankup_m1/cdch_fix1/ctrl/sup96/final.pth",
+    "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-rankup-m1/outputs/rankup_m1/cdch_fix1/ctrl/sup96/oof_predictions.parquet",
+    "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-rankup-m1/outputs/rankup_m1/cdch_fix1/ctrl/sup_predictions.parquet",
+    "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-rankup-m1/outputs/rankup_m1/cdch_fix1/ctrl/train_stats.json",
+    "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-rankup-m1/outputs/rankup_m1/cdch_fix1/res/base.pth",
+    "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-rankup-m1/outputs/rankup_m1/cdch_fix1/res/sup96/final.pth",
+    "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-rankup-m1/outputs/rankup_m1/cdch_fix1/res/sup96/oof_predictions.parquet",
+    "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-rankup-m1/outputs/rankup_m1/cdch_fix1/res/sup_predictions.parquet",
+    "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-rankup-m1/outputs/rankup_m1/cdch_fix1/res/train_stats.json",
+    "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-rankup-m1/outputs/rankup_m1/cdch_fix1/CDCH_fix1_probe.json",
+    "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-rankup-m1/outputs/rankup_m1/cdch_fix1/checkpoint_hashes.txt",
+    "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-rankup-m1/outputs/rankup_m1/cdch_fix1/logs/ctrl.log",
+    "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-rankup-m1/outputs/rankup_m1/cdch_fix1/logs/res.log",
+    "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-comp2/outputs/auto_search/run_history.jsonl"
+  ],
+  "gpu_lock": "Supervisor holds /root/autodl-tmp/rankup_project/supervisor_gpu.lock; the Worker did not re-acquire it and ran protected GPU commands directly",
+  "gpu_seconds": 292.8906285762787,
+  "info_source": "EmoBank lb500 seed0 fold0: 400 train labels for supervision; 100 fold0 holdout labels used only for metrics after predictions were frozen; no unlabeled term, no DEV/TEST",
+  "dev_read": false,
+  "test_read": false,
+  "stop_reason": "Matched B2 control MAE 0.150585; candidate 0.150170; delta_mae -0.000415 (inside the +/-0.002 neutral band, far above the -0.0020 bar), delta_pearson -0.01442, min per-dim R2 0.1900. D is worse (+0.002322); the gain is only a V/A redistribution. The conditional residual is essentially a constant +0.016 (1-5 scale) D bias; its varying part changes D MAE by 0.00002. CDCH stays NO-GO; no width/lambda/lr tuning."
+}

@@ -1,0 +1,21 @@
+{
+  "mode": "full_audit",
+  "seed": 0,
+  "device": "cuda",
+  "git_commit": "e45575d642b301e0410642054cef6ee0999bdc7d",
+  "train_path": "/root/autodl-tmp/rankup_project/data/emobank_processed/lb500_s0/train_lb.parquet",
+  "train_sha256": "c7c67afd9c62b71cc7dfd5a31e4958072805f157dc7bf92fa06d52f3ba9fb094",
+  "pretrain_path": "/root/autodl-tmp/rankup_project/pretrained/roberta-base",
+  "fit_count": 400,
+  "audit_count": 100,
+  "oof_folds": 5,
+  "p1_epochs": 20,
+  "p2_steps": 160,
+  "batch_size": 16,
+  "p1_lr": 2e-05,
+  "p2_lr": 5e-06,
+  "weight_decay": 0.01,
+  "clip_grad_norm": 1.0,
+  "dropout": 0.1,
+  "model": "pretrained RoBERTa + P1 VAD head, refit per fold"
+}

@@ -1,0 +1,377 @@
+[
+  {
+    "path": "data/emobank_processed/dev_gold.parquet",
+    "bytes": 90855,
+    "sha256": "e8c39e896b067a3afcd4ef25686eb8f7ad10bccf8c2afe98847111aa40560d9c"
+  },
+  {
+    "path": "data/emobank_processed/test_gold.parquet",
+    "bytes": 93788,
+    "sha256": "c86aa6be37892962e98158429e31d4bc213d1f622e3f374418e1c0b817931f97"
+  },
+  {
+    "path": "data/nrc_vad/NRC-VAD_arousal_English.tsv",
+    "bytes": 291451,
+    "sha256": "81bc172685e0fa220c3a0f48732c6dd0efdd80ed850af17ceeff9d3bbb8bb0c1"
+  },
+  {
+    "path": "data/nrc_vad/NRC-VAD_dominance_English.tsv",
+    "bytes": 291451,
+    "sha256": "15bc47e784453192548986f859e0dcbd983e41e683f644c66ff612875713f09a"
+  },
+  {
+    "path": "data/nrc_vad/NRC-VAD_valence_English.tsv",
+    "bytes": 291451,
+    "sha256": "87cbe36f625255dbcd029424ee60fd8b15e9e25803ea261a00831f377656b797"
+  },
+  {
+    "path": "data/emobank_processed/lb1000_s0/train_lb.parquet",
+    "bytes": 90190,
+    "sha256": "5c5927dd5b94a29b85abf8aa741ae93511c800c36772ea6c2b2346acb83cfbce"
+  },
+  {
+    "path": "data/emobank_processed/lb1000_s0/train_ulb.parquet",
+    "bytes": 499426,
+    "sha256": "09f22f08020f3573b50753a596f4017b7e537fec76eac8e2c2a027069361b542"
+  },
+  {
+    "path": "data/emobank_processed/lb1000_s1/train_lb.parquet",
+    "bytes": 90169,
+    "sha256": "adb7034f7330155de13d5f5edfd89d626367cba5720cedffcfeeac9cc6bd7d4e"
+  },
+  {
+    "path": "data/emobank_processed/lb1000_s1/train_ulb.parquet",
+    "bytes": 498880,
+    "sha256": "96dc77bb3c5b927db423ca91d0e6d1ed99d895ea3cd7e7ff666346bca1a9cc6f"
+  },
+  {
+    "path": "data/emobank_processed/lb1000_s2/train_lb.parquet",
+    "bytes": 93382,
+    "sha256": "e5ce5771e0343a4a782e290cc08d041e03575f663acd0326e79822eb84ffffaa"
+  },
+  {
+    "path": "data/emobank_processed/lb1000_s2/train_ulb.parquet",
+    "bytes": 496989,
+    "sha256": "25a78c76320b905c45b77464c915905597b4ccb32e45f44d352da1b5e990c55e"
+  },
+  {
+    "path": "data/emobank_processed/lb250_s0/train_lb.parquet",
+    "bytes": 30120,
+    "sha256": "ce2d2c2470ab020db2e41cff3b043e8ac8080b2c051d8804cb40fee96143348a"
+  },
+  {
+    "path": "data/emobank_processed/lb250_s0/train_ulb.parquet",
+    "bytes": 549538,
+    "sha256": "0e1f98089edb3d44b40a39352eea1f3a7e7addc9c015905eadd369bc14225272"
+  },
+  {
+    "path": "data/emobank_processed/lb250_s1/train_lb.parquet",
+    "bytes": 28913,
+    "sha256": "b28dd34d97914395382132b801eed868f50953221f4908f8e85c2dd31d793063"
+  },
+  {
+    "path": "data/emobank_processed/lb250_s1/train_ulb.parquet",
+    "bytes": 551077,
+    "sha256": "0a211a50443a351627f5776a693b185091aee004008f4cddd19b03c8317c619e"
+  },
+  {
+    "path": "data/emobank_processed/lb250_s2/train_lb.parquet",
+    "bytes": 29483,
+    "sha256": "1f81c67978e66f4f31956d798c0da79d545f145a7050d261e2ad7d10e11a84fa"
+  },
+  {
+    "path": "data/emobank_processed/lb250_s2/train_ulb.parquet",
+    "bytes": 550074,
+    "sha256": "04484be43420a314f063dce31efd2ede259f39610ec4e6c0d2d885aaa8d09e64"
+  },
+  {
+    "path": "data/emobank_processed/lb500_s0/train_lb.parquet",
+    "bytes": 50320,
+    "sha256": "c7c67afd9c62b71cc7dfd5a31e4958072805f157dc7bf92fa06d52f3ba9fb094"
+  },
+  {
+    "path": "data/emobank_processed/lb500_s0/train_ulb.parquet",
+    "bytes": 533754,
+    "sha256": "2d85de9048c5f2de6f4b15220d81e2d77169fd265e4aa64eb336c2ddf2740bf0"
+  },
+  {
+    "path": "data/emobank_processed/lb500_s0/train_ulb_iso.parquet",
+    "bytes": 533563,
+    "sha256": "382a3b0ca0352e7091562b811f68e78fec0f332e62394155f1cea05dfe5875e5"
+  },
+  {
+    "path": "data/emobank_processed/lb500_s1/train_lb.parquet",
+    "bytes": 50547,
+    "sha256": "6236c82d38617869054a10a1aed16b199d098592facd6377ec579d9eea10eca5"
+  },
+  {
+    "path": "data/emobank_processed/lb500_s1/train_ulb.parquet",
+    "bytes": 533029,
+    "sha256": "91968d87447dfa970a5a906c59d7f3ff16bf756333ce458e4b3810b99f552cf1"
+  },
+  {
+    "path": "data/emobank_processed/lb500_s2/train_lb.parquet",
+    "bytes": 49572,
+    "sha256": "f2db1e75ae143363cf7f77600666f04085d170e468786f82073574d9f0fb71f9"
+  },
+  {
+    "path": "data/emobank_processed/lb500_s2/train_ulb.parquet",
+    "bytes": 534694,
+    "sha256": "eeff1d24396480c6e5949b15f6d58be3a41168f1e41478c94c54dc956ee9f727"
+  },
+  {
+    "path": "data/emobank_source/EmoBank/.gitignore",
+    "bytes": 21,
+    "sha256": "3c8f8806a45904242be87be6ecf51a0d564eb0715c30d93025ac8d02c60108d4"
+  },
+  {
+    "path": "data/emobank_source/EmoBank/README.md",
+    "bytes": 4779,
+    "sha256": "7c691cfbe8ac286b41752d98a239e7bca48f5764a34ea3fd2c13f014ab55d7db"
+  },
+  {
+    "path": "data/emobank_source/EmoBank/.git/HEAD",
+    "bytes": 23,
+    "sha256": "f6f2b945f6c411b02ba3da9c7ace88dcf71b6af65ba2e0d89aa82900042b5a10"
+  },
+  {
+    "path": "data/emobank_source/EmoBank/.git/config",
+    "bytes": 347,
+    "sha256": "ec028664d1e952bd26707d2855e1d426471e4911bc953030045d55784d778364"
+  },
+  {
+    "path": "data/emobank_source/EmoBank/.git/description",
+    "bytes": 73,
+    "sha256": "85ab6c163d43a17ea9cf7788308bca1466f1b0a8d1cc92e26e9bf63da4062aee"
+  },
+  {
+    "path": "data/emobank_source/EmoBank/.git/index",
+    "bytes": 2172,
+    "sha256": "0fa0dadb9bfc3141c14640d635e23604a97c3e4ecbd1a95f30c4e5ba66b06460"
+  },
+  {
+    "path": "data/emobank_source/EmoBank/.git/packed-refs",
+    "bytes": 114,
+    "sha256": "9e74bc2f950c2601493f71470b8802b18bbdc3f5fcf2df84cd4e344b22c6db22"
+  },
+  {
+    "path": "data/emobank_source/EmoBank/.git/shallow",
+    "bytes": 41,
+    "sha256": "7c4fe3a08528f40fb5080249f963ad206e6b550ca3ba6af8a5043bd1ba7f971f"
+  },
+  {
+    "path": "data/emobank_source/EmoBank/corpus/README.ipynb",
+    "bytes": 21460,
+    "sha256": "dbecdbc85f882d85a63bc94e5ac3db967349ffcd27fad71fab11e1ffb6329a07"
+  },
+  {
+    "path": "data/emobank_source/EmoBank/corpus/README.md",
+    "bytes": 11181,
+    "sha256": "d6b0bbdb83acd1ee091b0961d4f96e44eba6968ce411da6c41e22b6e8341a014"
+  },
+  {
+    "path": "data/emobank_source/EmoBank/corpus/adding_data_split.ipynb",
+    "bytes": 32696,
+    "sha256": "45abdce0fc76b587642793787ac649eecc1209bae08da6f0f25dc9d4965205c2"
+  },
+  {
+    "path": "data/emobank_source/EmoBank/corpus/aggregation.ipynb",
+    "bytes": 42467,
+    "sha256": "444468431662f88dde0195dc38bb143fc4c1c7e5e8e7ea7282680b7a7ae57bae"
+  },
+  {
+    "path": "data/emobank_source/EmoBank/corpus/emobank.csv",
+    "bytes": 1345073,
+    "sha256": "6d9dead0323aba602f8e4dc3d23930dbcf81810005299abcfac1480e9fa6450f"
+  },
+  {
+    "path": "data/emobank_source/EmoBank/corpus/individual_reader_ratings.csv",
+    "bytes": 1611163,
+    "sha256": "d0deafbe505ac0fa8c3c7ac70624d0383923922d9953469bab0ea6b8d7405053"
+  },
+  {
+    "path": "data/emobank_source/EmoBank/corpus/individual_writer_ratings.csv",
+    "bytes": 1613151,
+    "sha256": "ecf3d336488d21f993cec8b041782948a4173be63216a136ca8f214ad7c44868"
+  },
+  {
+    "path": "data/emobank_source/EmoBank/corpus/meta.tsv",
+    "bytes": 543824,
+    "sha256": "c84cbc8809e00e0c44ed4f3c3082dcfb316a7b81a1b3e908fcc649af2a7dd79e"
+  },
+  {
+    "path": "data/emobank_source/EmoBank/corpus/raw.csv",
+    "bytes": 1244501,
+    "sha256": "0ef967a115c9d68dc72302cc583b278c7c860628e6b13baf725b582991d93b47"
+  },
+  {
+    "path": "data/emobank_source/EmoBank/corpus/reader.csv",
+    "bytes": 697275,
+    "sha256": "558e113698289f04b86560fdd0a13e2f053ad8e91753f3e7447a7b4f0176832c"
+  },
+  {
+    "path": "data/emobank_source/EmoBank/corpus/writer.csv",
+    "bytes": 695062,
+    "sha256": "273432f8b97536fe4c188d90ef93e5c94b6c33ac3532dad24f20ebd933006954"
+  },
+  {
+    "path": "data/emobank_source/EmoBank/pilot/README.md",
+    "bytes": 913,
+    "sha256": "3a065e9dd2f4aa4d57183d474f4bf265edf5808b9f28e3446949dd4b0149186f"
+  },
+  {
+    "path": "data/emobank_source/EmoBank/.git/hooks/applypatch-msg.sample",
+    "bytes": 478,
+    "sha256": "0223497a0b8b033aa58a3a521b8629869386cf7ab0e2f101963d328aa62193f7"
+  },
+  {
+    "path": "data/emobank_source/EmoBank/.git/hooks/commit-msg.sample",
+    "bytes": 1972,
+    "sha256": "efc1401b0e99d1ff51494d154d98b46c1e99059bcd8bf9f73cecde19fd3eb23b"
+  },
+  {
+    "path": "data/emobank_source/EmoBank/.git/hooks/fsmonitor-watchman.sample",
+    "bytes": 4611,
+    "sha256": "9159720099ad5595b8e66645cbfd47763c1e920f46e0b50ae75e642bbec57ef0"
+  },
+  {
+    "path": "data/emobank_source/EmoBank/.git/hooks/post-update.sample",
+    "bytes": 189,
+    "sha256": "81765af2daef323061dcbc5e61fc16481cb74b3bac9ad8a174b186523586f6c5"
+  },
+  {
+    "path": "data/emobank_source/EmoBank/.git/hooks/pre-applypatch.sample",
+    "bytes": 424,
+    "sha256": "e15c5b469ea3e0a695bea6f2c82bcf8e62821074939ddd85b77e0007ff165475"
+  },
+  {
+    "path": "data/emobank_source/EmoBank/.git/hooks/pre-commit.sample",
+    "bytes": 1649,
+    "sha256": "57185b7b9f05239d7ab52db045f5b89eb31348d7b2177eab214f5eb872e1971b"
+  },
+  {
+    "path": "data/emobank_source/EmoBank/.git/hooks/pre-merge-commit.sample",
+    "bytes": 416,
+    "sha256": "d3825a70337940ebbd0a5c072984e13245920cdf8898bd225c8d27a6dfc9cb53"
+  },
+  {
+    "path": "data/emobank_source/EmoBank/.git/hooks/pre-push.sample",
+    "bytes": 1374,
+    "sha256": "ecce9c7e04d3f5dd9d8ada81753dd1d549a9634b26770042b58dda00217d086a"
+  },
+  {
+    "path": "data/emobank_source/EmoBank/.git/hooks/pre-rebase.sample",
+    "bytes": 4898,
+    "sha256": "4febce867790052338076f4e66cc47efb14879d18097d1d61c8261859eaaa7b3"
+  },
+  {
+    "path": "data/emobank_source/EmoBank/.git/hooks/pre-receive.sample",
+    "bytes": 544,
+    "sha256": "a4c3d2b9c7bb3fd8d1441c31bd4ee71a595d66b44fcf49ddb310252320169989"
+  },
+  {
+    "path": "data/emobank_source/EmoBank/.git/hooks/prepare-commit-msg.sample",
+    "bytes": 1492,
+    "sha256": "e9ddcaa4189fddd25ed97fc8c789eca7b6ca16390b2392ae3276f0c8e1aa4619"
+  },
+  {
+    "path": "data/emobank_source/EmoBank/.git/hooks/push-to-checkout.sample",
+    "bytes": 2783,
+    "sha256": "a53d0741798b287c6dd7afa64aee473f305e65d3f49463bb9d7408ec3b12bf5f"
+  },
+  {
+    "path": "data/emobank_source/EmoBank/.git/hooks/sendemail-validate.sample",
+    "bytes": 2308,
+    "sha256": "44ebfc923dc5466bc009602f0ecf067b9c65459abfe8868ddc49b78e6ced7a92"
+  },
+  {
+    "path": "data/emobank_source/EmoBank/.git/hooks/update.sample",
+    "bytes": 3650,
+    "sha256": "8d5f2fa83e103cf08b57eaa67521df9194f45cbdbcb37da52ad586097a14d106"
+  },
+  {
+    "path": "data/emobank_source/EmoBank/.git/info/exclude",
+    "bytes": 240,
+    "sha256": "6671fe83b7a07c8932ee89164d1f2793b2318058eb8b98dc5c06ee0a5a3b0ec1"
+  },
+  {
+    "path": "data/emobank_source/EmoBank/.git/logs/HEAD",
+    "bytes": 190,
+    "sha256": "b3d29aa924802a61fb56e1305cebff0c9debfdcbba39780e1abe087fde642a44"
+  },
+  {
+    "path": "data/emobank_source/EmoBank/.git/logs/refs/heads/master",
+    "bytes": 190,
+    "sha256": "b3d29aa924802a61fb56e1305cebff0c9debfdcbba39780e1abe087fde642a44"
+  },
+  {
+    "path": "data/emobank_source/EmoBank/.git/logs/refs/remotes/origin/HEAD",
+    "bytes": 190,
+    "sha256": "b3d29aa924802a61fb56e1305cebff0c9debfdcbba39780e1abe087fde642a44"
+  },
+  {
+    "path": "data/emobank_source/EmoBank/.git/objects/pack/pack-32f612e2b17410ffa87a883c46c1123da4e42e14.idx",
+    "bytes": 1856,
+    "sha256": "3c7a5bb2b06b0e15a01ae60fc093e8f09c9e4e6f23f5fb920fcbdb16fd97357a"
+  },
+  {
+    "path": "data/emobank_source/EmoBank/.git/objects/pack/pack-32f612e2b17410ffa87a883c46c1123da4e42e14.pack",
+    "bytes": 1302657,
+    "sha256": "393c87125c95b10231e2b180c542279b0d52644e9614668912c2abd882009ef7"
+  },
+  {
+    "path": "data/emobank_source/EmoBank/.git/objects/pack/pack-32f612e2b17410ffa87a883c46c1123da4e42e14.rev",
+    "bytes": 164,
+    "sha256": "d2a9b1e3a8f2da24057a2e7a8119c3c10a49af723bfee8ac580b5c63251db664"
+  },
+  {
+    "path": "data/emobank_source/EmoBank/.git/refs/heads/master",
+    "bytes": 41,
+    "sha256": "7c4fe3a08528f40fb5080249f963ad206e6b550ca3ba6af8a5043bd1ba7f971f"
+  },
+  {
+    "path": "data/emobank_source/EmoBank/.git/refs/remotes/origin/HEAD",
+    "bytes": 32,
+    "sha256": "cdc65e67690c4c6475174e5ec662b70655246a2f3924354778835ab3be70aa76"
+  },
+  {
+    "path": "data/emobank_source/EmoBank/pilot/genre-balanced/raw.tsv",
+    "bytes": 4770,
+    "sha256": "977abaf7f7550b1dfaac27fbe039251945ad622a4794cdedc33a111a7cf84ce8"
+  },
+  {
+    "path": "data/emobank_source/EmoBank/pilot/genre-balanced/reader.tsv",
+    "bytes": 23971,
+    "sha256": "1853984871db6f56b2a8d953b516a8102aae9c2e7e01d89f610ccbba0088b6f2"
+  },
+  {
+    "path": "data/emobank_source/EmoBank/pilot/genre-balanced/text.tsv",
+    "bytes": 23453,
+    "sha256": "cc7c985b410a6d70fac01e65b8c01985c7baea2b39ce42279d3f71dcdfe2454d"
+  },
+  {
+    "path": "data/emobank_source/EmoBank/pilot/genre-balanced/writer.tsv",
+    "bytes": 23453,
+    "sha256": "49f9ec88e78902c87a4a035d637121adf8b24eb3b37d7eafbd10c0f1dce6dd8e"
+  },
+  {
+    "path": "data/emobank_source/EmoBank/pilot/movie-review/raw.tsv",
+    "bytes": 4585,
+    "sha256": "dbc8a70c44571abb4d26e5c326e66082152f0e4e1ad903c27aa3b817f02ceb50"
+  },
+  {
+    "path": "data/emobank_source/EmoBank/pilot/movie-review/reader.tsv",
+    "bytes": 21518,
+    "sha256": "2f548398e9da2e00813460eda5ea05c35a2228b64e1af4a9f777716c4db6a361"
+  },
+  {
+    "path": "data/emobank_source/EmoBank/pilot/movie-review/text.tsv",
+    "bytes": 22036,
+    "sha256": "41834af21b7740b23c2f4353f5e382fb3ff9ffc3b19cb2ba4989e2764a94efb1"
+  },
+  {
+    "path": "data/emobank_source/EmoBank/pilot/movie-review/writer.tsv",
+    "bytes": 20223,
+    "sha256": "98ffbde4b81228a19fef5f6f436878d974db3315c6624299ed99d53e1c381dd7"
+  }
+]

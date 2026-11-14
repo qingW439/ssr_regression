@@ -1,0 +1,118 @@
+version: 1
+name: M1_CORE_PROTOCOL
+frozen: true
+dataset:
+  name: EmoBank
+  label_budget: 500
+  seeds: [0, 1, 2]
+  outer_folds: 5
+  train_per_fold: 400
+  holdout_per_fold: 100
+  data_root: /root/autodl-tmp/rankup_project/data/emobank_processed
+  train_lb_sha256:
+    seed0: c7c67afd9c62b71cc7dfd5a31e4958072805f157dc7bf92fa06d52f3ba9fb094
+    seed1: 6236c82d38617869054a10a1aed16b199d098592facd6377ec579d9eea10eca5
+    seed2: f2db1e75ae143363cf7f77600666f04085d170e468786f82073574d9f0fb71f9
+  train_ulb_sha256_seed0: 2d85de9048c5f2de6f4b15220d81e2d77169fd265e4aa64eb336c2ddf2740bf0
+  dev_sha256: e8c39e896b067a3afcd4ef25686eb8f7ad10bccf8c2afe98847111aa40560d9c
+  dev_usage: forbidden_for_selection
+  official_test: forbidden
+encoders:
+  raw:
+    name: roberta-base
+    model_sha256: 5bde1d28afb363d0103324efeb5afc8b2b397fe5e04beabb9b1ef355255ade81
+  uvr:
+    name: roberta-base-simcse
+    model_sha256: 5f42264fc2e7dfe7201e4e05fde01b402ee16a10e3eaabcf67116381cddbf499
+  tokenizer:
+    vocab_equal: true
+recipes:
+  uvr_strong:
+    base_steps: 1600
+    base_batch_size: 64
+    base_lr: 1.0e-4
+    weight_decay: 0.01
+    layer_decay: 1.0
+    warmup: 0
+    optimizer: AdamW
+    clip_grad_norm: 1.0
+    readout_steps: 96
+    readout_batch_size: 16
+    readout_lr: 5.0e-6
+    freeze_policy: full_encoder
+    checkpoint_selection: final_step
+    requires_matched_controls: [raw_supervised, uvr_supervised, rankup_arc, labeled_only_arc]
+  rankup_official:
+    base_steps: 3200
+    base_batch_size: 16
+    base_lr: 1.0e-5
+    weight_decay: 5.0e-4
+    layer_decay: 0.75
+    warmup: 0
+    optimizer: AdamW
+    clip_grad_norm: 1.0
+    readout_steps: 96
+    readout_batch_size: 16
+    readout_lr: 5.0e-6
+    freeze_policy: full_encoder
+    checkpoint_selection: final_step
+    requires_matched_controls: [raw_supervised, raw_arc, uvr_supervised, uvr_arc, uvr_labeled_only_arc]
+arc:
+  dimensions: 3
+  classes_per_dimension: 2
+  pair_construction: all_ordered_in_batch_pairs_diagonal_masked
+  equal_target: [0.5, 0.5]
+  arc_loss_ratio: 0.2
+  arc_ulb_loss_ratio: 1.0
+  temperature: 0.5
+  confidence_cutoff: 0.95
+  strong_view: text_level_augmentation
+  pseudo_stop_grad: true
+evaluation:
+  primary: [macro_mae, macro_pearson]
+  auxiliary: [macro_ccc, macro_r2, per_dim_VAD_mae, per_dim_VAD_pearson]
+  paired_unit: sample_id
+  bootstrap: 10000
+  outer_holdout_used_for_selection: false
+  calibration: inner_fold_only
+  metrics_script: scripts/vad_research/five_arm_analyze.py
+  label_range: normalized_0_1_then_mae_times_4
+acceptance:
+  go_equal:
+    mae_noninferiority_margin: 0.002
+    ccc_noninferiority_margin: -0.010
+    r2_noninferiority_margin: -0.010
+    requires_independent_mechanism: true
+    requires_substantive_advantage: true
+  go_better:
+    mae_improvement_min: 0.002
+    ccc_r2_no_substantive_degradation: true
+  invalid_if:
+    - dev_or_test_used_for_selection
+    - different_fold_ids_or_seeds
+    - different_labeled_update_budget_without_matched_control
+    - different_encoder_without_matched_control
+    - single_fold_claim_as_full_validation
+logging:
+  required_fields:
+    - run_id
+    - git_commit
+    - worktree
+    - encoder_sha256
+    - data_sha256
+    - manifest_sha256
+    - seeds
+    - folds
+    - recipe
+    - labeled_updates
+    - unlabeled_updates
+    - aux_loss
+    - checkpoint_selection
+    - cost_gpu_h
+  run_history: outputs/auto_search/run_history.jsonl
+  failure_policy: no_go_to_internal_ledger_only
+compute:
+  max_gpu_hours_per_24h: 12
+  single_gpu_exclusive: true
+  pause_on_disk_below_gb: 5
+  pause_on_repeated_infra_failure: 3

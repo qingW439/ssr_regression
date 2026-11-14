@@ -1,0 +1,17 @@
+{
+  "data_seed": 0,
+  "dev_read": false,
+  "external_lexicon_used": false,
+  "fold": 0,
+  "holdout_labels_used_for_metrics_only": true,
+  "holdout_labels_used_in_training": false,
+  "holdout_n": 100,
+  "holdout_text_used_in_clustering": false,
+  "holdout_text_used_in_training": false,
+  "note": "Gate-0 clusters were fit only on unlabeled text features; the 400 fold-0 train labels supervise the head; the 100 holdout labels are used only after all predictions are frozen.",
+  "pseudo_labels_used": false,
+  "teacher_used": false,
+  "test_read": false,
+  "train_n": 400,
+  "unlabeled_labels_used": false
+}

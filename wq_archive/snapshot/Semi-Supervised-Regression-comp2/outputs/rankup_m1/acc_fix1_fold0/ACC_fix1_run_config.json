@@ -1,0 +1,37 @@
+{
+  "task_id": "RESEARCH_0021_FIX1",
+  "candidate": "ACC FIX1 (within-fold standardized p-only calibration)",
+  "level": "seed0_fold0_pilot",
+  "hypothesis": "The ACC failure is driven by transferring a fold1-4-fitted affine p map to fold0 whose p scale/offset differ; standardizing p within each fold removes that mismatch.",
+  "single_factor": "calibrator input: raw p (+ density terms) -> within-fold z-scored p, p-only affine",
+  "not_changed": [
+    "B2 encoder/head weights",
+    "fold split",
+    "seed",
+    "no training",
+    "no hyperparameter sweep",
+    "no DEV/TEST read"
+  ],
+  "control": "same frozen B2 fold0 predictions (identity); no calibration",
+  "fit_data": "400 B2 OOF predictions from folds 1-4 (fold0 labels never used for fitting)",
+  "fold0_standardization": "fold0 p mean/sd only (no labels)",
+  "clip": [
+    0.0,
+    1.0
+  ],
+  "thresholds": {
+    "delta_mae_leq": -0.002,
+    "delta_pearson_geq": 0.005,
+    "min_per_dim_r2_geq": -0.1
+  },
+  "hashes": {
+    "b2_sup_fold0": "16b076a35290fe6007e0498e724c931d51545ad1c81836e837f308eba878f3a1",
+    "b2_sup_fold1": "bc30d36fdaa17c763c22a6f69c14e9ac1517d7a2f02c2675b34c504829433a23",
+    "b2_sup_fold2": "249bf252a8926c1e2890d103ad5682542f57c8eaa141706938146dd55202e6d3",
+    "b2_sup_fold3": "e13623838af16b941c77e49fca3a808a3d7d66a247d88a61f3efa9a30e55803c",
+    "b2_sup_fold4": "1420306ca764f836239eac2a3c66c64c4265b634b2345a43fc385daecbfb6d7e",
+    "density": "1d9c82486ae14e00ffeefc6c1d11c81a9bb912deb237d21f0c3eadebdca278aa"
+  },
+  "script_sha256": "7c7d1236eb7672b24bec36e6cbb16d499fa72bdb0ba248a3d2c7bfab60205e87",
+  "config_hash": "sha256:3c0505c9a6a9fb6cd985ad02f625fd156e175eb02e471b96415829f26d7effe7"
+}

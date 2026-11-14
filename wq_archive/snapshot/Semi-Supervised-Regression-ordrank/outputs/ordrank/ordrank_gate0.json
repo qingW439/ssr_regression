@@ -1,0 +1,80 @@
+{
+  "run_id": "R20261105-RESEARCH0009-ORDRANK-GATE0",
+  "task_id": "RESEARCH_0009",
+  "candidate": "ORDRANK (Zero-shot Ordinal Rank Distillation)",
+  "level": "offline_gate",
+  "n_train_labels": 400,
+  "n_corpus": 6657,
+  "corpus_sha256": "b079749f7751ae718e626e0e0414ca5707ec3a7e48605074a8f79fb45ea98f05",
+  "dims": [
+    "V",
+    "A",
+    "D"
+  ],
+  "spearman_rho": {
+    "V": 0.7241242888694004,
+    "A": 0.06840752851560987,
+    "D": 0.3081589486088322
+  },
+  "pearson_r": {
+    "V": 0.6746817169309679,
+    "A": 0.08198665731481836,
+    "D": 0.32121631510230225
+  },
+  "abs_spearman": {
+    "V": 0.7241242888694004,
+    "A": 0.06840752851560987,
+    "D": 0.3081589486088322
+  },
+  "dimswap_spearman_rho": {
+    "V": 0.37415853690929,
+    "A": 0.1272657325635318,
+    "D": 0.33913391210878807
+  },
+  "true_macro_abs_rho": 0.36689692199794743,
+  "dimswap_macro_abs_rho": 0.2801860605272033,
+  "pairwise_sign_accuracy": {
+    "V": 0.7807586571146111,
+    "A": 0.525683851839927,
+    "D": 0.6157751206209356
+  },
+  "active_dims": [
+    "V",
+    "D"
+  ],
+  "dim_weights": {
+    "V": 0.8466668991334425,
+    "D": 0.1533331008665575
+  },
+  "tau": 0.05,
+  "top_pair_fraction": 0.5,
+  "grad_sup": 0.8719834277909674,
+  "grad_aux_lambda1": 11.338462750620643,
+  "grad_ratio": 13.00307137641922,
+  "lambda_for_2pct": 0.0015380981478167962,
+  "tie_fraction_calibration_batch": {
+    "V": 0.0,
+    "D": 0.0
+  },
+  "checks": {
+    "G1_at_least_2_dims_abs_rho_ge_0.30": true,
+    "G2_specificity_ge_0.05_and_macro_ge_0.30": true,
+    "G3_grad_ratio_in_0.01_10": false,
+    "G4_tie_fraction_lt_0.50": true
+  },
+  "gate0_pass": false,
+  "decision": "NO_GO",
+  "base_ckpt": "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-comp2/outputs/simcse_e0/seed0_fold0/base.pth",
+  "base_ckpt_sha256": "43db126e1887f1505c42a9637ca5ed002e9591a8ac9e12b0675ae6f0e53eb3b0",
+  "weak_scores_path": "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-zsl/outputs/zsl/weak_scores.parquet",
+  "weak_scores_sha256": "4587ab47169588eeda3e89c1bb052ab91865e5aada48669d24bd2bd718e9fcf6",
+  "prereg_path": "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-ordrank/docs/M1_ORDRANK_PREREG_20261105.md",
+  "prereg_sha256": "f5d7fc2c4e0ec2f47b4af06d44001e5c39959a3af910f3836d995345898d9c81",
+  "script_sha256": "a575db3f40fd6207f92041cddb2d55591934e257e6e3ee070b059a70e08f9e30",
+  "device": "cuda",
+  "dev_read": false,
+  "test_read": false,
+  "holdout_labels_used": false,
+  "holdout_text_in_corpus": false,
+  "ts": "2026-11-05T23:09:30+08:00"
+}

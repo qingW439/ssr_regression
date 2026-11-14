@@ -1,0 +1,50 @@
+{
+  "level": "offline_gate",
+  "decision": "PASS",
+  "checks": {
+    "G0_1_reference_integrity": true,
+    "G0_3_permutation_derangement": true,
+    "G0_2_gradient_budget": true,
+    "G0_3_control_match": true
+  },
+  "thresholds": {
+    "lambda": 0.05,
+    "ratio_min": 0.05,
+    "ratio_max": 0.5,
+    "control_match_max": 0.05
+  },
+  "stats": {
+    "corpus_n": 6657,
+    "corpus_sha256": "7f7208f198abd34190345ae4843140dcc7396cc7c0b914c0234fed5b849fcf43",
+    "ids_sha256": "b079749f7751ae718e626e0e0414ca5707ec3a7e48605074a8f79fb45ea98f05",
+    "z0_sha256": "82b44f26e33ad7e9ac5358bdd69a07c0e7cf2b098c71b4d5848e062fe951f9ce",
+    "perm_sha256": "c4164b83a32a61e25c9afd7a4cb33f1cb1d7fed221a6f393273607d86fb9b660",
+    "base_ckpt": "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-comp2/outputs/simcse_e0/seed0_fold0/base.pth",
+    "base_ckpt_sha256": "43db126e1887f1505c42a9637ca5ed002e9591a8ac9e12b0675ae6f0e53eb3b0",
+    "anchor_loss_ufa": 0.8680828809738159,
+    "anchor_loss_shuf": 0.9084108471870422,
+    "control_match_rel": 0.04645635560154915,
+    "n_anchor_enc_grad": 0.7444323301315308,
+    "n_sup_enc_grad": 0.1750960350036621,
+    "ratio_lambda_anchor_over_sup": 0.21257829666137695,
+    "lambda_for_10pct_budget": 0.02352074533700943
+  },
+  "motivation_drift": {
+    "n": 2000,
+    "cos_mean": 0.1500004678964615,
+    "cos_median": 0.15440715849399567,
+    "cos_min": -0.07506131380796432,
+    "cos_max": 0.3647472560405731,
+    "base_norm_mean": 5.398182392120361,
+    "ref_norm_mean": 17.35792350769043
+  },
+  "label_isolation": {
+    "fold": 0,
+    "data_seed": 0,
+    "train_labels_used_for_gradient_reference": 64,
+    "holdout_labels_used": false,
+    "dev_read": false,
+    "test_read": false,
+    "z0_uses_labels": false
+  }
+}

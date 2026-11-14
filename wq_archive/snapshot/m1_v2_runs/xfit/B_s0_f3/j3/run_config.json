@@ -1,0 +1,18 @@
+{
+  "fold": 3,
+  "data_seed": 0,
+  "arm": "b2",
+  "manifest": "m1_v2_assets/splits/B_s0_f3/manifest_j3.json",
+  "out_dir": "/root/autodl-tmp/rankup_project/m1_v2_runs/xfit/B_s0_f3/j3",
+  "steps": 3200,
+  "batch_size": 16,
+  "lr": 1e-05,
+  "weight_decay": 0.0005,
+  "layer_decay": 0.75,
+  "arc_weight": 0.2,
+  "arc_ulb_weight": 1.0,
+  "rrc_weight": 0.0,
+  "rrc_margin": 0.05,
+  "strong_view": "mask",
+  "device": "cuda"
+}

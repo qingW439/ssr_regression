@@ -1,0 +1,14 @@
+{
+  "run_id": "R20261105-GPARC-F0",
+  "method": "Gradient-Projected ARC (PCGrad-style projection + norm cap rho=0.5) on Strong recipe",
+  "seed": 0,
+  "fold": 0,
+  "recipe": "UVR 1600+96, lr 1e-4, bs 64",
+  "arc_weights": "0.2 / 1.0, T=0.5, cutoff=0.95",
+  "strong_view": "token masking 15%",
+  "ulb_batch_size": 32,
+  "base_mae": 0.332327,
+  "base_metrics": {"V_mae": null, "A_mae": null, "D_mae": null},
+  "decision": "NO_GO",
+  "reason": "gradient projection/norm cap did not prevent representation collapse; base MAE 0.332 vs B2 fold0 0.151; no 96-step readout run"
+}

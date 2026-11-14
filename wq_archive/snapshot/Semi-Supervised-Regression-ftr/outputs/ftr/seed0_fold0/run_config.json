@@ -1,0 +1,17 @@
+{
+  "fold": 0,
+  "manifest": "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-comp2/outputs/p0/fold_manifest.json",
+  "data_root": "/root/autodl-tmp/rankup_project/data/emobank_processed",
+  "pretrain_path": "/root/autodl-tmp/rankup_project/pretrained/roberta-base-simcse",
+  "base_ckpt": "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-comp2/outputs/simcse_e0/seed0_fold0/base.pth",
+  "side_features": "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-zspa/outputs/zspa_fix1/side_features.parquet",
+  "out_dir": "outputs/ftr/seed0_fold0",
+  "steps": 96,
+  "lr": 5e-06,
+  "weight_decay": 0.01,
+  "batch_size": 16,
+  "max_length": 128,
+  "shuffle_seed": 20261105,
+  "bootstrap": 10000,
+  "device": "cuda"
+}

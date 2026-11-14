@@ -1,0 +1,53 @@
+[
+  {
+    "run_id": "R20261105-RESEARCH0007-ZSL-GATE0",
+    "task_id": "RESEARCH_0007",
+    "candidate": "ZSL (Zero-shot Semantic Labeler)",
+    "info_source": "6657 unlabeled train sentences scored by the frozen local roberta-base MLM with a fixed 24-adjective V/A/D list and 3 cloze templates; no EmoBank VAD labels, no pseudo-labels, no DEV/TEST",
+    "level": "offline_gate",
+    "status": "diagnostic_pass",
+    "exit_code": 0,
+    "exit_code_note": "the Gate 0 script always exits 0; PASS/NO_GO is recorded in the JSON decision field",
+    "ts": "2026-11-05T22:37:41+08:00",
+    "command": "/root/autodl-tmp/rankup_project/envs/rankup/bin/python -u scripts/vad_research/zsl_gate0.py --device cuda",
+    "config_hash": "sha256:145ef60d1568232fb5271208b91b7aec5258214e94e37f477a1392be57d185d1",
+    "prereg_sha256": "sha256:145ef60d1568232fb5271208b91b7aec5258214e94e37f477a1392be57d185d1",
+    "script_sha256": "sha256:fe5c8afa19f9287777a86709100868097f4ad1ed607979bbbbf68e88c40b7238",
+    "gate0_json_sha256": "sha256:2ea929259d3442a748d90de5d427a15bfd668ccf46df47978628cdcfdea2c593",
+    "weak_scores_sha256": "sha256:4587ab47169588eeda3e89c1bb052ab91865e5aada48669d24bd2bd718e9fcf6",
+    "git_commit": "8cd2a3498bfde784c2c9793e6acc873dfe446fc9 (worktree m1/zsl, new branch; prereg/scripts untracked but hashed)",
+    "metrics": {
+      "n_train_labels": 400,
+      "n_corpus": 6657,
+      "spearman_rho": {"V": 0.7241242888694004, "A": 0.06840752851560987, "D": 0.3081589486088322},
+      "abs_spearman": {"V": 0.7241242888694004, "A": 0.06840752851560987, "D": 0.3081589486088322},
+      "true_macro_abs_rho": 0.36689692199794743,
+      "dimswap_macro_abs_rho": 0.2801860605272033,
+      "grad_sup": 0.8720,
+      "grad_aux_lambda1": 0.114413,
+      "grad_ratio": 0.1312098514641564,
+      "lambda_for_10pct": 0.7621,
+      "affine_train_target_mae": 0.0457,
+      "checks": {
+        "G1_at_least_2_dims_abs_rho_ge_0.30": true,
+        "G2_specificity_ge_0.05_and_macro_ge_0.30": true,
+        "G3_grad_ratio_in_0.01_10": true
+      },
+      "gate0_pass": true
+    },
+    "matched_control": "ctrl: same frozen UVR base.pth, same 96-step L1 readout, lambda_u=0; not trained during Gate 0",
+    "negative_control": "shuf: same weak scores with text-score rows permuted; only used in Gate 1 if Gate 0 passes",
+    "stop_reason": null,
+    "artifacts": [
+      "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-zsl/outputs/zsl/zsl_gate0.json",
+      "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-zsl/outputs/zsl/weak_scores.parquet",
+      "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-zsl/outputs/zsl/logs/zsl_gate0.log",
+      "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-zsl/docs/M1_ZSL_PREREG_20261105.md",
+      "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-zsl/scripts/vad_research/zsl_gate0.py"
+    ],
+    "dev_read": false,
+    "test_read": false,
+    "holdout_labels_used": false,
+    "gpu_lock": "Supervisor held /root/autodl-tmp/rankup_project/supervisor_gpu.lock; Worker did not acquire or wrap commands in flock"
+  }
+]

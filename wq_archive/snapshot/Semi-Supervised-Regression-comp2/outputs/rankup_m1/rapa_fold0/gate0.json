@@ -1,0 +1,551 @@
+{
+  "decision": "PASS",
+  "checks": {
+    "G0_1_coverage": true,
+    "G0_2_profile_preservation": true
+  },
+  "stats": {
+    "n_train": 400,
+    "n_unlabeled": 7562,
+    "n_accepted": 602,
+    "coverage": 0.8225,
+    "mean_accepted_per_covered": 1.8297872340425532,
+    "dmax_mean": 0.025103438697476683,
+    "dmax_max": 0.049333333333333396,
+    "cosine_mean": 0.4150813628866823,
+    "cosine_min": 0.30010223388671875,
+    "cosine_max": 0.9722034931182861,
+    "source_len_words_mean": 17.31063122923588,
+    "retrieved_len_words_mean": 19.466777408637874,
+    "random_dmax_mean": 0.17427707758150215,
+    "n_random": 602
+  },
+  "thresholds": {
+    "coverage_min": 0.6,
+    "mean_accepted_min": 1.0,
+    "dmax_mean_max": 0.03,
+    "profile_tol": 0.05,
+    "cos_range": [
+      0.3,
+      0.98
+    ],
+    "max_neighbors": 100,
+    "max_accepted": 2
+  },
+  "label_isolation": {
+    "holdout_text_used": false,
+    "holdout_labels_used": false,
+    "dev_read": false,
+    "test_read": false,
+    "unlabeled_labels_used": false
+  },
+  "hashes": {
+    "script": "d7d7f2d7e497da82718dc64cd31230f5f65b6a364d9a3ba61e30b9a8ce47eb1d",
+    "train_lb": "c7c67afd9c62b71cc7dfd5a31e4958072805f157dc7bf92fa06d52f3ba9fb094",
+    "train_ulb": "2d85de9048c5f2de6f4b15220d81e2d77169fd265e4aa64eb336c2ddf2740bf0",
+    "uvr_lb": "4c6bd24b2ade802616eb36e7e5282e690290e77d34d38120de8c053d96c95351",
+    "uvr_ulb": "a9863c0ff042eb9414609d9337f49eed5758b2a2d5679e75371589a06830d9a1"
+  },
+  "examples": [
+    {
+      "source_id": "110CYL068_2195_2216",
+      "source_text": "I wanted to be there.",
+      "retrieved_id": "lw1_2309_2337",
+      "paraphrase": "There had to be more to her.",
+      "cosine": 0.34854015707969666,
+      "dmax": 0.0,
+      "profile_source": {
+        "V": 0.67,
+        "A": 0.24,
+        "D": 0.554
+      },
+      "profile_retrieved": {
+        "V": 0.67,
+        "A": 0.24,
+        "D": 0.554
+      },
+      "source_V": 2.7,
+      "source_A": 3.3,
+      "source_D": 2.9,
+      "source_V_norm": 0.42500001192092896,
+      "source_A_norm": 0.574999988079071,
+      "source_D_norm": 0.4749999940395355,
+      "arm": "rapa"
+    },
+    {
+      "source_id": "110CYL068_2508_2518",
+      "source_text": "Sincerely,",
+      "retrieved_id": "marine1_4069_4078",
+      "paraphrase": "Sincerely",
+      "cosine": 0.9110411405563354,
+      "dmax": 0.0,
+      "profile_source": {
+        "V": 0.5,
+        "A": 0.5,
+        "D": 0.5
+      },
+      "profile_retrieved": {
+        "V": 0.5,
+        "A": 0.5,
+        "D": 0.5
+      },
+      "source_V": 3.14,
+      "source_A": 2.86,
+      "source_D": 3.14,
+      "source_V_norm": 0.5350000262260437,
+      "source_A_norm": 0.4650000035762787,
+      "source_D_norm": 0.5350000262260437,
+      "arm": "rapa"
+    },
+    {
+      "source_id": "110CYL068_2508_2518",
+      "source_text": "Sincerely,",
+      "retrieved_id": "audubon1_7528_7545",
+      "paraphrase": "Very truly yours,",
+      "cosine": 0.5550413131713867,
+      "dmax": 0.0,
+      "profile_source": {
+        "V": 0.5,
+        "A": 0.5,
+        "D": 0.5
+      },
+      "profile_retrieved": {
+        "V": 0.5,
+        "A": 0.5,
+        "D": 0.5
+      },
+      "source_V": 3.14,
+      "source_A": 2.86,
+      "source_D": 3.14,
+      "source_V_norm": 0.5350000262260437,
+      "source_A_norm": 0.4650000035762787,
+      "source_D_norm": 0.5350000262260437,
+      "arm": "rapa"
+    },
+    {
+      "source_id": "110CYL071_2578_2582",
+      "source_text": "P.S.",
+      "retrieved_id": "hotel-california_14109_14116",
+      "paraphrase": "'South'",
+      "cosine": 0.44623178243637085,
+      "dmax": 0.0,
+      "profile_source": {
+        "V": 0.5,
+        "A": 0.5,
+        "D": 0.5
+      },
+      "profile_retrieved": {
+        "V": 0.5,
+        "A": 0.5,
+        "D": 0.5
+      },
+      "source_V": 3.0,
+      "source_A": 2.9,
+      "source_D": 3.0,
+      "source_V_norm": 0.5,
+      "source_A_norm": 0.4749999940395355,
+      "source_D_norm": 0.5,
+      "arm": "rapa"
+    },
+    {
+      "source_id": "110CYL071_2578_2582",
+      "source_text": "P.S.",
+      "retrieved_id": "WhatToHongKong_4813_4821",
+      "paraphrase": "Markets.",
+      "cosine": 0.43039363622665405,
+      "dmax": 0.0,
+      "profile_source": {
+        "V": 0.5,
+        "A": 0.5,
+        "D": 0.5
+      },
+      "profile_retrieved": {
+        "V": 0.5,
+        "A": 0.5,
+        "D": 0.5
+      },
+      "source_V": 3.0,
+      "source_A": 2.9,
+      "source_D": 3.0,
+      "source_V_norm": 0.5,
+      "source_A_norm": 0.4749999940395355,
+      "source_D_norm": 0.5,
+      "arm": "rapa"
+    },
+    {
+      "source_id": "110CYL200_39_65",
+      "source_text": "Name Address City, ST, Zip",
+      "retrieved_id": "114CUL058_38_66",
+      "paraphrase": "Name Address City, State Zip",
+      "cosine": 0.9103445410728455,
+      "dmax": 0.0252,
+      "profile_source": {
+        "V": 0.63925,
+        "A": 0.38149999999999995,
+        "D": 0.478
+      },
+      "profile_retrieved": {
+        "V": 0.6237999999999999,
+        "A": 0.36920000000000003,
+        "D": 0.5032
+      },
+      "source_V": 3.0,
+      "source_A": 2.5,
+      "source_D": 3.1,
+      "source_V_norm": 0.5,
+      "source_A_norm": 0.375,
+      "source_D_norm": 0.5249999761581421,
+      "arm": "rapa"
+    },
+    {
+      "source_id": "110CYL200_39_65",
+      "source_text": "Name Address City, ST, Zip",
+      "retrieved_id": "115CVL036_18_83",
+      "paraphrase": "MMM F_NAME L_NAME TITLE COMPANY ADDRESS CITY,ST ZIP March 4, 1999",
+      "cosine": 0.6883695125579834,
+      "dmax": 0.04475000000000007,
+      "profile_source": {
+        "V": 0.63925,
+        "A": 0.38149999999999995,
+        "D": 0.478
+      },
+      "profile_retrieved": {
+        "V": 0.6593749999999999,
+        "A": 0.350875,
+        "D": 0.52275
+      },
+      "source_V": 3.0,
+      "source_A": 2.5,
+      "source_D": 3.1,
+      "source_V_norm": 0.5,
+      "source_A_norm": 0.375,
+      "source_D_norm": 0.5249999761581421,
+      "arm": "rapa"
+    },
+    {
+      "source_id": "110CYL200_833_946",
+      "source_text": "The seasonal construction job he obtained soon ended, and he returned to Career Academy for help once more.",
+      "retrieved_id": "HistoryLasVegas_7678_7875",
+      "paraphrase": "Growth continued for ten years, and by 1915 the town had telephones, round-the-clock electricity, and a growing population — many of whom worked in the railroad repair shop.",
+      "cosine": 0.36350345611572266,
+      "dmax": 0.028314285714285736,
+      "profile_source": {
+        "V": 0.6504285714285715,
+        "A": 0.5117142857142857,
+        "D": 0.5912857142857143
+      },
+      "profile_retrieved": {
+        "V": 0.653,
+        "A": 0.48339999999999994,
+        "D": 0.5871000000000001
+      },
+      "source_V": 2.89,
+      "source_A": 3.0,
+      "source_D": 3.0,
+      "source_V_norm": 0.4724999964237213,
+      "source_A_norm": 0.5,
+      "source_D_norm": 0.5,
+      "arm": "rapa"
+    },
+    {
+      "source_id": "110CYL200_833_946",
+      "source_text": "The seasonal construction job he obtained soon ended, and he returned to Career Academy for help once more.",
+      "retrieved_id": "110CYL071_557_605",
+      "paraphrase": "For 18 long months Michael could not find a job.",
+      "cosine": 0.4500651955604553,
+      "dmax": 0.028714285714285637,
+      "profile_source": {
+        "V": 0.6504285714285715,
+        "A": 0.5117142857142857,
+        "D": 0.5912857142857143
+      },
+      "profile_retrieved": {
+        "V": 0.6696666666666666,
+        "A": 0.48300000000000004,
+        "D": 0.6133333333333333
+      },
+      "source_V": 2.89,
+      "source_A": 3.0,
+      "source_D": 3.0,
+      "source_V_norm": 0.4724999964237213,
+      "source_A_norm": 0.5,
+      "source_D_norm": 0.5,
+      "arm": "rapa"
+    },
+    {
+      "source_id": "112C-L013_253_379",
+      "source_text": "Older kids, like Tracy and Kerry, left homeless after a recent murder-suicide in Indianapolis claimed Mom and Dad.",
+      "retrieved_id": "littleshelter2_363_503",
+      "paraphrase": "With your help they can lead to Little Shelter’s good food, medical attention and a warm place to sleep for homeless and frightened animals.",
+      "cosine": 0.4262617826461792,
+      "dmax": 0.013089285714285692,
+      "profile_source": {
+        "V": 0.589125,
+        "A": 0.380125,
+        "D": 0.467875
+      },
+      "profile_retrieved": {
+        "V": 0.5816428571428572,
+        "A": 0.3907857142857143,
+        "D": 0.4547857142857143
+      },
+      "source_V": 2.1,
+      "source_A": 3.1,
+      "source_D": 2.7,
+      "source_V_norm": 0.2750000059604645,
+      "source_A_norm": 0.5249999761581421,
+      "source_D_norm": 0.42500001192092896,
+      "arm": "rapa"
+    },
+    {
+      "source_id": "112C-L013_253_379",
+      "source_text": "Older kids, like Tracy and Kerry, left homeless after a recent murder-suicide in Indianapolis claimed Mom and Dad.",
+      "retrieved_id": "hotel-california_31244_31446",
+      "paraphrase": "Times like that, running on less sleep than I should, alone because everyone else had had the sense to retire for the night, I had a tendency to get all meditative about the universe and my place in it.",
+      "cosine": 0.34759509563446045,
+      "dmax": 0.032589285714285765,
+      "profile_source": {
+        "V": 0.589125,
+        "A": 0.380125,
+        "D": 0.467875
+      },
+      "profile_retrieved": {
+        "V": 0.5955714285714286,
+        "A": 0.36578571428571427,
+        "D": 0.4352857142857142
+      },
+      "source_V": 2.1,
+      "source_A": 3.1,
+      "source_D": 2.7,
+      "source_V_norm": 0.2750000059604645,
+      "source_A_norm": 0.5249999761581421,
+      "source_D_norm": 0.42500001192092896,
+      "arm": "rapa"
+    },
+    {
+      "source_id": "112C-L015_1820_1880",
+      "source_text": "We wish you and your family a new year full of joy and love.",
+      "retrieved_id": "114CUL059_113_231",
+      "paraphrase": "I hope you'll consider continuing your support of Jameson's special campers by renewing your last gift of $ xxx.",
+      "cosine": 0.37433481216430664,
+      "dmax": 0.024714285714285578,
+      "profile_source": {
+        "V": 0.8257142857142856,
+        "A": 0.47685714285714287,
+        "D": 0.6368571428571429
+      },
+      "profile_retrieved": {
+        "V": 0.801,
+        "A": 0.4663333333333333,
+        "D": 0.6313333333333334
+      },
+      "source_V": 4.3,
+      "source_A": 3.6,
+      "source_D": 2.9,
+      "source_V_norm": 0.824999988079071,
+      "source_A_norm": 0.6499999761581421,
+      "source_D_norm": 0.4749999940395355,
+      "arm": "rapa"
+    },
+    {
+      "source_id": "112C-L015_1820_1880",
+      "source_text": "We wish you and your family a new year full of joy and love.",
+      "retrieved_id": "The_Black_Willow_8360_8423",
+      "paraphrase": "\"So dear a friend is always welcome to my counsel and my home,\"",
+      "cosine": 0.3106820583343506,
+      "dmax": 0.038657142857142834,
+      "profile_source": {
+        "V": 0.8257142857142856,
+        "A": 0.47685714285714287,
+        "D": 0.6368571428571429
+      },
+      "profile_retrieved": {
+        "V": 0.8263999999999999,
+        "A": 0.43820000000000003,
+        "D": 0.6282
+      },
+      "source_V": 4.3,
+      "source_A": 3.6,
+      "source_D": 2.9,
+      "source_V_norm": 0.824999988079071,
+      "source_A_norm": 0.6499999761581421,
+      "source_D_norm": 0.4749999940395355,
+      "arm": "rapa"
+    },
+    {
+      "source_id": "112C-L016_1198_1314",
+      "source_text": "Thank you for considering this opportunity to make this a memorable holiday season for a family in need.",
+      "retrieved_id": "112C-L015_1189_1240",
+      "paraphrase": "It can certainly make happy holiday memories.",
+      "cosine": 0.36941105127334595,
+      "dmax": 0.009274999999999922,
+      "profile_source": {
+        "V": 0.842125,
+        "A": 0.47824999999999995,
+        "D": 0.5703750000000001
+      },
+      "profile_retrieved": {
+        "V": 0.8513999999999999,
+        "A": 0.48660000000000003,
+        "D": 0.5618000000000001
+      },
+      "source_V": 3.78,
+      "source_A": 3.22,
+      "source_D": 3.44,
+      "source_V_norm": 0.6949999928474426,
+      "source_A_norm": 0.5550000071525574,
+      "source_D_norm": 0.6100000143051147,
+      "arm": "rapa"
+    },
+    {
+      "source_id": "112C-L016_1198_1314",
+      "source_text": "Thank you for considering this opportunity to make this a memorable holiday season for a family in need.",
+      "retrieved_id": "112C-L013_2235_2311",
+      "paraphrase": "Please \"help good kids get better\" by sending us a contribution today.",
+      "cosine": 0.33073675632476807,
+      "dmax": 0.03704166666666675,
+      "profile_source": {
+        "V": 0.842125,
+        "A": 0.47824999999999995,
+        "D": 0.5703750000000001
+      },
+      "profile_retrieved": {
+        "V": 0.8079999999999999,
+        "A": 0.44849999999999995,
+        "D": 0.5333333333333333
+      },
+      "source_V": 3.78,
+      "source_A": 3.22,
+      "source_D": 3.44,
+      "source_V_norm": 0.6949999928474426,
+      "source_A_norm": 0.5550000071525574,
+      "source_D_norm": 0.6100000143051147,
+      "arm": "rapa"
+    },
+    {
+      "source_id": "114CUL058_286_510",
+      "source_text": "The camp offers summer residential programs for children from ages 7-17, and continues contact with the campers and their families with special overnight and weekend follow-up events during the school year.",
+      "retrieved_id": "113CWL017_1641_1724",
+      "paraphrase": "Sponsor a child at the Boys & Girls Clubs of Indianapolis' summer camp today!",
+      "cosine": 0.5884816646575928,
+      "dmax": 0.02011111111111108,
+      "profile_source": {
+        "V": 0.7472222222222222,
+        "A": 0.45511111111111113,
+        "D": 0.5545555555555556
+      },
+      "profile_retrieved": {
+        "V": 0.7673333333333333,
+        "A": 0.4705000000000001,
+        "D": 0.5516666666666666
+      },
+      "source_V": 3.09,
+      "source_A": 2.73,
+      "source_D": 3.0,
+      "source_V_norm": 0.5224999785423279,
+      "source_A_norm": 0.4325000047683716,
+      "source_D_norm": 0.5,
+      "arm": "rapa"
+    },
+    {
+      "source_id": "114CUL058_286_510",
+      "source_text": "The camp offers summer residential programs for children from ages 7-17, and continues contact with the campers and their families with special overnight and weekend follow-up events during the school year.",
+      "retrieved_id": "united1_402_530",
+      "paraphrase": "Renaissance Cruises vacations escort you from one fabulous destination to the next in a beautiful cabin aboard a brand-new ship.",
+      "cosine": 0.37753355503082275,
+      "dmax": 0.02066666666666661,
+      "profile_source": {
+        "V": 0.7472222222222222,
+        "A": 0.45511111111111113,
+        "D": 0.5545555555555556
+      },
+      "profile_retrieved": {
+        "V": 0.7323333333333334,
+        "A": 0.4736666666666667,
+        "D": 0.5752222222222222
+      },
+      "source_V": 3.09,
+      "source_A": 2.73,
+      "source_D": 3.0,
+      "source_V_norm": 0.5224999785423279,
+      "source_A_norm": 0.4325000047683716,
+      "source_D_norm": 0.5,
+      "arm": "rapa"
+    },
+    {
+      "source_id": "115CVL035_1863_2031",
+      "source_text": "Target is well known for it's support of the community, and we believe that the Summer Enrichment Program represents your interests and concerns quite well.",
+      "retrieved_id": "116CUL034_4332_4519",
+      "paraphrase": "We believe there is no more appropriate time to have a coordinated and collaborative effort to financially support the services MCCOY offers to the community as a whole.",
+      "cosine": 0.42824044823646545,
+      "dmax": 0.011333333333333362,
+      "profile_source": {
+        "V": 0.7246666666666667,
+        "A": 0.4101666666666666,
+        "D": 0.6898333333333334
+      },
+      "profile_retrieved": {
+        "V": 0.735875,
+        "A": 0.4215,
+        "D": 0.6836249999999999
+      },
+      "source_V": 3.3,
+      "source_A": 3.1,
+      "source_D": 3.2,
+      "source_V_norm": 0.574999988079071,
+      "source_A_norm": 0.5249999761581421,
+      "source_D_norm": 0.550000011920929,
+      "arm": "rapa"
+    },
+    {
+      "source_id": "115CVL035_1863_2031",
+      "source_text": "Target is well known for it's support of the community, and we believe that the Summer Enrichment Program represents your interests and concerns quite well.",
+      "retrieved_id": "115CVL035_93_342",
+      "paraphrase": "CCI is a federation of 13 neighborhood-based multi-service centers whose mission is to identify and meet the human service needs of residents throughout Marion County in the most effective, efficient and comprehensive way possible.",
+      "cosine": 0.4402025043964386,
+      "dmax": 0.03166666666666673,
+      "profile_source": {
+        "V": 0.7246666666666667,
+        "A": 0.4101666666666666,
+        "D": 0.6898333333333334
+      },
+      "profile_retrieved": {
+        "V": 0.7075,
+        "A": 0.4399166666666667,
+        "D": 0.6581666666666667
+      },
+      "source_V": 3.3,
+      "source_A": 3.1,
+      "source_D": 3.2,
+      "source_V_norm": 0.574999988079071,
+      "source_A_norm": 0.5249999761581421,
+      "source_D_norm": 0.550000011920929,
+      "arm": "rapa"
+    },
+    {
+      "source_id": "115CVL035_2157_2199",
+      "source_text": "We look forward to hearing from you.",
+      "retrieved_id": "NYTnewswire6_3460_3538",
+      "paraphrase": "She will have reunions of sorts with her famous kitchen in the next few weeks.",
+      "cosine": 0.3012227416038513,
+      "dmax": 0.014083333333333226,
+      "profile_source": {
+        "V": 0.7536666666666667,
+        "A": 0.44366666666666665,
+        "D": 0.6533333333333333
+      },
+      "profile_retrieved": {
+        "V": 0.7677499999999999,
+        "A": 0.4515,
+        "D": 0.652
+      },
+      "source_V": 3.6,
+      "source_A": 3.6,
+      "source_D": 3.1,
+      "source_V_norm": 0.6499999761581421,
+      "source_A_norm": 0.6499999761581421,
+      "source_D_norm": 0.5249999761581421,
+      "arm": "rapa"
+    }
+  ]
+}

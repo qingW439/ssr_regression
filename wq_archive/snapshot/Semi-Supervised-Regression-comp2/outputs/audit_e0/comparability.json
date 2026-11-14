@@ -1,0 +1,284 @@
+{
+  "ids": {
+    "seed0_fold0": {
+      "grid": 100,
+      "ref": 100,
+      "equal": true
+    },
+    "seed0_fold1": {
+      "grid": 100,
+      "ref": 100,
+      "equal": true
+    },
+    "seed0_fold2": {
+      "grid": 100,
+      "ref": 100,
+      "equal": true
+    },
+    "seed0_fold3": {
+      "grid": 100,
+      "ref": 100,
+      "equal": true
+    },
+    "seed0_fold4": {
+      "grid": 100,
+      "ref": 100,
+      "equal": true
+    },
+    "seed1_fold0": {
+      "grid": 100,
+      "ref": 100,
+      "equal": true
+    },
+    "seed1_fold1": {
+      "grid": 100,
+      "ref": 100,
+      "equal": true
+    },
+    "seed1_fold2": {
+      "grid": 100,
+      "ref": 100,
+      "equal": true
+    },
+    "seed1_fold3": {
+      "grid": 100,
+      "ref": 100,
+      "equal": true
+    },
+    "seed1_fold4": {
+      "grid": 100,
+      "ref": 100,
+      "equal": true
+    },
+    "seed2_fold0": {
+      "grid": 100,
+      "ref": 100,
+      "equal": true
+    },
+    "seed2_fold1": {
+      "grid": 100,
+      "ref": 100,
+      "equal": true
+    },
+    "seed2_fold2": {
+      "grid": 100,
+      "ref": 100,
+      "equal": true
+    },
+    "seed2_fold3": {
+      "grid": 100,
+      "ref": 100,
+      "equal": true
+    },
+    "seed2_fold4": {
+      "grid": 100,
+      "ref": 100,
+      "equal": true
+    }
+  },
+  "features": {
+    "seed0_fold0": {
+      "hashes": {
+        "sup96": "ced23c53cfb3557d",
+        "jacf": "ced23c53cfb3557d",
+        "m1": "ced23c53cfb3557d",
+        "m1_shuf": "ced23c53cfb3557d"
+      },
+      "consistent": true
+    },
+    "seed0_fold1": {
+      "hashes": {
+        "sup96": "ef6f15eaf8d5c3b1",
+        "jacf": "ef6f15eaf8d5c3b1",
+        "m1": "ef6f15eaf8d5c3b1",
+        "m1_shuf": "ef6f15eaf8d5c3b1"
+      },
+      "consistent": true
+    },
+    "seed0_fold2": {
+      "hashes": {
+        "sup96": "abafa7c97b5f091f",
+        "jacf": "abafa7c97b5f091f",
+        "m1": "abafa7c97b5f091f",
+        "m1_shuf": "abafa7c97b5f091f"
+      },
+      "consistent": true
+    },
+    "seed0_fold3": {
+      "hashes": {
+        "sup96": "14339bbc3982808d",
+        "jacf": "14339bbc3982808d",
+        "m1": "14339bbc3982808d",
+        "m1_shuf": "14339bbc3982808d"
+      },
+      "consistent": true
+    },
+    "seed0_fold4": {
+      "hashes": {
+        "sup96": "02e9f1d89204a6b1",
+        "jacf": "02e9f1d89204a6b1",
+        "m1": "02e9f1d89204a6b1",
+        "m1_shuf": "02e9f1d89204a6b1"
+      },
+      "consistent": true
+    },
+    "seed1_fold0": {
+      "hashes": {
+        "sup96": "2dbfc2daea69c0ba",
+        "jacf": "2dbfc2daea69c0ba",
+        "m1": "2dbfc2daea69c0ba",
+        "m1_shuf": "2dbfc2daea69c0ba"
+      },
+      "consistent": true
+    },
+    "seed1_fold1": {
+      "hashes": {
+        "sup96": "d73f741363b41335",
+        "jacf": "d73f741363b41335",
+        "m1": "d73f741363b41335",
+        "m1_shuf": "d73f741363b41335"
+      },
+      "consistent": true
+    },
+    "seed1_fold2": {
+      "hashes": {
+        "sup96": "41fa46dfff436aa1",
+        "jacf": "41fa46dfff436aa1",
+        "m1": "41fa46dfff436aa1",
+        "m1_shuf": "41fa46dfff436aa1"
+      },
+      "consistent": true
+    },
+    "seed1_fold3": {
+      "hashes": {
+        "sup96": "b21dfd804a1f6011",
+        "jacf": "b21dfd804a1f6011",
+        "m1": "b21dfd804a1f6011",
+        "m1_shuf": "b21dfd804a1f6011"
+      },
+      "consistent": true
+    },
+    "seed1_fold4": {
+      "hashes": {
+        "sup96": "b6274348be0834cd",
+        "jacf": "b6274348be0834cd",
+        "m1": "b6274348be0834cd",
+        "m1_shuf": "b6274348be0834cd"
+      },
+      "consistent": true
+    },
+    "seed2_fold0": {
+      "hashes": {
+        "sup96": "2245ad53951fff39",
+        "jacf": "2245ad53951fff39",
+        "m1": "2245ad53951fff39",
+        "m1_shuf": "2245ad53951fff39"
+      },
+      "consistent": true
+    },
+    "seed2_fold1": {
+      "hashes": {
+        "sup96": "a93871f4e47131d1",
+        "jacf": "a93871f4e47131d1",
+        "m1": "a93871f4e47131d1",
+        "m1_shuf": "a93871f4e47131d1"
+      },
+      "consistent": true
+    },
+    "seed2_fold2": {
+      "hashes": {
+        "sup96": "05b167ad94af99fa",
+        "jacf": "05b167ad94af99fa",
+        "m1": "05b167ad94af99fa",
+        "m1_shuf": "05b167ad94af99fa"
+      },
+      "consistent": true
+    },
+    "seed2_fold3": {
+      "hashes": {
+        "sup96": "e2f8cc7c96b71b99",
+        "jacf": "e2f8cc7c96b71b99",
+        "m1": "e2f8cc7c96b71b99",
+        "m1_shuf": "e2f8cc7c96b71b99"
+      },
+      "consistent": true
+    },
+    "seed2_fold4": {
+      "hashes": {
+        "sup96": "895c70e5ed002adc",
+        "jacf": "895c70e5ed002adc",
+        "m1": "895c70e5ed002adc",
+        "m1_shuf": "895c70e5ed002adc"
+      },
+      "consistent": true
+    }
+  },
+  "ridge_state": {
+    "seed0_fold0": {
+      "features_holdout_p1": true,
+      "features_holdout": true
+    },
+    "seed0_fold1": {
+      "features_holdout_p1": true,
+      "features_holdout": true
+    },
+    "seed0_fold2": {
+      "features_holdout_p1": true,
+      "features_holdout": true
+    },
+    "seed0_fold3": {
+      "features_holdout_p1": true,
+      "features_holdout": true
+    },
+    "seed0_fold4": {
+      "features_holdout_p1": true,
+      "features_holdout": true
+    },
+    "seed1_fold0": {
+      "features_holdout_p1": true,
+      "features_holdout": true
+    },
+    "seed1_fold1": {
+      "features_holdout_p1": true,
+      "features_holdout": true
+    },
+    "seed1_fold2": {
+      "features_holdout_p1": true,
+      "features_holdout": true
+    },
+    "seed1_fold3": {
+      "features_holdout_p1": true,
+      "features_holdout": true
+    },
+    "seed1_fold4": {
+      "features_holdout_p1": true,
+      "features_holdout": true
+    },
+    "seed2_fold0": {
+      "features_holdout_p1": true,
+      "features_holdout": true
+    },
+    "seed2_fold1": {
+      "features_holdout_p1": true,
+      "features_holdout": true
+    },
+    "seed2_fold2": {
+      "features_holdout_p1": true,
+      "features_holdout": true
+    },
+    "seed2_fold3": {
+      "features_holdout_p1": true,
+      "features_holdout": true
+    },
+    "seed2_fold4": {
+      "features_holdout_p1": true,
+      "features_holdout": true
+    }
+  },
+  "notes": [],
+  "ok": {
+    "ids_match": true,
+    "encoder_state_consistent": true,
+    "ridge_uses_p1_state": true
+  }
+}

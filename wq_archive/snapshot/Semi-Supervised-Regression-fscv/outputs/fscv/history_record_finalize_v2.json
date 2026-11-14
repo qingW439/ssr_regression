@@ -1,0 +1,41 @@
+{
+  "run_id": "R20261106-RESEARCH0017-FSCV-FINALIZEV2",
+  "task_id": "RESEARCH_0017",
+  "candidate": "FSCV (Frequency-Structured Contrastive Views)",
+  "level": "result_finalize",
+  "ts": "2026-11-06T03:01:37+08:00",
+  "command": "artifact manifest supplement; no additional GPU run",
+  "git_commit": "49e7625038531bddf76ce0472b1b66c050d9a2c7",
+  "gpu_seconds": 0.0,
+  "dev_read": false,
+  "test_read": false,
+  "gpu_lock": "Supervisor holds /root/autodl-tmp/rankup_project/supervisor_gpu.lock; the Worker did not re-acquire it and ran protected GPU commands directly",
+  "info_source": "6657 unlabeled EmoBank train sentences (lb500_s0/s1/s2 train_ulb intersection, ids sha256 b079749f...); top-50 corpus-frequency function-word mask set; no VAD labels, no pseudo-labels, no teacher, no external lexicon, no DEV/TEST",
+  "status": "no_go",
+  "exit_code": 0,
+  "metrics": {
+    "gate1_pass": false,
+    "checks": {
+      "P1_mae_le_minus_0_0020": false,
+      "P2_ccc_ge_plus_0_0050": false,
+      "P3_fw_vs_cw": true,
+      "P4_no_dim_r2_below_minus_0_10": true,
+      "P5_no_sd_ratio_drop_gt_0_03": false
+    }
+  },
+  "config_hash": "sha256:4e08fe6055c1ed76e80ff6d4138e4a6a16fd18e9dec82a2e2ccc687eb3275d96",
+  "stop_reason": "FSCV seed0/fold0 pilot NO-GO",
+  "artifacts": [
+    "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-comp2/outputs/auto_search/run_history.jsonl",
+    "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-fscv/docs/M1_FSCV_RESULT_20261106.md",
+    "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-fscv/outputs/fscv/seed0_fold0/fscv_summary.json"
+  ],
+  "note": "Supplemental final record with the complete artifact list; does not change the status of the earlier RESEARCH_0017 records.",
+  "supersedes_status_of": "R20261106-RESEARCH0017-FSCV-FINALIZE",
+  "history": {
+    "path": "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-comp2/outputs/auto_search/run_history.jsonl",
+    "lines_after": 35,
+    "sha256_after": "cb613e3952a591344b0e6e8e7506f858875f74e40d713e24968ab888838d8f28",
+    "all_lines_valid_json": true
+  }
+}

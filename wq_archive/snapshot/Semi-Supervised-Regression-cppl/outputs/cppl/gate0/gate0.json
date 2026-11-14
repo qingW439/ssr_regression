@@ -1,0 +1,98 @@
+{
+  "candidate": "CPPL (Cross-Perspective Pseudo-Labeling)",
+  "task_id": "RESEARCH_0012",
+  "level": "gate0",
+  "decision": "NO-GO",
+  "checks": {
+    "G0_1_writer_signal": true,
+    "G0_2_independence": false,
+    "G0_3_teacher_noncollapse": true,
+    "G0_4_gradient_ratio": true
+  },
+  "writer_reader_corr": {
+    "V": 0.8762411824431302,
+    "A": 0.7985545936101242,
+    "D": 0.7329261285995026
+  },
+  "writer_reader_mad_1_5": {
+    "V": 0.12297499974966047,
+    "A": 0.15592500326633454,
+    "D": 0.12054999911785126
+  },
+  "independence_dims": 1,
+  "ridge_5fold_cv": {
+    "writer": {
+      "V": {
+        "alpha": 1000.0,
+        "mse": 0.006614313814582662,
+        "ccc": 0.37532041925396453
+      },
+      "A": {
+        "alpha": 1000.0,
+        "mse": 0.007164050174820001,
+        "ccc": 0.14174399359217557
+      },
+      "D": {
+        "alpha": 1000.0,
+        "mse": 0.004295316575446389,
+        "ccc": 0.060556178898574044
+      }
+    },
+    "reader": {
+      "V": {
+        "alpha": 1000.0,
+        "mse": 0.0058405093318604885,
+        "ccc": 0.4365875011659084
+      },
+      "A": {
+        "alpha": 1000.0,
+        "mse": 0.004055395403729597,
+        "ccc": 0.2607932530119513
+      },
+      "D": {
+        "alpha": 1000.0,
+        "mse": 0.0028533138394829056,
+        "ccc": 0.12708527529694374
+      }
+    }
+  },
+  "writer_ridge_macro_ccc": 0.19254019724823804,
+  "teacher": {
+    "steps": 96,
+    "last_l1": 0.03784281015396118,
+    "pred_std": [
+      0.041658052910601914,
+      0.028203902860143924,
+      0.020365214172813177
+    ],
+    "finite": true,
+    "unlabeled_n": 7562
+  },
+  "gradient_ratio": {
+    "reader": 1.2656275033950806,
+    "aux": 1.3676291704177856,
+    "ratio": 1.080593750332608
+  },
+  "teacher_preds_path": "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-cppl/outputs/cppl/gate0/teacher_unlabeled_preds.npy",
+  "teacher_preds_sha256": "2fe1f52d1717b7ec0a0208fc65b22361901f2ef6e66ef1e6ac3e15b0a8eee58c",
+  "prereg_path": "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-cppl/docs/M1_CPPL_PREREG_20261106.md",
+  "prereg_sha256": "ec705ed2c4c97f43963d7a18ca82608a6f2169bf768465e8acbdc99d193a7b26",
+  "script_sha256": "4a968e2730a83928ba9e6354ea6d454d2dc2fac3cea64e0f210a576cb33117ab",
+  "base_ckpt": "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-comp2/outputs/simcse_e0/seed0_fold0/base.pth",
+  "base_ckpt_sha256": "43db126e1887f1505c42a9637ca5ed002e9591a8ac9e12b0675ae6f0e53eb3b0",
+  "data_sha256": {
+    "train_lb": "c7c67afd9c62b71cc7dfd5a31e4958072805f157dc7bf92fa06d52f3ba9fb094",
+    "train_ulb": "2d85de9048c5f2de6f4b15220d81e2d77169fd265e4aa64eb336c2ddf2740bf0",
+    "writer_csv": "273432f8b97536fe4c188d90ef93e5c94b6c33ac3532dad24f20ebd933006954"
+  },
+  "label_isolation": {
+    "fit_n": 400,
+    "holdout_n": 100,
+    "writer_rows_retained": 400,
+    "writer_rows_for_holdout_read": false,
+    "writer_rows_for_unlabeled_read": false,
+    "holdout_reader_labels_used": false,
+    "dev_read": false,
+    "test_read": false
+  }
+}

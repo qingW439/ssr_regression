@@ -1,0 +1,193 @@
+{
+  "candidate": "LexRank (external NRC-VAD human lexicon as a scale-free pairwise ranking prior on unlabeled text)",
+  "fold": 0,
+  "data_seed": 0,
+  "n_train": 400,
+  "n_holdout": 100,
+  "n_corpus": 6657,
+  "corpus_sha256": "b079749f7751ae718e626e0e0414ca5707ec3a7e48605074a8f79fb45ea98f05",
+  "lexicon": {
+    "V": {
+      "path": "/root/autodl-tmp/rankup_project/data/nrc_vad/NRC-VAD_valence_English.tsv",
+      "sha256": "87cbe36f625255dbcd029424ee60fd8b15e9e25803ea261a00831f377656b797",
+      "n_words": 20007
+    },
+    "A": {
+      "path": "/root/autodl-tmp/rankup_project/data/nrc_vad/NRC-VAD_arousal_English.tsv",
+      "sha256": "81bc172685e0fa220c3a0f48732c6dd0efdd80ed850af17ceeff9d3bbb8bb0c1",
+      "n_words": 20007
+    },
+    "D": {
+      "path": "/root/autodl-tmp/rankup_project/data/nrc_vad/NRC-VAD_dominance_English.tsv",
+      "sha256": "15bc47e784453192548986f859e0dcbd983e41e683f644c66ff612875713f09a",
+      "n_words": 20007
+    }
+  },
+  "coverage": {
+    "sentence_cov_ge1": 0.9412648340093135,
+    "mean_token_cov": 0.3637823550741087,
+    "n_corpus": 6657
+  },
+  "spearman": {
+    "V": 0.46554222120341654,
+    "A": 0.13461293298772484,
+    "D": 0.1442151283786566
+  },
+  "spearman_p": {
+    "V": 6.582075808058352e-23,
+    "A": 0.0070153480679000565,
+    "D": 0.0038475175856191755
+  },
+  "pearson": {
+    "V": 0.4886755126951544,
+    "A": 0.16619932775420942,
+    "D": 0.15671907534423424
+  },
+  "pearson_p": {
+    "V": 2.123933671665701e-25,
+    "A": 0.0008474280504769328,
+    "D": 0.0016664311711582127
+  },
+  "active_dims": [
+    "V"
+  ],
+  "ridge_5fold_within_400": {
+    "uvr": {
+      "macro_mae": 0.019980853497982023,
+      "macro_pearson": 0.9940647642244788,
+      "macro_ccc": 0.9938779219413846,
+      "macro_r2": 0.9879912174214612,
+      "per_dim": {
+        "V": {
+          "mae": 0.021745521426200867,
+          "pearson": 0.9961823127037799,
+          "ccc": 0.9960613034911253,
+          "r2": 0.9922433226777801
+        },
+        "A": {
+          "mae": 0.021287205219268798,
+          "pearson": 0.9936299527566789,
+          "ccc": 0.9933877866068895,
+          "r2": 0.987055427186063
+        },
+        "D": {
+          "mae": 0.01690983384847641,
+          "pearson": 0.9923820272129777,
+          "ccc": 0.9921846757261392,
+          "r2": 0.9846749024005405
+        }
+      }
+    },
+    "lex": {
+      "macro_mae": 0.1990635983234024,
+      "macro_pearson": 0.22136933387831606,
+      "macro_ccc": 0.14712310141062432,
+      "macro_r2": 0.07336788012319062,
+      "per_dim": {
+        "V": {
+          "mae": 0.23531418742091806,
+          "pearson": 0.4684668574356768,
+          "ccc": 0.3681917856308179,
+          "r2": 0.2191642743836908
+        },
+        "A": {
+          "mae": 0.20403019071449985,
+          "pearson": 0.0857543214947847,
+          "ccc": 0.03139879775853489,
+          "r2": -0.0034482059606235627
+        },
+        "D": {
+          "mae": 0.1578464168347893,
+          "pearson": 0.10988682270448666,
+          "ccc": 0.041778720842520184,
+          "r2": 0.0043875719465046314
+        }
+      }
+    },
+    "uvr_lex": {
+      "macro_mae": 0.019961852406462716,
+      "macro_pearson": 0.9940467573582712,
+      "macro_ccc": 0.9938599117388097,
+      "macro_r2": 0.9879558868780163,
+      "per_dim": {
+        "V": {
+          "mae": 0.02159300990256657,
+          "pearson": 0.9962234512810364,
+          "ccc": 0.9961037928026933,
+          "r2": 0.9923262912936781
+        },
+        "A": {
+          "mae": 0.021364779812189913,
+          "pearson": 0.9935732309339053,
+          "ccc": 0.9933272126357321,
+          "r2": 0.9869388952245949
+        },
+        "D": {
+          "mae": 0.01692776750463167,
+          "pearson": 0.9923435898598719,
+          "ccc": 0.9921487297780037,
+          "r2": 0.9846024741157757
+        }
+      }
+    },
+    "uvr_lex_shuf": {
+      "macro_mae": 0.02007742428856901,
+      "macro_pearson": 0.9940189905281303,
+      "macro_ccc": 0.9938329119509132,
+      "macro_r2": 0.987902110052215,
+      "per_dim": {
+        "V": {
+          "mae": 0.02186124948254659,
+          "pearson": 0.9961616419713625,
+          "ccc": 0.9960384508689256,
+          "r2": 0.9921994455515971
+        },
+        "A": {
+          "mae": 0.021232871427505625,
+          "pearson": 0.9936544383842993,
+          "ccc": 0.9934110855949876,
+          "r2": 0.9871022264874049
+        },
+        "D": {
+          "mae": 0.017138151955654813,
+          "pearson": 0.9922408912287287,
+          "ccc": 0.9920491993888261,
+          "r2": 0.9844046581176428
+        }
+      }
+    }
+  },
+  "delta_uvr_lex_minus_uvr": {
+    "d_mae": -1.900109151930715e-05,
+    "d_ccc": -1.8010202574858525e-05,
+    "d_r2": -3.5330543444955786e-05,
+    "d_pearson": -1.8006866207564975e-05
+  },
+  "specificity_vs_shuf": {
+    "d_mae": -0.0001155718821062926,
+    "d_ccc": 2.699978789655333e-05
+  },
+  "grad": {
+    "g_sup": 1.1913277484725118,
+    "g_aux_lambda1": 10.062558174691558,
+    "ratio": 8.446507006651611,
+    "tau": 0.05,
+    "min_gap": 0.1
+  },
+  "checks": {
+    "G1_coverage": false,
+    "G2_rank_signal_ge2dims": false,
+    "G3_incremental_ridge": false,
+    "G4_grad_ratio": true
+  },
+  "gate0_pass": false,
+  "decision": "NO_GO",
+  "base_ckpt": "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-comp2/outputs/simcse_e0/seed0_fold0/base.pth",
+  "base_ckpt_sha256": "43db126e1887f1505c42a9637ca5ed002e9591a8ac9e12b0675ae6f0e53eb3b0",
+  "prereg_sha256": "6cf816f62e26ce73cbdc5847f946aab33a95aa3bf0abd507167e0d3865638729",
+  "script_sha256": "84004211f84b75481ee2974e7a1c3cce00e98cbc0712b2f6f04ce9554ba3e240",
+  "holdout_labels_used": false,
+  "dev_read": false,
+  "test_read": false,
+  "timestamp": "2026-11-05T22:53:30.762786+08:00"
+}

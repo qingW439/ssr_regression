@@ -1,0 +1,18 @@
+{
+  "budget": 500,
+  "seed": 0,
+  "split_seed": 20261019,
+  "data_root": "/hy-tmp/rankup_project/data/emobank_processed",
+  "model": "/hy-tmp/rankup_project/pretrained/roberta-base",
+  "out": "saved_models/vad_research/p3b_probe400_100_lb500_s0",
+  "steps": 320,
+  "batch_size": 16,
+  "eval_batch_size": 32,
+  "max_length": 128,
+  "lr": 2e-05,
+  "weight_decay": 0.01,
+  "dropout": 0.1,
+  "clip_grad_norm": 1.0,
+  "device": "auto",
+  "check_only": false
+}

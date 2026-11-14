@@ -1,0 +1,247 @@
+{
+  "units": {
+    "RankUp-3D/seed0_fold0": {
+      "status": "REUSE_VERIFIED",
+      "path": "Semi-Supervised-Regression-rankup-m1/outputs/rankup_m1/off_b3_seed0_fold0/sup96/oof_predictions.parquet",
+      "ids_ok": true,
+      "finite": true,
+      "metrics": {
+        "mae": 0.1710042506456375,
+        "pearson": 0.5644314376215176,
+        "ccc": 0.5507309411993973,
+        "r2": 0.2379103104273478,
+        "per_dim": [
+          {
+            "mae": 0.18985062837600708,
+            "pearson": 0.7914153095425069,
+            "ccc": 0.7886961432886987,
+            "r2": 0.5978630781173706
+          },
+          {
+            "mae": 0.15896183252334595,
+            "pearson": 0.47326258025468937,
+            "ccc": 0.45546353617610913,
+            "r2": 0.022498011589050293
+          },
+          {
+            "mae": 0.16420024633407593,
+            "pearson": 0.4286164230673565,
+            "ccc": 0.40803314413338393,
+            "r2": 0.09336984157562256
+          }
+        ]
+      },
+      "sha256": "8542307370f77f974f62933770d5f9ae20424cb9be95f9837e45e588e3be94a0"
+    },
+    "RankUp-3D/seed0_fold1": {
+      "status": "REUSE_VERIFIED",
+      "path": "Semi-Supervised-Regression-rankup-m1/outputs/rankup_m1/off_b3_seed0_fold1/sup96/oof_predictions.parquet",
+      "ids_ok": true,
+      "finite": true,
+      "metrics": {
+        "mae": 0.18826419115066528,
+        "pearson": 0.5096778187311212,
+        "ccc": 0.48926673733672366,
+        "r2": 0.09126094977060954,
+        "per_dim": [
+          {
+            "mae": 0.20972542464733124,
+            "pearson": 0.6823061107262978,
+            "ccc": 0.678050263269315,
+            "r2": 0.41582930088043213
+          },
+          {
+            "mae": 0.19933977723121643,
+            "pearson": 0.46383487509081567,
+            "ccc": 0.40984514944666234,
+            "r2": -0.03883683681488037
+          },
+          {
+            "mae": 0.15572737157344818,
+            "pearson": 0.38289247037625,
+            "ccc": 0.3799047992941938,
+            "r2": -0.10320961475372314
+          }
+        ]
+      },
+      "sha256": "1bd4a8dea25bc9cad3d78ec8162fe34cfe0dba9b3e1e10145f316acf96913401"
+    },
+    "RankUp-3D/seed0_fold2": {
+      "status": "MISSING",
+      "path": "Semi-Supervised-Regression-rankup-m1/outputs/rankup_m1/off_b3_seed0_fold2/sup96/oof_predictions.parquet"
+    },
+    "RankUp-3D/seed0_fold3": {
+      "status": "MISSING",
+      "path": "Semi-Supervised-Regression-rankup-m1/outputs/rankup_m1/off_b3_seed0_fold3/sup96/oof_predictions.parquet"
+    },
+    "RankUp-3D/seed0_fold4": {
+      "status": "MISSING",
+      "path": "Semi-Supervised-Regression-rankup-m1/outputs/rankup_m1/off_b3_seed0_fold4/sup96/oof_predictions.parquet"
+    },
+    "RankUp-3D/seed1_fold0": {
+      "status": "MISSING",
+      "path": "Semi-Supervised-Regression-rankup-m1/outputs/rankup_m1/off_b3_seed1_fold0/sup96/oof_predictions.parquet"
+    },
+    "RankUp-3D/seed1_fold1": {
+      "status": "MISSING",
+      "path": "Semi-Supervised-Regression-rankup-m1/outputs/rankup_m1/off_b3_seed1_fold1/sup96/oof_predictions.parquet"
+    },
+    "RankUp-3D/seed1_fold2": {
+      "status": "MISSING",
+      "path": "Semi-Supervised-Regression-rankup-m1/outputs/rankup_m1/off_b3_seed1_fold2/sup96/oof_predictions.parquet"
+    },
+    "RankUp-3D/seed1_fold3": {
+      "status": "MISSING",
+      "path": "Semi-Supervised-Regression-rankup-m1/outputs/rankup_m1/off_b3_seed1_fold3/sup96/oof_predictions.parquet"
+    },
+    "RankUp-3D/seed1_fold4": {
+      "status": "MISSING",
+      "path": "Semi-Supervised-Regression-rankup-m1/outputs/rankup_m1/off_b3_seed1_fold4/sup96/oof_predictions.parquet"
+    },
+    "RankUp-3D/seed2_fold0": {
+      "status": "MISSING",
+      "path": "Semi-Supervised-Regression-rankup-m1/outputs/rankup_m1/off_b3_seed2_fold0/sup96/oof_predictions.parquet"
+    },
+    "RankUp-3D/seed2_fold1": {
+      "status": "MISSING",
+      "path": "Semi-Supervised-Regression-rankup-m1/outputs/rankup_m1/off_b3_seed2_fold1/sup96/oof_predictions.parquet"
+    },
+    "RankUp-3D/seed2_fold2": {
+      "status": "MISSING",
+      "path": "Semi-Supervised-Regression-rankup-m1/outputs/rankup_m1/off_b3_seed2_fold2/sup96/oof_predictions.parquet"
+    },
+    "RankUp-3D/seed2_fold3": {
+      "status": "MISSING",
+      "path": "Semi-Supervised-Regression-rankup-m1/outputs/rankup_m1/off_b3_seed2_fold3/sup96/oof_predictions.parquet"
+    },
+    "RankUp-3D/seed2_fold4": {
+      "status": "MISSING",
+      "path": "Semi-Supervised-Regression-rankup-m1/outputs/rankup_m1/off_b3_seed2_fold4/sup96/oof_predictions.parquet"
+    },
+    "RankUp-3D+RDA/seed0_fold0": {
+      "status": "MISSING",
+      "path": "no OOF path"
+    },
+    "RankUp-3D+RDA/seed0_fold1": {
+      "status": "MISSING",
+      "path": "no OOF path"
+    },
+    "RankUp-3D+RDA/seed0_fold2": {
+      "status": "MISSING",
+      "path": "no OOF path"
+    },
+    "RankUp-3D+RDA/seed0_fold3": {
+      "status": "MISSING",
+      "path": "no OOF path"
+    },
+    "RankUp-3D+RDA/seed0_fold4": {
+      "status": "MISSING",
+      "path": "no OOF path"
+    },
+    "RankUp-3D+RDA/seed1_fold0": {
+      "status": "MISSING",
+      "path": "no OOF path"
+    },
+    "RankUp-3D+RDA/seed1_fold1": {
+      "status": "MISSING",
+      "path": "no OOF path"
+    },
+    "RankUp-3D+RDA/seed1_fold2": {
+      "status": "MISSING",
+      "path": "no OOF path"
+    },
+    "RankUp-3D+RDA/seed1_fold3": {
+      "status": "MISSING",
+      "path": "no OOF path"
+    },
+    "RankUp-3D+RDA/seed1_fold4": {
+      "status": "MISSING",
+      "path": "no OOF path"
+    },
+    "RankUp-3D+RDA/seed2_fold0": {
+      "status": "MISSING",
+      "path": "no OOF path"
+    },
+    "RankUp-3D+RDA/seed2_fold1": {
+      "status": "MISSING",
+      "path": "no OOF path"
+    },
+    "RankUp-3D+RDA/seed2_fold2": {
+      "status": "MISSING",
+      "path": "no OOF path"
+    },
+    "RankUp-3D+RDA/seed2_fold3": {
+      "status": "MISSING",
+      "path": "no OOF path"
+    },
+    "RankUp-3D+RDA/seed2_fold4": {
+      "status": "MISSING",
+      "path": "no OOF path"
+    },
+    "SSR-RCUS-3D/seed0_fold0": {
+      "status": "MISSING",
+      "path": "no OOF path"
+    },
+    "SSR-RCUS-3D/seed0_fold1": {
+      "status": "MISSING",
+      "path": "no OOF path"
+    },
+    "SSR-RCUS-3D/seed0_fold2": {
+      "status": "MISSING",
+      "path": "no OOF path"
+    },
+    "SSR-RCUS-3D/seed0_fold3": {
+      "status": "MISSING",
+      "path": "no OOF path"
+    },
+    "SSR-RCUS-3D/seed0_fold4": {
+      "status": "MISSING",
+      "path": "no OOF path"
+    },
+    "SSR-RCUS-3D/seed1_fold0": {
+      "status": "MISSING",
+      "path": "no OOF path"
+    },
+    "SSR-RCUS-3D/seed1_fold1": {
+      "status": "MISSING",
+      "path": "no OOF path"
+    },
+    "SSR-RCUS-3D/seed1_fold2": {
+      "status": "MISSING",
+      "path": "no OOF path"
+    },
+    "SSR-RCUS-3D/seed1_fold3": {
+      "status": "MISSING",
+      "path": "no OOF path"
+    },
+    "SSR-RCUS-3D/seed1_fold4": {
+      "status": "MISSING",
+      "path": "no OOF path"
+    },
+    "SSR-RCUS-3D/seed2_fold0": {
+      "status": "MISSING",
+      "path": "no OOF path"
+    },
+    "SSR-RCUS-3D/seed2_fold1": {
+      "status": "MISSING",
+      "path": "no OOF path"
+    },
+    "SSR-RCUS-3D/seed2_fold2": {
+      "status": "MISSING",
+      "path": "no OOF path"
+    },
+    "SSR-RCUS-3D/seed2_fold3": {
+      "status": "MISSING",
+      "path": "no OOF path"
+    },
+    "SSR-RCUS-3D/seed2_fold4": {
+      "status": "MISSING",
+      "path": "no OOF path"
+    }
+  },
+  "counts": {
+    "REUSE_VERIFIED": 2,
+    "REPRODUCE_REQUIRED": 0,
+    "MISSING": 43
+  }
+}

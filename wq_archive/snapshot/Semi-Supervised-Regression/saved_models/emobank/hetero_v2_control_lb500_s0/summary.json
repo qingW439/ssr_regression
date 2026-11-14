@@ -1,0 +1,13 @@
+{
+  "mode": "control",
+  "best_dev_mae": 0.20481992532809576,
+  "best_epoch": 3,
+  "initial_dev_mae": 0.20564789895216626,
+  "total_steps": 512,
+  "unlabeled_items_processed": 0,
+  "unlabeled_pool_size": 7562,
+  "unique_unlabeled_seen": 0,
+  "meta_steps": 0,
+  "best_checkpoint": "/hy-tmp/rankup_project/Semi-Supervised-Regression/saved_models/emobank/hetero_v2_control_lb500_s0/model_best.pth",
+  "test_accessed": false
+}

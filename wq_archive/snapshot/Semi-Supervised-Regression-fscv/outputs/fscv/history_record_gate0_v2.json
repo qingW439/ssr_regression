@@ -1,0 +1,234 @@
+{
+  "run_id": "R20261106-RESEARCH0017-FSCV-GATE0V2",
+  "task_id": "RESEARCH_0017",
+  "candidate": "FSCV (Frequency-Structured Contrastive Views)",
+  "level": "offline_gate",
+  "ts": "2026-11-06T03:01:58+08:00",
+  "command": "gate0 record supplement with artifact list; no additional GPU run",
+  "git_commit": "49e7625038531bddf76ce0472b1b66c050d9a2c7",
+  "gpu_seconds": 0.0,
+  "dev_read": false,
+  "test_read": false,
+  "gpu_lock": "Supervisor holds /root/autodl-tmp/rankup_project/supervisor_gpu.lock; the Worker did not re-acquire it and ran protected GPU commands directly",
+  "info_source": "6657 unlabeled EmoBank train sentences (lb500_s0/s1/s2 train_ulb intersection, ids sha256 b079749f...); top-50 corpus-frequency function-word mask set; no VAD labels, no pseudo-labels, no teacher, no external lexicon, no DEV/TEST",
+  "status": "diagnostic_pass",
+  "exit_code": 0,
+  "metrics": {
+    "level": "fscv_gate0",
+    "decision": "PASS",
+    "checks": {
+      "G0_1_corpus_integrity": true,
+      "G0_2_view_fidelity": true,
+      "G0_3_affect_preservation": true,
+      "G0_4_probe_sanity": true,
+      "G0_5_label_isolation": true
+    },
+    "corpus": {
+      "n": 6657,
+      "ids_sha256": "b079749f7751ae718e626e0e0414ca5707ec3a7e48605074a8f79fb45ea98f05",
+      "top50": [
+        "the",
+        "and",
+        "to",
+        "of",
+        "a",
+        "in",
+        "is",
+        "i",
+        "that",
+        "for",
+        "it",
+        "you",
+        "on",
+        "with",
+        "as",
+        "was",
+        "this",
+        "he",
+        "be",
+        "at",
+        "from",
+        "are",
+        "s",
+        "but",
+        "by",
+        "we",
+        "not",
+        "have",
+        "an",
+        "will",
+        "your",
+        "his",
+        "one",
+        "or",
+        "they",
+        "said",
+        "all",
+        "my",
+        "more",
+        "had",
+        "me",
+        "our",
+        "has",
+        "her",
+        "can",
+        "their",
+        "no",
+        "up",
+        "would",
+        "were"
+      ],
+      "function_token_coverage": 0.3724586991361845
+    },
+    "view": {
+      "n": 1000,
+      "cos_full_fw_simcse": 0.9885596036911011,
+      "cos_full_cw_simcse": 0.9496989250183105,
+      "own_encoder_cos": {
+        "fw": 0.9912896752357483,
+        "cw": 0.9590860605239868
+      },
+      "fw_masked_fraction": 0.0913806863527534,
+      "cw_masked_fraction": 0.0915802075019952,
+      "fw_changed": 698,
+      "cw_changed": 701
+    },
+    "affect_change": {
+      "fw_macro": 0.0036229444667696953,
+      "cw_macro": 0.00789676234126091,
+      "fw_per_dim": {
+        "V": 0.004818763583898544,
+        "A": 0.0032942381221801043,
+        "D": 0.00275583122856915
+      },
+      "cw_per_dim": {
+        "V": 0.009863375686109066,
+        "A": 0.007470766082406044,
+        "D": 0.006356146186590195
+      }
+    },
+    "inner_knn_probe": {
+      "simcse": {
+        "per_dim": {
+          "V": {
+            "mae": 0.05549094520509243,
+            "pearson": 0.550965750547466,
+            "ccc": 0.38877344728695473,
+            "r2": 0.28194623218372705,
+            "sd_ratio": 0.41447348240237725
+          },
+          "A": {
+            "mae": 0.04783494852483273,
+            "pearson": 0.3559119145727848,
+            "ccc": 0.24237935133956448,
+            "r2": 0.12433732121963903,
+            "sd_ratio": 0.3935574465013412
+          },
+          "D": {
+            "mae": 0.039727767035365104,
+            "pearson": 0.19917372629196575,
+            "ccc": 0.1237749782439339,
+            "r2": 0.015812099727888773,
+            "sd_ratio": 0.34900623459672236
+          }
+        },
+        "macro": {
+          "mae": 0.04768455358843008,
+          "pearson": 0.3686837971374055,
+          "ccc": 0.251642592290151,
+          "r2": 0.14069855104375162,
+          "sd_ratio": 0.38567905450014695
+        }
+      },
+      "fw": {
+        "per_dim": {
+          "V": {
+            "mae": 0.05486738227307796,
+            "pearson": 0.5676758288610099,
+            "ccc": 0.40635010390381054,
+            "r2": 0.29928366934256545,
+            "sd_ratio": 0.42245632799346133
+          },
+          "A": {
+            "mae": 0.047344591021537784,
+            "pearson": 0.34562255209397696,
+            "ccc": 0.23878403050006594,
+            "r2": 0.11632375387752303,
+            "sd_ratio": 0.40101304496425877
+          },
+          "D": {
+            "mae": 0.038962628468871115,
+            "pearson": 0.23663472072237518,
+            "ccc": 0.15023723228141536,
+            "r2": 0.03943069702350166,
+            "sd_ratio": 0.35883939532489506
+          }
+        },
+        "macro": {
+          "mae": 0.047058200587828954,
+          "pearson": 0.38331103389245397,
+          "ccc": 0.2651237888950973,
+          "r2": 0.15167937341453006,
+          "sd_ratio": 0.3941029227608717
+        }
+      },
+      "cw": {
+        "per_dim": {
+          "V": {
+            "mae": 0.05349093958735466,
+            "pearson": 0.5960412714715744,
+            "ccc": 0.4321840674657387,
+            "r2": 0.32693459186344775,
+            "sd_ratio": 0.42974627490068135
+          },
+          "A": {
+            "mae": 0.04790704518556595,
+            "pearson": 0.3320465668220987,
+            "ccc": 0.2243920475855899,
+            "r2": 0.10699858622767211,
+            "sd_ratio": 0.3890347222892519
+          },
+          "D": {
+            "mae": 0.03912453643977642,
+            "pearson": 0.2432989446032802,
+            "ccc": 0.15348934981286688,
+            "r2": 0.0459509193578872,
+            "sd_ratio": 0.3555054940510427
+          }
+        },
+        "macro": {
+          "mae": 0.046840840404232344,
+          "pearson": 0.3904622609656511,
+          "ccc": 0.2700218216213985,
+          "r2": 0.1599613658163357,
+          "sd_ratio": 0.3914288304136586
+        }
+      }
+    },
+    "isolation": {
+      "fold": 0,
+      "train_n": 400,
+      "holdout_used": false,
+      "holdout_labels_loaded": false,
+      "dev_read": false,
+      "test_read": false,
+      "labels_in_pretraining": false,
+      "external_lexicon_used": false
+    }
+  },
+  "config_hash": "sha256:4accd5c45609442141f8c379b246206609fb156647ac928716ef93a4e0d99e2b",
+  "stop_reason": null,
+  "artifacts": [
+    "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-comp2/outputs/auto_search/run_history.jsonl",
+    "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-fscv/outputs/fscv/gate0/gate0.json",
+    "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-fscv/outputs/fscv/gate0/view_stats.json"
+  ],
+  "note": "Supplemental final record with the complete artifact list; does not change the status of the earlier RESEARCH_0017 records.",
+  "supersedes_status_of": "R20261106-RESEARCH0017-FSCV-FINALIZE",
+  "history": {
+    "path": "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-comp2/outputs/auto_search/run_history.jsonl",
+    "lines_after": 37,
+    "sha256_after": "81f64ca76b8866357cb71927f6655c5ce6d094335211dffbe19e357511fb9ece",
+    "all_lines_valid_json": true
+  }
+}

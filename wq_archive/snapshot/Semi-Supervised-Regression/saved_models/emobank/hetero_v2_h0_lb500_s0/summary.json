@@ -1,0 +1,13 @@
+{
+  "mode": "h0",
+  "best_dev_mae": 0.2038362809618314,
+  "best_epoch": 8,
+  "initial_dev_mae": 0.20564789895216626,
+  "total_steps": 512,
+  "unlabeled_items_processed": 8192,
+  "unlabeled_pool_size": 7562,
+  "unique_unlabeled_seen": 7552,
+  "meta_steps": 0,
+  "best_checkpoint": "/hy-tmp/rankup_project/Semi-Supervised-Regression/saved_models/emobank/hetero_v2_h0_lb500_s0/model_best.pth",
+  "test_accessed": false
+}

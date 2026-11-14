@@ -1,0 +1,50 @@
+{
+  "fold": 0,
+  "manifest": "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-avrrc/outputs/p0/fold_manifest.json",
+  "data_seed": 0,
+  "data_root": "/root/autodl-tmp/rankup_project/data/emobank_processed",
+  "pretrain_path": "/root/autodl-tmp/rankup_project/pretrained/roberta-base-simcse",
+  "out_dir": "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-rankup-m1/outputs/rankup_m1/gcr_c0_repro",
+  "arm": "c0",
+  "steps": 1600,
+  "batch_size": 64,
+  "lr": 0.0001,
+  "weight_decay": 0.01,
+  "clip_grad_norm": 1.0,
+  "rho": 0.1,
+  "max_lambda": 1.0,
+  "calib_every": 25,
+  "temp": 0.5,
+  "cutoff": 0.95,
+  "device": "cuda",
+  "smoke": false,
+  "save_ckpt": true,
+  "init_path": "/root/autodl-tmp/rankup_project/pretrained/roberta-base-simcse",
+  "n_corpus": 0,
+  "lambda_log": [],
+  "final_lambda": 0.0,
+  "metrics": {
+    "mae": 0.1589454710483551,
+    "pearson": 0.5557157118360379,
+    "ccc": 0.48854887428296473,
+    "r2": 0.31028356154759723,
+    "sd_ratio": 0.6014802534636532,
+    "per_dim": {
+      "V": [
+        0.7177358206590108,
+        0.6705344565576585,
+        0.5074583292007446
+      ],
+      "A": [
+        0.5072058349586531,
+        0.4594697652039767,
+        0.22956693172454834
+      ],
+      "D": [
+        0.4422054798904496,
+        0.33564240108725896,
+        0.19382542371749878
+      ]
+    }
+  }
+}

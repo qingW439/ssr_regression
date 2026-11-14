@@ -1,0 +1,12 @@
+{
+  "arm": "shuf",
+  "lambda_anchor": 0.05,
+  "loss_first": 0.5539236068725586,
+  "loss_last": 0.03519172966480255,
+  "loss_mean_last_16": 0.035696247359737754,
+  "anchor_first": 0.9213823080062866,
+  "anchor_last": 0.5271705389022827,
+  "anchor_mean_last_16": 0.5342805609107018,
+  "final_cos_to_reference_512_mean": 0.316851943731308,
+  "final_cos_to_reference_512_min": -0.04456280171871185
+}

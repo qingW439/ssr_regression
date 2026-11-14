@@ -1,0 +1,18 @@
+{
+  "fold": 0,
+  "data_seed": 0,
+  "arm": "b3",
+  "manifest": "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-avrrc/outputs/p0/fold_manifest.json",
+  "out_dir": "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-rankup-m1/outputs/rankup_m1/b3w002_seed0_fold0",
+  "steps": 1600,
+  "batch_size": 64,
+  "lr": 0.0001,
+  "arc_weight": 0.02,
+  "arc_ulb_weight": 1.0,
+  "temp": 0.5,
+  "cutoff": 0.95,
+  "device": "cuda",
+  "init_path": "/root/autodl-tmp/rankup_project/pretrained/roberta-base-simcse",
+  "use_unlabeled": true,
+  "n_corpus": 6657
+}

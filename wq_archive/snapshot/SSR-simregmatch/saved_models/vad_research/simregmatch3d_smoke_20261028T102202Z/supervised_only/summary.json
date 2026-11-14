@@ -1,0 +1,41 @@
+{
+  "mode": "supervised_only",
+  "seed": 0,
+  "best_step": 0,
+  "best_macro_mae": 0.1782643583615621,
+  "last_step": 5,
+  "last_metrics": {
+    "V": {
+      "mae": 0.18435044580698012,
+      "rmse": 0.24880489839188366,
+      "pearson": 0.7049997679312852,
+      "srcc": 0.6919575101967792,
+      "ccc": 0.6840171358596151,
+      "r2": 0.46372347256219226
+    },
+    "A": {
+      "mae": 0.18687297904491423,
+      "rmse": 0.23668886387237104,
+      "pearson": 0.44987152917994494,
+      "srcc": 0.3979140952945797,
+      "ccc": 0.41914161148409074,
+      "r2": 0.11029255890311085
+    },
+    "D": {
+      "mae": 0.1890553891658783,
+      "rmse": 0.23980852560368743,
+      "pearson": 0.2794969288937428,
+      "srcc": 0.2629575564049196,
+      "ccc": 0.2102653825910649,
+      "r2": -0.4120766243797416
+    },
+    "macro_mae_original_scale": 0.1867596046725909,
+    "out_of_range_count": 0
+  },
+  "duration_sec": 3.225425128825009,
+  "unique_unlabeled_ids": 0,
+  "mean_filter_pass_fraction": 0.0,
+  "mean_effective_unlabeled_grad_norm": 0.0,
+  "peak_gpu_bytes": 2545412608,
+  "git_commit": "f1e0ff1382ae961060cecacec1ec8c68120e56bb"
+}

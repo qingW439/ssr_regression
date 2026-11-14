@@ -1,0 +1,155 @@
+{
+  "checkpoint": "/hy-tmp/rankup_project/Semi-Supervised-Regression/saved_models/emobank/supervised_lb500_s0/model_best.pth",
+  "budget": 500,
+  "seed": 0,
+  "mc_passes": 8,
+  "views": "same tokens, independent dropout masks",
+  "n_dev": 1000,
+  "test_accessed": false,
+  "uses_dev_labels_for_training": false,
+  "fixed_error_limit_1to5": 0.25,
+  "interpretation": "diagnostic only; do not train reliability calibrator on dev; use train OOF for fitting",
+  "dimensions": {
+    "V": {
+      "mc_std_mean_1to5": 0.11511090697720647,
+      "mae_mc_pseudolabel_1to5": 0.2277338571548462,
+      "spearman_std_vs_abs_error": 0.06487871287871287,
+      "auc_detect_error_gt_fixed_limit": 0.5293008641005499,
+      "overall_large_error_rate": 0.335,
+      "error_by_uncertainty_coverage": [
+        {
+          "fraction": 0.1,
+          "retained": 100,
+          "mean_abs_error_1to5": 0.16822275876998902,
+          "large_error_rate": 0.23,
+          "mc_std_cutoff_1to5": 0.06999684125185013
+        },
+        {
+          "fraction": 0.25,
+          "retained": 250,
+          "mean_abs_error_1to5": 0.20312281513214112,
+          "large_error_rate": 0.292,
+          "mc_std_cutoff_1to5": 0.08772101998329163
+        },
+        {
+          "fraction": 0.5,
+          "retained": 500,
+          "mean_abs_error_1to5": 0.21746543383598327,
+          "large_error_rate": 0.318,
+          "mc_std_cutoff_1to5": 0.11072097718715668
+        },
+        {
+          "fraction": 0.75,
+          "retained": 750,
+          "mean_abs_error_1to5": 0.22298310756683348,
+          "large_error_rate": 0.332,
+          "mc_std_cutoff_1to5": 0.1340855062007904
+        },
+        {
+          "fraction": 1.0,
+          "retained": 1000,
+          "mean_abs_error_1to5": 0.2277338571548462,
+          "large_error_rate": 0.335,
+          "mc_std_cutoff_1to5": 0.29281437397003174
+        }
+      ],
+      "deterministic_e1_mae_1to5": 0.23835559594631195,
+      "mc_pred_std_across_dev_1to5": 0.21913696113869321,
+      "gold_std_across_dev_1to5": 0.3397539630720181
+    },
+    "A": {
+      "mc_std_mean_1to5": 0.10381705012731254,
+      "mae_mc_pseudolabel_1to5": 0.1985525071620941,
+      "spearman_std_vs_abs_error": 0.09625622425622427,
+      "auc_detect_error_gt_fixed_limit": 0.5578900927911346,
+      "overall_large_error_rate": 0.302,
+      "error_by_uncertainty_coverage": [
+        {
+          "fraction": 0.1,
+          "retained": 100,
+          "mean_abs_error_1to5": 0.17177550077438355,
+          "large_error_rate": 0.29,
+          "mc_std_cutoff_1to5": 0.06388580054044724
+        },
+        {
+          "fraction": 0.25,
+          "retained": 250,
+          "mean_abs_error_1to5": 0.17759947395324707,
+          "large_error_rate": 0.256,
+          "mc_std_cutoff_1to5": 0.07964469492435455
+        },
+        {
+          "fraction": 0.5,
+          "retained": 500,
+          "mean_abs_error_1to5": 0.1816087203025818,
+          "large_error_rate": 0.258,
+          "mc_std_cutoff_1to5": 0.09966912120580673
+        },
+        {
+          "fraction": 0.75,
+          "retained": 750,
+          "mean_abs_error_1to5": 0.18737288697560628,
+          "large_error_rate": 0.2773333333333333,
+          "mc_std_cutoff_1to5": 0.12225683033466339
+        },
+        {
+          "fraction": 1.0,
+          "retained": 1000,
+          "mean_abs_error_1to5": 0.1985525071620941,
+          "large_error_rate": 0.302,
+          "mc_std_cutoff_1to5": 0.2551778554916382
+        }
+      ],
+      "deterministic_e1_mae_1to5": 0.20606773447990417,
+      "mc_pred_std_across_dev_1to5": 0.1630223986020927,
+      "gold_std_across_dev_1to5": 0.25093093467804356
+    },
+    "D": {
+      "mc_std_mean_1to5": 0.09980541154183448,
+      "mae_mc_pseudolabel_1to5": 0.16690021824836732,
+      "spearman_std_vs_abs_error": 0.034077298077298084,
+      "auc_detect_error_gt_fixed_limit": 0.5299577715948629,
+      "overall_large_error_rate": 0.221,
+      "error_by_uncertainty_coverage": [
+        {
+          "fraction": 0.1,
+          "retained": 100,
+          "mean_abs_error_1to5": 0.13802359104156495,
+          "large_error_rate": 0.17,
+          "mc_std_cutoff_1to5": 0.06180836632847786
+        },
+        {
+          "fraction": 0.25,
+          "retained": 250,
+          "mean_abs_error_1to5": 0.1587433795928955,
+          "large_error_rate": 0.196,
+          "mc_std_cutoff_1to5": 0.07694527506828308
+        },
+        {
+          "fraction": 0.5,
+          "retained": 500,
+          "mean_abs_error_1to5": 0.16296253490447998,
+          "large_error_rate": 0.212,
+          "mc_std_cutoff_1to5": 0.09678346663713455
+        },
+        {
+          "fraction": 0.75,
+          "retained": 750,
+          "mean_abs_error_1to5": 0.16327959124247232,
+          "large_error_rate": 0.21066666666666667,
+          "mc_std_cutoff_1to5": 0.11654363572597504
+        },
+        {
+          "fraction": 1.0,
+          "retained": 1000,
+          "mean_abs_error_1to5": 0.16690021824836732,
+          "large_error_rate": 0.221,
+          "mc_std_cutoff_1to5": 0.24816446006298065
+        }
+      ],
+      "deterministic_e1_mae_1to5": 0.17252036690711975,
+      "mc_pred_std_across_dev_1to5": 0.12279082778844289,
+      "gold_std_across_dev_1to5": 0.20180664663635078
+    }
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "config": {
+    "task_id": "RESEARCH_0022",
+    "candidate": "MRR",
+    "scope": "seed0_fold0_bounded_pilot",
+    "representation": "B2 base hidden GELU(head[0](meanpool(encoder))) per fold; z-scored with that fold's unlabeled stats",
+    "graph": {
+      "k": 10,
+      "metric": "cosine",
+      "weights": "binary",
+      "laplacian": "symmetric_normalized",
+      "nodes": "400 train + 7562 unlabeled",
+      "fold0_holdout_in_graph": false
+    },
+    "readout": {
+      "params": "W 3x768 + b 3",
+      "init": "zeros",
+      "steps": 1500,
+      "lr": 0.01,
+      "weight_decay": 0.0001,
+      "lambda": 0.1,
+      "loss": "L1 + lambda*G",
+      "clip": [
+        0.0,
+        1.0
+      ]
+    },
+    "control": {
+      "lambda": 0.0
+    },
+    "negative_control": {
+      "random_graph_permutation_seed": 20261111
+    },
+    "unlabeled_ablation": {
+      "graph_nodes": "400 train only"
+    },
+    "data": {
+      "train_n": 400,
+      "holdout_n": 100,
+      "unlabeled_n": 7562,
+      "dev_read": false,
+      "test_read": false,
+      "holdout_labels_used_in_fit": false
+    },
+    "input_sha256": {
+      "/root/autodl-tmp/rankup_project/data/emobank_processed/lb500_s0/train_lb.parquet": "c7c67afd9c62b71cc7dfd5a31e4958072805f157dc7bf92fa06d52f3ba9fb094",
+      "/root/autodl-tmp/rankup_project/data/emobank_processed/lb500_s0/train_ulb.parquet": "2d85de9048c5f2de6f4b15220d81e2d77169fd265e4aa64eb336c2ddf2740bf0",
+      "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-comp2/outputs/rankup_m1/mrr_fold0/features/p_hold_f0.npy": "9b6d03312535d9909d15aa2f3e53b082e28f607c609bfc8718316c90469ec1e3",
+      "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-comp2/outputs/rankup_m1/mrr_fold0/features/p_hold_f1.npy": "ed1b247242af6586d265c50a41a77f0d2a70180a765a8bdcd71787684bfedd40",
+      "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-comp2/outputs/rankup_m1/mrr_fold0/features/p_hold_f2.npy": "aae3ebeee3a8fd05259b6b726e34a4aeffe11a908876fa316fc66faf715f5772",
+      "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-comp2/outputs/rankup_m1/mrr_fold0/features/p_hold_f3.npy": "f381e22ecc2beeb52645005daa6d8a14959534617a449f203b2b30939d3f20b2",
+      "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-comp2/outputs/rankup_m1/mrr_fold0/features/p_hold_f4.npy": "d60c13fed38f08c8cc5909449b82f4591bbb230eafd66ec3387c8ce2d31b35ab",
+      "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-comp2/outputs/rankup_m1/mrr_fold0/features/p_ulb_f0.npy": "eb3d206a08fa61bec140a35ee551cf4e19375113e6643f5f94942a6e75f3e4d0",
+      "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-comp2/outputs/rankup_m1/mrr_fold0/features/p_ulb_f1.npy": "4babf077a08dae1cb661c1f11ab9309f2d09251e1f4a472c10b1df6f918ce85b",
+      "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-comp2/outputs/rankup_m1/mrr_fold0/features/p_ulb_f2.npy": "ee6cc828e983fa8d13dcc6d957472d15ecbf46232e895aa42704e535dd9d189c",
+      "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-comp2/outputs/rankup_m1/mrr_fold0/features/p_ulb_f3.npy": "51f6bd463d2674b094a7f36b7857bb1c04a6bff85ac88778999dc5867a95af5c",
+      "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-comp2/outputs/rankup_m1/mrr_fold0/features/p_ulb_f4.npy": "0e8adb96c14858283e2843471884cbbf397aac2ac4ed118a6493b75c63c90eee",
+      "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-comp2/outputs/rankup_m1/mrr_fold0/features/uvr_lb.npy": "4c6bd24b2ade802616eb36e7e5282e690290e77d34d38120de8c053d96c95351",
+      "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-comp2/outputs/rankup_m1/mrr_fold0/features/uvr_ulb.npy": "a9863c0ff042eb9414609d9337f49eed5758b2a2d5679e75371589a06830d9a1",
+      "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-comp2/outputs/rankup_m1/mrr_fold0/features/z_hold_f0.npy": "f30c2c4bc62c4b4c8f12556b62948dcb51bb243ae6a0083da4232e6f255c8473",
+      "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-comp2/outputs/rankup_m1/mrr_fold0/features/z_hold_f1.npy": "d5dd974adc407b2b391e1065b09e21dacef0d53e926b8746f62fe58df0a23d31",
+      "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-comp2/outputs/rankup_m1/mrr_fold0/features/z_hold_f2.npy": "255a2bac0c2e9e6fdd962aa76fe275f49ea0ae3f2f7ccddc2cbd30c3810ad949",
+      "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-comp2/outputs/rankup_m1/mrr_fold0/features/z_hold_f3.npy": "0c5288eea961d8c5dee9c6e4c2c80b512e5af21b0e0bab934e3653e7a41e959d",
+      "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-comp2/outputs/rankup_m1/mrr_fold0/features/z_hold_f4.npy": "84e5757242175ed1f4da3b30243bcdc313c6c37c2136e2a8461b96b24e46dc74",
+      "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-comp2/outputs/rankup_m1/mrr_fold0/features/z_ulb_f0.npy": "73e3bac8fd74d61753dc6910575bd29ac153f53e4cae2cb84e67df19a371a585",
+      "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-comp2/outputs/rankup_m1/mrr_fold0/features/z_ulb_f1.npy": "7d391969f22585d1e311d22cf7842d8d425d06776b8790e71a6e7cd339bc2690",
+      "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-comp2/outputs/rankup_m1/mrr_fold0/features/z_ulb_f2.npy": "5d7f1ffe717836a7da2a863ec43a9142ee96f3430a4a46d7af7696a3cb309547",
+      "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-comp2/outputs/rankup_m1/mrr_fold0/features/z_ulb_f3.npy": "92945da5acd508c464cd697335f205f7eac0a18298cab5cf1892b6e98669ffcb",
+      "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-comp2/outputs/rankup_m1/mrr_fold0/features/z_ulb_f4.npy": "27bf03f9284c1c0764579ccf418000ef678ac7db1d677921cb93bed4aa83d911",
+      "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-comp2/outputs/rankup_m1/mrr_fold0/features/hold_ids_f0.json": "cf265518e9733d7f7a7164a3f775b0d54716cc265f72396703a568158bd20548",
+      "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-comp2/outputs/rankup_m1/mrr_fold0/features/hold_ids_f1.json": "19fa699b232be4a83a3cbc733dafed616f8fe8d79604f0999bb01a6c18e551c4",
+      "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-comp2/outputs/rankup_m1/mrr_fold0/features/hold_ids_f2.json": "e0d6e2a275f5ddcf2b1e7d5f9ebaf653bda33aee8ec264ef48d30b0c66743ff2",
+      "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-comp2/outputs/rankup_m1/mrr_fold0/features/hold_ids_f3.json": "3129805b83f81d74c0c6163321bf69517878bdeb6968176aae7b16d8e9f148ec",
+      "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-comp2/outputs/rankup_m1/mrr_fold0/features/hold_ids_f4.json": "c9b6061cacacff5e5edf95f2632b9112e833c6f2bd8dd288092f9cd6085dc47c"
+    }
+  },
+  "config_hash": "sha256:1b190485eb1ffa562e187cc6cf384f1ac9579b61a70477914c07c5310765f991"
+}

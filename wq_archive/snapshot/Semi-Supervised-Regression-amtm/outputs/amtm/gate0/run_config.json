@@ -1,0 +1,12 @@
+{
+  "fold": 0,
+  "manifest": "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-comp2/outputs/p0/fold_manifest.json",
+  "data_root": "/root/autodl-tmp/rankup_project/data/emobank_processed",
+  "pretrain_path": "/root/autodl-tmp/rankup_project/pretrained/roberta-base-simcse",
+  "lm_path": "/root/autodl-tmp/rankup_project/pretrained/roberta-base",
+  "base_ckpt": "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-comp2/outputs/simcse_e0/seed0_fold0/base.pth",
+  "out_dir": "outputs/amtm/gate0",
+  "n_learn": 500,
+  "max_length": 128,
+  "device": "cuda"
+}

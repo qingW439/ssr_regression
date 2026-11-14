@@ -1,0 +1,9 @@
+{
+  "z0_dir": "outputs/ufa/gate0",
+  "out_dir": "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-ufa/outputs/ufa/gate0",
+  "base_ckpt": "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-comp2/outputs/simcse_e0/seed0_fold0/base.pth",
+  "fold": 0,
+  "data_seed": 0,
+  "device": "cuda",
+  "lambda": 0.05
+}

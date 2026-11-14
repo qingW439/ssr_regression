@@ -1,0 +1,22 @@
+{
+  "budget": 500,
+  "seed": 0,
+  "folds": 5,
+  "max_folds": 5,
+  "epochs": 14,
+  "batch_size": 8,
+  "eval_batch_size": 16,
+  "mc_passes": 8,
+  "max_length": 128,
+  "lr": 1e-05,
+  "weight_decay": 0.0005,
+  "dropout": 0.1,
+  "clip_grad_norm": 1.0,
+  "error_limit": 0.25,
+  "data_root": "/hy-tmp/rankup_project/data/emobank_processed",
+  "pretrain_path": "google/bert_uncased_L-4_H-512_A-8",
+  "full_checkpoint": "/hy-tmp/rankup_project/Semi-Supervised-Regression/saved_models/emobank/supervised_lb500_s0/model_best.pth",
+  "out": "saved_models/emobank/m1_oof_diag_lb500_s0",
+  "offline": true,
+  "device": "auto"
+}

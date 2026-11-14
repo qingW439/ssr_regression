@@ -1,0 +1,140 @@
+{
+  "n_train": 400,
+  "n_probe": 200,
+  "n_accepted": 133,
+  "coverage_raw": 0.8775,
+  "coverage_accepted": 0.665,
+  "diversity": {
+    "mean": 0.9009127020835876,
+    "min": 0.5001171827316284,
+    "max": 0.9976010918617249
+  },
+  "stability": {
+    "macro_mae": 0.0074447933584451675,
+    "per_dim": [
+      0.00751365814357996,
+      0.007700222544372082,
+      0.007120499853044748
+    ],
+    "pearson": [
+      0.9908945259516451,
+      0.9817980267790474,
+      0.9826474166979747
+    ]
+  },
+  "fluency": {
+    "orig": 10.733922528145008,
+    "gen": 10.564103424100947
+  },
+  "examples": [
+    {
+      "orig": "Name Address City, ST, Zip",
+      "gen": "Name District City, ST, MI",
+      "masked": [
+        "Address",
+        "Zip"
+      ],
+      "dmax": 0.04966666666666664
+    },
+    {
+      "orig": "2. Successful completion of all life skills tests",
+      "gen": "2. Successful completion of all life skills .",
+      "masked": [
+        "life",
+        "tests"
+      ],
+      "dmax": 0.0
+    },
+    {
+      "orig": "Older kids, like Tracy and Kerry, left homeless after a recent murder-suicide in Indianapolis claimed Mom and Dad.",
+      "gen": "Older kids, like Tracy and Kerry, get homeless after a recent murder-suicide in Indianapolis with Mom and Dad.",
+      "masked": [
+        "left",
+        "claimed"
+      ],
+      "dmax": 0.048250000000000015
+    },
+    {
+      "orig": "We wish you and your family a new year full of joy and love.",
+      "gen": "We wish you and your family a new home full of joy and fun.",
+      "masked": [
+        "year",
+        "love"
+      ],
+      "dmax": 0.04428571428571426
+    },
+    {
+      "orig": "Thank you for considering this opportunity to make this a memorable holiday season for a family in need.",
+      "gen": "Thank you for considering this opportunity to be this a memorable holidays season for a family in need.",
+      "masked": [
+        "make",
+        "holiday"
+      ],
+      "dmax": 0.011249999999999982
+    },
+    {
+      "orig": "The camp offers summer residential programs for children from ages 7-17, and continues contact with the campers and their families with special overnight and weekend follow-up events during the school year.",
+      "gen": "The camp offers summer residential programs for children from ages 7-17, and continues contact with the campers and their families with social overnight and weekend follow-up events during the school week.",
+      "masked": [
+        "special",
+        "year"
+      ],
+      "dmax": 0.031666666666666676
+    },
+    {
+      "orig": "Target is well known for it's support of the community, and we believe that the Summer Enrichment Program represents your interests and concerns quite well.",
+      "gen": "Support is well established for it's support of the community, and we believe that the Summer Enrichment Program represents your interests and concerns quite well.",
+      "masked": [
+        "Target",
+        "known"
+      ],
+      "dmax": 0.03561904761904766
+    },
+    {
+      "orig": "We look forward to hearing from you.",
+      "gen": "We are forward to hearing from you.",
+      "masked": [
+        "look",
+        "forward"
+      ],
+      "dmax": 0.019166666666666665
+    },
+    {
+      "orig": "CCI is a federation of 13 neighborhood-based multi-service centers (plus one affiliate) whose mission is to identify and meet the human service needs of the greater Indianapolis community in the most effective, efficient and comprehensive way possible.",
+      "gen": "CCI is a federation of 13 neighborhood-based multi-service centers (plus one affiliate) whose mission is to identify and meet the individual service needs of the greater Indianapolis community in the most effective, efficient and comprehensive way possible.",
+      "masked": [
+        "human",
+        "way"
+      ],
+      "dmax": 0.010000000000000009
+    },
+    {
+      "orig": "We're asking for a contribution in the amount of because you can't got a better bang for your buck than to support an organization that impacts so many lives in so many ways.",
+      "gen": "We're asking for a contribution in the amount of because you can't got a richer bang for your buck than to help an organization that impacts so many lives in so many ways.",
+      "masked": [
+        "better",
+        "support"
+      ],
+      "dmax": 0.03957142857142859
+    },
+    {
+      "orig": "---- the co-ordination of youth leadership training and youth empowerment efforts at the neighborhood level by means of neighborhood-based youth councils;",
+      "gen": "---- the co-ordination of youth leadership positions and youth empowerment efforts at the neighborhood sites by means of neighborhood-based youth councils;",
+      "masked": [
+        "training",
+        "level"
+      ],
+      "dmax": 0.028166666666666562
+    },
+    {
+      "orig": "Youth who are supported and encouraged by both a family and a society that values Them have a much greater likelihood of becoming productive and contributing members of adult society.",
+      "gen": "Youth who are supported and encouraged by both a teacher and a society that values Them have a much greater likelihood of becoming productive and contributing members of American society.",
+      "masked": [
+        "family",
+        "adult"
+      ],
+      "dmax": 0.020536363636363353
+    }
+  ],
+  "note": "exploratory probe 2; NRC-VAD profile filter; no EmoBank labels/holdout used; no optimizer step"
+}

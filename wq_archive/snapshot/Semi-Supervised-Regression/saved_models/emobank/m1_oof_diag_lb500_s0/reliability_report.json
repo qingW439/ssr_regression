@@ -1,0 +1,69 @@
+{
+  "purpose": "diagnostic: train-only OOF risk estimator evaluated on DEV",
+  "full_teacher_epoch": 14,
+  "oof_train_size_per_fold": 400,
+  "full_teacher_labeled_size": 500,
+  "calibration_target": "abs(MC mean prediction - gold) > 0.25 on original [1,5]",
+  "test_accessed": false,
+  "caveat": "OOF teachers are trained on fewer examples than the full teacher; risk predictions may be shifted.",
+  "V": {
+    "oof_large_error_rate": 0.398,
+    "dev_large_error_rate": 0.338,
+    "full_teacher_dev_mae_mc": 0.22921516001224518,
+    "auroc_mc_std": 0.5333220114767872,
+    "auroc_train_mean_distance": 0.5939974793972005,
+    "auroc_oof_risk_estimator": 0.586446843883516,
+    "auprc_oof_risk_estimator": 0.42172471568657444,
+    "brier_oof_risk_estimator": 0.2231273228378108,
+    "risk_selection_at_50pct": {
+      "count": 500,
+      "pseudo_mae": 0.203933984041214,
+      "constant_train_mean_mae_on_same_subset": 0.21065661311149597
+    },
+    "mcstd_selection_at_50pct": {
+      "count": 500,
+      "pseudo_mae": 0.22242359817028046,
+      "constant_train_mean_mae_on_same_subset": 0.22919821739196777
+    }
+  },
+  "A": {
+    "oof_large_error_rate": 0.352,
+    "dev_large_error_rate": 0.302,
+    "full_teacher_dev_mae_mc": 0.19816464185714722,
+    "auroc_mc_std": 0.5567989904931783,
+    "auroc_train_mean_distance": 0.5784976944534052,
+    "auroc_oof_risk_estimator": 0.6013776352492457,
+    "auprc_oof_risk_estimator": 0.41647495436839127,
+    "brier_oof_risk_estimator": 0.20463816268158813,
+    "risk_selection_at_50pct": {
+      "count": 500,
+      "pseudo_mae": 0.18515603244304657,
+      "constant_train_mean_mae_on_same_subset": 0.1866961419582367
+    },
+    "mcstd_selection_at_50pct": {
+      "count": 500,
+      "pseudo_mae": 0.18616534769535065,
+      "constant_train_mean_mae_on_same_subset": 0.1794677972793579
+    }
+  },
+  "D": {
+    "oof_large_error_rate": 0.26,
+    "dev_large_error_rate": 0.214,
+    "full_teacher_dev_mae_mc": 0.16678451001644135,
+    "auroc_mc_std": 0.5306651447052388,
+    "auroc_train_mean_distance": 0.6132256070010227,
+    "auroc_oof_risk_estimator": 0.6213764238662577,
+    "auprc_oof_risk_estimator": 0.33685248589311284,
+    "brier_oof_risk_estimator": 0.1613829764581385,
+    "risk_selection_at_50pct": {
+      "count": 500,
+      "pseudo_mae": 0.13776671886444092,
+      "constant_train_mean_mae_on_same_subset": 0.13931804895401
+    },
+    "mcstd_selection_at_50pct": {
+      "count": 500,
+      "pseudo_mae": 0.1576022058725357,
+      "constant_train_mean_mae_on_same_subset": 0.14745022356510162
+    }
+  }
+}

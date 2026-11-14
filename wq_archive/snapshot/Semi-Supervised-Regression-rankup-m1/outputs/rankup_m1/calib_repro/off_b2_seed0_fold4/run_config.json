@@ -1,0 +1,18 @@
+{
+  "fold": 4,
+  "data_seed": 0,
+  "arm": "b2",
+  "manifest": "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-avrrc/outputs/p0/fold_manifest.json",
+  "out_dir": "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-rankup-m1/outputs/rankup_m1/calib_repro/off_b2_seed0_fold4",
+  "steps": 3200,
+  "batch_size": 16,
+  "lr": 1e-05,
+  "weight_decay": 0.0005,
+  "layer_decay": 0.75,
+  "arc_weight": 0.2,
+  "arc_ulb_weight": 1.0,
+  "rrc_weight": 0.0,
+  "rrc_margin": 0.05,
+  "strong_view": "mask",
+  "device": "cuda"
+}

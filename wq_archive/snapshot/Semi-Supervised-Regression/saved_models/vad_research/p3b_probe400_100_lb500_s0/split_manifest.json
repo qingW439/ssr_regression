@@ -1,0 +1,14 @@
+{
+  "source": "/hy-tmp/rankup_project/data/emobank_processed/lb500_s0/train_lb.parquet",
+  "source_sha256": "c7c67afd9c62b71cc7dfd5a31e4958072805f157dc7bf92fa06d52f3ba9fb094",
+  "source_git_commit": "23d54714c707ccd408f377e0ae68d54afda4ff9b",
+  "budget": 500,
+  "seed": 0,
+  "split_seed": 20261019,
+  "train_count": 400,
+  "probe_count": 100,
+  "train_id_sha256": "2267918146a9632bd90c3d07b5215badb70dde1799a039ae190ca0f4aa000c6e",
+  "probe_id_sha256": "54d7fcfc5964d5a4e15bfa31d7c13ff2b0cff7428924ea826ec066ee2cdb18cb",
+  "fixed_steps": 320,
+  "protocol": "Teacher trained from original RoBERTa weights on 400 rows only; 100 probe labels withheld until single post-training evaluation; neither DEV nor TEST read; no checkpoint selection by probe."
+}

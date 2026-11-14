@@ -1,0 +1,200 @@
+{
+  "n_probe": 100,
+  "metrics": {
+    "V": {
+      "mae": 0.20465710043907165,
+      "rmse": 0.2833546890258093,
+      "pearson": 0.662645948381646,
+      "srcc": 0.6944964900261243,
+      "ccc": 0.6320966884854144,
+      "r2": 0.3391137216649607
+    },
+    "A": {
+      "mae": 0.19381049871444703,
+      "rmse": 0.23697436227191332,
+      "pearson": 0.4708744575150772,
+      "srcc": 0.41839863444278425,
+      "ccc": 0.3973163365308217,
+      "r2": -0.06048352035435256
+    },
+    "D": {
+      "mae": 0.1434819531440735,
+      "rmse": 0.18895226091570982,
+      "pearson": 0.3738029355129289,
+      "srcc": 0.28878035270110297,
+      "ccc": 0.32494182781307906,
+      "r2": 0.03661210325894393
+    },
+    "macro_mae_original_scale": 0.18064985076586407,
+    "out_of_range_count": 0
+  },
+  "diagnostics": {
+    "V": {
+      "gold_mean": 2.9858999848365784,
+      "pred_mean": 2.8989007866382597,
+      "signed_bias": -0.08699919819831849,
+      "gold_std": 0.348551564463598,
+      "pred_std": 0.29862904600645934,
+      "pred_to_gold_std_ratio": 0.8567714979734299,
+      "low_high_cutoffs_from_train": [
+        2.7080000400543214,
+        3.200000047683716
+      ],
+      "true_value_groups": {
+        "low": {
+          "count": 13,
+          "mae": 0.33656013011932373,
+          "signed_bias": 0.12811467280754676
+        },
+        "middle": {
+          "count": 68,
+          "mae": 0.1500267298782573,
+          "signed_bias": -0.06694299157928019
+        },
+        "high": {
+          "count": 19,
+          "mae": 0.30992688003339264,
+          "signed_bias": -0.3059624809967844
+        }
+      },
+      "predicted_below_1": 0,
+      "predicted_above_5": 0
+    },
+    "A": {
+      "gold_mean": 3.059999988079071,
+      "pred_mean": 3.1650759053230284,
+      "signed_bias": 0.10507591724395753,
+      "gold_std": 0.2301173696335646,
+      "pred_std": 0.17083041644191682,
+      "pred_to_gold_std_ratio": 0.7423621116213199,
+      "low_high_cutoffs_from_train": [
+        2.887999987602234,
+        3.25
+      ],
+      "true_value_groups": {
+        "low": {
+          "count": 15,
+          "mae": 0.3400688727696737,
+          "signed_bias": 0.3400688727696737
+        },
+        "middle": {
+          "count": 69,
+          "mae": 0.1672478603280109,
+          "signed_bias": 0.10348660185717154
+        },
+        "high": {
+          "count": 16,
+          "mae": 0.17124465107917786,
+          "signed_bias": -0.10837605595588684
+        }
+      },
+      "predicted_below_1": 0,
+      "predicted_above_5": 0
+    },
+    "D": {
+      "gold_mean": 3.0488999927043916,
+      "pred_mean": 3.088522287607193,
+      "signed_bias": 0.039622294902801516,
+      "gold_std": 0.19250920473165783,
+      "pred_std": 0.11941101844622681,
+      "pred_to_gold_std_ratio": 0.6202873187943198,
+      "low_high_cutoffs_from_train": [
+        2.899999976158142,
+        3.200000047683716
+      ],
+      "true_value_groups": {
+        "low": {
+          "count": 13,
+          "mae": 0.3095244994530311,
+          "signed_bias": 0.30078732050382173
+        },
+        "middle": {
+          "count": 72,
+          "mae": 0.10522608955701192,
+          "signed_bias": 0.036393450366126165
+        },
+        "high": {
+          "count": 15,
+          "mae": 0.18320655822753906,
+          "signed_bias": -0.1712222735087077
+        }
+      },
+      "predicted_below_1": 0,
+      "predicted_above_5": 0
+    }
+  },
+  "comparators": {
+    "train_mean_constant": {
+      "V": {
+        "mae": 0.22950998067855835,
+        "rmse": 0.34858635695034723,
+        "pearson": null,
+        "srcc": null,
+        "ccc": 0.0,
+        "r2": -0.00019965036335034547
+      },
+      "A": {
+        "mae": 0.17826998472213745,
+        "rmse": 0.2301210424446236,
+        "pearson": null,
+        "srcc": null,
+        "ccc": 0.0,
+        "r2": -3.1921452735117484e-05
+      },
+      "D": {
+        "mae": 0.14656599640846252,
+        "rmse": 0.1932517769328066,
+        "pearson": null,
+        "srcc": null,
+        "ccc": 0.0,
+        "r2": -0.007729545987094744
+      },
+      "macro_mae_original_scale": 0.18478198726971948,
+      "out_of_range_count": 0
+    },
+    "train_median_constant": {
+      "V": {
+        "mae": 0.22189999341964722,
+        "rmse": 0.34883664302597345,
+        "pearson": null,
+        "srcc": null,
+        "ccc": 0.0,
+        "r2": -0.001636458840583721
+      },
+      "A": {
+        "mae": 0.17240000009536743,
+        "rmse": 0.23781085420257683,
+        "pearson": null,
+        "srcc": null,
+        "ccc": 0.0,
+        "r2": -0.06798350097576522
+      },
+      "D": {
+        "mae": 0.1484999907016754,
+        "rmse": 0.19684765035640622,
+        "pearson": null,
+        "srcc": null,
+        "ccc": 0.0,
+        "r2": -0.04558048942981796
+      },
+      "macro_mae_original_scale": 0.18093332807223003,
+      "out_of_range_count": 0
+    }
+  },
+  "protocol": {
+    "source": "/hy-tmp/rankup_project/data/emobank_processed/lb500_s0/train_lb.parquet",
+    "source_sha256": "c7c67afd9c62b71cc7dfd5a31e4958072805f157dc7bf92fa06d52f3ba9fb094",
+    "source_git_commit": "23d54714c707ccd408f377e0ae68d54afda4ff9b",
+    "budget": 500,
+    "seed": 0,
+    "split_seed": 20261019,
+    "train_count": 400,
+    "probe_count": 100,
+    "train_id_sha256": "2267918146a9632bd90c3d07b5215badb70dde1799a039ae190ca0f4aa000c6e",
+    "probe_id_sha256": "54d7fcfc5964d5a4e15bfa31d7c13ff2b0cff7428924ea826ec066ee2cdb18cb",
+    "fixed_steps": 320,
+    "protocol": "Teacher trained from original RoBERTa weights on 400 rows only; 100 probe labels withheld until single post-training evaluation; neither DEV nor TEST read; no checkpoint selection by probe."
+  },
+  "train_steps": 320,
+  "completed_full_data_passes": 12
+}

@@ -1,0 +1,9 @@
+{
+  "out_dir": "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-comp2/outputs/rankup_m1/rapa_fold0",
+  "max_neighbors": 100,
+  "max_accepted": 2,
+  "profile_tol": 0.05,
+  "cos_min": 0.3,
+  "cos_max": 0.98,
+  "seed": 20261111
+}

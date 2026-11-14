@@ -1,0 +1,15 @@
+{
+  "run_id": "R20261110-CPMD-F0",
+  "method": "Close-Pair Manifold Distillation (CPMD): nearest-neighbour feature mixup with frozen B2 teacher targets",
+  "recipe": "Strong 1600+96, lr1e-4, bs64",
+  "seed": 0,
+  "fold": 0,
+  "results": {
+    "B2_base": {"mae": 0.15186, "pearson": 0.6748},
+    "CPMD_base": {"mae": 0.15487, "pearson": 0.6693},
+    "B2_final": {"mae": 0.15104, "pearson": 0.6798},
+    "CPMD_final": {"mae": 0.15331, "pearson": 0.6673}
+  },
+  "decision": "NO_GO",
+  "reason": "CPMD is worse than B2 at both base and readout stages; no five-fold escalation."
+}

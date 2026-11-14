@@ -1,0 +1,123 @@
+{
+  "host": "autodl-container-10be4ca793-fcf61227",
+  "root": "/root/autodl-tmp/rankup_project",
+  "rows": [
+    {
+      "tier": "A_DUPLICATE",
+      "path": "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-rankup-m1/outputs/rankup_m1/off_b2_seed1_fold0_pre_reuse_1794395632/base.pth",
+      "bytes": 501024303,
+      "allocated_bytes": 501026816,
+      "inode": 16648729974,
+      "nlink": 1,
+      "symlink": false,
+      "reason": "full_sha256_equal_independent_copy",
+      "keep_path": "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-rankup-m1/outputs/rankup_m1/off_b2_seed1_fold0/base.pth",
+      "recommendation": "优先候选：独立重复副本",
+      "sha256": "06c8c86a8cf0820d86858b5d59f6dd7005758529d2264595ec90892f6b6cd026"
+    },
+    {
+      "tier": "A_DUPLICATE",
+      "path": "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-rankup-m1/outputs/rankup_m1/off_b2_seed1_fold0_retry_20261111_190938/base.pth",
+      "bytes": 501024303,
+      "allocated_bytes": 501026816,
+      "inode": 1615732145,
+      "nlink": 1,
+      "symlink": false,
+      "reason": "full_sha256_equal_independent_copy",
+      "keep_path": "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-rankup-m1/outputs/rankup_m1/off_b2_seed1_fold0/base.pth",
+      "recommendation": "优先候选：独立重复副本",
+      "sha256": "06c8c86a8cf0820d86858b5d59f6dd7005758529d2264595ec90892f6b6cd026"
+    },
+    {
+      "tier": "A_DUPLICATE",
+      "path": "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-rankup-m1/outputs/rankup_m1/gcr_c0_repro/base.pth",
+      "bytes": 501024303,
+      "allocated_bytes": 501026816,
+      "inode": 14500559911,
+      "nlink": 1,
+      "symlink": false,
+      "reason": "full_sha256_equal_independent_copy",
+      "keep_path": "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-rankup-m1/outputs/rankup_m1/gcr_c0_seed0_fold0/base.pth",
+      "recommendation": "优先候选：独立重复副本",
+      "sha256": "061857ca86293d9981c4ea998b8a707b9fb46cd7c09f56c0dff4ac75b645dc3e"
+    },
+    {
+      "tier": "B_SMOKE",
+      "path": "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-rankup-m1/outputs/rankup_m1/smoke_b2/base.pth",
+      "bytes": 501024303,
+      "allocated_bytes": 501026816,
+      "inode": 548950216,
+      "nlink": 1,
+      "symlink": false,
+      "reason": "steps_2_verified",
+      "keep_path": "",
+      "recommendation": "试跑权重：保留配置和预测后可清理",
+      "sha256": ""
+    },
+    {
+      "tier": "B_SMOKE",
+      "path": "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-rankup-m1/outputs/rankup_m1/smoke_b3/base.pth",
+      "bytes": 501024303,
+      "allocated_bytes": 501026816,
+      "inode": 2687089427,
+      "nlink": 1,
+      "symlink": false,
+      "reason": "steps_2_verified",
+      "keep_path": "",
+      "recommendation": "试跑权重：保留配置和预测后可清理",
+      "sha256": ""
+    },
+    {
+      "tier": "B_SMOKE",
+      "path": "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-rankup-m1/outputs/rankup_m1/smoke_rrc/base.pth",
+      "bytes": 501024303,
+      "allocated_bytes": 501026816,
+      "inode": 5374301692,
+      "nlink": 1,
+      "symlink": false,
+      "reason": "steps_2_verified",
+      "keep_path": "",
+      "recommendation": "试跑权重：保留配置和预测后可清理",
+      "sha256": ""
+    },
+    {
+      "tier": "B_SMOKE",
+      "path": "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-asc/outputs/asc/smoke_ctrl/base_after_sup.pth",
+      "bytes": 501039237,
+      "allocated_bytes": 501043200,
+      "inode": 7523818606,
+      "nlink": 1,
+      "symlink": false,
+      "reason": "steps_2_smoke_true_verified",
+      "keep_path": "",
+      "recommendation": "试跑权重：保留配置和预测后可清理",
+      "sha256": ""
+    },
+    {
+      "tier": "B_SMOKE",
+      "path": "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-asc/outputs/asc/smoke_adj/encoder_after_contrastive.pth",
+      "bytes": 498665258,
+      "allocated_bytes": 498671616,
+      "inode": 12352578056,
+      "nlink": 1,
+      "symlink": false,
+      "reason": "steps_2_smoke_true_verified",
+      "keep_path": "",
+      "recommendation": "试跑权重：保留配置和预测后可清理",
+      "sha256": ""
+    },
+    {
+      "tier": "B_SMOKE",
+      "path": "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-asc/outputs/asc/smoke_adj/base_after_sup.pth",
+      "bytes": 501039237,
+      "allocated_bytes": 501047296,
+      "inode": 12352578063,
+      "nlink": 1,
+      "symlink": false,
+      "reason": "steps_2_smoke_true_verified",
+      "keep_path": "",
+      "recommendation": "试跑权重：保留配置和预测后可清理",
+      "sha256": ""
+    }
+  ]
+}

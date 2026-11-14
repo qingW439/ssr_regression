@@ -1,0 +1,11 @@
+{
+  "fold": 0,
+  "train_n": 400,
+  "holdout_n": 100,
+  "train_holdout_overlap": 0,
+  "holdout_labels_used_in_training": false,
+  "holdout_in_contrastive_corpus": false,
+  "raw_csv_read": false,
+  "dev_read": false,
+  "test_read": false
+}

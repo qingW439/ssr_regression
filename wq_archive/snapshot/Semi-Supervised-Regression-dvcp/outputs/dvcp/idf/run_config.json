@@ -1,0 +1,24 @@
+{
+  "config_hash": "sha256:5069281526e86e969014e53870376b069076b14a2c0e936b6287c339d7c282af",
+  "data_file_sha256": {
+    "tokenizer_json": "d483234531d1d79c2c481ff86fce604ccc0c76d5756ba570be123a8e4db8567b",
+    "train_lb": "c7c67afd9c62b71cc7dfd5a31e4958072805f157dc7bf92fa06d52f3ba9fb094",
+    "train_ulb_s0": "2d85de9048c5f2de6f4b15220d81e2d77169fd265e4aa64eb336c2ddf2740bf0",
+    "vocab_json": "ed19656ea1707df69134c4af35c8ceda2cc9860bf2c3495026153a133670ab5e"
+  },
+  "data_root": "/root/autodl-tmp/rankup_project/data/emobank_processed",
+  "data_seed": 0,
+  "fold": 0,
+  "git_commit": "0165c83e910a2973f9b58dd868373cad054bf387",
+  "idf_npz_sha256": "a252f71dedc8ea5f2264640772ca0e653bfa7cc64688773f4c66c58fad26ec6d",
+  "ids_sha256": "b079749f7751ae718e626e0e0414ca5707ec3a7e48605074a8f79fb45ea98f05",
+  "manifest": "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-avrrc/outputs/p0/fold_manifest.json",
+  "max_length": 128,
+  "out_dir": "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-dvcp/outputs/dvcp/idf",
+  "perm_seed": 20261109,
+  "prereg": "docs/M1_DVCP_PREREG_20261106.md",
+  "prereg_sha256": "6f9a639d1b42e6946dd764c503f9b2e10540da0a508e4c4931ef601b0fd80f38",
+  "pretrain_path": "/root/autodl-tmp/rankup_project/pretrained/roberta-base-simcse",
+  "stats_sha256": "7aa4b95fb05a9b6fb96167fa4c0ef28fa04862c15dcdf1ea426a8d9b39f2e44e",
+  "ts": "2026-11-06T03:47:08+08:00"
+}

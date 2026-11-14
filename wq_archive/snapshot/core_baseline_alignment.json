@@ -1,0 +1,77 @@
+{
+  "UVR/seed0_fold0": {
+    "n": 100,
+    "ids_match": true,
+    "finite": true
+  },
+  "UVR/seed0_fold1": {
+    "n": 100,
+    "ids_match": true,
+    "finite": true
+  },
+  "UVR/seed0_fold2": {
+    "n": 100,
+    "ids_match": true,
+    "finite": true
+  },
+  "UVR/seed0_fold3": {
+    "n": 100,
+    "ids_match": true,
+    "finite": true
+  },
+  "UVR/seed0_fold4": {
+    "n": 100,
+    "ids_match": true,
+    "finite": true
+  },
+  "UVR/seed1_fold0": {
+    "n": 100,
+    "ids_match": true,
+    "finite": true
+  },
+  "UVR/seed1_fold1": {
+    "n": 100,
+    "ids_match": true,
+    "finite": true
+  },
+  "UVR/seed1_fold2": {
+    "n": 100,
+    "ids_match": true,
+    "finite": true
+  },
+  "UVR/seed1_fold3": {
+    "n": 100,
+    "ids_match": true,
+    "finite": true
+  },
+  "UVR/seed1_fold4": {
+    "n": 100,
+    "ids_match": true,
+    "finite": true
+  },
+  "UVR/seed2_fold0": {
+    "n": 100,
+    "ids_match": true,
+    "finite": true
+  },
+  "UVR/seed2_fold1": {
+    "n": 100,
+    "ids_match": true,
+    "finite": true
+  },
+  "UVR/seed2_fold2": {
+    "n": 100,
+    "ids_match": true,
+    "finite": true
+  },
+  "UVR/seed2_fold3": {
+    "n": 100,
+    "ids_match": true,
+    "finite": true
+  },
+  "UVR/seed2_fold4": {
+    "n": 100,
+    "ids_match": true,
+    "finite": true
+  }
+}

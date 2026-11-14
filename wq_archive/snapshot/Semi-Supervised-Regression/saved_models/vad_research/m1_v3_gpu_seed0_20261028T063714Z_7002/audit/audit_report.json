@@ -1,0 +1,136 @@
+{
+  "decision": "NO-GO",
+  "protocol": "one fixed 400/100 audit; no search",
+  "units": "normalized [0,1] VAD",
+  "dimensions": [
+    "V",
+    "A",
+    "D"
+  ],
+  "precommitted_gate": "paired 10000-bootstrap gain lower bound > 0, Bonferroni 3 arms, two-sided familywise 95%",
+  "results": {
+    "reference_target": {
+      "mae": [
+        0.04194842547178269,
+        0.042193726003170014,
+        0.034649950861930845
+      ],
+      "macro_mae": 0.03959736744562785,
+      "gain_vs_reference": 0.0,
+      "direction_accuracy": [
+        null,
+        null,
+        null
+      ],
+      "mean_abs_correction": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "prediction_variance": [
+        0.003954415244668285,
+        0.0015702156164618358,
+        0.0011730991117818038
+      ],
+      "changed_fraction": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "simregmatch_calibration": {
+      "mae": [
+        0.04238171606721648,
+        0.03879419843371641,
+        0.03243850295578073
+      ],
+      "macro_mae": 0.03787147248557119,
+      "gain_vs_reference": 0.0017258949600566578,
+      "direction_accuracy": [
+        0.62,
+        0.62,
+        0.6
+      ],
+      "mean_abs_correction": [
+        0.019370710200296983,
+        0.012910119530556277,
+        0.01312712192957867
+      ],
+      "prediction_variance": [
+        0.0021481946664475694,
+        0.000846859241358507,
+        0.0005876419187740284
+      ],
+      "changed_fraction": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "bonferroni_bootstrap_gain_lower": -0.0006821158326422826,
+      "passes_precommitted_gate": false
+    },
+    "residual_direct": {
+      "mae": [
+        0.04570347677989434,
+        0.04670343030509134,
+        0.04009688688286341
+      ],
+      "macro_mae": 0.04416793132261636,
+      "gain_vs_reference": -0.004570563876988509,
+      "direction_accuracy": [
+        0.5,
+        0.45,
+        0.51
+      ],
+      "mean_abs_correction": [
+        0.018497414480880162,
+        0.01625023560814235,
+        0.01966547174995803
+      ],
+      "prediction_variance": [
+        0.0050396362129100205,
+        0.0021853914549118214,
+        0.0016695722387259253
+      ],
+      "changed_fraction": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "bonferroni_bootstrap_gain_lower": -0.007407861467683778,
+      "passes_precommitted_gate": false
+    },
+    "residual_consistency": {
+      "mae": [
+        0.04206782146177079,
+        0.043120329887896276,
+        0.03750193063923066
+      ],
+      "macro_mae": 0.04089669399629924,
+      "gain_vs_reference": -0.0012993265506713939,
+      "direction_accuracy": [
+        0.5,
+        0.45,
+        0.51
+      ],
+      "mean_abs_correction": [
+        0.00820015799211255,
+        0.005271486024534682,
+        0.010274819227171585
+      ],
+      "prediction_variance": [
+        0.004185906651161045,
+        0.0017203571518812732,
+        0.0014424091425813603
+      ],
+      "changed_fraction": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "bonferroni_bootstrap_gain_lower": -0.0028578564600427628,
+      "passes_precommitted_gate": false
+    }
+  },
+  "input_manifest_sha256": "f7d0b7e4bf228f9bfb99f9a7a07d888870b994bd02f7eaa6eba34cfd33bcd532"
+}

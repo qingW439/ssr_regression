@@ -1,0 +1,39 @@
+{
+  "task_id": "CDCH_FIX1",
+  "status": "FAILED",
+  "candidate": "CDCH",
+  "evidence": "One-factor repair: keep B2's 768-wide shared VAD head and add a zero-initialised conditional D residual on [h, detach(V,A)]; matched ctrl is the same script with the residual disabled. Final (96-step readout): ctrl MAE 0.150585, res MAE 0.150170, delta_mae -0.000415 (inside the +/-0.002 neutral band, far above the -0.0020 bar), delta_pearson -0.014417, min_per_dim_r2 0.190010. D is worse (+0.002322); the small macro gain is a V/A redistribution. Checkpoint probe shows the residual is essentially a constant +0.016 (1-5 scale) D bias (std 7.5e-5); replacing it by its mean changes D MAE by only 0.00002, and the candidate's shared-head D is worse than control (0.141439 vs 0.137572). CDCH remains NO-GO; no width/lambda/lr tuning.",
+  "evidence_files": [
+    "work/m1_failure/CDCH_fix1_20261111.md",
+    "work/m1_failure/CDCH_fix1_metrics.json",
+    "work/m1_failure/CDCH_fix1_probe.json",
+    "work/m1_failure/train_cdch_fix1.py",
+    "work/m1_failure/analyze_cdch_fix1.py",
+    "work/m1_failure/probe_cdch_fix1.py",
+    "work/m1_failure/cdch_fix1/ctrl/sup96/oof_predictions.parquet",
+    "work/m1_failure/cdch_fix1/res/sup96/oof_predictions.parquet",
+    "work/m1_failure/cdch_fix1/ctrl/train_stats.json",
+    "work/m1_failure/cdch_fix1/res/train_stats.json",
+    "work/m1_failure/cdch_fix1/logs/ctrl.log",
+    "work/m1_failure/cdch_fix1/logs/res.log",
+    "work/m1_failure/cdch_fix1/checkpoint_hashes.txt"
+  ],
+  "metrics_file": "work/m1_failure/CDCH_fix1_metrics.json",
+  "remote_artifacts": [
+    "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-rankup-m1/outputs/rankup_m1/cdch_fix1/ctrl/base.pth",
+    "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-rankup-m1/outputs/rankup_m1/cdch_fix1/ctrl/sup96/final.pth",
+    "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-rankup-m1/outputs/rankup_m1/cdch_fix1/ctrl/sup_predictions.parquet",
+    "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-rankup-m1/outputs/rankup_m1/cdch_fix1/ctrl/sup96/oof_predictions.parquet",
+    "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-rankup-m1/outputs/rankup_m1/cdch_fix1/ctrl/train_stats.json",
+    "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-rankup-m1/outputs/rankup_m1/cdch_fix1/res/base.pth",
+    "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-rankup-m1/outputs/rankup_m1/cdch_fix1/res/sup96/final.pth",
+    "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-rankup-m1/outputs/rankup_m1/cdch_fix1/res/sup_predictions.parquet",
+    "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-rankup-m1/outputs/rankup_m1/cdch_fix1/res/sup96/oof_predictions.parquet",
+    "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-rankup-m1/outputs/rankup_m1/cdch_fix1/res/train_stats.json",
+    "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-rankup-m1/outputs/rankup_m1/cdch_fix1/CDCH_fix1_probe.json",
+    "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-rankup-m1/outputs/rankup_m1/cdch_fix1/checkpoint_hashes.txt",
+    "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-rankup-m1/outputs/rankup_m1/cdch_fix1/logs/ctrl.log",
+    "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-rankup-m1/outputs/rankup_m1/cdch_fix1/logs/res.log",
+    "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-comp2/outputs/auto_search/run_history.jsonl"
+  ]
+}

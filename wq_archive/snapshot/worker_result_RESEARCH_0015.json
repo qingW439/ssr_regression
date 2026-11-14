@@ -1,0 +1,204 @@
+{
+  "task_id": "RESEARCH_0015",
+  "status": "NO-GO",
+  "candidate": {
+    "name": "APA (Affect-Preserving Augmentation)",
+    "one_line": "Use the unlabeled-corpus-adapted DAPT MLM to rewrite content words of the 400 labeled fold-train sentences, accept only paraphrases whose NRC-VAD sentence profile changes by <=0.05, and train the standard 1600-step supervised base plus 96-step pure-supervision readout on the augmented labeled set.",
+    "why_new": "The project had tested MLM as an encoder auxiliary loss (DAPT, AMTM), rule-based emotion-change views (views Gate A), unlabeled consistency (RMSC), pseudo-labels/ranking (JACF/P0/ACLDP/RankUp/ORDRANK), context concatenation (CxT), and lexicon side features (ZSPA/FTR/LexRank). APA instead uses the unlabeled-corpus-adapted MLM as a paraphrase generator for label-preserving supervised data augmentation; the augmented sentences inherit the original human VAD labels, and NRC-VAD is used only as an independent filter on the generated sentence profile, never as a regression target or feature.",
+    "information_source": "6657 unlabeled EmoBank train sentences (intersection of lb500_s0/s1/s2 train_ulb) through the frozen roberta-base-dapt generator; NRC-VAD v2 English V/A/D TSVs only as an independent profile filter; 400 fold0 labeled sentences and their human VAD labels; no unlabeled VAD labels, no pseudo-labels, no teacher, no DEV/TEST.",
+    "training_signal": "Label-preserving data augmentation. 811 accepted paraphrases from 264/400 labeled sentences; training set = 400 originals + 811 paraphrases (1211 unique sentences) for the APA arm, versus 400 originals for ctrl and 400 originals + 811 paired random-token replacements for rand. All arms use 1600 steps, batch 64, AdamW lr 1e-4, wd 0.01, clip 1.0, L1, SimCSE init, data-order seed 31000+100*data_seed+fold, then 96-step pure-supervision readout (lr 5e-6, bs 16, lambda_u=0).",
+    "matched_pure_supervision_control": "ctrl: frozen historical base.pth (sha256 43db126e1887f1505c42a9637ca5ed002e9591a8ac9e12b0675ae6f0e53eb3b0), trained on the same 400 fold0 labels with the same 1600-step recipe, then the same 96-step pure-supervision readout on the same 400 labels with the same data order. No unlabeled augmentation.",
+    "negative_control": "rand: 400 originals plus 811 random-token replacements at the same masked positions and with the same mask counts as the APA paraphrases; same unique-data volume, same 1600-step budget, same readout, but no MLM coherence and no NRC profile filter.",
+    "prereg_path": "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-apa/docs/M1_APA_PREREG_20261106.md",
+    "prereg_sha256": "678c0a34c92b3c6bb8c5f2e020096d97b6a5495d18edcfa928287f748a795276",
+    "prereg_commit": "30be1f1",
+    "gate0_rule": "G0.1 coverage >=0.60 and mean accepted per covered >=1.0; G0.2 mean NRC profile dmax <=0.03 (all accepted <=0.05); G0.3 frozen base macro MAE <=0.05 and per-dim Pearson >=0.90; G0.4 SimCSE cosine mean in [0.80,0.98] and fraction <0.95 >=0.20; G0.5 generated MLM loss <= original +0.50. All five required; any failure => NO-GO before any optimizer step.",
+    "gate1_rule": "P1 apa-ctrl dMAE <= -0.0020 with paired-bootstrap 95% CI upper <0; P2 dCCC >= +0.0050 with CI lower >0; P3 apa-rand dMAE <= -0.0010 or dCCC >= +0.0030; P4 no per-dim R2 < -0.10; P5 no per-dim SD-ratio drop >0.03. All five required for GO_CANDIDATE; no seeds 1/2, no five-fold, no generation/optimizer hyperparameter scan.",
+    "stop_reason": "Pilot NO-GO. Point estimates were positive (apa-ctrl dMAE -0.002133, dCCC +0.016261, dR2 +0.013255) but the paired-bootstrap 95% CIs crossed zero (dMAE [-0.008587,+0.004247], dCCC [-0.016544,+0.041174]), so P1 and P2 failed. P3/P4/P5 passed, but the frozen rule requires all five. D dimension degraded (MAE +0.005155, CCC -0.014052, R2 -0.041466), and the rand negative control also improved slightly over ctrl, so the specific affect-preserving mechanism is not established. Per prereg: no seeds 1/2, no five-fold, no threshold/tuning rescue."
+  },
+  "remote_artifacts": [
+    "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-apa/docs/M1_APA_PREREG_20261106.md",
+    "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-apa/docs/M1_APA_RESULT_20261106.md",
+    "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-apa/outputs/apa/gate0/gate0.json",
+    "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-apa/outputs/apa/gate0/paraphrases.jsonl",
+    "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-apa/outputs/apa/gate0/random_paraphrases.jsonl",
+    "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-apa/outputs/apa/gate0/run_config.json",
+    "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-apa/outputs/apa/seed0_fold0/apa_summary.json",
+    "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-apa/outputs/apa/seed0_fold0/ctrl/base.pth",
+    "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-apa/outputs/apa/seed0_fold0/apa/base.pth",
+    "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-apa/outputs/apa/seed0_fold0/rand/base.pth",
+    "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-apa/outputs/apa/seed0_fold0/ctrl/sup96/oof_predictions.parquet",
+    "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-apa/outputs/apa/seed0_fold0/apa/sup96/oof_predictions.parquet",
+    "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-apa/outputs/apa/seed0_fold0/rand/sup96/oof_predictions.parquet",
+    "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-apa/outputs/apa/logs/apa_gate0.log",
+    "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-apa/outputs/apa/logs/train_apa.log",
+    "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-apa/outputs/apa/logs/train_rand.log",
+    "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-apa/outputs/apa/logs/readout_ctrl.log",
+    "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-apa/outputs/apa/logs/readout_apa.log",
+    "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-apa/outputs/apa/logs/readout_rand.log",
+    "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-apa/scripts/vad_research/apa_gate0.py",
+    "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-apa/scripts/vad_research/train_apa_base.py",
+    "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-apa/scripts/vad_research/readout_apa.py",
+    "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-apa/scripts/vad_research/apa_summarize.py",
+    "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-apa/scripts/vad_research/append_history_apa.py",
+    "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-comp2/outputs/auto_search/run_history.jsonl"
+  ],
+  "evidence": {
+    "remote_host": "autodl-m1 (AutoDL RTX 4090, container autodl-container-10be4ca793-fcf61227)",
+    "worktree": "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-apa",
+    "branch": "m1/apa (new branch from 8cd2a34; no historical model, baseline, prediction or checkpoint overwritten)",
+    "commits": {
+      "prereg_and_scripts": "30be1f1",
+      "gate0_dtype_fix_and_runner": "f28bc2e",
+      "runner_rand_path_fix": "feed7e6",
+      "readout_script_replacement": "c8e3398",
+      "minimal_readout": "3fbde2c",
+      "readout_device_fix": "d260bc1",
+      "result_doc": "b99b29a"
+    },
+    "experiment_ran": true,
+    "gpu_used": true,
+    "gpu_training_launched": true,
+    "gpu_seconds_estimate": 900,
+    "base_checkpoint": "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-comp2/outputs/simcse_e0/seed0_fold0/base.pth",
+    "base_checkpoint_sha256": "43db126e1887f1505c42a9637ca5ed002e9591a8ac9e12b0675ae6f0e53eb3b0",
+    "data_sha256": {
+      "train_lb": "c7c67afd9c62b71cc7dfd5a31e4958072805f157dc7bf92fa06d52f3ba9fb094",
+      "train_ulb": "2d85de9048c5f2de6f4b15220d81e2d77169fd265e4aa64eb336c2ddf2740bf0"
+    },
+    "hashes": {
+      "prereg": "678c0a34c92b3c6bb8c5f2e020096d97b6a5495d18edcfa928287f748a795276",
+      "gate0_json": "016665d97e0baf80ef8fa7ec0128fc0a28eb90c0ef338e35d8342d9a56615ce2",
+      "gate0_run_config": "195c823b2019cfe2e6457e19745bd11c2a8dc0da44201bf57b14dca5c5092099",
+      "apa_summary": "bfaa7ebddfd46a3ffd4de68a7f92e1ec6057d5e714b4f7599f25da61a0214d23",
+      "result_doc": "a19dd6a22535c7dcfca9d7cfdfc5f9b6360a952070b2c2887a9c1b8464f63c0a",
+      "ctrl_base": "43db126e1887f1505c42a9637ca5ed002e9591a8ac9e12b0675ae6f0e53eb3b0",
+      "apa_base": "001d0b6a2e6a32a27aef2f412da123a57fcd571c578d19c8c4426213cc996fd2",
+      "rand_base": "621fcf2e6f42a2546ef49d03d422d7917c4ef884caf3d1fa914df23b4503bee5",
+      "ctrl_oof": "a276d91dbaac9b36e55ab8d63676babc0c0243b0adc63a688d5bafd5683f7835",
+      "apa_oof": "a994202f7d32bb1e9eb721706396ca3dee3fdd0e4767508a1cc1c6e1734848ca",
+      "rand_oof": "563f9e9240802cf75f953e2eb1777a7620bba80b2b11b960c1ad06be6913d793"
+    },
+    "gate0": {
+      "decision": "PASS",
+      "checks": {
+        "G0_1_coverage": true,
+        "G0_2_lexicon_preservation": true,
+        "G0_3_stability": true,
+        "G0_4_diversity": true,
+        "G0_5_fluency": true
+      },
+      "n_accepted": 811,
+      "coverage": 0.66,
+      "mean_accepted_per_covered": 3.071969696969697,
+      "dmax_mean": 0.025723555415826677,
+      "dmax_max": 0.04999999999999993,
+      "diversity": {
+        "cos_mean": 0.9060244560241699,
+        "cos_min": 0.28974947333335876,
+        "cos_max": 0.9991508722305298,
+        "frac_below_0_95": 0.5388409371146733
+      },
+      "stability": {
+        "macro_mae": 0.00784551165997982,
+        "per_dim_mae": [0.008331846445798874, 0.008080486208200455, 0.007124208379536867],
+        "pearson": [0.9815103706984737, 0.9813788762981258, 0.9760848501533592],
+        "pearson_min": 0.9760848501533592
+      },
+      "fluency": {
+        "orig_loss": 7.41492016071456,
+        "gen_loss": 7.405215410357192,
+        "delta": -0.009704750357368397
+      }
+    },
+    "pilot": {
+      "level": "seed0_fold0",
+      "n_holdout": 100,
+      "student_raw_macro": {
+        "ctrl": {"mae": 0.15018502672513326, "pearson": 0.5896327292543252, "ccc": 0.4923549681979779, "r2": 0.34524307648078506, "sd_ratio": 0.5419730343901334},
+        "apa": {"mae": 0.1480517868200938, "pearson": 0.5963741886000037, "ccc": 0.5086161958744825, "r2": 0.35849854646894075, "sd_ratio": 0.5576012088834487},
+        "rand": {"mae": 0.1497778578599294, "pearson": 0.6004354005740316, "ccc": 0.5013780373450745, "r2": 0.3613263765438944, "sd_ratio": 0.5356705243113994}
+      },
+      "student_final_macro": {
+        "ctrl": {"mae": 0.15144992113113404, "pearson": 0.5917995399220661, "ccc": 0.5237603015256069, "r2": 0.35377897049297125, "sd_ratio": 0.6079840139756699},
+        "apa": {"mae": 0.14975025415420531, "pearson": 0.5946964690495712, "ccc": 0.5308764880777793, "r2": 0.3612032900359921, "sd_ratio": 0.6134828312852296},
+        "rand": {"mae": 0.15011978705724083, "pearson": 0.6018713029735671, "ccc": 0.5278495948097561, "r2": 0.3700371737792343, "sd_ratio": 0.5897983720163413}
+      },
+      "student_raw_per_dim_apa_minus_ctrl": {
+        "V": {"d_mae": -0.00908002614974976, "d_ccc": 0.01221497835919643, "d_r2": 0.0188650071318547},
+        "A": {"d_mae": -0.00247545957565275, "d_ccc": 0.05062070995119645, "d_r2": 0.0623668649536093},
+        "D": {"d_mae": 0.00515576601028442, "d_ccc": -0.01405200528087914, "d_r2": -0.0414654621204655}
+      },
+      "deltas_raw": {
+        "apa_minus_ctrl": {
+          "d_mae": -0.002133239905039469,
+          "d_mae_ci95": [-0.008587406933307637, 0.0042468442718188015],
+          "d_ccc": 0.016261227676504564,
+          "d_ccc_ci95": [-0.016544071707361115, 0.04117405890080685],
+          "d_r2": 0.013255469988155669,
+          "d_pearson": 0.0067414593456785465
+        },
+        "apa_minus_rand": {
+          "d_mae": -0.0017260710398356027,
+          "d_mae_ci95": [-0.008931396146615344, 0.005599198053280504],
+          "d_ccc": 0.007238158529407994,
+          "d_ccc_ci95": [-0.03407108744163559, 0.04912529850180091],
+          "d_r2": -0.0028278300749536487,
+          "d_pearson": -0.004061211974027867
+        },
+        "rand_minus_ctrl": {
+          "d_mae": -0.0004071688652038663,
+          "d_mae_ci95": [-0.007276667356491101, 0.0065585881074269586],
+          "d_ccc": 0.009023069147096571,
+          "d_ccc_ci95": [-0.03518854413665671, 0.04967466197261319],
+          "d_r2": 0.016083300063109318,
+          "d_pearson": 0.010802671319706414
+        }
+      },
+      "checks": {
+        "P1_mae_le_minus_0_0020": false,
+        "P2_ccc_ge_plus_0_0050": false,
+        "P3_apa_vs_rand": true,
+        "P4_no_dim_r2_below_minus_0_10": true,
+        "P5_no_sd_ratio_drop_gt_0_03": true
+      },
+      "gate1_pass": false
+    },
+    "history": {
+      "path": "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-comp2/outputs/auto_search/run_history.jsonl",
+      "entries": [
+        {"run_id": "R20261106-RESEARCH0015-APA-GATE0", "line": 26, "status": "diagnostic_pass", "exit_code": 0, "sha256_after_append": "cd715f57254bd82b44ddd8f502df8e94ae510f5e76f186b5007c907e1b97bb1c"},
+        {"run_id": "R20261106-RESEARCH0015-APA-PILOT", "line": 27, "status": "no_go", "exit_code": 0, "sha256_after_append": "a716a5af20ea8c56720f748c897ba81df5114641535a464a2452bbd0bee7fc9d"},
+        {"run_id": "R20261106-RESEARCH0015-APA-FINALIZE", "line": 28, "status": "no_go", "exit_code": 0, "sha256_after_append": "3e754fb245bac7db1c7babd3223c597969af841eb5fa45909fbd22a1914e3cc9"}
+      ],
+      "lines_after": 28,
+      "sha256_after": "3e754fb245bac7db1c7babd3223c597969af841eb5fa45909fbd22a1914e3cc9",
+      "all_lines_valid_json": true
+    },
+    "label_isolation": {
+      "fold": 0,
+      "data_seed": 0,
+      "fit_n": 400,
+      "holdout_n": 100,
+      "holdout_labels_used_in_generation": false,
+      "holdout_labels_used_for_filtering": false,
+      "holdout_labels_used_for_training": false,
+      "holdout_labels_used_for_metrics_only": true,
+      "dev_read": false,
+      "test_read": false,
+      "unlabeled_labels_used": false,
+      "pseudo_labels_used": false,
+      "generator_uses_emobank_labels": false
+    },
+    "gpu_lock": "Supervisor held /root/autodl-tmp/rankup_project/supervisor_gpu.lock (observed flock process and lock file at run time). The Worker did not re-acquire it and ran the protected GPU commands directly, per protocol.",
+    "implementation_corrections": [
+      "Gate 0 attempt 1 stopped before writing any metric on a numpy float() dtype bug; the empty output directory was removed and the fixed script rerun. No metric was used.",
+      "Pilot attempt 1 stopped on the rand arm because the runner passed paraphrases.jsonl instead of random_paraphrases.jsonl; the ctrl and apa bases were not overwritten, rand was then trained with the correct file.",
+      "The first readout attempt reused the worktree's older train_oof_fold.py, which lacked --init-ckpt/--data-seed and imported a missing ridge_reference; a minimal equivalent 96-step pure-L1 readout (readout_apa.py, lambda_u=0) was committed and used for all three arms. A device-placement bug was fixed before any OOF metric was produced.",
+      "These are implementation corrections only; the preregistered hypotheses, thresholds and stop rules were not changed, and no failed attempt produced a metric used for the decision."
+    ],
+    "mechanism_reading": "APA increases the number of unique labeled sentences from 400 to 1211 while keeping the same 1600-step optimizer budget. The point estimates improve V and A but degrade D, and the rand negative control also improves over ctrl, so part of the gain is generic regularization/data volume rather than specifically affect-preserving paraphrasing. The 100-row paired bootstrap cannot resolve a 0.002 MAE / 0.005 CCC effect; both primary CIs cross zero. The candidate is therefore a near-miss with a dimension trade-off, not a validated M1 component.",
+    "next_step": "Do not tune APA's top-k, temperature, attempt count, profile tolerance, mask count, lr or steps on this seed0/fold0 result. A future candidate must either (a) change to a genuinely independent information source, or (b) pre-register a larger evaluation set / stratified bootstrap with an explicit power analysis before any new pilot. If APA is revisited, the D-dimension degradation must be addressed as a first-class target, and the random-replacement control must be kept to separate affect-preserving generation from generic augmentation.",
+    "no_secrets": true
+  }
+}

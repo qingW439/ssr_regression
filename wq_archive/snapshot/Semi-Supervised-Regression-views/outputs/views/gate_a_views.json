@@ -1,0 +1,129 @@
+{
+  "data": "lb500_s0 labelled TRAIN, 500 items",
+  "ops": {
+    "tense_past": {
+      "coverage": 0.348,
+      "n": 174,
+      "mean_abs_len_change": 0.013355267529271776,
+      "examples": [
+        {
+          "orig": "\"You can get off welfare.",
+          "view": "\"You could get off welfare."
+        },
+        {
+          "orig": "We are counting on you now to help us get where we need to be tomorrow.",
+          "view": "We were counting on you now to help us get where we need to be tomorrow."
+        },
+        {
+          "orig": "This event is designed to be fun for campers, their families, friends of the camp, neighbors, staff, and anyone interested in finding out more about Jameson.",
+          "view": "This event was designed to be fun for campers, their families, friends of the camp, neighbors, staff, and anyone interested in finding out more about Jameson."
+        },
+        {
+          "orig": "Target is well known for it's support of the community, and we believe that the Summer Enrichment Program represents your interests and concerns quite well.",
+          "view": "Target was well known for it's support of the community, and we believe that the Summer Enrichment Program represents your interests and concerns quite well."
+        },
+        {
+          "orig": "CCI is a federation of 13 neighborhood-based multi-service centers (plus one affiliate) whose mission is to identify and meet the human service needs of the greater Indianapolis community in the most effective, efficient and comprehensive way possible.",
+          "view": "CCI was a federation of 13 neighborhood-based multi-service centers (plus one affiliate) whose mission is to identify and meet the human service needs of the greater Indianapolis community in the most effective, efficient and comprehensive way possible."
+        },
+        {
+          "orig": "We're asking for a contribution in the amount of because you can't got a better bang for your buck than to support an organization that impacts so many lives in so many ways.",
+          "view": "We're asking for a contribution in the amount of because you could't got a better bang for your buck than to support an organization that impacts so many lives in so many ways."
+        },
+        {
+          "orig": "Youth who are supported and encouraged by both a family and a society that values Them have a much greater likelihood of becoming productive and contributing members of adult society.",
+          "view": "Youth who were supported and encouraged by both a family and a society that values Them have a much greater likelihood of becoming productive and contributing members of adult society."
+        },
+        {
+          "orig": "For the past three years, MCCOY has been actively engaged in accomplishing this declared mission in cooperation with many others: youth service providers, youth, funding bodies, and interested citizens to name a few.",
+          "view": "For the past three years, MCCOY had been actively engaged in accomplishing this declared mission in cooperation with many others: youth service providers, youth, funding bodies, and interested citizens to name a few."
+        }
+      ]
+    },
+    "tense_present": {
+      "coverage": 0.178,
+      "n": 89,
+      "mean_abs_len_change": 0.014573524953635657,
+      "examples": [
+        {
+          "orig": "More than 100 were homeless.",
+          "view": "More than 100 are homeless."
+        },
+        {
+          "orig": "I'm grateful to George Starke to have had the vision to set something like this up, not just for me but for all the students.",
+          "view": "I'm grateful to George Starke to have has the vision to set something like this up, not just for me but for all the students."
+        },
+        {
+          "orig": "As auction houses prepare for their fall seasons in an uncertain economy, the sale price \"suggests that the marketplace for important items is enormously strong,\" said David Redden, a vice chairman at Sotheby's, who was the auctioneer.",
+          "view": "As auction houses prepare for their fall seasons in an uncertain economy, the sale price \"suggests that the marketplace for important items is enormously strong,\" said David Redden, a vice chairman at Sotheby's, who is the auctioneer."
+        },
+        {
+          "orig": "The committee did not confirm some of the most serious allegations, including Chang's claim that he gave Torricelli tens of thousands of dollars in cash.",
+          "view": "The committee does not confirm some of the most serious allegations, including Chang's claim that he gave Torricelli tens of thousands of dollars in cash."
+        },
+        {
+          "orig": "Nor is it likely his sentence would have been reaffirmed if Mubarak believed that convicting an American citizen for promoting democracy and human rights might jeopardize his own standing with the Bush administration and the $2 billion annual American subsidy that keeps his government afloat.",
+          "view": "Nor is it likely his sentence will have been reaffirmed if Mubarak believed that convicting an American citizen for promoting democracy and human rights might jeopardize his own standing with the Bush administration and the $2 billion annual American subsidy that keeps his government afloat."
+        },
+        {
+          "orig": "Finally, the Bush proposal would roll back key provisions of the existing Clean Air Act that Jeffords would keep.",
+          "view": "Finally, the Bush proposal will roll back key provisions of the existing Clean Air Act that Jeffords would keep."
+        },
+        {
+          "orig": "\"This matter was far more serious than what the committee found,\" Simon said.",
+          "view": "\"This matter is far more serious than what the committee found,\" Simon said."
+        },
+        {
+          "orig": "Moving quickly to make a campaign issue of the Senate letter, Bill Pascoe, Forrester's campaign manager, said the findings were evidence that Torricelli had undertaken an \"extensive campaign of misinformation and deceit,\" and called on him to release the sworn testimony he gave to the panel.",
+          "view": "Moving quickly to make a campaign issue of the Senate letter, Bill Pascoe, Forrester's campaign manager, said the findings are evidence that Torricelli had undertaken an \"extensive campaign of misinformation and deceit,\" and called on him to release the sworn testimony he gave to the panel."
+        }
+      ]
+    },
+    "negate": {
+      "coverage": 1.0,
+      "n": 500,
+      "mean_abs_len_change": 0.4085303892400786,
+      "examples": [
+        {
+          "orig": "..\"",
+          "view": "It is not true that ..\""
+        },
+        {
+          "orig": "I wanted to be there.",
+          "view": "It is not true that i wanted to be there."
+        },
+        {
+          "orig": "Sincerely,",
+          "view": "It is not true that sincerely,"
+        },
+        {
+          "orig": "\"You can get off welfare.",
+          "view": "\"You cannot get off welfare."
+        },
+        {
+          "orig": "P.S.",
+          "view": "It is not true that p.S."
+        },
+        {
+          "orig": "More than 100 were homeless.",
+          "view": "More than 100 were not homeless."
+        },
+        {
+          "orig": "Name Address City, ST, Zip",
+          "view": "It is not true that name Address City, ST, Zip"
+        },
+        {
+          "orig": "The seasonal construction job he obtained soon ended, and he returned to Career Academy for help once more.",
+          "view": "It is not true that the seasonal construction job he obtained soon ended, and he returned to Career Academy for help once more."
+        }
+      ]
+    },
+    "intensify": {
+      "coverage": 0.0
+    },
+    "diminish": {
+      "coverage": 0.0
+    }
+  },
+  "unlabeled_vad_labels_read": false
+}

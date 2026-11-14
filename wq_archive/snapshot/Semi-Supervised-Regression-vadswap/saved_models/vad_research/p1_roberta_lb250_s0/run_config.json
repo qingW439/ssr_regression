@@ -1,0 +1,29 @@
+{
+  "data_root": "/root/autodl-tmp/rankup_project/data/emobank_processed",
+  "budget": 250,
+  "seed": 0,
+  "model": "/root/autodl-tmp/rankup_project/pretrained/roberta-base",
+  "max_length": 128,
+  "batch_size": 16,
+  "eval_batch_size": 32,
+  "epochs": 20,
+  "patience": 5,
+  "min_delta": 0.0001,
+  "lr": 2e-05,
+  "weight_decay": 0.01,
+  "dropout": 0.1,
+  "clip_grad_norm": 1.0,
+  "num_workers": 0,
+  "device": "cuda",
+  "offline": true,
+  "check_only": false,
+  "out": "/root/autodl-tmp/rankup_project/Semi-Supervised-Regression-vadswap/saved_models/vad_research/p1_roberta_lb250_s0",
+  "git_commit": "43516560ba4ef5b121958246fcb0377bfb8b8261",
+  "torch": "2.4.1+cu121",
+  "transformers": "4.46.3",
+  "split_sha256": {
+    "lb": "ce2d2c2470ab020db2e41cff3b043e8ac8080b2c051d8804cb40fee96143348a",
+    "ulb": "0e1f98089edb3d44b40a39352eea1f3a7e7addc9c015905eadd369bc14225272",
+    "dev": "e8c39e896b067a3afcd4ef25686eb8f7ad10bccf8c2afe98847111aa40560d9c"
+  }
+}
