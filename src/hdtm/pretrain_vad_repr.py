@@ -86,6 +86,9 @@ def param_groups(model, lr, decay):
 
 def relation_loss(z, q, sigma):
     """Per-dimension MSE between (1+cos)/2 feature similarity and teacher similarity."""
+    if q.shape[0] < 2:
+        losses = {d: z[d].sum() * 0.0 for d in DIMS}
+        return sum(losses.values()) / 3.0, losses
     losses = {}
     b = q.shape[0]
     off = ~torch.eye(b, dtype=torch.bool, device=q.device)
@@ -130,6 +133,7 @@ def main():
                                                                                truncation=True, max_length=128,
                                                                                return_tensors='pt')),
                     generator=torch.Generator().manual_seed(19_000 + 100 * a.seed + a.fold))
+    total_steps = a.epochs * len(dl)
     model.train()
     lam = a.lambda_r if a.mode == 'pvad' else 0.0
     logs, steps, t0 = [], 0, time.time()
@@ -149,18 +153,34 @@ def main():
             gnorm = float(torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0))
             opt.step()
             steps += 1
-            if steps % 50 == 0 or steps == 1:
+            if not bool(torch.isfinite(torch.as_tensor(float(loss))) and torch.isfinite(torch.as_tensor(float(ce))) and torch.isfinite(torch.as_tensor(float(gnorm)))):
+                print(f'NONFINITE mode={a.mode} s={a.seed} f={a.fold} step={steps} bs={q_val.shape[0]}', flush=True)
+                raise SystemExit(3)
+            if steps % 50 == 0 or steps == 1 or steps == total_steps:
                 logs.append({'step': steps, 'ce': float(ce.detach()), 'rel': float(rel.detach()),
                              'relV': float(per['V'].detach()), 'relA': float(per['A'].detach()),
                              'relD': float(per['D'].detach()), 'gnorm': gnorm})
                 print(json.dumps(logs[-1]), flush=True)
     dt = time.time() - t0
+    peak_mb = (torch.cuda.max_memory_allocated() / 2**20) if dev.type == 'cuda' else 0.0
+    finite_enc = bool(all(torch.isfinite(v).all() for v in model.encoder.state_dict().values()))
     a.out.parent.mkdir(parents=True, exist_ok=True)
+    import hashlib
+    def _sha(path):
+        h = hashlib.sha256()
+        with open(path, 'rb') as fh:
+            for chunk in iter(lambda: fh.read(1 << 20), b''):
+                h.update(chunk)
+        return h.hexdigest()
+    fused_path = A / f'm1_hdt_gate/fused/B_s{a.seed}_f{a.fold}.npz'
     torch.save({'encoder': model.encoder.state_dict(), 'mode': a.mode, 'seed': a.seed, 'fold': a.fold,
+                'total_steps': total_steps, 'peak_cuda_mb': peak_mb, 'finite_encoder': finite_enc,
+                'sha_fused': _sha(fused_path), 'sha_uids': _sha(A / 'm1_v2_assets/u_ids.npy'),
                 'lambda_r': lam, 'sigma': sigma, 'steps': steps,
                 'config': {k: (str(v) if isinstance(v, Path) else v) for k, v in vars(a).items()}},
                a.out)
-    print(json.dumps({'done': a.mode, 's': a.seed, 'f': a.fold, 'steps': steps, 'sec': round(dt, 1),
+    print(json.dumps({'done': a.mode, 's': a.seed, 'f': a.fold, 'steps': steps, 'total_steps': total_steps,
+                      'peak_cuda_mb': round(peak_mb, 1), 'finite_encoder': finite_enc, 'sec': round(dt, 1),
                       'sigma': [round(x, 4) for x in sigma], 'last': logs[-1] if logs else None}), flush=True)
 
 
