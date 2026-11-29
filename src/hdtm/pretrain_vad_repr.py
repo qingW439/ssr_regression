@@ -1,0 +1,168 @@
+#!/usr/bin/env python3
+"""Dimension-aware continuous emotion representation pretraining (P-CE / P-VAD).
+
+Stage 1 of the M1 P-VAD experiment: on the 6657 unlabeled texts, train the encoder with
+either (a) plain pseudo-label CE on the frozen fused teacher values (P-CE), or
+(b) the same CE plus a per-dimension relation loss that aligns feature cosine similarities
+with teacher emotion similarities (P-VAD).
+
+Only the encoder weights are exported; the histogram head and the three projection heads are
+discarded, so the downstream HDT-M model keeps its exact architecture.
+"""
+import argparse
+import json
+import os
+import sys
+import time
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+import torch
+import torch.nn.functional as F
+from torch.utils.data import DataLoader, Dataset
+from transformers import AutoTokenizer
+
+A = Path(os.environ.get('SSR_ASSETS', '/root/autodl-tmp/rankup_project'))
+REPO = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(REPO / 'src/hdtm'))
+sys.path.insert(0, str(REPO))
+from hist_loss import hist_loss  # noqa: E402
+from semilearn.datasets.nlp_datasets.emobank import TextCollator  # noqa: E402
+from scripts.vad_research.train_roberta_vad_supervised import RobertaVADRegressor, set_seed  # noqa: E402
+from hist_loss import HistHead  # noqa: E402
+
+DIMS = ('V', 'A', 'D')
+
+
+class UTexts(Dataset):
+    def __init__(self, texts):
+        self.texts = texts
+
+    def __len__(self):
+        return len(self.texts)
+
+    def __getitem__(self, i):
+        return i, self.texts[i]
+
+
+class VADReprModel(torch.nn.Module):
+    """Encoder + histogram head + three per-dimension projection heads."""
+
+    def __init__(self, dropout=0.1):
+        super().__init__()
+        base = RobertaVADRegressor(str(A / 'pretrained/roberta-base-simcse'), dropout=dropout, offline=True)
+        self.encoder = base.encoder
+        self.dropout = base.dropout
+        self.head = HistHead(self.encoder.config.hidden_size)
+        d = self.encoder.config.hidden_size
+        mk = lambda: torch.nn.Sequential(torch.nn.Linear(d, 128), torch.nn.GELU(), torch.nn.Linear(128, 64))
+        self.proj = torch.nn.ModuleDict({k: mk() for k in DIMS})
+
+    def forward(self, **inputs):
+        states = self.encoder(**inputs, return_dict=True).last_hidden_state
+        m = inputs['attention_mask'].unsqueeze(-1).to(states.dtype)
+        pooled = (states * m).sum(1) / m.sum(1).clamp_min(1)
+        logits = self.head(self.dropout(pooled))       # same path as HDT-M
+        z = {k: F.normalize(self.proj[k](pooled), dim=-1) for k in DIMS}
+        return logits, z
+
+    @torch.no_grad()
+    def pooled(self, **inputs):
+        states = self.encoder(**inputs, return_dict=True).last_hidden_state
+        m = inputs['attention_mask'].unsqueeze(-1).to(states.dtype)
+        return (states * m).sum(1) / m.sum(1).clamp_min(1)
+
+
+def param_groups(model, lr, decay):
+    n = len(model.encoder.encoder.layer)
+    groups = [{'params': list(model.encoder.embeddings.parameters()), 'lr': lr * (decay ** n)}]
+    for i, layer in enumerate(model.encoder.encoder.layer):
+        groups.append({'params': list(layer.parameters()), 'lr': lr * (decay ** (n - 1 - i))})
+    groups.append({'params': list(model.head.parameters()), 'lr': lr})
+    groups.append({'params': list(model.proj.parameters()), 'lr': lr})
+    return groups
+
+
+def relation_loss(z, q, sigma):
+    """Per-dimension MSE between (1+cos)/2 feature similarity and teacher similarity."""
+    losses = {}
+    b = q.shape[0]
+    off = ~torch.eye(b, dtype=torch.bool, device=q.device)
+    for i, d in enumerate(DIMS):
+        delta = (q[:, i].unsqueeze(1) - q[:, i].unsqueeze(0)).abs()          # (B,B)
+        target = torch.exp(-(delta ** 2) / (2 * sigma[i] ** 2))
+        feat = (z[d] @ z[d].T + 1.0) / 2.0
+        losses[d] = ((feat - target) ** 2)[off].mean()
+    return (losses['V'] + losses['A'] + losses['D']) / 3.0, losses
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument('--mode', choices=('pce', 'pvad'), required=True)
+    ap.add_argument('--seed', type=int, required=True)
+    ap.add_argument('--fold', type=int, required=True)
+    ap.add_argument('--out', type=Path, required=True)
+    ap.add_argument('--lambda-r', type=float, default=1.0)
+    ap.add_argument('--epochs', type=int, default=1)
+    ap.add_argument('--batch-size', type=int, default=16)
+    ap.add_argument('--lr', type=float, default=1e-5)
+    ap.add_argument('--weight-decay', type=float, default=5e-4)
+    ap.add_argument('--layer-decay', type=float, default=0.75)
+    ap.add_argument('--device', default='cuda')
+    a = ap.parse_args()
+    dev = torch.device(a.device)
+    set_seed(1000 * a.seed + a.fold)
+
+    z = np.load(A / f'm1_hdt_gate/fused/B_s{a.seed}_f{a.fold}.npz', allow_pickle=True)
+    u_ids = np.load(A / 'm1_v2_assets/u_ids.npy', allow_pickle=True)
+    assert list(z['u_ids']) == list(u_ids), 'u id mismatch'
+    q_val = torch.tensor(z['u_value'], dtype=torch.float32, device=dev)
+    sigma = [max(float(q_val[:, i].std()), 0.05) for i in range(3)]
+    u_all = pd.read_parquet(A / 'data/emobank_processed/lb500_s0/train_ulb.parquet').set_index('id')
+    texts = [u_all.at[i, 'text'] for i in u_ids]
+
+    tok = AutoTokenizer.from_pretrained(str(A / 'pretrained/roberta-base-simcse'), local_files_only=True, use_fast=True)
+    model = VADReprModel().to(dev)
+    opt = torch.optim.AdamW(param_groups(model, a.lr, a.layer_decay), weight_decay=a.weight_decay)
+    dl = DataLoader(UTexts(texts), batch_size=a.batch_size, shuffle=True, drop_last=False,
+                    collate_fn=lambda b: (torch.tensor([i for i, _ in b]), tok([t for _, t in b], padding=True,
+                                                                               truncation=True, max_length=128,
+                                                                               return_tensors='pt')),
+                    generator=torch.Generator().manual_seed(19_000 + 100 * a.seed + a.fold))
+    model.train()
+    lam = a.lambda_r if a.mode == 'pvad' else 0.0
+    logs, steps, t0 = [], 0, time.time()
+    for ep in range(a.epochs):
+        for idx, b in dl:
+            b = {k: v.to(dev) for k, v in b.items()}
+            logits, zfeat = model(**b)
+            ce = hist_loss(logits, q_val[idx.to(dev)])
+            if lam > 0:
+                rel, per = relation_loss(zfeat, q_val[idx.to(dev)], sigma)
+                loss = ce + lam * rel
+            else:
+                rel, per = torch.zeros((), device=dev), {d: torch.zeros((), device=dev) for d in DIMS}
+                loss = ce
+            opt.zero_grad(set_to_none=True)
+            loss.backward()
+            gnorm = float(torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0))
+            opt.step()
+            steps += 1
+            if steps % 50 == 0 or steps == 1:
+                logs.append({'step': steps, 'ce': float(ce.detach()), 'rel': float(rel.detach()),
+                             'relV': float(per['V'].detach()), 'relA': float(per['A'].detach()),
+                             'relD': float(per['D'].detach()), 'gnorm': gnorm})
+                print(json.dumps(logs[-1]), flush=True)
+    dt = time.time() - t0
+    a.out.parent.mkdir(parents=True, exist_ok=True)
+    torch.save({'encoder': model.encoder.state_dict(), 'mode': a.mode, 'seed': a.seed, 'fold': a.fold,
+                'lambda_r': lam, 'sigma': sigma, 'steps': steps,
+                'config': {k: (str(v) if isinstance(v, Path) else v) for k, v in vars(a).items()}},
+               a.out)
+    print(json.dumps({'done': a.mode, 's': a.seed, 'f': a.fold, 'steps': steps, 'sec': round(dt, 1),
+                      'sigma': [round(x, 4) for x in sigma], 'last': logs[-1] if logs else None}), flush=True)
+
+
+if __name__ == '__main__':
+    main()

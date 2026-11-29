@@ -130,6 +130,8 @@ def main():
     ap.add_argument('--readout-steps', type=int, default=96)
     ap.add_argument('--readout-lr', type=float, default=5e-6)
     ap.add_argument('--readout-wd', type=float, default=0.01)
+    ap.add_argument('--encoder-init', type=Path, default=None,
+                    help='P-CE/P-VAD pretrained encoder checkpoint (encoder weights only)')
     ap.add_argument('--device', default='cuda')
     a = ap.parse_args()
     out = a.out_dir.resolve()
@@ -154,6 +156,10 @@ def main():
 
     tok = AutoTokenizer.from_pretrained(str(UVR), local_files_only=True, use_fast=True)
     model = HistVAD().to(dev)
+    if a.encoder_init is not None:
+        ck = torch.load(a.encoder_init, map_location='cpu', weights_only=False)
+        model.encoder.load_state_dict(ck['encoder'])
+        print(f'encoder-init loaded from {a.encoder_init}', flush=True)
     opt = torch.optim.AdamW(param_groups(model, a.lr, a.layer_decay), weight_decay=a.weight_decay)
     lb_dl = DataLoader(GoldData(tr), batch_size=a.batch_size, shuffle=True, collate_fn=TextCollator(tok, 128),
                        generator=torch.Generator().manual_seed(31_000 + 100 * a.seed + a.fold))
