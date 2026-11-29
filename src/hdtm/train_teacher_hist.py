@@ -26,7 +26,8 @@ sys.path.insert(0, str(REPO))
 sys.path.insert(0, str(REPO / 'src/hdtm'))
 from semilearn.datasets.nlp_datasets.emobank import GoldData, TextCollator, read_gold  # noqa: E402
 from scripts.vad_research.train_roberta_vad_supervised import RobertaVADRegressor, set_seed  # noqa: E402
-from hist_loss import K, HistHead, decode_corrected, hist_loss  # noqa: E402
+from hist_loss import (K, HistHead, decode_corrected, decode_expectation, gaussian_target,
+                       hist_loss)  # noqa: E402
 
 DATA = ROOT / 'data/emobank_processed'
 UVR = ROOT / 'pretrained/roberta-base-simcse'
@@ -48,6 +49,30 @@ class HistVAD(torch.nn.Module):
         return self.head(self.dropout(pooled))
 
 
+def target_distribution(y, mode, k=20):
+    """q[B,3,k] for hard / linear targets in the normalised 0..1 space."""
+    centers = (torch.arange(k, device=y.device, dtype=y.dtype) + 0.5) / k
+    y = y.clamp(0, 1)
+    if mode == 'hard':
+        idx = ((y * k).floor().long()).clamp(0, k - 1)
+        q = torch.zeros(*y.shape, k, device=y.device, dtype=y.dtype)
+        q.scatter_(-1, idx.unsqueeze(-1), 1.0)
+        return q
+    pos = y * k - 0.5
+    lo = pos.floor().long()
+    frac = (pos - lo).clamp(0, 1)
+    lo_c = lo.clamp(0, k - 1)
+    hi_c = (lo + 1).clamp(0, k - 1)
+    q = torch.zeros(*y.shape, k, device=y.device, dtype=y.dtype)
+    q.scatter_add_(-1, lo_c.unsqueeze(-1), (1 - frac).unsqueeze(-1))
+    q.scatter_add_(-1, hi_c.unsqueeze(-1), frac.unsqueeze(-1))
+    return q
+
+
+def ce_with_target(logits, q):
+    return -(q * torch.log_softmax(logits, dim=-1)).sum(-1).mean()
+
+
 def param_groups(model, base_lr, decay):
     n = len(model.encoder.encoder.layer)
     groups = [{'params': list(model.encoder.embeddings.parameters()), 'lr': base_lr * (decay ** n)}]
@@ -58,13 +83,14 @@ def param_groups(model, base_lr, decay):
 
 
 @torch.inference_mode()
-def predict_texts(model, texts, tok, dev, bs=64):
+def predict_texts(model, texts, tok, dev, bs=64, decode='corrected'):
     model.eval()
     out = []
     for i in range(0, len(texts), bs):
         b = tok(list(texts[i:i + bs]), padding=True, truncation=True, max_length=128, return_tensors='pt')
         b = {k: v.to(dev) for k, v in b.items()}
-        out.append(decode_corrected(model(**b)).float().cpu())
+        lg = model(**b)
+        out.append((decode_corrected(lg) if decode == 'corrected' else decode_expectation(lg)).float().cpu())
     return torch.cat(out).numpy()
 
 
@@ -90,6 +116,7 @@ def main():
     ap.add_argument('--lr', type=float, default=1e-5)
     ap.add_argument('--weight-decay', type=float, default=5e-4)
     ap.add_argument('--layer-decay', type=float, default=0.75)
+    ap.add_argument('--target', choices=('gauss', 'hard', 'linear'), default='gauss')
     ap.add_argument('--readout-steps', type=int, default=96)
     ap.add_argument('--readout-lr', type=float, default=5e-6)
     ap.add_argument('--readout-wd', type=float, default=0.01)
@@ -122,7 +149,9 @@ def main():
             b, y, _ = next(it)
         b = {k: v.to(dev) for k, v in b.items()}
         y = y.to(dev)
-        loss = hist_loss(model(**b), y)
+        logits = model(**b)
+        loss = (hist_loss(logits, y) if a.target == 'gauss'
+                else ce_with_target(logits, target_distribution(y, a.target)))
         opt.zero_grad(set_to_none=True)
         loss.backward()
         torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
@@ -143,26 +172,31 @@ def main():
             rb, ry, _ = next(ro_it)
         rb = {k: v.to(dev) for k, v in rb.items()}
         ry = ry.to(dev)
-        loss = hist_loss(model(**rb), ry)
+        lg = model(**rb)
+        loss = (hist_loss(lg, ry) if a.target == 'gauss'
+                else ce_with_target(lg, target_distribution(ry, a.target)))
         opt2.zero_grad(set_to_none=True)
         loss.backward()
         torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
         opt2.step()
 
     model.eval()
-    ho_pred = predict_texts(model, ho['text'].tolist(), tok, dev)
+    ho_pred = predict_texts(model, ho['text'].tolist(), tok, dev, decode='expectation')
+    ho_pred_corr = predict_texts(model, ho['text'].tolist(), tok, dev, decode='corrected')
     base_h = ho_pred  # base and final predictions coincide after the readout
     q_pred = predict_texts(model, q['text'].tolist(), tok, dev) if len(q) else np.zeros((0, 3), np.float32)
     u_ids = np.load(A / 'u_ids.npy', allow_pickle=True)
     u = pd.read_parquet(DATA / 'lb500_s0/train_ulb.parquet').set_index('id')
     u_texts = [u.at[i, 'text'] for i in u_ids]
-    u_pred = predict_texts(model, u_texts, tok, dev)
+    u_pred = predict_texts(model, u_texts, tok, dev, decode='expectation')
     u_probs = predict_probs(model, u_texts, tok, dev)
 
     a.out.parent.mkdir(parents=True, exist_ok=True)
     np.savez(a.out, hold_ids=np.array(ho['id'].tolist(), dtype=object),
              hold_y=ho[['V_norm', 'A_norm', 'D_norm']].to_numpy(np.float32),
-             hold_pred=ho_pred.astype(np.float32), base_hold_pred=base_h.astype(np.float32),
+             hold_pred=ho_pred.astype(np.float32),
+             hold_pred_corrected=ho_pred_corr.astype(np.float32),
+             base_hold_pred=base_h.astype(np.float32),
              query_ids=np.array(q['id'].tolist(), dtype=object),
              query_y=q[['V_norm', 'A_norm', 'D_norm']].to_numpy(np.float32) if len(q) else np.zeros((0, 3), np.float32),
              query_pred=q_pred.astype(np.float32),

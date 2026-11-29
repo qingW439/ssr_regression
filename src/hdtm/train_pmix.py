@@ -60,6 +60,7 @@ def main():
     ap.add_argument('--readout-steps', type=int, default=96)
     ap.add_argument('--readout-lr', type=float, default=5e-6)
     ap.add_argument('--readout-wd', type=float, default=0.01)
+    ap.add_argument('--schedule', choices=('front', 'interleaved'), default='interleaved')
     ap.add_argument('--device', default='cuda')
     a = ap.parse_args()
     out = a.out_dir.resolve()
@@ -123,38 +124,61 @@ def main():
     logs = []
     pure_seen = 0
     model.train()
-    # uniform schedule: pure steps at the positions where floor(k*P/S) increments
+    opt_pure = torch.optim.AdamW(list(model.encoder.parameters()) + list(aux.parameters()),
+                                 lr=a.lr, weight_decay=a.weight_decay)
     sched = set()
     for k in range(1, a.pure_steps + 1):
         pos = int(round(k * a.steps / a.pure_steps))
         sched.add(min(max(pos, 1), a.steps))
-    for step in range(1, a.steps + 1):
-        # joint batch
+
+    def pure_update():
+        nonlocal pure_it
+        pidx, pub = next_from('pure', pure_dl)
+        pub = {k: v.to(dev) for k, v in pub.items()}
+        states = model.encoder(**pub, return_dict=True).last_hidden_state
+        m = pub['attention_mask'].unsqueeze(-1).to(states.dtype)
+        pooled = (states * m).sum(1) / m.sum(1).clamp_min(1)
+        ploss = a.pure_weight * hist_loss(aux(model.dropout(pooled)), q_val[pidx.to(dev)])
+        opt_pure.zero_grad(set_to_none=True)
+        ploss.backward()
+        g = float(torch.nn.utils.clip_grad_norm_(list(model.encoder.parameters()) + list(aux.parameters()), 1.0))
+        opt_pure.step()
+        return float(ploss.detach()), g
+
+    def joint_update(step):
         b, y, _ = next_lb()
         b = {k: v.to(dev) for k, v in b.items()}
         y = y.to(dev)
         idx, ub = next_from('joint', joint_dl)
         ub = {k: v.to(dev) for k, v in ub.items()}
-        logits_l = model(**b)
-        logits_u = model(**ub)
-        loss = hist_loss(logits_l, y) + a.lambda_u * hist_loss(logits_u, q_val[idx.to(dev)])
-        pure_loss = torch.zeros((), device=dev)
-        if step in sched:
-            pidx, pub = next_from('pure', pure_dl)
-            pub = {k: v.to(dev) for k, v in pub.items()}
-            states = model.encoder(**pub, return_dict=True).last_hidden_state
-            m = pub['attention_mask'].unsqueeze(-1).to(states.dtype)
-            pooled = (states * m).sum(1) / m.sum(1).clamp_min(1)
-            pure_loss = a.pure_weight * hist_loss(aux(model.dropout(pooled)), q_val[pidx.to(dev)])
-            loss = loss + pure_loss
-            pure_seen += 1
+        loss = hist_loss(model(**b), y) + a.lambda_u * hist_loss(model(**ub), q_val[idx.to(dev)])
         opt.zero_grad(set_to_none=True)
         loss.backward()
-        gnorm = float(torch.nn.utils.clip_grad_norm_(list(model.parameters()) + list(aux.parameters()), 1.0))
+        g = float(torch.nn.utils.clip_grad_norm_(list(model.parameters()), 1.0))
         opt.step()
-        if step % 400 == 0 or step == a.steps:
-            logs.append({'step': step, 'ce_l': float(loss), 'pure_steps_seen': pure_seen, 'gnorm': gnorm})
-            print(json.dumps(logs[-1]), flush=True)
+        return float(loss.detach()), g
+
+    if a.schedule == 'front':
+        for _ in range(a.pure_steps):
+            pure_update()
+            pure_seen += 1
+        for step in range(1, a.steps + 1):
+            l, g = joint_update(step)
+            if step % 400 == 0 or step == a.steps:
+                logs.append({'step': step, 'joint_loss': l, 'pure_steps_seen': pure_seen, 'gnorm': g})
+                print(json.dumps(logs[-1]), flush=True)
+    else:
+        for step in range(1, a.steps + 1):
+            if step in sched:
+                pl, pg = pure_update()
+                pure_seen += 1
+            else:
+                pl, pg = 0.0, 0.0
+            l, g = joint_update(step)
+            if step % 400 == 0 or step == a.steps:
+                logs.append({'step': step, 'joint_loss': l, 'pure_loss': pl, 'pure_steps_seen': pure_seen,
+                             'gnorm': g})
+                print(json.dumps(logs[-1]), flush=True)
 
     model.eval()
     base_ho = predict_texts(model, ho['text'].tolist(), tok, dev)
