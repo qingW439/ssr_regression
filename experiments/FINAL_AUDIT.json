@@ -1,0 +1,19 @@
+{
+  "teacher_macro": {
+    "mae": {
+      "GGG": 0.17568061,
+      "GGL": 0.17837247,
+      "HARD": 0.19560767,
+      "LINEAR": 0.18259155
+    },
+    "ccc": {
+      "GGG": 0.46497456,
+      "GGL": 0.45792694,
+      "HARD": 0.38039044,
+      "LINEAR": 0.42434853
+    }
+  },
+  "formal_status": {
+    "OOF_METRIC_CONSISTENT": 75
+  }
+}
