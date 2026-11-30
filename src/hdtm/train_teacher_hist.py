@@ -58,6 +58,21 @@ def target_distribution(y, mode, k=20):
         q = torch.zeros(*y.shape, k, device=y.device, dtype=y.dtype)
         q.scatter_(-1, idx.unsqueeze(-1), 1.0)
         return q
+    if mode == 'ggl':
+        # V/A: gaussian (gaussian_target), D: linear interpolation
+        q = torch.zeros(*y.shape, k, device=y.device, dtype=y.dtype)
+        q[:, 0:2] = gaussian_target(y[:, 0:2], k)
+        yy = y[:, 2]
+        pos = yy * k - 0.5
+        lo = pos.floor().long()
+        frac = (pos - lo).clamp(0, 1)
+        lo_c = lo.clamp(0, k - 1)
+        hi_c = (lo + 1).clamp(0, k - 1)
+        qd = torch.zeros(yy.shape[0], k, device=y.device, dtype=y.dtype)
+        qd.scatter_add_(-1, lo_c.unsqueeze(-1), (1 - frac).unsqueeze(-1))
+        qd.scatter_add_(-1, hi_c.unsqueeze(-1), frac.unsqueeze(-1))
+        q[:, 2] = qd
+        return q
     pos = y * k - 0.5
     lo = pos.floor().long()
     frac = (pos - lo).clamp(0, 1)
@@ -116,7 +131,7 @@ def main():
     ap.add_argument('--lr', type=float, default=1e-5)
     ap.add_argument('--weight-decay', type=float, default=5e-4)
     ap.add_argument('--layer-decay', type=float, default=0.75)
-    ap.add_argument('--target', choices=('gauss', 'hard', 'linear'), default='gauss')
+    ap.add_argument('--target', choices=('gauss', 'hard', 'linear', 'ggl'), default='gauss')
     ap.add_argument('--readout-steps', type=int, default=96)
     ap.add_argument('--readout-lr', type=float, default=5e-6)
     ap.add_argument('--readout-wd', type=float, default=0.01)

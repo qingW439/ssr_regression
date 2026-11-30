@@ -1,0 +1,149 @@
+[
+  {
+    "model": "HS",
+    "unit": "s0f1",
+    "ids_ok": true,
+    "metrics_ok": true,
+    "status": "VALID"
+  },
+  {
+    "model": "HS",
+    "unit": "s1f2",
+    "ids_ok": true,
+    "metrics_ok": true,
+    "status": "VALID"
+  },
+  {
+    "model": "HS",
+    "unit": "s2f3",
+    "ids_ok": true,
+    "metrics_ok": true,
+    "status": "VALID"
+  },
+  {
+    "model": "HU",
+    "unit": "s0f1",
+    "ids_ok": true,
+    "metrics_ok": true,
+    "status": "VALID"
+  },
+  {
+    "model": "HU",
+    "unit": "s1f2",
+    "ids_ok": true,
+    "metrics_ok": true,
+    "status": "VALID"
+  },
+  {
+    "model": "HU",
+    "unit": "s2f3",
+    "ids_ok": true,
+    "metrics_ok": true,
+    "status": "VALID"
+  },
+  {
+    "model": "THS",
+    "unit": "s0f1",
+    "ids_ok": true,
+    "metrics_ok": true,
+    "status": "VALID"
+  },
+  {
+    "model": "THS",
+    "unit": "s1f2",
+    "ids_ok": true,
+    "metrics_ok": true,
+    "status": "VALID"
+  },
+  {
+    "model": "THS",
+    "unit": "s2f3",
+    "ids_ok": true,
+    "metrics_ok": true,
+    "status": "VALID"
+  },
+  {
+    "model": "HDTM",
+    "unit": "s0f1",
+    "ids_ok": true,
+    "metrics_ok": true,
+    "status": "VALID"
+  },
+  {
+    "model": "HDTM",
+    "unit": "s1f2",
+    "ids_ok": true,
+    "metrics_ok": true,
+    "status": "VALID"
+  },
+  {
+    "model": "HDTM",
+    "unit": "s2f3",
+    "ids_ok": true,
+    "metrics_ok": true,
+    "status": "VALID"
+  },
+  {
+    "model": "PCE",
+    "unit": "s0f1",
+    "ids_ok": true,
+    "metrics_ok": true,
+    "status": "VALID"
+  },
+  {
+    "model": "PCE",
+    "unit": "s1f2",
+    "ids_ok": true,
+    "metrics_ok": true,
+    "status": "VALID"
+  },
+  {
+    "model": "PCE",
+    "unit": "s2f3",
+    "ids_ok": true,
+    "metrics_ok": true,
+    "status": "VALID"
+  },
+  {
+    "model": "PVADFIX",
+    "unit": "s0f1",
+    "ids_ok": true,
+    "metrics_ok": true,
+    "status": "VALID"
+  },
+  {
+    "model": "PVADFIX",
+    "unit": "s1f2",
+    "ids_ok": true,
+    "metrics_ok": true,
+    "status": "VALID"
+  },
+  {
+    "model": "PVADFIX",
+    "unit": "s2f3",
+    "ids_ok": true,
+    "metrics_ok": true,
+    "status": "VALID"
+  },
+  {
+    "model": "PMIXSTEP",
+    "unit": "s0f1",
+    "ids_ok": true,
+    "metrics_ok": true,
+    "status": "VALID"
+  },
+  {
+    "model": "PMIXSTEP",
+    "unit": "s1f2",
+    "ids_ok": true,
+    "metrics_ok": true,
+    "status": "VALID"
+  },
+  {
+    "model": "PMIXSTEP",
+    "unit": "s2f3",
+    "ids_ok": true,
+    "metrics_ok": true,
+    "status": "VALID"
+  }
+]
