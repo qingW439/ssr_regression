@@ -1,0 +1,27 @@
+{
+  "budget": 250,
+  "n_units": 3,
+  "residual_all": {
+    "A": {
+      "mae": 0.196998,
+      "bias": 0.029978,
+      "sd_ratio": 0.51463
+    },
+    "D": {
+      "mae": 0.148986,
+      "bias": 0.036372,
+      "sd_ratio": 0.542694
+    },
+    "V": {
+      "mae": 0.201416,
+      "bias": 0.031453,
+      "sd_ratio": 0.672913
+    }
+  },
+  "grad": {
+    "grad_s_norm": 1.184509,
+    "grad_u_norm": 1.733407,
+    "grad_cos": 0.302996,
+    "grad_ratio_u_over_s": 1.488881
+  }
+}
