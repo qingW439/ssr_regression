@@ -180,8 +180,10 @@ def check_run(P: BudgetProtocol, arm: str, run_dir: str | Path | None = None) ->
         elif arm == 'rankup3d':
             if rep.get('model') != 'RankUp-3D' and rep.get('arm') != 'rankup3d':
                 issues.append('not a RankUp-3D result')
-            if int(rep.get('n_train', -1)) != 200 or int(rep.get('n_hold', -1)) != 50:
-                issues.append('rankup train/hold count mismatch')
+            exp_hold = len(P.outer_hold_ids())
+            exp_train = P.budget - exp_hold
+            if int(rep.get('n_train', -1)) != exp_train or int(rep.get('n_hold', -1)) != exp_hold:
+                issues.append(f'rankup train/hold count mismatch ({exp_train}/{exp_hold})')
             if int(rep.get('n_unlabeled', -1)) != len(P.load_u_ids()):
                 issues.append('rankup unlabeled count mismatch')
         else:
