@@ -16,10 +16,22 @@ REGISTRY = json.loads((REPO / 'experiments/registry.json').read_text())
 DIMS = ('V', 'A', 'D')
 
 
-def manifest_holdout(seed, fold):
-    root = ASSETS / 'Semi-Supervised-Regression-avrrc/outputs'
+def manifest_holdout(seed, fold, budget=500):
+    if budget == 250:
+        root = ASSETS / 'm1_v2_assets/lb250_protocol'
+    else:
+        root = ASSETS / 'Semi-Supervised-Regression-avrrc/outputs'
     path = root / ('p0' if seed == 0 else f'p0_s{seed}') / 'fold_manifest.json'
     return set(map(str, json.loads(path.read_text())['fold_ids'][str(fold)]))
+
+def _cache_paths(budget, seed, fold):
+    if budget == 250:
+        return (ASSETS / f'm1_v2_assets/splits_lb250/B_s{seed}_f{fold}/split.json',
+                ASSETS / 'm1_v2_assets/lb250_protocol/u_ids.npy',
+                ASSETS / 'm1_lb250/teachers', ASSETS / 'm1_lb250/fused')
+    return (ASSETS / f'm1_v2_assets/splits/B_s{seed}_f{fold}/split.json',
+            ASSETS / 'm1_v2_assets/u_ids.npy',
+            ASSETS / 'm1_hdt_gate/teachers', ASSETS / 'm1_hdt_gate/fused')
 
 
 def ccc(y, p):
@@ -34,15 +46,16 @@ def unique_ids(values):
     return ids
 
 
-def check_teacher(seed, fold, fused=True, teacher=None):
+def check_teacher(seed, fold, fused=True, teacher=None, budget=500):
     """Validate teacher arrays, split IDs, unlabeled order and fused mean."""
     issues = []
+    split_path, uids_path, teacher_dir, fused_dir = _cache_paths(budget, seed, fold)
     try:
-        split = json.loads((ASSETS / f'm1_v2_assets/splits/B_s{seed}_f{fold}/split.json').read_text())
-        canonical = unique_ids(np.load(ASSETS / 'm1_v2_assets/u_ids.npy', allow_pickle=True))
+        split = json.loads(split_path.read_text())
+        canonical = unique_ids(np.load(uids_path, allow_pickle=True))
         arrays = []
         for j in (range(4) if teacher is None else [teacher]):
-            path = ASSETS / f'm1_hdt_gate/teachers/B_s{seed}_f{fold}_j{j}.npz'
+            path = teacher_dir / f'B_s{seed}_f{fold}_j{j}.npz'
             with np.load(path, allow_pickle=True) as z:
                 if set(unique_ids(z['hold_ids'])) != set(map(str, split['groups'][j]['hold_ids'])):
                     issues.append(f'teacher {j}: hold IDs differ from split')
@@ -57,7 +70,7 @@ def check_teacher(seed, fold, fused=True, teacher=None):
         if fused:
             if teacher is not None:
                 raise ValueError('fused validation requires all four teachers')
-            with np.load(ASSETS / f'm1_hdt_gate/fused/B_s{seed}_f{fold}.npz', allow_pickle=True) as z:
+            with np.load(fused_dir / f'B_s{seed}_f{fold}.npz', allow_pickle=True) as z:
                 if unique_ids(z['u_ids']) != canonical:
                     issues.append('fused: unlabeled IDs/order differ')
                 p, v = z['u_probs'], z['u_value']
@@ -70,7 +83,8 @@ def check_teacher(seed, fold, fused=True, teacher=None):
     return issues
 
 
-def check(run, recompute=False, expected=None, seed=None, fold=None, teacher_guard=False, load_weight=True):
+def check(run, recompute=False, expected=None, seed=None, fold=None, teacher_guard=False, load_weight=True,
+          budget=500):
     run = Path(run)
     issues = []
     report = {'run': str(run), 'METRICS_VERIFIED': False, 'INFERENCE_READY': False, 'RUN_COMPLETE': False, 'notes': issues}
@@ -111,7 +125,7 @@ def check(run, recompute=False, expected=None, seed=None, fold=None, teacher_gua
             if any(c not in df for c in columns):
                 raise ValueError('missing OOF columns')
             ids = unique_ids(df['id'])
-            hold = manifest_holdout(int(rep['seed']), int(rep['fold']))
+            hold = manifest_holdout(int(rep['seed']), int(rep['fold']), budget)
             if len(df) != len(hold) or set(ids) != hold:
                 raise ValueError(f'OOF IDs differ from fold manifest: rows={len(df)}, expected={len(hold)}')
             if not np.isfinite(df[columns[1:]].to_numpy(dtype=float)).all():
@@ -143,7 +157,7 @@ def check(run, recompute=False, expected=None, seed=None, fold=None, teacher_gua
     else:
         issues.append('missing readout.pth')
     if teacher_guard and rep is not None:
-        issues.extend(check_teacher(int(rep['seed']), int(rep['fold'])))
+        issues.extend(check_teacher(int(rep['seed']), int(rep['fold']), budget=budget))
     report['RUN_COMPLETE'] = bool(report['METRICS_VERIFIED'] and report['INFERENCE_READY'] and not issues)
     report['ok'] = report['RUN_COMPLETE']
     return report
@@ -162,6 +176,8 @@ def main():
     ap.add_argument('--metrics-only', action='store_true')
     ap.add_argument('--no-weight-load', action='store_true')
     ap.add_argument('--json-out')
+    ap.add_argument('--budget', type=int, choices=(250, 500), default=500,
+                    help='label budget of the runs/caches being checked (default 500)')
     a = ap.parse_args()
     jobs = []
     if a.experiment:
@@ -182,7 +198,8 @@ def main():
             jobs.extend((p, None, None, None) for p in (matches or [path]))
     reports = []
     for path, model, s, f in jobs:
-        rep = check(path, a.recompute, model, s, f, a.teacher_guard or bool(model and model.get('teacher_guard')), not a.no_weight_load)
+        rep = check(path, a.recompute, model, s, f, a.teacher_guard or bool(model and model.get('teacher_guard')),
+                    not a.no_weight_load, budget=a.budget)
         reports.append(rep)
         print(json.dumps(rep, ensure_ascii=False))
     good = sum(r['METRICS_VERIFIED'] if a.metrics_only else r['RUN_COMPLETE'] for r in reports)

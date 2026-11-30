@@ -8,8 +8,9 @@ parser.add_argument('seed', type=int)
 parser.add_argument('fold', type=int)
 parser.add_argument('--teacher', type=int, choices=range(4))
 parser.add_argument('--fused', action='store_true')
+parser.add_argument('--budget', type=int, choices=(250, 500), default=500)
 args = parser.parse_args()
-issues = check_teacher(args.seed, args.fold, fused=args.fused, teacher=args.teacher)
+issues = check_teacher(args.seed, args.fold, fused=args.fused, teacher=args.teacher, budget=args.budget)
 for issue in issues:
     print(issue)
 if issues:

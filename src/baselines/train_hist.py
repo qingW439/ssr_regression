@@ -29,6 +29,7 @@ sys.path.insert(0, str(REPO / 'src/hdtm'))
 from semilearn.datasets.nlp_datasets.emobank import GoldData, TextCollator, read_gold  # noqa: E402
 from scripts.vad_research.train_roberta_vad_supervised import RobertaVADRegressor, set_seed  # noqa: E402
 from hist_loss import K, HistHead, decode_corrected, decode_expectation, decode_median, hist_loss  # noqa: E402
+from budget_protocol import BudgetProtocol  # noqa: E402
 
 DATA = ROOT / 'data/emobank_processed'
 UVR = ROOT / 'pretrained/roberta-base-simcse'
@@ -124,6 +125,8 @@ def predict(model, texts, tok, dev, bs=64, decode='corrected'):
 
 def main():
     ap = argparse.ArgumentParser()
+    ap.add_argument('--budget', type=int, default=500, choices=(250, 500),
+                    help='human-label budget; 500 reproduces the historical protocol')
     ap.add_argument('--arm', choices=('hs', 'hu', 'cs', 'cu'), required=True)
     ap.add_argument('--seed', type=int, required=True)
     ap.add_argument('--fold', type=int, required=True)
@@ -147,14 +150,11 @@ def main():
     dev = torch.device(a.device)
     set_seed(1000 * a.seed + a.fold)
 
-    lb = read_gold(DATA / f'lb500_s{a.seed}/train_lb.parquet', expected_n=500)
-    man = json.loads((AV / ('p0' if a.seed == 0 else f'p0_s{a.seed}') / 'fold_manifest.json').read_text())
-    hold = set(man['fold_ids'][str(a.fold)])
-    tr = lb[~lb['id'].isin(hold)].reset_index(drop=True)
-    ho = lb[lb['id'].isin(hold)].reset_index(drop=True)
-    u_ids = np.load(A / 'u_ids.npy', allow_pickle=True)
-    u_all = pd.read_parquet(DATA / 'lb500_s0/train_ulb.parquet').set_index('id')
-    u_texts = [u_all.at[i, 'text'] for i in u_ids]
+    P = BudgetProtocol(a.budget, a.seed, a.fold)
+    lb = P.load_labels()
+    tr, ho = P.student_unit()
+    u_ids, u_texts = P.load_unlabeled()
+    print(f'arm={a.arm} budget={a.budget} train={len(tr)} hold={len(ho)} unlabeled={len(u_ids)}', flush=True)
     target = None
     if a.arm in ('hu', 'cu'):
         z = np.load(a.targets, allow_pickle=True)

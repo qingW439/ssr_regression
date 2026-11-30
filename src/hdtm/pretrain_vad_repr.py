@@ -31,6 +31,7 @@ from hist_loss import hist_loss  # noqa: E402
 from semilearn.datasets.nlp_datasets.emobank import TextCollator  # noqa: E402
 from scripts.vad_research.train_roberta_vad_supervised import RobertaVADRegressor, set_seed  # noqa: E402
 from hist_loss import HistHead  # noqa: E402
+from budget_protocol import BudgetProtocol  # noqa: E402
 
 DIMS = ('V', 'A', 'D')
 
@@ -102,6 +103,8 @@ def relation_loss(z, q, sigma):
 
 def main():
     ap = argparse.ArgumentParser()
+    ap.add_argument('--budget', type=int, default=500, choices=(250, 500),
+                    help='human-label budget; 500 reproduces the historical protocol')
     ap.add_argument('--mode', choices=('pce', 'pvad'), required=True)
     ap.add_argument('--seed', type=int, required=True)
     ap.add_argument('--fold', type=int, required=True)
@@ -117,13 +120,16 @@ def main():
     dev = torch.device(a.device)
     set_seed(1000 * a.seed + a.fold)
 
-    z = np.load(A / f'm1_hdt_gate/fused/B_s{a.seed}_f{a.fold}.npz', allow_pickle=True)
-    u_ids = np.load(A / 'm1_v2_assets/u_ids.npy', allow_pickle=True)
+    P = BudgetProtocol(a.budget, a.seed, a.fold)
+    fused_path = P.fused_path()
+    z = np.load(fused_path, allow_pickle=True)
+    u_ids = P.load_u_ids()
     assert list(z['u_ids']) == list(u_ids), 'u id mismatch'
     q_val = torch.tensor(z['u_value'], dtype=torch.float32, device=dev)
     sigma = [max(float(q_val[:, i].std()), 0.05) for i in range(3)]
-    u_all = pd.read_parquet(A / 'data/emobank_processed/lb500_s0/train_ulb.parquet').set_index('id')
+    u_all = P.load_ulb().set_index('id')
     texts = [u_all.at[i, 'text'] for i in u_ids]
+    print(f'pretrain budget={a.budget} mode={a.mode} unlabeled={len(u_ids)}', flush=True)
 
     tok = AutoTokenizer.from_pretrained(str(A / 'pretrained/roberta-base-simcse'), local_files_only=True, use_fast=True)
     model = VADReprModel().to(dev)
@@ -172,14 +178,14 @@ def main():
             for chunk in iter(lambda: fh.read(1 << 20), b''):
                 h.update(chunk)
         return h.hexdigest()
-    fused_path = A / f'm1_hdt_gate/fused/B_s{a.seed}_f{a.fold}.npz'
     torch.save({'encoder': model.encoder.state_dict(), 'mode': a.mode, 'seed': a.seed, 'fold': a.fold,
+                'budget': a.budget,
                 'total_steps': total_steps, 'peak_cuda_mb': peak_mb, 'finite_encoder': finite_enc,
-                'sha_fused': _sha(fused_path), 'sha_uids': _sha(A / 'm1_v2_assets/u_ids.npy'),
+                'sha_fused': _sha(fused_path), 'sha_uids': _sha(P.u_ids_path),
                 'lambda_r': lam, 'sigma': sigma, 'steps': steps,
                 'config': {k: (str(v) if isinstance(v, Path) else v) for k, v in vars(a).items()}},
                a.out)
-    print(json.dumps({'done': a.mode, 's': a.seed, 'f': a.fold, 'steps': steps, 'total_steps': total_steps,
+    print(json.dumps({'done': a.mode, 'budget': a.budget, 's': a.seed, 'f': a.fold, 'steps': steps, 'total_steps': total_steps,
                       'peak_cuda_mb': round(peak_mb, 1), 'finite_encoder': finite_enc, 'sec': round(dt, 1),
                       'sigma': [round(x, 4) for x in sigma], 'last': logs[-1] if logs else None}), flush=True)
 

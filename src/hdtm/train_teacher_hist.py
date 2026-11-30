@@ -1,4 +1,4 @@
-﻿#!/usr/bin/env python3
+#!/usr/bin/env python3
 """Distribution-regression teacher (HDT): same cross-fit split/budget as the b2 teacher,
 but with the 60-bin histogram head + CE + boundary-corrected decoding.
 
@@ -28,6 +28,7 @@ from semilearn.datasets.nlp_datasets.emobank import GoldData, TextCollator, read
 from scripts.vad_research.train_roberta_vad_supervised import RobertaVADRegressor, set_seed  # noqa: E402
 from hist_loss import (K, HistHead, decode_corrected, decode_expectation, gaussian_target,
                        hist_loss)  # noqa: E402
+from budget_protocol import BudgetProtocol  # noqa: E402
 
 DATA = ROOT / 'data/emobank_processed'
 UVR = ROOT / 'pretrained/roberta-base-simcse'
@@ -122,6 +123,8 @@ def predict_probs(model, texts, tok, dev, bs=64):
 
 def main():
     ap = argparse.ArgumentParser()
+    ap.add_argument('--budget', type=int, default=500, choices=(250, 500),
+                    help='human-label budget; 500 reproduces the historical protocol')
     ap.add_argument('--seed', type=int, required=True)
     ap.add_argument('--fold', type=int, required=True)
     ap.add_argument('--j', type=int, required=True)
@@ -140,14 +143,11 @@ def main():
     dev = torch.device(a.device)
     set_seed(1000 * a.seed + a.fold)
 
-    split = json.loads((A / 'splits' / f'B_s{a.seed}_f{a.fold}' / 'split.json').read_text())
-    hold = set(split['outer_holdout']) | set(split['query_ids']) | set(split['groups'][a.j]['hold_ids'])
-    lb = read_gold(DATA / f'lb500_s{a.seed}/train_lb.parquet', expected_n=500)
-    tr = lb[~lb['id'].isin(hold)].reset_index(drop=True)
-    ho = lb[lb['id'].isin(split['groups'][a.j]['hold_ids'])].reset_index(drop=True)
-    q_ids = set(split['query_ids'])
-    q = lb[lb['id'].isin(q_ids)].reset_index(drop=True) if q_ids else ho.iloc[0:0]
-    print(f'teacher j={a.j} train={len(tr)} hold={len(ho)} query={len(q)}', flush=True)
+    P = BudgetProtocol(a.budget, a.seed, a.fold)
+    lb = P.load_labels()
+    split = P.load_split()
+    tr, ho, q = P.teacher_unit(a.j, lb=lb, split=split)
+    print(f'teacher budget={a.budget} j={a.j} train={len(tr)} hold={len(ho)} query={len(q)}', flush=True)
 
     tok = AutoTokenizer.from_pretrained(str(UVR), local_files_only=True, use_fast=True)
     model = HistVAD().to(dev)
@@ -200,9 +200,7 @@ def main():
     ho_pred_corr = predict_texts(model, ho['text'].tolist(), tok, dev, decode='corrected')
     base_h = ho_pred  # base and final predictions coincide after the readout
     q_pred = predict_texts(model, q['text'].tolist(), tok, dev) if len(q) else np.zeros((0, 3), np.float32)
-    u_ids = np.load(A / 'u_ids.npy', allow_pickle=True)
-    u = pd.read_parquet(DATA / 'lb500_s0/train_ulb.parquet').set_index('id')
-    u_texts = [u.at[i, 'text'] for i in u_ids]
+    u_ids, u_texts = P.load_unlabeled()
     u_pred = predict_texts(model, u_texts, tok, dev, decode='expectation')
     u_probs = predict_probs(model, u_texts, tok, dev)
 
@@ -215,9 +213,10 @@ def main():
              query_ids=np.array(q['id'].tolist(), dtype=object),
              query_y=q[['V_norm', 'A_norm', 'D_norm']].to_numpy(np.float32) if len(q) else np.zeros((0, 3), np.float32),
              query_pred=q_pred.astype(np.float32),
-             u_ids=u_ids, u_pred=u_pred.astype(np.float32), u_probs=u_probs.astype(np.float32))
+             u_ids=u_ids, u_pred=u_pred.astype(np.float32), u_probs=u_probs.astype(np.float32),
+             budget=np.int64(a.budget), u_ids_sha256=np.array(P.u_ids_sha256()))
     resid = ho[['V_norm', 'A_norm', 'D_norm']].to_numpy(np.float32) - ho_pred
-    print('DONE', a.out, 'hold_mae', float(np.abs(resid).mean() * 4),
+    print('DONE', a.out, 'budget', a.budget, 'hold_mae', float(np.abs(resid).mean() * 4),
           'pred_sd', ho_pred.std(0).round(4).tolist(), flush=True)
 
 
