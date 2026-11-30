@@ -6,6 +6,7 @@ REPO=/root/autodl-tmp/rankup_project/ssr_regression
 PY=/root/autodl-tmp/rankup_project/envs/rankup/bin/python
 A=/root/autodl-tmp/rankup_project
 export SSR_ASSETS=$A
+export PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
 mkdir -p "$A/locks"
 exec 8>"$A/locks/gpu0.lock"
 flock 8

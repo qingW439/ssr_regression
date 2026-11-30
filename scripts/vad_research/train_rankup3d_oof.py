@@ -225,6 +225,11 @@ def main():
 
     tok = AutoTokenizer.from_pretrained(str(a.pretrain_path.resolve()), local_files_only=True, use_fast=True)
     model = RankUpVAD(str(a.pretrain_path.resolve()), dropout=a.dropout, offline=True).to(device)
+    # Memory-only change: activation checkpointing keeps batch/lr/steps/init/structure
+    # identical while making the 3-view GCF forward pass fit on a 24 GB GPU.
+    if hasattr(model.encoder, 'gradient_checkpointing_enable'):
+        model.encoder.gradient_checkpointing_enable()
+        model.encoder.config.use_cache = False
     t_start = time.time()
 
     # ---- fixed-budget supervised P1 on the fold's own 200/400 labels
@@ -383,6 +388,7 @@ def main():
 
     Y = ho[['V_norm', 'A_norm', 'D_norm']].to_numpy(np.float32)
     rep = {'model': 'RankUp-3D', 'budget': a.budget, 'seed': a.seed, 'fold': a.fold,
+           'memory_opt': 'gradient_checkpointing',
            'metrics': metrics(Y, final_pred), 'p1_metrics': metrics(Y, p1_ho),
            'history': history,
            'n_params': int(sum(p.numel() for p in model.parameters())),
