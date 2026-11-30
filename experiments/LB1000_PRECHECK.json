@@ -1,0 +1,56 @@
+{
+  "pool_6657": {
+    "n": 6657,
+    "sha256": "23eba4af39df04f8f3a4ec26399ff35672dd5211954bd82331a9652f2afcf53a"
+  },
+  "per_seed": {
+    "0": {
+      "n_labels": 1000,
+      "n_unlabeled": 7062,
+      "u6657_present": 6209,
+      "u6657_label_overlap": 448,
+      "extra_unlabeled": 853,
+      "legal": false,
+      "labels_500_subset_1000": true
+    },
+    "1": {
+      "n_labels": 1000,
+      "n_unlabeled": 7062,
+      "u6657_present": 6215,
+      "u6657_label_overlap": 442,
+      "extra_unlabeled": 847,
+      "legal": false,
+      "labels_500_subset_1000": true
+    },
+    "2": {
+      "n_labels": 1000,
+      "n_unlabeled": 7062,
+      "u6657_present": 6209,
+      "u6657_label_overlap": 448,
+      "extra_unlabeled": 853,
+      "legal": false,
+      "labels_500_subset_1000": true
+    }
+  },
+  "ok_reuse_6657": false,
+  "candidate_common_pool": {
+    "n": 5394,
+    "sha256": "b4a3ab6d4efba5a164979e4d09059d941519d3feb12e9d408acc9380e8b7f140",
+    "first": [
+      "110CYL068_1137_1188",
+      "110CYL068_1189_1328"
+    ],
+    "last": [
+      "wwf12_702_921",
+      "wwf12_932_1053"
+    ],
+    "intersection_before_label_removal": 5394,
+    "removed_label_leaks": 0
+  },
+  "pce_steps_bs16": 338,
+  "protocol_assets": {
+    "lb1000_manifests": [],
+    "splits_lb1000": []
+  },
+  "recommendation": "6657 pool is NOT legal for 1000 labels (label overlap 442-448); build a new common pool of 5394 IDs, freeze order+hash, and create 1000 5-fold manifests/teacher splits before training"
+}
