@@ -75,6 +75,7 @@ def audit_caches():
                     and np.allclose(fused['u_probs'].sum(-1), 1, atol=1e-3))
         teacher_ok = [check_teacher(s, f, fused=False, teacher=j, budget=250) == [] for j in range(4)]
         rec = {'unit': f's{s}f{f}', 'issues': issues, 'fusion_ok': bool(fused_ok),
+               'fused_sha256': sha_file(P.fused_path()),
                'teachers_ok': all(teacher_ok), 'u_std': [round(float(x), 4) for x in fused['u_value'].std(0)],
                'u_min': [round(float(x), 4) for x in fused['u_value'].min(0)], 'u_max': [round(float(x), 4) for x in fused['u_value'].max(0)]}
         rec['ok'] = bool(fused_ok and all(teacher_ok) and not issues)

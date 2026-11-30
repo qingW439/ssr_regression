@@ -76,6 +76,7 @@
         "unit": "s0f1",
         "issues": [],
         "fusion_ok": true,
+        "fused_sha256": "4400d08e7bf630c9d7ac3b77f8502c912ea7bb20943d701d7a0c40b78201fa25",
         "teachers_ok": true,
         "u_std": [
           0.0628,
@@ -98,6 +99,7 @@
         "unit": "s1f2",
         "issues": [],
         "fusion_ok": true,
+        "fused_sha256": "0e762dd6280803d405f1835266389e09851a8c62d8fa5365c304b3e4dbd53552",
         "teachers_ok": true,
         "u_std": [
           0.0577,
@@ -120,6 +122,7 @@
         "unit": "s2f3",
         "issues": [],
         "fusion_ok": true,
+        "fused_sha256": "73aca7dcbf9f1654083d61d60d720b9d90dd9fb05f7e630cfee2596fdd78992d",
         "teachers_ok": true,
         "u_std": [
           0.0532,
