@@ -261,10 +261,13 @@ def main():
     lb_dl = DataLoader(GoldData(tr), batch_size=a.batch_size, shuffle=True, collate_fn=TextCollator(tok, 128),
                        generator=torch.Generator().manual_seed(17_000 + a.seed))
     ulb_ds = UnlabeledTexts(u_texts, u_ids)
+    def ulb_collate(batch):
+        texts, ids = zip(*batch)
+        return (tok(list(texts), padding=True, truncation=True, max_length=128, return_tensors='pt'),
+                list(ids))
+
     ulb_dl = DataLoader(ulb_ds, batch_size=a.ulb_batch_size, shuffle=True,
-                        collate_fn=lambda batch: (
-                            tok([t for t, _ in batch], padding=True, truncation=True, max_length=128,
-                                return_tensors='pt'), list(batch)),
+                        collate_fn=ulb_collate,
                         generator=torch.Generator().manual_seed(19_000 + a.seed))
 
     l_feat = l_y = u_feat = ho_feat = None

@@ -206,6 +206,7 @@ def main():
 
     a.out.parent.mkdir(parents=True, exist_ok=True)
     np.savez(a.out, hold_ids=np.array(ho['id'].tolist(), dtype=object),
+             train_ids=np.array(tr['id'].tolist(), dtype=object),
              hold_y=ho[['V_norm', 'A_norm', 'D_norm']].to_numpy(np.float32),
              hold_pred=ho_pred.astype(np.float32),
              hold_pred_corrected=ho_pred_corr.astype(np.float32),

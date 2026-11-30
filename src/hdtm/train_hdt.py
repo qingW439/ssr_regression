@@ -241,7 +241,8 @@ def main():
     torch.save({'model': ro.state_dict(), 'arm': a.arm, 'seed': a.seed, 'fold': a.fold}, out / 'readout.pth')
 
     Y = ho[['V_norm', 'A_norm', 'D_norm']].to_numpy(np.float32)
-    rep = {'arm': a.arm, 'seed': a.seed, 'fold': a.fold, 'lam': a.lam,
+    rep = {'arm': a.arm, 'seed': a.seed, 'fold': a.fold, 'lam': a.lam, 'budget': a.budget,
+           'n_params': int(sum(p.numel() for p in model.parameters())),
            'base_metrics': metrics(Y, base_ho), 'metrics': metrics(Y, ro_ho),
            'train_log': logs, 'config': {k: (str(v) if isinstance(v, Path) else v) for k, v in vars(a).items()}}
     (out / 'result.json').write_text(json.dumps(rep, indent=2) + '\n')

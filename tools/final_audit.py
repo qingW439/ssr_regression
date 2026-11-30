@@ -1,4 +1,4 @@
-﻿#!/usr/bin/env python3
+#!/usr/bin/env python3
 """Final audit: LUT direction fix, 15-fold status matrix, HDT-D vs HDT-M, GGL re-check."""
 import json
 import os
@@ -29,27 +29,35 @@ def lut_forward(values):
     return np.interp(values, g.numpy(), d.numpy())
 
 
-def theo_recon(mode, y, k=20):
-    """Theoretical reconstruction error of each target form under its own decoding."""
+def target_q(mode, y, k=20):
+    """Actual training target distribution q[k] for each construction."""
+    y = np.clip(np.asarray(y, dtype=np.float64), 0, 1)
     centers = (np.arange(k) + 0.5) / k
-    y = np.clip(y, 0, 1)
     if mode == 'hard':
         idx = np.clip(np.floor(y * k).astype(int), 0, k - 1)
-        return np.abs(y - centers[idx]) * 4
+        q = np.zeros((len(y), k))
+        q[np.arange(len(y)), idx] = 1.0
+        return q, centers
     if mode == 'linear':
         pos = y * k - 0.5
         lo = np.clip(np.floor(pos).astype(int), 0, k - 1)
         hi = np.clip(lo + 1, 0, k - 1)
         frac = np.clip(pos - np.floor(pos), 0, 1)
-        e = (1 - frac) * centers[lo] + frac * centers[hi]
-        return np.abs(y - e) * 4
-    # gaussian: decoding is LUT-inverse; theoretical error of the *construction* is
-    # |g_inverse(expected)| - y, computed via the forward map on a dense grid
-    grid = np.linspace(0, 1, 2001)
-    dmap = lut_forward(grid)
-    inv = np.interp(dmap, grid, grid)          # d -> g
-    e = inv[np.clip(np.searchsorted(dmap, y), 0, len(dmap) - 1)]
-    return np.abs(y - e) * 4
+        q = np.zeros((len(y), k))
+        q[np.arange(len(y)), lo] += 1 - frac
+        q[np.arange(len(y)), hi] += frac
+        return q, centers
+    # gaussian: exactly the training construction (reflected at 0/1, renormalised)
+    t = torch.tensor(y, dtype=torch.float32).view(-1, 1)
+    q = gaussian_target(t, k)[:, 0, :].numpy().astype(np.float64)
+    return q, centers
+
+
+def theo_recon(mode, y, k=20):
+    """|y - E_q[bin centre]| for the *actual* target distribution (1..5 scale)."""
+    q, centers = target_q(mode, y, k)
+    e = q @ centers
+    return np.abs(np.clip(y, 0, 1) - e) * 4
 
 
 def teacher_table():
@@ -66,8 +74,7 @@ def teacher_table():
                 assert list(z['hold_ids']) == ref_ids, f'id mismatch {mode} {s}{f}j{j}'
                 assert np.isfinite(z['hold_y']).all() and np.isfinite(z['hold_pred']).all()
                 y, p = z['hold_y'], z['hold_pred']
-                if mode == 'GGG':
-                    p = lut_forward(p)      # corrected -> expectation (forward map)
+                # hold_pred is already the expectation decoder output (0..1); no LUT step
                 for i, d in enumerate(DIMS):
                     th = {'GGG': 'gauss', 'GGL': 'ggl', 'HARD': 'hard', 'LINEAR': 'linear'}[mode]
                     eff = ('linear' if (th == 'linear' or (th == 'ggl' and i == 2)) else ('gauss' if th in ('gauss', 'ggl') else 'hard'))

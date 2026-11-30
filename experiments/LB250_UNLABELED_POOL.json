@@ -1,0 +1,38 @@
+{
+  "source": "/root/autodl-tmp/rankup_project/m1_v2_assets/u_ids.npy",
+  "n": 6657,
+  "u_ids_sha256": "23eba4af39df04f8f3a4ec26399ff35672dd5211954bd82331a9652f2afcf53a",
+  "per_seed": {
+    "0": {
+      "n_labels": 250,
+      "n_unlabeled": 7812,
+      "u_ids_present": 6657,
+      "all_present": true,
+      "texts_identical": true,
+      "label_overlap": 0,
+      "extra_unlabeled": 1155
+    },
+    "1": {
+      "n_labels": 250,
+      "n_unlabeled": 7812,
+      "u_ids_present": 6657,
+      "all_present": true,
+      "texts_identical": true,
+      "label_overlap": 0,
+      "extra_unlabeled": 1155
+    },
+    "2": {
+      "n_labels": 250,
+      "n_unlabeled": 7812,
+      "u_ids_present": 6657,
+      "all_present": true,
+      "texts_identical": true,
+      "label_overlap": 0,
+      "extra_unlabeled": 1155
+    }
+  },
+  "frozen_path": "/root/autodl-tmp/rankup_project/m1_v2_assets/lb250_protocol/u_ids.npy",
+  "frozen_sha256": "b4dd8be96a517ecba3fa94ec0937bc9c32f82e739e5db218b68ce9c22b1d51e0",
+  "decision": "reuse the 500-label 6657-ID shared pool and its order: all 6657 IDs are present in each 250 seed unlabeled parquet, texts are identical, and labels do not overlap",
+  "pce_steps_bs16": 417
+}
