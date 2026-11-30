@@ -130,7 +130,9 @@ def main():
                                            'id': ho['id'].values, 'y': Y[:, i], 'pred': P[:, i]}))
     df = pd.DataFrame(rows)
     df.to_csv(a.out_dir / 'PROBE.csv', index=False)
-    pd.concat(preds, ignore_index=True).to_parquet(a.out_dir / 'PROBE_PREDICTIONS.parquet', index=False)
+    pred_df = pd.concat(preds, ignore_index=True)
+    pred_df.to_parquet(a.out_dir / 'PROBE_PREDICTIONS.parquet', index=False)
+    pred_df.to_csv(a.out_dir / 'PROBE_PREDICTIONS.csv', index=False)
     summary = df.groupby('init')[['mae', 'ccc', 'pearson', 'srcc', 'r2'] +
                                   [f'{d}_{k}' for d in DIMS for k in ('mae', 'ccc', 'pearson', 'srcc', 'r2')]
                                   ].mean().round(5)
