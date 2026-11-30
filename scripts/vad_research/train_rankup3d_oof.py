@@ -175,7 +175,7 @@ def predict(model, frame, tok, device, bs=64):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument('--budget', type=int, default=250, choices=(250, 500))
+    ap.add_argument('--budget', type=int, default=250, choices=(250, 500, 1000))
     ap.add_argument('--seed', type=int, choices=(0, 1, 2), required=True)
     ap.add_argument('--fold', type=int, choices=(0, 1, 2, 3, 4), required=True)
     ap.add_argument('--out', type=Path, required=True)

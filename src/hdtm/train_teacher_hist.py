@@ -123,7 +123,7 @@ def predict_probs(model, texts, tok, dev, bs=64):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument('--budget', type=int, default=500, choices=(250, 500),
+    ap.add_argument('--budget', type=int, default=500, choices=(250, 500, 1000),
                     help='human-label budget; 500 reproduces the historical protocol')
     ap.add_argument('--seed', type=int, required=True)
     ap.add_argument('--fold', type=int, required=True)

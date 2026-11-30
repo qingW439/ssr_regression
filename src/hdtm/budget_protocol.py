@@ -40,7 +40,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-SUPPORTED_BUDGETS = (250, 500)
+SUPPORTED_BUDGETS = (250, 500, 1000)
 TEACHERS_PER_FOLD = 4
 PCE_BATCH_SIZE = 16
 
@@ -90,8 +90,8 @@ class BudgetProtocol:
         self.label_path = self.data / f'lb{self.budget}_s{self.seed}' / 'train_lb.parquet'
         self.ulb_path = self.data / f'lb{self.budget}_s{self.seed}' / 'train_ulb.parquet'
 
-        manifest_root = self.assets / 'lb250_protocol' if self.budget == 250 else \
-            self.root / 'Semi-Supervised-Regression-avrrc/outputs'
+        manifest_root = (self.assets / f'lb{self.budget}_protocol' if self.budget in (250, 1000) else
+                         self.root / 'Semi-Supervised-Regression-avrrc/outputs')
         self.manifest_path = manifest_root / ('p0' if self.seed == 0 else f'p0_s{self.seed}') / 'fold_manifest.json'
 
         if self.budget == 500:
@@ -102,7 +102,7 @@ class BudgetProtocol:
             self.pretrain_dir = self.root / 'm1_hdt_gate/pretrain'
             self.student_root = self.root / 'm1_hdt_runs'
             self.phase = 'B'
-        else:
+        elif self.budget == 250:
             self.u_ids_path = self.assets / 'lb250_protocol/u_ids.npy'
             self.split_path = self.assets / f'splits_lb250/B_s{self.seed}_f{self.fold}/split.json'
             self.teacher_dir = self.root / 'm1_lb250/teachers'
@@ -110,6 +110,14 @@ class BudgetProtocol:
             self.pretrain_dir = self.root / 'm1_lb250/pretrain'
             self.student_root = self.root / 'm1_lb250/students'
             self.phase = 'lb250'
+        else:
+            self.u_ids_path = self.assets / 'lb1000_protocol/u_ids.npy'
+            self.split_path = self.assets / f'splits_lb1000/B_s{self.seed}_f{self.fold}/split.json'
+            self.teacher_dir = self.root / 'm1_lb1000/teachers'
+            self.fused_dir = self.root / 'm1_lb1000/fused'
+            self.pretrain_dir = self.root / 'm1_lb1000/pretrain'
+            self.student_root = self.root / 'm1_lb1000/students'
+            self.phase = 'lb1000'
 
         self._labels = None
         self._ulb = None

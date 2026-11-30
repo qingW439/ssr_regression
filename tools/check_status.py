@@ -17,18 +17,18 @@ DIMS = ('V', 'A', 'D')
 
 
 def manifest_holdout(seed, fold, budget=500):
-    if budget == 250:
-        root = ASSETS / 'm1_v2_assets/lb250_protocol'
+    if budget in (250, 1000):
+        root = ASSETS / f'm1_v2_assets/lb{budget}_protocol'
     else:
         root = ASSETS / 'Semi-Supervised-Regression-avrrc/outputs'
     path = root / ('p0' if seed == 0 else f'p0_s{seed}') / 'fold_manifest.json'
     return set(map(str, json.loads(path.read_text())['fold_ids'][str(fold)]))
 
 def _cache_paths(budget, seed, fold):
-    if budget == 250:
-        return (ASSETS / f'm1_v2_assets/splits_lb250/B_s{seed}_f{fold}/split.json',
-                ASSETS / 'm1_v2_assets/lb250_protocol/u_ids.npy',
-                ASSETS / 'm1_lb250/teachers', ASSETS / 'm1_lb250/fused')
+    if budget in (250, 1000):
+        return (ASSETS / f'm1_v2_assets/splits_lb{budget}/B_s{seed}_f{fold}/split.json',
+                ASSETS / f'm1_v2_assets/lb{budget}_protocol/u_ids.npy',
+                ASSETS / f'm1_lb{budget}/teachers', ASSETS / f'm1_lb{budget}/fused')
     return (ASSETS / f'm1_v2_assets/splits/B_s{seed}_f{fold}/split.json',
             ASSETS / 'm1_v2_assets/u_ids.npy',
             ASSETS / 'm1_hdt_gate/teachers', ASSETS / 'm1_hdt_gate/fused')
@@ -176,7 +176,7 @@ def main():
     ap.add_argument('--metrics-only', action='store_true')
     ap.add_argument('--no-weight-load', action='store_true')
     ap.add_argument('--json-out')
-    ap.add_argument('--budget', type=int, choices=(250, 500), default=500,
+    ap.add_argument('--budget', type=int, choices=(250, 500, 1000), default=500,
                     help='label budget of the runs/caches being checked (default 500)')
     a = ap.parse_args()
     jobs = []

@@ -215,7 +215,7 @@ def check_run(P: BudgetProtocol, arm: str, run_dir: str | Path | None = None) ->
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('stage', choices=('teacher', 'fused', 'pce', 'run'))
-    ap.add_argument('--budget', type=int, default=250, choices=(250, 500))
+    ap.add_argument('--budget', type=int, default=250, choices=(250, 500, 1000))
     ap.add_argument('--seed', type=int, required=True)
     ap.add_argument('--fold', type=int, required=True)
     ap.add_argument('--j', type=int, default=0)
