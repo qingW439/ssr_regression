@@ -2,6 +2,10 @@
 # LB1000 dev3 queue: 12 Gaussian teachers -> fusion -> H-S / HDT-M / P-CE.
 # Strict status validation and failure isolation; 5394-ID frozen pool; 338-step P-CE.
 set -u
+GLOBAL_ASSETS=${SSR_ASSETS:-/root/autodl-tmp/rankup_project}
+mkdir -p "$GLOBAL_ASSETS/locks"
+exec 8>"$GLOBAL_ASSETS/locks/gpu0.lock"
+flock 8
 REPO=/root/autodl-tmp/rankup_project/ssr_regression
 PY=/root/autodl-tmp/rankup_project/envs/rankup/bin/python
 A=/root/autodl-tmp/rankup_project

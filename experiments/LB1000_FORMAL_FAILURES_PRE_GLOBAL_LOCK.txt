@@ -1,0 +1,4 @@
+[2026-11-30 21:47:35] teacher s2 f2 j3 rc=1
+[2026-11-30 21:47:35] fusion skipped s2 f2: incomplete teacher set
+[2026-11-30 21:48:19] teacher s2 f4 j0 rc=1
+[2026-11-30 21:59:39] fusion skipped s2 f4: incomplete teacher set

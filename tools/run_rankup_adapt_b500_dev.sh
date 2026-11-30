@@ -1,6 +1,10 @@
 #!/bin/bash
 # RankUp-3D-adapt at 500 labels on the dev3 units (same adaptation as 250/1000 runs).
 set -u
+GLOBAL_ASSETS=${SSR_ASSETS:-/root/autodl-tmp/rankup_project}
+mkdir -p "$GLOBAL_ASSETS/locks"
+exec 8>"$GLOBAL_ASSETS/locks/gpu0.lock"
+flock 8
 REPO=/root/autodl-tmp/rankup_project/ssr_regression
 PY=/root/autodl-tmp/rankup_project/envs/rankup/bin/python
 A=/root/autodl-tmp/rankup_project

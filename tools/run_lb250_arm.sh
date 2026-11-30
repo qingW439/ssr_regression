@@ -2,6 +2,10 @@
 # Run one student arm across the 15 formal LB250 units (secondary lane).
 # Usage: ARM=rankup3d bash tools/run_lb250_arm.sh
 set -u
+GLOBAL_ASSETS=${SSR_ASSETS:-/root/autodl-tmp/rankup_project}
+mkdir -p "$GLOBAL_ASSETS/locks"
+exec 8>"$GLOBAL_ASSETS/locks/gpu0.lock"
+flock 8
 REPO=/root/autodl-tmp/rankup_project/ssr_regression
 PY=/root/autodl-tmp/rankup_project/envs/rankup/bin/python
 A=/root/autodl-tmp/rankup_project

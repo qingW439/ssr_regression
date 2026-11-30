@@ -2,6 +2,10 @@
 # Complete HDT-D (direct teacher-probability transfer) on the 15 formal 500-label units.
 # Matched to HDT-M: same fused cache, student, init, data order, CE weight, steps, decoder.
 set -u
+GLOBAL_ASSETS=${SSR_ASSETS:-/root/autodl-tmp/rankup_project}
+mkdir -p "$GLOBAL_ASSETS/locks"
+exec 8>"$GLOBAL_ASSETS/locks/gpu0.lock"
+flock 8
 REPO=/root/autodl-tmp/rankup_project/ssr_regression
 PY=/root/autodl-tmp/rankup_project/envs/rankup/bin/python
 A=/root/autodl-tmp/rankup_project

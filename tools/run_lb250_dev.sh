@@ -2,6 +2,10 @@
 # M1_LB250 dev queue: 12 Gaussian teachers -> fusion -> H-S / HDT-M / P-CE students
 # Dev units: s0f1, s1f2, s2f3.  Resumable; never writes to the 500-label namespace.
 set -u
+GLOBAL_ASSETS=${SSR_ASSETS:-/root/autodl-tmp/rankup_project}
+mkdir -p "$GLOBAL_ASSETS/locks"
+exec 8>"$GLOBAL_ASSETS/locks/gpu0.lock"
+flock 8
 REPO=/root/autodl-tmp/rankup_project/ssr_regression
 PY=/root/autodl-tmp/rankup_project/envs/rankup/bin/python
 A=/root/autodl-tmp/rankup_project
