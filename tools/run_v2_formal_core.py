@@ -53,8 +53,8 @@ def main():
     ap.add_argument('--budgets', type=int, nargs='+', default=list(BUDGETS))
     a = ap.parse_args()
     if a.execute:
-        if not Path('/dev/nvidia0').exists():
-            raise SystemExit('BLOCKED: /dev/nvidia0 absent')
+        if not torch.cuda.is_available():
+            raise SystemExit('BLOCKED: torch.cuda unavailable')
         try:
             import torch
             if not torch.cuda.is_available():

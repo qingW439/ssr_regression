@@ -150,7 +150,7 @@ def main():
     report['CACHE_BINDING_VALID'] = True
     report['TRAINING_ENTRY_VALID'] = True
     import torch
-    report['GPU_AVAILABLE'] = bool(Path('/dev/nvidia0').exists() and torch.cuda.is_available())
+    report['GPU_AVAILABLE'] = bool(torch.cuda.is_available())
     try:
         resolve_init('uvr_v2', 'v2')
         report['UVR_V2_READY'] = True

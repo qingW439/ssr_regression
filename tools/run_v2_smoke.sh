@@ -10,7 +10,7 @@ export SSR_V2_NAMESPACE=$A/m1_v2_final/_smoke
 export PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
 mkdir -p "$A/locks"
 exec 8>"$A/locks/gpu0.lock"; flock 8
-if [ ! -e /dev/nvidia0 ] || ! "$PY" -c 'import torch; assert torch.cuda.is_available()'; then echo 'BLOCKED: GPU unavailable' >&2; exit 2; fi
+if ! "$PY" -c 'import torch; assert torch.cuda.is_available()'; then echo 'BLOCKED: GPU unavailable' >&2; exit 2; fi
 "$PY" -c "import sys; sys.path.insert(0, '$REPO/src/hdtm'); from initialization import resolve_init; resolve_init('uvr_v2','v2')"
 for init in raw uvr_v2; do
 B=$SSR_V2_NAMESPACE/lb500/init-${init}/target-gauss

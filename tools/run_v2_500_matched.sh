@@ -6,7 +6,7 @@ PY=/root/autodl-tmp/rankup_project/envs/rankup/bin/python
 A=/root/autodl-tmp/rankup_project
 export SSR_ASSETS=$A PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
 export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 MALLOC_ARENA_MAX=1
-if [ ! -e /dev/nvidia0 ] || ! "$PY" -c 'import torch; assert torch.cuda.is_available()'; then
+if ! "$PY" -c 'import torch; assert torch.cuda.is_available()'; then
   echo 'BLOCKED: GPU device and torch.cuda are required' >&2; exit 2
 fi
 mkdir -p "$A/locks" "$A/m1_v2_final"

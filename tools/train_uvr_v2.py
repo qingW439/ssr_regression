@@ -42,7 +42,7 @@ def pool(states, mask):
 
 
 def main():
-    if not Path('/dev/nvidia0').exists() or not torch.cuda.is_available():
+    if not torch.cuda.is_available():
         raise SystemExit('BLOCKED: GPU device and torch.cuda are required for UVR-v2 training')
     random.seed(SEED)
     np.random.seed(SEED)
