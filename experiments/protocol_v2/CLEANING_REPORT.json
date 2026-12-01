@@ -1,0 +1,14 @@
+{
+  "official_train_rows": 8062,
+  "unique_normalized_texts": 7950,
+  "conflict_groups_removed": 71,
+  "conflict_rows_removed": 183,
+  "dev_text_overlap_groups_removed": 13,
+  "eligible_groups": 7866,
+  "unlabeled_target": 6000,
+  "unlabeled_actual": 6000,
+  "candidate_pool": 1866,
+  "duplicate_groups_total": 71,
+  "dev_rows": 1000,
+  "test_access": "NONE (no TEST row read, no TEST file parsed)"
+}

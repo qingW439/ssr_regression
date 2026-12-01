@@ -73,13 +73,16 @@ class BudgetProtocol:
     """Resolve and validate every path needed by one (budget, seed, fold) unit."""
 
     def __init__(self, budget: int = 500, seed: int = 0, fold: int = 0,
-                 root: str | Path | None = None):
+                 root: str | Path | None = None, protocol: str = 'v1'):
         if budget not in SUPPORTED_BUDGETS:
             raise ValueError(f'budget must be one of {SUPPORTED_BUDGETS}, got {budget}')
         if seed not in (0, 1, 2):
             raise ValueError(f'seed must be 0/1/2, got {seed}')
         if not 0 <= fold <= 4:
             raise ValueError(f'fold must be 0..4, got {fold}')
+        if protocol not in ('v1', 'v2'):
+            raise ValueError(f'protocol must be v1/v2, got {protocol}')
+        self.protocol = protocol
         self.budget = int(budget)
         self.seed = int(seed)
         self.fold = int(fold)
@@ -87,37 +90,52 @@ class BudgetProtocol:
         self.data = self.root / 'data/emobank_processed'
         self.assets = self.root / 'm1_v2_assets'
 
-        self.label_path = self.data / f'lb{self.budget}_s{self.seed}' / 'train_lb.parquet'
-        self.ulb_path = self.data / f'lb{self.budget}_s{self.seed}' / 'train_ulb.parquet'
-
-        manifest_root = (self.assets / f'lb{self.budget}_protocol' if self.budget in (250, 1000) else
-                         self.root / 'Semi-Supervised-Regression-avrrc/outputs')
-        self.manifest_path = manifest_root / ('p0' if self.seed == 0 else f'p0_s{self.seed}') / 'fold_manifest.json'
-
-        if self.budget == 500:
-            self.u_ids_path = self.assets / 'u_ids.npy'
-            self.split_path = self.assets / f'splits/B_s{self.seed}_f{self.fold}/split.json'
-            self.teacher_dir = self.root / 'm1_hdt_gate/teachers'
-            self.fused_dir = self.root / 'm1_hdt_gate/fused'
-            self.pretrain_dir = self.root / 'm1_hdt_gate/pretrain'
-            self.student_root = self.root / 'm1_hdt_runs'
-            self.phase = 'B'
-        elif self.budget == 250:
-            self.u_ids_path = self.assets / 'lb250_protocol/u_ids.npy'
-            self.split_path = self.assets / f'splits_lb250/B_s{self.seed}_f{self.fold}/split.json'
-            self.teacher_dir = self.root / 'm1_lb250/teachers'
-            self.fused_dir = self.root / 'm1_lb250/fused'
-            self.pretrain_dir = self.root / 'm1_lb250/pretrain'
-            self.student_root = self.root / 'm1_lb250/students'
-            self.phase = 'lb250'
+        if protocol == 'v2':
+            from dataset_protocol_v2 import ProtocolV2
+            self.v2 = ProtocolV2(self.budget, self.seed, self.fold, root=self.root / 'data/emobank_protocol_v2',
+                                 verify=True)
+            self.label_path = self.v2.label_path
+            self.ulb_path = self.v2.ulb_path
+            self.u_ids_path = self.v2.u_ids_path
+            self.manifest_path = self.v2.fold_manifest_path
+            self.split_path = self.v2.split_path
+            self.teacher_dir = self.v2.teacher_dir
+            self.fused_dir = self.v2.fused_dir
+            self.pretrain_dir = self.v2.pretrain_dir
+            self.student_root = self.v2.student_root
+            self.phase = 'v2'
         else:
-            self.u_ids_path = self.assets / 'lb1000_protocol/u_ids.npy'
-            self.split_path = self.assets / f'splits_lb1000/B_s{self.seed}_f{self.fold}/split.json'
-            self.teacher_dir = self.root / 'm1_lb1000/teachers'
-            self.fused_dir = self.root / 'm1_lb1000/fused'
-            self.pretrain_dir = self.root / 'm1_lb1000/pretrain'
-            self.student_root = self.root / 'm1_lb1000/students'
-            self.phase = 'lb1000'
+            self.label_path = self.data / f'lb{self.budget}_s{self.seed}' / 'train_lb.parquet'
+            self.ulb_path = self.data / f'lb{self.budget}_s{self.seed}' / 'train_ulb.parquet'
+
+            manifest_root = (self.assets / f'lb{self.budget}_protocol' if self.budget in (250, 1000) else
+                             self.root / 'Semi-Supervised-Regression-avrrc/outputs')
+            self.manifest_path = manifest_root / ('p0' if self.seed == 0 else f'p0_s{self.seed}') / 'fold_manifest.json'
+
+            if self.budget == 500:
+                self.u_ids_path = self.assets / 'u_ids.npy'
+                self.split_path = self.assets / f'splits/B_s{self.seed}_f{self.fold}/split.json'
+                self.teacher_dir = self.root / 'm1_hdt_gate/teachers'
+                self.fused_dir = self.root / 'm1_hdt_gate/fused'
+                self.pretrain_dir = self.root / 'm1_hdt_gate/pretrain'
+                self.student_root = self.root / 'm1_hdt_runs'
+                self.phase = 'B'
+            elif self.budget == 250:
+                self.u_ids_path = self.assets / 'lb250_protocol/u_ids.npy'
+                self.split_path = self.assets / f'splits_lb250/B_s{self.seed}_f{self.fold}/split.json'
+                self.teacher_dir = self.root / 'm1_lb250/teachers'
+                self.fused_dir = self.root / 'm1_lb250/fused'
+                self.pretrain_dir = self.root / 'm1_lb250/pretrain'
+                self.student_root = self.root / 'm1_lb250/students'
+                self.phase = 'lb250'
+            else:
+                self.u_ids_path = self.assets / 'lb1000_protocol/u_ids.npy'
+                self.split_path = self.assets / f'splits_lb1000/B_s{self.seed}_f{self.fold}/split.json'
+                self.teacher_dir = self.root / 'm1_lb1000/teachers'
+                self.fused_dir = self.root / 'm1_lb1000/fused'
+                self.pretrain_dir = self.root / 'm1_lb1000/pretrain'
+                self.student_root = self.root / 'm1_lb1000/students'
+                self.phase = 'lb1000'
 
         self._labels = None
         self._ulb = None

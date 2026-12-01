@@ -1,0 +1,38 @@
+{
+  "weight_path": "/root/autodl-tmp/rankup_project/pretrained/roberta-base-simcse/model.safetensors",
+  "weight_sha256": "5f42264fc2e7dfe7201e4e05fde01b402ee16a10e3eaabcf67116381cddbf499",
+  "weight_bytes": 498604904,
+  "base_model": "/root/autodl-tmp/rankup_project/pretrained/roberta-base",
+  "training_script": "Semi-Supervised-Regression-comp2/scripts/vad_research/run_simcse.py",
+  "training_script_commit": "8cd2a34",
+  "training_log": "Semi-Supervised-Regression-comp2/outputs/auto_search/logs/simcse.json",
+  "recipe": {
+    "method": "unsupervised SimCSE (dropout positives, in-batch negatives)",
+    "epochs": 1,
+    "batch_size": 64,
+    "lr": 3e-05,
+    "temperature": 0.05,
+    "max_len": 128,
+    "weight_decay": 0.01,
+    "loss_per_epoch": 0.10492853123301063,
+    "seed": 20261105
+  },
+  "corpus": {
+    "n": 6657,
+    "selection": "sorted intersection of the three lb500_s{0,1,2}/train_ulb.parquet ID sets",
+    "ids_sha256": "23eba4af39df04f8f3a4ec26399ff35672dd5211954bd82331a9652f2afcf53a",
+    "labels_used": false,
+    "test_used": false
+  },
+  "corpus_overlap_with_evaluation": {
+    "dev_text_groups": 20,
+    "holdout_text_folds_250": "12/15",
+    "holdout_text_folds_500": "14/15",
+    "holdout_text_folds_1000": "15/15",
+    "labeled_id_overlap_1000": [448, 442, 448],
+    "note": "text-level overlap is caused by duplicate texts across roles; for 1000 the corpus also contains actual labeled IDs"
+  },
+  "v2_reuse_allowed": false,
+  "reason": "The recovered UVR corpus is not isolated from evaluation text and is not legal for the 1000-label protocol (442-448 labeled IDs). Reusing it would leak evaluation text into initialization.",
+  "v2_plan": "Do not reuse this checkpoint. For v2, initialize from the official roberta-base and run SimCSE only on the frozen 6000-text v2 unlabeled pool (GPU step deferred; not run in this CPU-only round). Keep a raw roberta-base supervised baseline as well. All models must share the same v2 UVR weights."
+}

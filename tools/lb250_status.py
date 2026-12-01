@@ -224,9 +224,10 @@ def main():
     ap.add_argument('--arm', choices=ARMS)
     ap.add_argument('--run-dir', type=Path, default=None,
                     help='explicit run directory (for ablations outside the standard namespace)')
+    ap.add_argument('--protocol', choices=('v1', 'v2'), default='v1')
     ap.add_argument('--quiet', action='store_true')
     a = ap.parse_args()
-    P = BudgetProtocol(a.budget, a.seed, a.fold)
+    P = BudgetProtocol(a.budget, a.seed, a.fold, protocol=a.protocol)
     if a.stage == 'teacher':
         issues = check_teacher(P, a.j)
     elif a.stage == 'fused':

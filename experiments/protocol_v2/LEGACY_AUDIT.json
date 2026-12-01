@@ -1,0 +1,620 @@
+{
+  "official_train_rows": 8062,
+  "budgets": {
+    "b250": {
+      "s0": {
+        "labeled": 250,
+        "unlabeled": 7812,
+        "id_overlap": 0,
+        "text_overlap_groups": 7,
+        "labeled_texts_in_unlabeled": 7,
+        "missing_from_official_train": 0,
+        "union": 8062,
+        "labels_in_range": true,
+        "norm_ok": true
+      },
+      "s1": {
+        "labeled": 250,
+        "unlabeled": 7812,
+        "id_overlap": 0,
+        "text_overlap_groups": 10,
+        "labeled_texts_in_unlabeled": 11,
+        "missing_from_official_train": 0,
+        "union": 8062,
+        "labels_in_range": true,
+        "norm_ok": true
+      },
+      "s2": {
+        "labeled": 250,
+        "unlabeled": 7812,
+        "id_overlap": 0,
+        "text_overlap_groups": 5,
+        "labeled_texts_in_unlabeled": 5,
+        "missing_from_official_train": 0,
+        "union": 8062,
+        "labels_in_range": true,
+        "norm_ok": true
+      }
+    },
+    "b500": {
+      "s0": {
+        "labeled": 500,
+        "unlabeled": 7562,
+        "id_overlap": 0,
+        "text_overlap_groups": 15,
+        "labeled_texts_in_unlabeled": 17,
+        "missing_from_official_train": 0,
+        "union": 8062,
+        "labels_in_range": true,
+        "norm_ok": true
+      },
+      "s1": {
+        "labeled": 500,
+        "unlabeled": 7562,
+        "id_overlap": 0,
+        "text_overlap_groups": 11,
+        "labeled_texts_in_unlabeled": 12,
+        "missing_from_official_train": 0,
+        "union": 8062,
+        "labels_in_range": true,
+        "norm_ok": true
+      },
+      "s2": {
+        "labeled": 500,
+        "unlabeled": 7562,
+        "id_overlap": 0,
+        "text_overlap_groups": 6,
+        "labeled_texts_in_unlabeled": 6,
+        "missing_from_official_train": 0,
+        "union": 8062,
+        "labels_in_range": true,
+        "norm_ok": true
+      }
+    },
+    "b1000": {
+      "s0": {
+        "labeled": 1000,
+        "unlabeled": 7062,
+        "id_overlap": 0,
+        "text_overlap_groups": 15,
+        "labeled_texts_in_unlabeled": 23,
+        "missing_from_official_train": 0,
+        "union": 8062,
+        "labels_in_range": true,
+        "norm_ok": true
+      },
+      "s1": {
+        "labeled": 1000,
+        "unlabeled": 7062,
+        "id_overlap": 0,
+        "text_overlap_groups": 20,
+        "labeled_texts_in_unlabeled": 23,
+        "missing_from_official_train": 0,
+        "union": 8062,
+        "labels_in_range": true,
+        "norm_ok": true
+      },
+      "s2": {
+        "labeled": 1000,
+        "unlabeled": 7062,
+        "id_overlap": 0,
+        "text_overlap_groups": 13,
+        "labeled_texts_in_unlabeled": 15,
+        "missing_from_official_train": 0,
+        "union": 8062,
+        "labels_in_range": true,
+        "norm_ok": true
+      }
+    }
+  },
+  "u6657": {
+    "n": 6657,
+    "b250": {
+      "s0": {
+        "present_in_unlabeled": 6657,
+        "id_overlap_with_labels": 0
+      },
+      "s1": {
+        "present_in_unlabeled": 6657,
+        "id_overlap_with_labels": 0
+      },
+      "s2": {
+        "present_in_unlabeled": 6657,
+        "id_overlap_with_labels": 0
+      }
+    },
+    "b500": {
+      "s0": {
+        "present_in_unlabeled": 6657,
+        "id_overlap_with_labels": 0
+      },
+      "s1": {
+        "present_in_unlabeled": 6657,
+        "id_overlap_with_labels": 0
+      },
+      "s2": {
+        "present_in_unlabeled": 6657,
+        "id_overlap_with_labels": 0
+      }
+    },
+    "b1000": {
+      "s0": {
+        "present_in_unlabeled": 6209,
+        "id_overlap_with_labels": 448
+      },
+      "s1": {
+        "present_in_unlabeled": 6215,
+        "id_overlap_with_labels": 442
+      },
+      "s2": {
+        "present_in_unlabeled": 6209,
+        "id_overlap_with_labels": 448
+      }
+    }
+  },
+  "folds": {
+    "b250": {
+      "n_units": 15,
+      "units_with_unlabeled_text_overlap": 13,
+      "units_with_teacher_text_overlap": 0,
+      "groups_partition_fail": 0,
+      "hold_subset_fail": 0,
+      "detail": [
+        {
+          "unit": "s0f0",
+          "hold": 50,
+          "groups_partition_train": true,
+          "hold_subset_labels": true,
+          "hold_text_in_unlabeled": 1,
+          "hold_text_in_teacher_train": 0,
+          "group_hold_text_in_teacher_train": 0
+        },
+        {
+          "unit": "s0f1",
+          "hold": 50,
+          "groups_partition_train": true,
+          "hold_subset_labels": true,
+          "hold_text_in_unlabeled": 2,
+          "hold_text_in_teacher_train": 0,
+          "group_hold_text_in_teacher_train": 0
+        },
+        {
+          "unit": "s0f2",
+          "hold": 50,
+          "groups_partition_train": true,
+          "hold_subset_labels": true,
+          "hold_text_in_unlabeled": 1,
+          "hold_text_in_teacher_train": 0,
+          "group_hold_text_in_teacher_train": 0
+        },
+        {
+          "unit": "s0f3",
+          "hold": 50,
+          "groups_partition_train": true,
+          "hold_subset_labels": true,
+          "hold_text_in_unlabeled": 1,
+          "hold_text_in_teacher_train": 0,
+          "group_hold_text_in_teacher_train": 0
+        },
+        {
+          "unit": "s0f4",
+          "hold": 50,
+          "groups_partition_train": true,
+          "hold_subset_labels": true,
+          "hold_text_in_unlabeled": 2,
+          "hold_text_in_teacher_train": 0,
+          "group_hold_text_in_teacher_train": 0
+        },
+        {
+          "unit": "s1f0",
+          "hold": 50,
+          "groups_partition_train": true,
+          "hold_subset_labels": true,
+          "hold_text_in_unlabeled": 1,
+          "hold_text_in_teacher_train": 0,
+          "group_hold_text_in_teacher_train": 0
+        },
+        {
+          "unit": "s1f1",
+          "hold": 50,
+          "groups_partition_train": true,
+          "hold_subset_labels": true,
+          "hold_text_in_unlabeled": 1,
+          "hold_text_in_teacher_train": 0,
+          "group_hold_text_in_teacher_train": 0
+        },
+        {
+          "unit": "s1f2",
+          "hold": 50,
+          "groups_partition_train": true,
+          "hold_subset_labels": true,
+          "hold_text_in_unlabeled": 4,
+          "hold_text_in_teacher_train": 0,
+          "group_hold_text_in_teacher_train": 0
+        },
+        {
+          "unit": "s1f3",
+          "hold": 50,
+          "groups_partition_train": true,
+          "hold_subset_labels": true,
+          "hold_text_in_unlabeled": 2,
+          "hold_text_in_teacher_train": 0,
+          "group_hold_text_in_teacher_train": 0
+        },
+        {
+          "unit": "s1f4",
+          "hold": 50,
+          "groups_partition_train": true,
+          "hold_subset_labels": true,
+          "hold_text_in_unlabeled": 3,
+          "hold_text_in_teacher_train": 0,
+          "group_hold_text_in_teacher_train": 0
+        },
+        {
+          "unit": "s2f0",
+          "hold": 50,
+          "groups_partition_train": true,
+          "hold_subset_labels": true,
+          "hold_text_in_unlabeled": 0,
+          "hold_text_in_teacher_train": 0,
+          "group_hold_text_in_teacher_train": 0
+        },
+        {
+          "unit": "s2f1",
+          "hold": 50,
+          "groups_partition_train": true,
+          "hold_subset_labels": true,
+          "hold_text_in_unlabeled": 2,
+          "hold_text_in_teacher_train": 0,
+          "group_hold_text_in_teacher_train": 0
+        },
+        {
+          "unit": "s2f2",
+          "hold": 50,
+          "groups_partition_train": true,
+          "hold_subset_labels": true,
+          "hold_text_in_unlabeled": 0,
+          "hold_text_in_teacher_train": 0,
+          "group_hold_text_in_teacher_train": 0
+        },
+        {
+          "unit": "s2f3",
+          "hold": 50,
+          "groups_partition_train": true,
+          "hold_subset_labels": true,
+          "hold_text_in_unlabeled": 2,
+          "hold_text_in_teacher_train": 0,
+          "group_hold_text_in_teacher_train": 0
+        },
+        {
+          "unit": "s2f4",
+          "hold": 50,
+          "groups_partition_train": true,
+          "hold_subset_labels": true,
+          "hold_text_in_unlabeled": 1,
+          "hold_text_in_teacher_train": 0,
+          "group_hold_text_in_teacher_train": 0
+        }
+      ]
+    },
+    "b500": {
+      "n_units": 15,
+      "units_with_unlabeled_text_overlap": 14,
+      "units_with_teacher_text_overlap": 0,
+      "groups_partition_fail": 0,
+      "hold_subset_fail": 0,
+      "detail": [
+        {
+          "unit": "s0f0",
+          "hold": 100,
+          "groups_partition_train": true,
+          "hold_subset_labels": true,
+          "hold_text_in_unlabeled": 1,
+          "hold_text_in_teacher_train": 0,
+          "group_hold_text_in_teacher_train": 0
+        },
+        {
+          "unit": "s0f1",
+          "hold": 100,
+          "groups_partition_train": true,
+          "hold_subset_labels": true,
+          "hold_text_in_unlabeled": 4,
+          "hold_text_in_teacher_train": 0,
+          "group_hold_text_in_teacher_train": 0
+        },
+        {
+          "unit": "s0f2",
+          "hold": 100,
+          "groups_partition_train": true,
+          "hold_subset_labels": true,
+          "hold_text_in_unlabeled": 2,
+          "hold_text_in_teacher_train": 0,
+          "group_hold_text_in_teacher_train": 0
+        },
+        {
+          "unit": "s0f3",
+          "hold": 100,
+          "groups_partition_train": true,
+          "hold_subset_labels": true,
+          "hold_text_in_unlabeled": 6,
+          "hold_text_in_teacher_train": 0,
+          "group_hold_text_in_teacher_train": 0
+        },
+        {
+          "unit": "s0f4",
+          "hold": 100,
+          "groups_partition_train": true,
+          "hold_subset_labels": true,
+          "hold_text_in_unlabeled": 3,
+          "hold_text_in_teacher_train": 0,
+          "group_hold_text_in_teacher_train": 0
+        },
+        {
+          "unit": "s1f0",
+          "hold": 100,
+          "groups_partition_train": true,
+          "hold_subset_labels": true,
+          "hold_text_in_unlabeled": 1,
+          "hold_text_in_teacher_train": 0,
+          "group_hold_text_in_teacher_train": 0
+        },
+        {
+          "unit": "s1f1",
+          "hold": 100,
+          "groups_partition_train": true,
+          "hold_subset_labels": true,
+          "hold_text_in_unlabeled": 4,
+          "hold_text_in_teacher_train": 0,
+          "group_hold_text_in_teacher_train": 0
+        },
+        {
+          "unit": "s1f2",
+          "hold": 100,
+          "groups_partition_train": true,
+          "hold_subset_labels": true,
+          "hold_text_in_unlabeled": 2,
+          "hold_text_in_teacher_train": 0,
+          "group_hold_text_in_teacher_train": 0
+        },
+        {
+          "unit": "s1f3",
+          "hold": 100,
+          "groups_partition_train": true,
+          "hold_subset_labels": true,
+          "hold_text_in_unlabeled": 1,
+          "hold_text_in_teacher_train": 0,
+          "group_hold_text_in_teacher_train": 0
+        },
+        {
+          "unit": "s1f4",
+          "hold": 100,
+          "groups_partition_train": true,
+          "hold_subset_labels": true,
+          "hold_text_in_unlabeled": 3,
+          "hold_text_in_teacher_train": 0,
+          "group_hold_text_in_teacher_train": 0
+        },
+        {
+          "unit": "s2f0",
+          "hold": 100,
+          "groups_partition_train": true,
+          "hold_subset_labels": true,
+          "hold_text_in_unlabeled": 1,
+          "hold_text_in_teacher_train": 0,
+          "group_hold_text_in_teacher_train": 0
+        },
+        {
+          "unit": "s2f1",
+          "hold": 100,
+          "groups_partition_train": true,
+          "hold_subset_labels": true,
+          "hold_text_in_unlabeled": 3,
+          "hold_text_in_teacher_train": 0,
+          "group_hold_text_in_teacher_train": 0
+        },
+        {
+          "unit": "s2f2",
+          "hold": 100,
+          "groups_partition_train": true,
+          "hold_subset_labels": true,
+          "hold_text_in_unlabeled": 1,
+          "hold_text_in_teacher_train": 0,
+          "group_hold_text_in_teacher_train": 0
+        },
+        {
+          "unit": "s2f3",
+          "hold": 100,
+          "groups_partition_train": true,
+          "hold_subset_labels": true,
+          "hold_text_in_unlabeled": 1,
+          "hold_text_in_teacher_train": 0,
+          "group_hold_text_in_teacher_train": 0
+        },
+        {
+          "unit": "s2f4",
+          "hold": 100,
+          "groups_partition_train": true,
+          "hold_subset_labels": true,
+          "hold_text_in_unlabeled": 0,
+          "hold_text_in_teacher_train": 0,
+          "group_hold_text_in_teacher_train": 0
+        }
+      ]
+    },
+    "b1000": {
+      "n_units": 15,
+      "units_with_unlabeled_text_overlap": 15,
+      "units_with_teacher_text_overlap": 0,
+      "groups_partition_fail": 0,
+      "hold_subset_fail": 0,
+      "detail": [
+        {
+          "unit": "s0f0",
+          "hold": 200,
+          "groups_partition_train": true,
+          "hold_subset_labels": true,
+          "hold_text_in_unlabeled": 3,
+          "hold_text_in_teacher_train": 0,
+          "group_hold_text_in_teacher_train": 0
+        },
+        {
+          "unit": "s0f1",
+          "hold": 200,
+          "groups_partition_train": true,
+          "hold_subset_labels": true,
+          "hold_text_in_unlabeled": 6,
+          "hold_text_in_teacher_train": 0,
+          "group_hold_text_in_teacher_train": 0
+        },
+        {
+          "unit": "s0f2",
+          "hold": 200,
+          "groups_partition_train": true,
+          "hold_subset_labels": true,
+          "hold_text_in_unlabeled": 2,
+          "hold_text_in_teacher_train": 0,
+          "group_hold_text_in_teacher_train": 0
+        },
+        {
+          "unit": "s0f3",
+          "hold": 200,
+          "groups_partition_train": true,
+          "hold_subset_labels": true,
+          "hold_text_in_unlabeled": 4,
+          "hold_text_in_teacher_train": 0,
+          "group_hold_text_in_teacher_train": 0
+        },
+        {
+          "unit": "s0f4",
+          "hold": 200,
+          "groups_partition_train": true,
+          "hold_subset_labels": true,
+          "hold_text_in_unlabeled": 4,
+          "hold_text_in_teacher_train": 0,
+          "group_hold_text_in_teacher_train": 0
+        },
+        {
+          "unit": "s1f0",
+          "hold": 200,
+          "groups_partition_train": true,
+          "hold_subset_labels": true,
+          "hold_text_in_unlabeled": 4,
+          "hold_text_in_teacher_train": 0,
+          "group_hold_text_in_teacher_train": 0
+        },
+        {
+          "unit": "s1f1",
+          "hold": 200,
+          "groups_partition_train": true,
+          "hold_subset_labels": true,
+          "hold_text_in_unlabeled": 3,
+          "hold_text_in_teacher_train": 0,
+          "group_hold_text_in_teacher_train": 0
+        },
+        {
+          "unit": "s1f2",
+          "hold": 200,
+          "groups_partition_train": true,
+          "hold_subset_labels": true,
+          "hold_text_in_unlabeled": 4,
+          "hold_text_in_teacher_train": 0,
+          "group_hold_text_in_teacher_train": 0
+        },
+        {
+          "unit": "s1f3",
+          "hold": 200,
+          "groups_partition_train": true,
+          "hold_subset_labels": true,
+          "hold_text_in_unlabeled": 7,
+          "hold_text_in_teacher_train": 0,
+          "group_hold_text_in_teacher_train": 0
+        },
+        {
+          "unit": "s1f4",
+          "hold": 200,
+          "groups_partition_train": true,
+          "hold_subset_labels": true,
+          "hold_text_in_unlabeled": 4,
+          "hold_text_in_teacher_train": 0,
+          "group_hold_text_in_teacher_train": 0
+        },
+        {
+          "unit": "s2f0",
+          "hold": 200,
+          "groups_partition_train": true,
+          "hold_subset_labels": true,
+          "hold_text_in_unlabeled": 3,
+          "hold_text_in_teacher_train": 0,
+          "group_hold_text_in_teacher_train": 0
+        },
+        {
+          "unit": "s2f1",
+          "hold": 200,
+          "groups_partition_train": true,
+          "hold_subset_labels": true,
+          "hold_text_in_unlabeled": 1,
+          "hold_text_in_teacher_train": 0,
+          "group_hold_text_in_teacher_train": 0
+        },
+        {
+          "unit": "s2f2",
+          "hold": 200,
+          "groups_partition_train": true,
+          "hold_subset_labels": true,
+          "hold_text_in_unlabeled": 2,
+          "hold_text_in_teacher_train": 0,
+          "group_hold_text_in_teacher_train": 0
+        },
+        {
+          "unit": "s2f3",
+          "hold": 200,
+          "groups_partition_train": true,
+          "hold_subset_labels": true,
+          "hold_text_in_unlabeled": 4,
+          "hold_text_in_teacher_train": 0,
+          "group_hold_text_in_teacher_train": 0
+        },
+        {
+          "unit": "s2f4",
+          "hold": 200,
+          "groups_partition_train": true,
+          "hold_subset_labels": true,
+          "hold_text_in_unlabeled": 4,
+          "hold_text_in_teacher_train": 0,
+          "group_hold_text_in_teacher_train": 0
+        }
+      ]
+    }
+  },
+  "nested": {
+    "s0": {
+      "250<=500": true,
+      "500<=1000": true,
+      "unlabeled_shrink": true
+    },
+    "s1": {
+      "250<=500": true,
+      "500<=1000": true,
+      "unlabeled_shrink": true
+    },
+    "s2": {
+      "250<=500": true,
+      "500<=1000": true,
+      "unlabeled_shrink": true
+    }
+  },
+  "seed_intersections": {
+    "b250": {
+      "labeled_intersection": 1,
+      "unlabeled_intersection": 7338
+    },
+    "b500": {
+      "labeled_intersection": 2,
+      "unlabeled_intersection": 6657
+    },
+    "b1000": {
+      "labeled_intersection": 15,
+      "unlabeled_intersection": 5394
+    }
+  }
+}

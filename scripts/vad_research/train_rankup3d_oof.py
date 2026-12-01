@@ -176,6 +176,8 @@ def predict(model, frame, tok, device, bs=64):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--budget', type=int, default=250, choices=(250, 500, 1000))
+    ap.add_argument('--protocol', choices=('v1', 'v2'), default='v2',
+                    help='dataset protocol; v2 uses the frozen 6000-text pool')
     ap.add_argument('--seed', type=int, choices=(0, 1, 2), required=True)
     ap.add_argument('--fold', type=int, choices=(0, 1, 2, 3, 4), required=True)
     ap.add_argument('--out', type=Path, required=True)
@@ -217,7 +219,7 @@ def main():
     device = torch.device(a.device if torch.cuda.is_available() else 'cpu')
     set_seed(1000 * a.seed + a.fold)
 
-    P = BudgetProtocol(a.budget, a.seed, a.fold)
+    P = BudgetProtocol(a.budget, a.seed, a.fold, protocol=a.protocol)
     tr, ho = P.student_unit()
     u_ids, u_texts = P.load_unlabeled()
     print(f'rankup-oof budget={a.budget} s={a.seed} f={a.fold} train={len(tr)} hold={len(ho)} '

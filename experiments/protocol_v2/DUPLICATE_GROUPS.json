@@ -1,0 +1,1811 @@
+{
+  "train_rows": 8062,
+  "unique_normalized_texts": 7950,
+  "duplicate_groups": [
+    {
+      "text_sha256": "01ac96e2bbc934837262833e47f147580151a369c2e7cabb8b59c2a7e5409761",
+      "n": 2,
+      "ids": [
+        "SemEval_826",
+        "SemEval_951"
+      ],
+      "label_variants": [
+        [
+          2.8,
+          3.3,
+          3.1
+        ],
+        [
+          3.2,
+          3.1,
+          3.0
+        ]
+      ],
+      "in_dev": false
+    },
+    {
+      "text_sha256": "025a5dedbf659cbaead54f542873ed4243d2b0627788013487f909d254e68b49",
+      "n": 5,
+      "ids": [
+        "110CYL068_2589_2593",
+        "110CYL071_2578_2582",
+        "114CUL060_2371_2375",
+        "115CVL036_2137_2141",
+        "118CWL050_3602_3606"
+      ],
+      "label_variants": [
+        [
+          3.0,
+          2.63,
+          3.12
+        ],
+        [
+          3.0,
+          2.43,
+          3.0
+        ],
+        [
+          2.9,
+          2.8,
+          3.3
+        ],
+        [
+          3.0,
+          2.8,
+          3.0
+        ],
+        [
+          3.0,
+          2.9,
+          3.0
+        ]
+      ],
+      "in_dev": false
+    },
+    {
+      "text_sha256": "03b562a4251e431007498739c73bb9bb9803a8fbb60359ea4b74ce85abb2dd91",
+      "n": 2,
+      "ids": [
+        "Madame_White_Snake_3874_3893",
+        "Madame_White_Snake_8625_8644"
+      ],
+      "label_variants": [
+        [
+          2.7,
+          3.1,
+          2.7
+        ],
+        [
+          2.4,
+          3.2,
+          2.5
+        ]
+      ],
+      "in_dev": false
+    },
+    {
+      "text_sha256": "047139b4ec4ac8e25ecc29ceac25917d9558202c84639970426a31d17bb4eb96",
+      "n": 2,
+      "ids": [
+        "SemEval_691",
+        "SemEval_886"
+      ],
+      "label_variants": [
+        [
+          2.33,
+          3.17,
+          2.83
+        ],
+        [
+          2.3,
+          3.3,
+          2.7
+        ]
+      ],
+      "in_dev": false
+    },
+    {
+      "text_sha256": "05af38dc7569c05ce34ae88b37f1a7c1f4c18a7fbe127b8c4e72108dd451cf2d",
+      "n": 2,
+      "ids": [
+        "Anti-Terrorist_2391_2411",
+        "Anti-Terrorist_5333_5353"
+      ],
+      "label_variants": [
+        [
+          2.7,
+          3.3,
+          2.3
+        ],
+        [
+          2.5,
+          3.2,
+          2.3
+        ]
+      ],
+      "in_dev": true
+    },
+    {
+      "text_sha256": "07a0b0962107485c3c1375cffa0f2ed9254efe640801713a6c4a358af3d8aa00",
+      "n": 3,
+      "ids": [
+        "Ant_Robot_54518_54528",
+        "Bartok_26414_26424",
+        "blog-new-year's-resolutions_6001_6011"
+      ],
+      "label_variants": [
+        [
+          3.0,
+          2.89,
+          3.0
+        ],
+        [
+          3.0,
+          2.6,
+          3.0
+        ],
+        [
+          3.0,
+          2.9,
+          3.0
+        ]
+      ],
+      "in_dev": false
+    },
+    {
+      "text_sha256": "0eb06e6ecce291086ef08f804da046aa317d68b77e51f729551c72d7e5c022f6",
+      "n": 3,
+      "ids": [
+        "Nathans_Bylichka_31359_31366",
+        "Nathans_Bylichka_38850_38857",
+        "Nathans_Bylichka_9542_9549"
+      ],
+      "label_variants": [
+        [
+          3.0,
+          2.78,
+          2.89
+        ],
+        [
+          2.88,
+          3.12,
+          3.0
+        ],
+        [
+          3.09,
+          2.64,
+          3.0
+        ]
+      ],
+      "in_dev": false
+    },
+    {
+      "text_sha256": "15a442af3ebe5c8097e6440647982ced2f494569f1744d4a5aad4990a9b40dda",
+      "n": 2,
+      "ids": [
+        "117CWL008_49_144",
+        "117CWL009_58_153"
+      ],
+      "label_variants": [
+        [
+          3.0,
+          2.86,
+          3.0
+        ],
+        [
+          3.28,
+          3.0,
+          3.0
+        ]
+      ],
+      "in_dev": false
+    },
+    {
+      "text_sha256": "1b3a17ca273a98064d1957eec3ea94bc070c96abba76672577b1566b0b42b00a",
+      "n": 2,
+      "ids": [
+        "Nathans_Bylichka_51333_51339",
+        "hotel-california_25928_25934"
+      ],
+      "label_variants": [
+        [
+          3.3,
+          3.0,
+          3.1
+        ],
+        [
+          3.5,
+          3.3,
+          3.2
+        ]
+      ],
+      "in_dev": false
+    },
+    {
+      "text_sha256": "1ca6224d82415820f9ab697b8bda590ee5b970fd236db937a3adf2b10a3928d1",
+      "n": 2,
+      "ids": [
+        "captured_moments_573_589",
+        "captured_moments_86_102"
+      ],
+      "label_variants": [
+        [
+          3.2,
+          3.1,
+          3.1
+        ],
+        [
+          3.4,
+          3.1,
+          3.2
+        ]
+      ],
+      "in_dev": false
+    },
+    {
+      "text_sha256": "1ea5c0f4d653669408b21f221ec6b43138754956a0455a98d6bea9398961fae7",
+      "n": 2,
+      "ids": [
+        "captured_moments_17615_17622",
+        "captured_moments_19995_20002"
+      ],
+      "label_variants": [
+        [
+          3.1,
+          3.3,
+          3.0
+        ],
+        [
+          2.8,
+          3.4,
+          2.9
+        ]
+      ],
+      "in_dev": false
+    },
+    {
+      "text_sha256": "22e919dd71885a5b521d4ba9b91e59bf7ff08fbdd4479e563c977a5524655ffa",
+      "n": 2,
+      "ids": [
+        "Homosexuality_18098_18109",
+        "anth_essay_4_19610_19621"
+      ],
+      "label_variants": [
+        [
+          3.2,
+          2.7,
+          3.1
+        ],
+        [
+          2.9,
+          2.9,
+          2.9
+        ]
+      ],
+      "in_dev": false
+    },
+    {
+      "text_sha256": "27d5641e1003c710b50a459fb1cb116bbc5f15ffbdb50f0f9c507277c6c324a5",
+      "n": 2,
+      "ids": [
+        "cable_spool_fort_5158_5162",
+        "cable_spool_fort_7168_7172"
+      ],
+      "label_variants": [
+        [
+          3.3,
+          3.9,
+          3.2
+        ],
+        [
+          3.5,
+          3.9,
+          3.4
+        ]
+      ],
+      "in_dev": false
+    },
+    {
+      "text_sha256": "292a8ec40aebd458e54780930e730f3ab62acf439138f25276e574c37001e041",
+      "n": 2,
+      "ids": [
+        "110CYL071_2542_2571",
+        "110CYL200_2565_2594"
+      ],
+      "label_variants": [
+        [
+          3.0,
+          2.7,
+          3.0
+        ],
+        [
+          3.0,
+          3.0,
+          3.0
+        ]
+      ],
+      "in_dev": false
+    },
+    {
+      "text_sha256": "2a1aa637a0140e2bd2e94c6fc35e81d7efa52416ca3e3bd1fcc1aa68fc41cde3",
+      "n": 2,
+      "ids": [
+        "hsus4_4933_5015",
+        "hsus4_6012_6094"
+      ],
+      "label_variants": [
+        [
+          2.8,
+          2.8,
+          3.1
+        ],
+        [
+          2.73,
+          3.27,
+          2.91
+        ]
+      ],
+      "in_dev": false
+    },
+    {
+      "text_sha256": "2e33af27fe72f399f45ad125e5ebda6cc7d6db2fe946c7db5238d47ee0e663eb",
+      "n": 2,
+      "ids": [
+        "Nathans_Bylichka_13402_13410",
+        "Nathans_Bylichka_48785_48793"
+      ],
+      "label_variants": [
+        [
+          2.11,
+          3.22,
+          2.78
+        ],
+        [
+          1.9,
+          3.1,
+          3.0
+        ]
+      ],
+      "in_dev": false
+    },
+    {
+      "text_sha256": "2f62d41fe4bdd1077a3a89819e7f9bad63961f9808e93dc6f186cf18717e63d2",
+      "n": 3,
+      "ids": [
+        "captured_moments_17939_17947",
+        "captured_moments_19054_19062",
+        "captured_moments_28129_28137"
+      ],
+      "label_variants": [
+        [
+          3.12,
+          3.5,
+          3.12
+        ],
+        [
+          3.0,
+          3.8,
+          3.1
+        ],
+        [
+          3.0,
+          3.6,
+          3.3
+        ]
+      ],
+      "in_dev": false
+    },
+    {
+      "text_sha256": "2fe1d43b9d8a33cb1133ad8cfa02fcd0041c74ca15426b526aed3c8f5866c6eb",
+      "n": 2,
+      "ids": [
+        "SemEval_108",
+        "SemEval_20"
+      ],
+      "label_variants": [
+        [
+          3.12,
+          2.88,
+          3.25
+        ],
+        [
+          3.2,
+          3.1,
+          3.1
+        ]
+      ],
+      "in_dev": false
+    },
+    {
+      "text_sha256": "3012839e2f9ed7e54ecb7882062300814b724fb08ba87f21031827833993dd91",
+      "n": 2,
+      "ids": [
+        "hotel-california_22421_22463",
+        "hotel-california_26358_26400"
+      ],
+      "label_variants": [
+        [
+          2.86,
+          2.86,
+          2.71
+        ],
+        [
+          2.9,
+          2.7,
+          2.8
+        ]
+      ],
+      "in_dev": false
+    },
+    {
+      "text_sha256": "33a18affe6791772cbe4ea31de180c9a2ce98ca7f709fedba46d23a2ca039fae",
+      "n": 3,
+      "ids": [
+        "Ant_Robot_27764_27802",
+        "Ant_Robot_30544_30582",
+        "Ant_Robot_40338_40376"
+      ],
+      "label_variants": [
+        [
+          3.0,
+          3.0,
+          3.14
+        ],
+        [
+          3.0,
+          3.0,
+          3.0
+        ],
+        [
+          3.0,
+          2.4,
+          3.0
+        ]
+      ],
+      "in_dev": false
+    },
+    {
+      "text_sha256": "33f40b8bc6acb1d520bce999388114e5dad1534bcc50ebb9a94a86e0bba00712",
+      "n": 2,
+      "ids": [
+        "SemEval_122",
+        "SemEval_21"
+      ],
+      "label_variants": [
+        [
+          3.5,
+          3.1,
+          2.9
+        ],
+        [
+          3.43,
+          3.43,
+          3.0
+        ]
+      ],
+      "in_dev": false
+    },
+    {
+      "text_sha256": "36f7f926862d9739f90271f58d7e77bd2b4c13e620fdcc0351f108060985ca8e",
+      "n": 2,
+      "ids": [
+        "115CVL035_2223_2261",
+        "115CVL037_2832_2870"
+      ],
+      "label_variants": [
+        [
+          3.0,
+          2.8,
+          2.9
+        ],
+        [
+          2.88,
+          2.75,
+          3.12
+        ]
+      ],
+      "in_dev": false
+    },
+    {
+      "text_sha256": "41913c57db095c958a6b48be221c0c072862886e69e7c3105fbb1afc4f1d84f9",
+      "n": 2,
+      "ids": [
+        "117CWL008_1351_1448",
+        "117CWL009_1430_1527"
+      ],
+      "label_variants": [
+        [
+          3.14,
+          3.0,
+          3.0
+        ],
+        [
+          3.11,
+          2.89,
+          3.22
+        ]
+      ],
+      "in_dev": false
+    },
+    {
+      "text_sha256": "434ffeaec54e704277650ce2d556f1c5a1baa4cb58e186d3f0ac1c5f8a9c23e4",
+      "n": 2,
+      "ids": [
+        "SemEval_1226",
+        "SemEval_1236"
+      ],
+      "label_variants": [
+        [
+          3.5,
+          3.5,
+          3.5
+        ],
+        [
+          3.5,
+          3.25,
+          3.62
+        ]
+      ],
+      "in_dev": false
+    },
+    {
+      "text_sha256": "465f9e2e5411dc18794740096b7d5151e6ee4ce34ec2ae5399300c99f27d4c0e",
+      "n": 2,
+      "ids": [
+        "SemEval_53",
+        "SemEval_59"
+      ],
+      "label_variants": [
+        [
+          2.9,
+          3.0,
+          2.9
+        ],
+        [
+          2.6,
+          2.9,
+          3.0
+        ]
+      ],
+      "in_dev": false
+    },
+    {
+      "text_sha256": "4fe3768cd84810e3f93d278d1bfb714113aa80a9e90ec77cb17e692291b78e1d",
+      "n": 2,
+      "ids": [
+        "cable_spool_fort_76_85",
+        "cable_spool_fort_8940_8949"
+      ],
+      "label_variants": [
+        [
+          3.11,
+          3.0,
+          2.89
+        ],
+        [
+          3.1,
+          3.1,
+          3.0
+        ]
+      ],
+      "in_dev": false
+    },
+    {
+      "text_sha256": "501d497de05b1e65bd1ce3786be83693a9b3cadd8b16cf10b93e2ba2db533f9e",
+      "n": 2,
+      "ids": [
+        "SemEval_136",
+        "SemEval_159"
+      ],
+      "label_variants": [
+        [
+          2.78,
+          3.11,
+          3.11
+        ],
+        [
+          2.9,
+          2.8,
+          2.8
+        ]
+      ],
+      "in_dev": false
+    },
+    {
+      "text_sha256": "556addfd1aa1e07907eeb73b532a42a85bf0642c9ce917fcce041be341572177",
+      "n": 2,
+      "ids": [
+        "cable_spool_fort_8406_8411",
+        "cable_spool_fort_8812_8817"
+      ],
+      "label_variants": [
+        [
+          3.09,
+          3.09,
+          3.18
+        ],
+        [
+          3.1,
+          3.1,
+          2.8
+        ]
+      ],
+      "in_dev": false
+    },
+    {
+      "text_sha256": "61eeeb3b101030880239ba3cb4240a6889d928cc21d47b3bf21113522d1e3ff6",
+      "n": 5,
+      "ids": [
+        "Fermentation_Eminent-Domain_10303_10323",
+        "Fermentation_Eminent-Domain_11355_11375",
+        "Fermentation_Eminent-Domain_6560_6580",
+        "Fermentation_Eminent-Domain_8874_8894",
+        "Fermentation_Eminent-Domain_9537_9557"
+      ],
+      "label_variants": [
+        [
+          3.0,
+          2.78,
+          2.78
+        ],
+        [
+          3.0,
+          2.7,
+          3.0
+        ],
+        [
+          3.0,
+          3.0,
+          3.0
+        ],
+        [
+          3.0,
+          2.9,
+          2.8
+        ]
+      ],
+      "in_dev": false
+    },
+    {
+      "text_sha256": "61fd56a0ccc1de53bb2be12eddd4989b791ea91731ed05129d548a90c0f5a2cf",
+      "n": 2,
+      "ids": [
+        "captured_moments_20505_20516",
+        "captured_moments_8797_8828"
+      ],
+      "label_variants": [
+        [
+          3.1,
+          3.0,
+          3.0
+        ],
+        [
+          3.2,
+          3.0,
+          3.2
+        ]
+      ],
+      "in_dev": false
+    },
+    {
+      "text_sha256": "63de5cb6cc0d46ad91f39db00e11d700109d33001209b39ba65e8ab6df285d9d",
+      "n": 2,
+      "ids": [
+        "SemEval_109",
+        "SemEval_35"
+      ],
+      "label_variants": [
+        [
+          3.4,
+          3.4,
+          3.2
+        ],
+        [
+          3.7,
+          3.3,
+          2.9
+        ]
+      ],
+      "in_dev": false
+    },
+    {
+      "text_sha256": "69317e87ed8b28faabe771ba39e0f10a3baf16a006af4aa85fd26e624b8b2696",
+      "n": 2,
+      "ids": [
+        "captured_moments_10925_10932",
+        "captured_moments_9076_9083"
+      ],
+      "label_variants": [
+        [
+          2.78,
+          3.11,
+          3.22
+        ],
+        [
+          2.3,
+          3.4,
+          3.5
+        ]
+      ],
+      "in_dev": false
+    },
+    {
+      "text_sha256": "6c0362fccdce82de3aab72c77eda101ef31599225424de28978aeefb38a88250",
+      "n": 2,
+      "ids": [
+        "cable_spool_fort_116_125",
+        "cable_spool_fort_8980_8989"
+      ],
+      "label_variants": [
+        [
+          2.0,
+          3.57,
+          3.86
+        ],
+        [
+          1.6,
+          3.9,
+          3.6
+        ]
+      ],
+      "in_dev": false
+    },
+    {
+      "text_sha256": "6cf31200daebffebcf3ff3c55c351bb60120e8d6186c37a0df417ef4291d8f42",
+      "n": 2,
+      "ids": [
+        "SemEval_1432",
+        "SemEval_599"
+      ],
+      "label_variants": [
+        [
+          3.0,
+          3.1,
+          2.7
+        ],
+        [
+          3.0,
+          3.0,
+          2.88
+        ]
+      ],
+      "in_dev": false
+    },
+    {
+      "text_sha256": "6e695cb9eb7da74fa5bb1b52f4a3034d3da58fa70da49b8abe211d28f084075e",
+      "n": 2,
+      "ids": [
+        "117CWL008_663_922",
+        "117CWL009_722_975"
+      ],
+      "label_variants": [
+        [
+          3.67,
+          3.44,
+          3.22
+        ],
+        [
+          3.0,
+          2.8,
+          3.0
+        ]
+      ],
+      "in_dev": false
+    },
+    {
+      "text_sha256": "6eca92c9d7884283e4920d3c092149530dfe15da909a5dfefd4853a3c0ced560",
+      "n": 3,
+      "ids": [
+        "hotel-california_20846_20861",
+        "hotel-california_25171_25186",
+        "hotel-california_29885_29900"
+      ],
+      "label_variants": [
+        [
+          3.0,
+          2.9,
+          3.1
+        ],
+        [
+          3.0,
+          2.89,
+          3.0
+        ],
+        [
+          3.0,
+          2.38,
+          3.0
+        ]
+      ],
+      "in_dev": true
+    },
+    {
+      "text_sha256": "71e017417fd647b33d3fc843b1560a05e2309a59da688e0f31690d628340d342",
+      "n": 2,
+      "ids": [
+        "Nathans_Bylichka_34177_34186",
+        "captured_moments_6413_6422"
+      ],
+      "label_variants": [
+        [
+          3.0,
+          2.71,
+          2.86
+        ],
+        [
+          3.0,
+          2.71,
+          3.14
+        ]
+      ],
+      "in_dev": false
+    },
+    {
+      "text_sha256": "7a1e87fcbd79fe3dd4e073652b10e8f3db9351d853737df8f26a99015a0a9d39",
+      "n": 3,
+      "ids": [
+        "119CWL041_1422_1432",
+        "audubon1_7492_7502",
+        "wwf12_4152_4162"
+      ],
+      "label_variants": [
+        [
+          3.7,
+          3.2,
+          3.0
+        ],
+        [
+          3.63,
+          3.0,
+          3.0
+        ],
+        [
+          3.6,
+          3.1,
+          3.1
+        ]
+      ],
+      "in_dev": false
+    },
+    {
+      "text_sha256": "7bbce7aa94ab4f872661a9d390e58ad73dc6d1c6b0d76cf270a2c02d0970103f",
+      "n": 2,
+      "ids": [
+        "20020731-nyt_23208_23221",
+        "20020731-nyt_23243_23256"
+      ],
+      "label_variants": [
+        [
+          2.9,
+          3.0,
+          2.9
+        ],
+        [
+          3.1,
+          2.6,
+          3.1
+        ]
+      ],
+      "in_dev": false
+    },
+    {
+      "text_sha256": "7d2d2f0cb24865388b65b4e771b316ae61d568c9448e032ab5a750e8a6dfac2d",
+      "n": 2,
+      "ids": [
+        "SemEval_1002",
+        "SemEval_1016"
+      ],
+      "label_variants": [
+        [
+          3.4,
+          2.9,
+          3.4
+        ],
+        [
+          3.1,
+          2.8,
+          2.9
+        ]
+      ],
+      "in_dev": false
+    },
+    {
+      "text_sha256": "80a6a628ad520d3aff39793cb04feaa874659d9af672b1471c226ce7faa61182",
+      "n": 20,
+      "ids": [
+        "110CYL068_2508_2518",
+        "110CYL071_2525_2535",
+        "112C-L012_1775_1785",
+        "112C-L014_1614_1624",
+        "112C-L015_1887_1897",
+        "113CWL017_1550_1560",
+        "114CUL058_2270_2280",
+        "114CUL059_1677_1687",
+        "114CUL060_2316_2326",
+        "115CVL035_2206_2216",
+        "115CVL036_2092_2102",
+        "116CUL032_2432_2442",
+        "116CUL033_1918_1928",
+        "116CUL034_4585_4595",
+        "117CWL009_1585_1595",
+        "118CWL048_1615_1625",
+        "118CWL049_2264_2274",
+        "118CWL050_3534_3544",
+        "119CWL041_1439_1449",
+        "602CZL285_1859_1869"
+      ],
+      "label_variants": [
+        [
+          3.2,
+          2.7,
+          3.0
+        ],
+        [
+          3.0,
+          2.89,
+          3.11
+        ],
+        [
+          3.11,
+          3.11,
+          3.11
+        ],
+        [
+          2.9,
+          2.7,
+          3.0
+        ],
+        [
+          3.0,
+          2.8,
+          3.0
+        ],
+        [
+          3.0,
+          2.9,
+          3.0
+        ],
+        [
+          2.8,
+          2.8,
+          3.0
+        ],
+        [
+          3.4,
+          3.0,
+          3.4
+        ],
+        [
+          3.25,
+          3.0,
+          3.0
+        ],
+        [
+          3.0,
+          2.88,
+          2.88
+        ],
+        [
+          3.43,
+          3.14,
+          3.29
+        ],
+        [
+          3.43,
+          2.57,
+          3.0
+        ],
+        [
+          3.1,
+          2.7,
+          3.0
+        ],
+        [
+          3.0,
+          2.83,
+          3.0
+        ],
+        [
+          3.12,
+          3.0,
+          3.12
+        ],
+        [
+          3.17,
+          2.66,
+          3.17
+        ],
+        [
+          2.89,
+          2.78,
+          2.89
+        ],
+        [
+          3.14,
+          2.86,
+          3.14
+        ],
+        [
+          3.17,
+          2.67,
+          3.0
+        ],
+        [
+          3.22,
+          3.0,
+          3.0
+        ]
+      ],
+      "in_dev": true
+    },
+    {
+      "text_sha256": "8217cc112ad25ffdaae6746963daba8ed042001b5ffb56b70419fc8ac68eabbb",
+      "n": 2,
+      "ids": [
+        "hotel-california_21332_21362",
+        "hotel-california_24516_24546"
+      ],
+      "label_variants": [
+        [
+          2.9,
+          2.7,
+          2.9
+        ],
+        [
+          3.0,
+          2.9,
+          3.0
+        ]
+      ],
+      "in_dev": false
+    },
+    {
+      "text_sha256": "82b6d3f788ccdd64ed4c7953137fb3cfc065370d314e4efb2392f79913bfd1e1",
+      "n": 2,
+      "ids": [
+        "The_Black_Willow_16366_16371",
+        "blog-monastery_2160_2165"
+      ],
+      "label_variants": [
+        [
+          3.0,
+          2.7,
+          3.0
+        ],
+        [
+          2.9,
+          2.9,
+          3.0
+        ]
+      ],
+      "in_dev": false
+    },
+    {
+      "text_sha256": "87605378dfa052040b1608aa9783a4aba45a77dfe066f16d9631ec775ac93bc3",
+      "n": 2,
+      "ids": [
+        "Nathans_Bylichka_30695_30705",
+        "hotel-california_3999_4009"
+      ],
+      "label_variants": [
+        [
+          2.8,
+          3.4,
+          3.3
+        ],
+        [
+          2.89,
+          3.22,
+          3.22
+        ]
+      ],
+      "in_dev": false
+    },
+    {
+      "text_sha256": "89c56df94c07aae767044bce7a9acf4fb33b12bcb6f4528e1c5fb19b17da4fa3",
+      "n": 2,
+      "ids": [
+        "hotel-california_23813_23828",
+        "hotel-california_30604_30619"
+      ],
+      "label_variants": [
+        [
+          3.0,
+          2.55,
+          2.91
+        ],
+        [
+          3.09,
+          2.82,
+          3.18
+        ]
+      ],
+      "in_dev": false
+    },
+    {
+      "text_sha256": "8c4589cd96104c4063a5f8622ef2a63330cbf752cc32050badcb65310c713e28",
+      "n": 3,
+      "ids": [
+        "117CWL009_41_51",
+        "119CWL041_71_81",
+        "602CZL285_69_79"
+      ],
+      "label_variants": [
+        [
+          3.12,
+          3.0,
+          3.12
+        ],
+        [
+          3.0,
+          2.8,
+          3.0
+        ],
+        [
+          2.9,
+          2.4,
+          2.8
+        ]
+      ],
+      "in_dev": true
+    },
+    {
+      "text_sha256": "91c0515aeb0cd7c4c212a78681a82cfa5d85232f954323ea3aa570723c60a6ce",
+      "n": 2,
+      "ids": [
+        "112C-L012_1792_1820",
+        "112C-L015_1904_1932"
+      ],
+      "label_variants": [
+        [
+          3.0,
+          2.6,
+          3.0
+        ],
+        [
+          2.9,
+          2.9,
+          3.1
+        ]
+      ],
+      "in_dev": false
+    },
+    {
+      "text_sha256": "93917e1ea66e049085e9af3bf4909d78cbdd92e511c2c53f1919c64ebde3d701",
+      "n": 3,
+      "ids": [
+        "20020731-nyt_40290_40353",
+        "20020731-nyt_42999_43062",
+        "20020731-nyt_45654_45717"
+      ],
+      "label_variants": [
+        [
+          3.0,
+          3.0,
+          3.0
+        ],
+        [
+          3.0,
+          2.88,
+          2.88
+        ],
+        [
+          3.0,
+          2.9,
+          3.0
+        ]
+      ],
+      "in_dev": false
+    },
+    {
+      "text_sha256": "95420580fa7338fd0f75e787330abbacbb378105630ac6746fd27f78bd7d1349",
+      "n": 2,
+      "ids": [
+        "SemEval_626",
+        "SemEval_893"
+      ],
+      "label_variants": [
+        [
+          3.14,
+          3.29,
+          3.0
+        ],
+        [
+          3.44,
+          3.33,
+          3.11
+        ]
+      ],
+      "in_dev": false
+    },
+    {
+      "text_sha256": "9754dbb5c680619c3c8803ef1c6d7d9c38c389802a52f41c6fc0dd07b0399316",
+      "n": 2,
+      "ids": [
+        "Nathans_Bylichka_42063_42071",
+        "captured_moments_12778_12786"
+      ],
+      "label_variants": [
+        [
+          3.1,
+          2.8,
+          3.3
+        ],
+        [
+          3.0,
+          2.75,
+          3.38
+        ]
+      ],
+      "in_dev": false
+    },
+    {
+      "text_sha256": "9b732b85599c6f2ec644e0cfb6fc7cbed93cd28ab148aec5294d3fcd5ba22750",
+      "n": 2,
+      "ids": [
+        "SemEval_519",
+        "SemEval_847"
+      ],
+      "label_variants": [
+        [
+          3.3,
+          3.6,
+          3.3
+        ],
+        [
+          3.1,
+          3.2,
+          3.1
+        ]
+      ],
+      "in_dev": false
+    },
+    {
+      "text_sha256": "9be16c343fcc4af5c70803b81baab267b6c2251611d6f21eab1ce87514092e10",
+      "n": 7,
+      "ids": [
+        "112C-L012_38_63",
+        "114CUL060_38_63",
+        "115CVL035_36_61",
+        "116CUL032_39_64",
+        "116CUL033_40_65",
+        "116CUL034_40_65",
+        "602CZL285_37_62"
+      ],
+      "label_variants": [
+        [
+          3.0,
+          2.9,
+          3.1
+        ],
+        [
+          3.0,
+          2.6,
+          3.1
+        ],
+        [
+          3.0,
+          2.8,
+          3.0
+        ],
+        [
+          3.0,
+          2.67,
+          2.89
+        ],
+        [
+          3.0,
+          2.82,
+          3.0
+        ],
+        [
+          3.0,
+          2.75,
+          3.0
+        ],
+        [
+          2.88,
+          2.63,
+          2.88
+        ]
+      ],
+      "in_dev": false
+    },
+    {
+      "text_sha256": "9e581a7babfa2fb4059f3f6155dbdaf10c208ac8575b12ccaf755a507237575a",
+      "n": 3,
+      "ids": [
+        "captured_moments_17841_17846",
+        "captured_moments_20407_20412",
+        "captured_moments_22025_22030"
+      ],
+      "label_variants": [
+        [
+          2.88,
+          3.0,
+          2.88
+        ],
+        [
+          3.0,
+          3.12,
+          2.75
+        ],
+        [
+          3.0,
+          2.9,
+          3.0
+        ]
+      ],
+      "in_dev": true
+    },
+    {
+      "text_sha256": "a858ce9bac5d18219b3d9c4bf12cd9461fd1c89288770ecf0a1d61797740ab85",
+      "n": 3,
+      "ids": [
+        "captured_moments_33353_33364",
+        "hotel-california_21319_21330",
+        "hotel-california_21482_21493"
+      ],
+      "label_variants": [
+        [
+          2.9,
+          3.0,
+          3.0
+        ],
+        [
+          2.5,
+          3.0,
+          2.9
+        ],
+        [
+          2.8,
+          2.8,
+          2.9
+        ]
+      ],
+      "in_dev": false
+    },
+    {
+      "text_sha256": "b35e4b0465db8d990e76b76abfc59be27d9cd72856fb7b97e81d9bce798827d6",
+      "n": 2,
+      "ids": [
+        "Tupelo-Honey-Cafe_3696_3711",
+        "detroit_11401_11416"
+      ],
+      "label_variants": [
+        [
+          4.0,
+          3.57,
+          3.29
+        ],
+        [
+          3.8,
+          3.1,
+          3.2
+        ]
+      ],
+      "in_dev": false
+    },
+    {
+      "text_sha256": "b74e48a0dcffb84872eb479c33b27c9464a22d86f569287bef07cee93060b0c8",
+      "n": 2,
+      "ids": [
+        "NWF1_154_178",
+        "wildelifewatch1_71_95"
+      ],
+      "label_variants": [
+        [
+          3.2,
+          2.8,
+          3.0
+        ],
+        [
+          3.0,
+          2.7,
+          3.1
+        ]
+      ],
+      "in_dev": false
+    },
+    {
+      "text_sha256": "c07b213f320994744e733469871325d3a2b9ffa7e52bff3741cc5c1b2a0b8c43",
+      "n": 2,
+      "ids": [
+        "SemEval_579",
+        "SemEval_915"
+      ],
+      "label_variants": [
+        [
+          2.5,
+          2.7,
+          2.7
+        ],
+        [
+          2.1,
+          3.2,
+          2.6
+        ]
+      ],
+      "in_dev": false
+    },
+    {
+      "text_sha256": "c356c6119118a9c7a1b89bd35f2f67ad613ea7690f91938798bcefee24aff5e1",
+      "n": 2,
+      "ids": [
+        "captured_moments_20936_20941",
+        "captured_moments_27696_27701"
+      ],
+      "label_variants": [
+        [
+          3.0,
+          3.25,
+          2.88
+        ],
+        [
+          2.9,
+          3.4,
+          3.3
+        ]
+      ],
+      "in_dev": false
+    },
+    {
+      "text_sha256": "c7d3912a342b4491e99d42b87c143c8c4f2c2678541b2e24b40aa6579dc6f342",
+      "n": 2,
+      "ids": [
+        "SemEval_817",
+        "SemEval_944"
+      ],
+      "label_variants": [
+        [
+          2.62,
+          3.0,
+          3.0
+        ],
+        [
+          2.3,
+          3.0,
+          2.9
+        ]
+      ],
+      "in_dev": false
+    },
+    {
+      "text_sha256": "cc169c75210accf87a57ba653bb54e105ffeac371550f87886653e560cc83501",
+      "n": 3,
+      "ids": [
+        "113CWL017_71_83",
+        "marine1_36_48",
+        "wwf12_157_170"
+      ],
+      "label_variants": [
+        [
+          3.4,
+          3.3,
+          2.9
+        ],
+        [
+          3.18,
+          2.82,
+          3.27
+        ],
+        [
+          3.63,
+          2.75,
+          3.0
+        ]
+      ],
+      "in_dev": false
+    },
+    {
+      "text_sha256": "cf3a0381d1af26946b1c17a2ae919bbd236f990b4bbdb99ad7efe257b56abdf8",
+      "n": 2,
+      "ids": [
+        "sucker_2487_2542",
+        "sucker_2600_2655"
+      ],
+      "label_variants": [
+        [
+          2.88,
+          3.0,
+          2.88
+        ],
+        [
+          2.8,
+          3.2,
+          2.9
+        ]
+      ],
+      "in_dev": false
+    },
+    {
+      "text_sha256": "d369d9254d127a1e9ec5a49398f7679dd40d07123cf3891cd7f7687b5a763ce3",
+      "n": 2,
+      "ids": [
+        "captured_moments_20876_20882",
+        "captured_moments_27444_27450"
+      ],
+      "label_variants": [
+        [
+          4.2,
+          3.3,
+          3.1
+        ],
+        [
+          3.6,
+          3.0,
+          2.9
+        ]
+      ],
+      "in_dev": false
+    },
+    {
+      "text_sha256": "db136d0b1cf95822fdb050440eddddff74330320d8bf54968c634c1ce8ea5ef1",
+      "n": 2,
+      "ids": [
+        "captured_moments_23282_23288",
+        "captured_moments_32192_32198"
+      ],
+      "label_variants": [
+        [
+          3.71,
+          3.29,
+          3.14
+        ],
+        [
+          3.29,
+          3.29,
+          3.29
+        ]
+      ],
+      "in_dev": false
+    },
+    {
+      "text_sha256": "dceffe2ffaf5e79175bca2ab643279a0c442271681f99cd3cd22e0078555c2f5",
+      "n": 2,
+      "ids": [
+        "117CWL008_145_299",
+        "117CWL009_154_308"
+      ],
+      "label_variants": [
+        [
+          3.56,
+          3.0,
+          3.0
+        ],
+        [
+          3.44,
+          3.0,
+          3.22
+        ]
+      ],
+      "in_dev": false
+    },
+    {
+      "text_sha256": "e0385558cb0c895b86d3bdbfcc37cf019ced0fe362585cf4377538a309e3ac8c",
+      "n": 2,
+      "ids": [
+        "110CYL068_18_24",
+        "110CYL071_42_48"
+      ],
+      "label_variants": [
+        [
+          3.0,
+          2.62,
+          3.0
+        ],
+        [
+          3.0,
+          3.0,
+          3.0
+        ]
+      ],
+      "in_dev": true
+    },
+    {
+      "text_sha256": "e32d718537026571313767a5747ea224dfbf058673ed85034b72684ec2f6dd48",
+      "n": 3,
+      "ids": [
+        "112C-L013_42_54",
+        "112C-L014_38_50",
+        "118CWL049_39_51"
+      ],
+      "label_variants": [
+        [
+          3.0,
+          2.71,
+          3.43
+        ],
+        [
+          3.44,
+          3.11,
+          2.78
+        ],
+        [
+          3.3,
+          2.8,
+          3.0
+        ]
+      ],
+      "in_dev": true
+    },
+    {
+      "text_sha256": "e53be487227b2472f932952d05afa683f72fdecb471d83085886aea0ee025ba5",
+      "n": 2,
+      "ids": [
+        "hotel-california_13376_13407",
+        "hotel-california_25127_25158"
+      ],
+      "label_variants": [
+        [
+          3.1,
+          3.3,
+          3.0
+        ],
+        [
+          3.2,
+          3.2,
+          3.2
+        ]
+      ],
+      "in_dev": false
+    },
+    {
+      "text_sha256": "e6eda3504fb65466566101c7db58c75f2df3ed0d71232e19feb54df01c520e79",
+      "n": 2,
+      "ids": [
+        "Fermentation_Eminent-Domain_12530_12656",
+        "Fermentation_Eminent-Domain_3109_3235"
+      ],
+      "label_variants": [
+        [
+          3.1,
+          3.0,
+          3.1
+        ],
+        [
+          3.2,
+          2.9,
+          3.2
+        ]
+      ],
+      "in_dev": false
+    },
+    {
+      "text_sha256": "eab30049c94bd18f02655cf03c85230aa197a2e6d5f3f0384b472ee4408bf159",
+      "n": 2,
+      "ids": [
+        "SemEval_123",
+        "SemEval_34"
+      ],
+      "label_variants": [
+        [
+          3.1,
+          3.0,
+          3.1
+        ],
+        [
+          3.0,
+          2.73,
+          3.18
+        ]
+      ],
+      "in_dev": false
+    },
+    {
+      "text_sha256": "f63ea19ad410c05c3e77e50f419e48cf02eb974039dfdc5f31dc11dfc053803b",
+      "n": 2,
+      "ids": [
+        "SemEval_698",
+        "SemEval_937"
+      ],
+      "label_variants": [
+        [
+          2.66,
+          3.0,
+          3.0
+        ],
+        [
+          3.0,
+          3.1,
+          3.0
+        ]
+      ],
+      "in_dev": false
+    },
+    {
+      "text_sha256": "fac83c73fc9377013361df89921abe3e62bbe6e5955bf3b8161b34943895d82c",
+      "n": 2,
+      "ids": [
+        "lessig_blog-carbon_1998_2176",
+        "lessig_blog-carbon_3682_3860"
+      ],
+      "label_variants": [
+        [
+          2.7,
+          3.1,
+          3.1
+        ],
+        [
+          2.62,
+          2.63,
+          2.75
+        ]
+      ],
+      "in_dev": false
+    }
+  ],
+  "conflict_text_hashes": [
+    "01ac96e2bbc934837262833e47f147580151a369c2e7cabb8b59c2a7e5409761",
+    "025a5dedbf659cbaead54f542873ed4243d2b0627788013487f909d254e68b49",
+    "03b562a4251e431007498739c73bb9bb9803a8fbb60359ea4b74ce85abb2dd91",
+    "047139b4ec4ac8e25ecc29ceac25917d9558202c84639970426a31d17bb4eb96",
+    "05af38dc7569c05ce34ae88b37f1a7c1f4c18a7fbe127b8c4e72108dd451cf2d",
+    "07a0b0962107485c3c1375cffa0f2ed9254efe640801713a6c4a358af3d8aa00",
+    "0eb06e6ecce291086ef08f804da046aa317d68b77e51f729551c72d7e5c022f6",
+    "15a442af3ebe5c8097e6440647982ced2f494569f1744d4a5aad4990a9b40dda",
+    "1b3a17ca273a98064d1957eec3ea94bc070c96abba76672577b1566b0b42b00a",
+    "1ca6224d82415820f9ab697b8bda590ee5b970fd236db937a3adf2b10a3928d1",
+    "1ea5c0f4d653669408b21f221ec6b43138754956a0455a98d6bea9398961fae7",
+    "22e919dd71885a5b521d4ba9b91e59bf7ff08fbdd4479e563c977a5524655ffa",
+    "27d5641e1003c710b50a459fb1cb116bbc5f15ffbdb50f0f9c507277c6c324a5",
+    "292a8ec40aebd458e54780930e730f3ab62acf439138f25276e574c37001e041",
+    "2a1aa637a0140e2bd2e94c6fc35e81d7efa52416ca3e3bd1fcc1aa68fc41cde3",
+    "2e33af27fe72f399f45ad125e5ebda6cc7d6db2fe946c7db5238d47ee0e663eb",
+    "2f62d41fe4bdd1077a3a89819e7f9bad63961f9808e93dc6f186cf18717e63d2",
+    "2fe1d43b9d8a33cb1133ad8cfa02fcd0041c74ca15426b526aed3c8f5866c6eb",
+    "3012839e2f9ed7e54ecb7882062300814b724fb08ba87f21031827833993dd91",
+    "33a18affe6791772cbe4ea31de180c9a2ce98ca7f709fedba46d23a2ca039fae",
+    "33f40b8bc6acb1d520bce999388114e5dad1534bcc50ebb9a94a86e0bba00712",
+    "36f7f926862d9739f90271f58d7e77bd2b4c13e620fdcc0351f108060985ca8e",
+    "41913c57db095c958a6b48be221c0c072862886e69e7c3105fbb1afc4f1d84f9",
+    "434ffeaec54e704277650ce2d556f1c5a1baa4cb58e186d3f0ac1c5f8a9c23e4",
+    "465f9e2e5411dc18794740096b7d5151e6ee4ce34ec2ae5399300c99f27d4c0e",
+    "4fe3768cd84810e3f93d278d1bfb714113aa80a9e90ec77cb17e692291b78e1d",
+    "501d497de05b1e65bd1ce3786be83693a9b3cadd8b16cf10b93e2ba2db533f9e",
+    "556addfd1aa1e07907eeb73b532a42a85bf0642c9ce917fcce041be341572177",
+    "61eeeb3b101030880239ba3cb4240a6889d928cc21d47b3bf21113522d1e3ff6",
+    "61fd56a0ccc1de53bb2be12eddd4989b791ea91731ed05129d548a90c0f5a2cf",
+    "63de5cb6cc0d46ad91f39db00e11d700109d33001209b39ba65e8ab6df285d9d",
+    "69317e87ed8b28faabe771ba39e0f10a3baf16a006af4aa85fd26e624b8b2696",
+    "6c0362fccdce82de3aab72c77eda101ef31599225424de28978aeefb38a88250",
+    "6cf31200daebffebcf3ff3c55c351bb60120e8d6186c37a0df417ef4291d8f42",
+    "6e695cb9eb7da74fa5bb1b52f4a3034d3da58fa70da49b8abe211d28f084075e",
+    "6eca92c9d7884283e4920d3c092149530dfe15da909a5dfefd4853a3c0ced560",
+    "71e017417fd647b33d3fc843b1560a05e2309a59da688e0f31690d628340d342",
+    "7a1e87fcbd79fe3dd4e073652b10e8f3db9351d853737df8f26a99015a0a9d39",
+    "7bbce7aa94ab4f872661a9d390e58ad73dc6d1c6b0d76cf270a2c02d0970103f",
+    "7d2d2f0cb24865388b65b4e771b316ae61d568c9448e032ab5a750e8a6dfac2d",
+    "80a6a628ad520d3aff39793cb04feaa874659d9af672b1471c226ce7faa61182",
+    "8217cc112ad25ffdaae6746963daba8ed042001b5ffb56b70419fc8ac68eabbb",
+    "82b6d3f788ccdd64ed4c7953137fb3cfc065370d314e4efb2392f79913bfd1e1",
+    "87605378dfa052040b1608aa9783a4aba45a77dfe066f16d9631ec775ac93bc3",
+    "89c56df94c07aae767044bce7a9acf4fb33b12bcb6f4528e1c5fb19b17da4fa3",
+    "8c4589cd96104c4063a5f8622ef2a63330cbf752cc32050badcb65310c713e28",
+    "91c0515aeb0cd7c4c212a78681a82cfa5d85232f954323ea3aa570723c60a6ce",
+    "93917e1ea66e049085e9af3bf4909d78cbdd92e511c2c53f1919c64ebde3d701",
+    "95420580fa7338fd0f75e787330abbacbb378105630ac6746fd27f78bd7d1349",
+    "9754dbb5c680619c3c8803ef1c6d7d9c38c389802a52f41c6fc0dd07b0399316",
+    "9b732b85599c6f2ec644e0cfb6fc7cbed93cd28ab148aec5294d3fcd5ba22750",
+    "9be16c343fcc4af5c70803b81baab267b6c2251611d6f21eab1ce87514092e10",
+    "9e581a7babfa2fb4059f3f6155dbdaf10c208ac8575b12ccaf755a507237575a",
+    "a858ce9bac5d18219b3d9c4bf12cd9461fd1c89288770ecf0a1d61797740ab85",
+    "b35e4b0465db8d990e76b76abfc59be27d9cd72856fb7b97e81d9bce798827d6",
+    "b74e48a0dcffb84872eb479c33b27c9464a22d86f569287bef07cee93060b0c8",
+    "c07b213f320994744e733469871325d3a2b9ffa7e52bff3741cc5c1b2a0b8c43",
+    "c356c6119118a9c7a1b89bd35f2f67ad613ea7690f91938798bcefee24aff5e1",
+    "c7d3912a342b4491e99d42b87c143c8c4f2c2678541b2e24b40aa6579dc6f342",
+    "cc169c75210accf87a57ba653bb54e105ffeac371550f87886653e560cc83501",
+    "cf3a0381d1af26946b1c17a2ae919bbd236f990b4bbdb99ad7efe257b56abdf8",
+    "d369d9254d127a1e9ec5a49398f7679dd40d07123cf3891cd7f7687b5a763ce3",
+    "db136d0b1cf95822fdb050440eddddff74330320d8bf54968c634c1ce8ea5ef1",
+    "dceffe2ffaf5e79175bca2ab643279a0c442271681f99cd3cd22e0078555c2f5",
+    "e0385558cb0c895b86d3bdbfcc37cf019ced0fe362585cf4377538a309e3ac8c",
+    "e32d718537026571313767a5747ea224dfbf058673ed85034b72684ec2f6dd48",
+    "e53be487227b2472f932952d05afa683f72fdecb471d83085886aea0ee025ba5",
+    "e6eda3504fb65466566101c7db58c75f2df3ed0d71232e19feb54df01c520e79",
+    "eab30049c94bd18f02655cf03c85230aa197a2e6d5f3f0384b472ee4408bf159",
+    "f63ea19ad410c05c3e77e50f419e48cf02eb974039dfdc5f31dc11dfc053803b",
+    "fac83c73fc9377013361df89921abe3e62bbe6e5955bf3b8161b34943895d82c"
+  ]
+}

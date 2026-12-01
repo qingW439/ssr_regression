@@ -1,0 +1,73 @@
+{
+  "source": "JULIELab/EmoBank emobank.csv",
+  "source_commit": "248ce2a43e165a66d31aeaed83cff9641d6654e0",
+  "source_csv_sha256": "6d9dead0323aba602f8e4dc3d23930dbcf81810005299abcfac1480e9fa6450f",
+  "train_rows": 8062,
+  "train_unique_ids": 8062,
+  "dev_rows": 1000,
+  "missing_text": 0,
+  "blank_text": 0,
+  "label_ranges": {
+    "V": [
+      1.2,
+      4.6
+    ],
+    "A": [
+      1.8,
+      4.4
+    ],
+    "D": [
+      2.0,
+      4.2
+    ]
+  },
+  "label_finite": true,
+  "normalization": "y_norm=(y-1)/4",
+  "computed_norm_ranges": {
+    "V": [
+      0.04999999999999999,
+      0.8999999999999999
+    ],
+    "A": [
+      0.2,
+      0.8500000000000001
+    ],
+    "D": [
+      0.25,
+      0.8
+    ]
+  },
+  "exact_duplicate_rows": 111,
+  "exact_duplicate_groups": 71,
+  "normalized_unique_texts": 7950,
+  "normalized_duplicate_groups": 71,
+  "normalized_duplicate_rows": 183,
+  "conflict_duplicate_groups": 71,
+  "conflict_duplicate_rows": 183,
+  "dev_unique_texts": 994,
+  "dev_train_text_overlap_groups": 20,
+  "dev_train_text_overlap_train_rows": 49,
+  "text_length": {
+    "mean": 87.15033490449021,
+    "p50": 69.0,
+    "p95": 216.0,
+    "max": 593
+  },
+  "top_domains": {
+    "SemEval": 956,
+    "Nathans": 740,
+    "hotel": 494,
+    "captured": 466,
+    "WhereToHongKong": 365,
+    "20020731": 309,
+    "wsj": 282,
+    "Fermentation": 204,
+    "The": 195,
+    "detroit": 189,
+    "WhatToHongKong": 182,
+    "A": 181,
+    "easy": 165,
+    "Ant": 147,
+    "Bartok": 117
+  }
+}
