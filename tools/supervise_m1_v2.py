@@ -51,6 +51,13 @@ def save(state):
     tmp.replace(STATE)
 
 
+def save_auto(auto):
+    AUTO_STATE.parent.mkdir(parents=True, exist_ok=True)
+    tmp = AUTO_STATE.with_suffix('.tmp')
+    tmp.write_text(json.dumps(auto, indent=2) + '\n')
+    tmp.replace(AUTO_STATE)
+
+
 def sha(p):
     return hashlib.sha256(p.read_bytes()).hexdigest()
 
@@ -177,6 +184,12 @@ def main():
             cur = [l for l in lines if l.startswith('[') and '/90]' in l]
             state['current_unit'] = cur[-1] if cur else None
             state['log_age_sec'] = int(time.time() - AUTO_LOG.stat().st_mtime)
+        if existing:
+            auto.setdefault('phases', {})['core'] = 'RUNNING'
+            auto['current_unit'] = state.get('current_unit')
+            auto['updated'] = time.strftime('%F %T')
+            auto['runner_pid'] = existing['pid']
+            save_auto(auto)
         state['gpu'] = gpu()
         state['gpu_lock_free'] = lock_free()
         state['last_check'] = time.strftime('%F %T')
