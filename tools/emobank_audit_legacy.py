@@ -13,7 +13,8 @@ import pandas as pd
 A = Path('/root/autodl-tmp/rankup_project')
 D = A / 'data/emobank_processed'
 SRC = A / 'data/emobank_source/EmoBank/corpus/emobank.csv'
-OUT = A / 'data/emobank_protocol_v2'
+TRAIN_ONLY = A / 'data/emobank_source/EmoBank/corpus/train_only.csv'
+OUT = A / 'data/emobank_protocol_v2/audit'
 OUT.mkdir(parents=True, exist_ok=True)
 LABELS = ('V', 'A', 'D')
 BUDGETS = (250, 500, 1000)
@@ -31,7 +32,7 @@ def th(s):
 
 def main():
     rows = []
-    with open(SRC, newline='', encoding='utf-8') as fh:
+    with open(TRAIN_ONLY if TRAIN_ONLY.exists() else SRC, newline='', encoding='utf-8') as fh:
         for r in csv.DictReader(fh):
             if r['split'].strip().lower() == 'train':
                 rows.append({'id': r['id'], 'text': r['text']})

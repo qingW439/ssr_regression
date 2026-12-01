@@ -1,0 +1,5 @@
+2026-12-01: container has no GPU device.
+/dev/nvidia0: No such file or directory
+nvidia-smi: Permission denied (0-byte binary)
+torch.cuda.is_available() == False
+Therefore UVR-v2 training, smoke tests and 500-label matched runs were NOT executed.

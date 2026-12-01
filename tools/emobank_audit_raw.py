@@ -12,8 +12,9 @@ import pandas as pd
 
 A = Path('/root/autodl-tmp/rankup_project')
 SRC = A / 'data/emobank_source/EmoBank/corpus/emobank.csv'
+TRAIN_ONLY = A / 'data/emobank_source/EmoBank/corpus/train_only.csv'
 DEV = A / 'data/emobank_processed/dev_gold.parquet'
-OUT = A / 'data/emobank_protocol_v2'
+OUT = A / 'data/emobank_protocol_v2/audit'
 OUT.mkdir(parents=True, exist_ok=True)
 LABELS = ('V', 'A', 'D')
 
@@ -31,7 +32,7 @@ def sha(s: str) -> str:
 def main():
     rows = []
     # Stream the official CSV: only TRAIN rows are retained/parsed.
-    with open(SRC, newline='', encoding='utf-8') as fh:
+    with open(TRAIN_ONLY if TRAIN_ONLY.exists() else SRC, newline='', encoding='utf-8') as fh:
         for r in csv.DictReader(fh):
             if r['split'].strip().lower() != 'train':
                 continue

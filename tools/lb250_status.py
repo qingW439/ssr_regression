@@ -21,6 +21,8 @@ A = Path('/root/autodl-tmp/rankup_project')
 sys.path.insert(0, str(REPO))
 sys.path.insert(0, str(REPO / 'src/hdtm'))
 from budget_protocol import BudgetProtocol  # noqa: E402
+from initialization import resolve_init  # noqa: E402
+from artifact_meta import validate_meta  # noqa: E402
 
 DIMS = ('V', 'A', 'D')
 ARMS = ('hs', 'hdtm', 'pce', 'rankup3d', 'hdtd')
@@ -37,6 +39,20 @@ def sha_file(p: Path) -> str:
 def _ccc(y, p):
     return float(2 * ((y - y.mean()) * (p - p.mean())).mean()
                  / (y.var() + p.var() + (y.mean() - p.mean()) ** 2 + 1e-12))
+
+
+def _v2_meta(z, P, require, name):
+    if 'meta' not in z.files:
+        return [f'{name}: missing provenance meta']
+    return _v2_meta_dict(json.loads(str(z['meta'])), P, require, name)
+
+
+def _v2_meta_dict(meta, P, require, name):
+    try:
+        validate_meta(meta, P, require, name=name)
+        return []
+    except SystemExit as e:
+        return [str(e)]
 
 
 def check_teacher(P: BudgetProtocol, j: int) -> list[str]:
@@ -62,6 +78,10 @@ def check_teacher(P: BudgetProtocol, j: int) -> list[str]:
             issues.append(f"budget {int(z['budget'])} != {P.budget}")
         if 'u_ids_sha256' in z.files and str(z['u_ids_sha256']) != P.u_ids_sha256():
             issues.append('u_ids_sha256 differs')
+        if P.protocol == 'v2':
+            init = resolve_init(P.init_kind, P.protocol)
+            issues += _v2_meta(z, P, {'teacher': j, 'target': P.target, 'init_kind': P.init_kind,
+                                      'init_sha256': init.weight_sha256}, f'teacher{j}')
         y, hp, up, pr = z['hold_y'], z['hold_pred'], z['u_pred'], z['u_probs']
         if y.shape != (len(ho), 3) or hp.shape != (len(ho), 3):
             issues.append(f'hold shapes {y.shape} {hp.shape}')
@@ -103,6 +123,16 @@ def check_fused(P: BudgetProtocol) -> list[str]:
             issues.append('fused probs differ from teacher mean')
         if 'u_ids_sha256' in z.files and str(z['u_ids_sha256']) != P.u_ids_sha256():
             issues.append('fused u_ids_sha256 differs')
+        if P.protocol == 'v2':
+            init = resolve_init(P.init_kind, P.protocol)
+            issues += _v2_meta(z, P, {'init_kind': P.init_kind, 'target': P.target,
+                                      'init_sha256': init.weight_sha256}, 'fused')
+            import torch
+            from hist_loss import decode_corrected
+            q = torch.tensor(pr, dtype=torch.float32)
+            v = decode_corrected(torch.log(q.clamp_min(1e-12))).numpy()
+            if not np.allclose(v, val, atol=1e-6):
+                issues.append('fused u_value not reproducible from fused probabilities')
     except Exception as exc:
         issues.append(f'fused read error: {exc}')
     return issues
@@ -126,6 +156,12 @@ def check_pce(P: BudgetProtocol) -> list[str]:
             issues.append('pce sha_uids differs')
         if not ck.get('finite_encoder', False):
             issues.append('pce encoder nonfinite')
+        if P.protocol == 'v2':
+            init = resolve_init(P.init_kind, P.protocol)
+            issues += _v2_meta_dict(ck.get('meta', {}), P,
+                                    {'total_steps': P.pce_steps(), 'fused_sha256': sha_file(P.fused_path()),
+                                     'init_kind': P.init_kind, 'target': P.target,
+                                     'init_sha256': init.weight_sha256}, 'pce')
     except Exception as exc:
         issues.append(f'pce read error: {exc}')
     return issues
@@ -146,6 +182,12 @@ def check_run(P: BudgetProtocol, arm: str, run_dir: str | Path | None = None) ->
             issues.append(f"config budget {cfg.get('budget')} != {P.budget}")
         if int(cfg.get('seed', -1)) != P.seed or int(cfg.get('fold', -1)) != P.fold:
             issues.append('config seed/fold mismatch')
+        if P.protocol == 'v2':
+            init = resolve_init(P.init_kind, P.protocol)
+            req = {'init_kind': P.init_kind, 'target': P.target, 'init_sha256': init.weight_sha256}
+            if arm in ('hdtm', 'pce', 'hdtd'):
+                req['fused_sha256'] = sha_file(P.fused_path())
+            issues += _v2_meta_dict(rep.get('meta', {}), P, req, f'run-{arm}')
         if arm in ('hs', 'hdtm', 'pce', 'hdtd'):
             if int(rep.get('seed', -1)) != P.seed or int(rep.get('fold', -1)) != P.fold:
                 issues.append('result seed/fold mismatch')
@@ -225,9 +267,11 @@ def main():
     ap.add_argument('--run-dir', type=Path, default=None,
                     help='explicit run directory (for ablations outside the standard namespace)')
     ap.add_argument('--protocol', choices=('v1', 'v2'), default='v1')
+    ap.add_argument('--init', choices=('raw', 'uvr_v2', 'uvr_legacy'), default='raw')
+    ap.add_argument('--target', choices=('gauss', 'hard', 'linear', 'ggl'), default='gauss')
     ap.add_argument('--quiet', action='store_true')
     a = ap.parse_args()
-    P = BudgetProtocol(a.budget, a.seed, a.fold, protocol=a.protocol)
+    P = BudgetProtocol(a.budget, a.seed, a.fold, protocol=a.protocol, init=a.init, target=a.target)
     if a.stage == 'teacher':
         issues = check_teacher(P, a.j)
     elif a.stage == 'fused':

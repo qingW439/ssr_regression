@@ -23,6 +23,7 @@ from sklearn.model_selection import StratifiedKFold
 
 A = Path('/root/autodl-tmp/rankup_project')
 SRC = A / 'data/emobank_source/EmoBank/corpus/emobank.csv'
+TRAIN_ONLY = A / 'data/emobank_source/EmoBank/corpus/train_only.csv'
 DEV = A / 'data/emobank_processed/dev_gold.parquet'
 OUT = Path(__import__('os').environ.get('EMOBANK_V2_OUT', str(A / 'data/emobank_protocol_v2')))
 LABELS = ('V', 'A', 'D')
@@ -58,11 +59,13 @@ def sha_ids(ids):
 
 
 def main():
+    if (OUT / 'DATASET_MANIFEST.json').exists() and not __import__('os').environ.get('EMOBANK_V2_ALLOW_REBUILD'):
+        raise SystemExit(f'{OUT} is frozen; rebuild only into a temporary EMOBANK_V2_OUT')
     OUT.mkdir(parents=True, exist_ok=True)
     for sub in ('labeled', 'folds', 'private'):
         (OUT / sub).mkdir(exist_ok=True)
     rows = []
-    with open(SRC, newline='', encoding='utf-8') as fh:
+    with open(TRAIN_ONLY if TRAIN_ONLY.exists() else SRC, newline='', encoding='utf-8') as fh:
         for r in csv.DictReader(fh):
             if r['split'].strip().lower() != 'train':
                 continue
@@ -142,6 +145,7 @@ def main():
     manifest = {'version': 'v2', 'n_unlabeled': len(un), 'n_candidates': len(cand_df),
                 'source_commit': '248ce2a43e165a66d31aeaed83cff9641d6654e0',
                 'source_csv_sha256': '6d9dead0323aba602f8e4dc3d23930dbcf81810005299abcfac1480e9fa6450f',
+                'train_only_csv_sha256': sha_file(TRAIN_ONLY) if TRAIN_ONLY.exists() else '',
                 'unlabeled_seed': UNLABELED_SEED, 'split_seed': SPLIT_SEED,
                 'seeds': {}, 'budgets': list(BUDGETS)}
     for s in SEEDS:

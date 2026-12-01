@@ -30,10 +30,11 @@ sys.path.insert(0, str(REPO / 'src/hdtm'))
 from semilearn.datasets.nlp_datasets.emobank import GoldData, TextCollator, read_gold  # noqa: E402
 from scripts.vad_research.train_roberta_vad_supervised import RobertaVADRegressor, set_seed  # noqa: E402
 from hist_loss import K, HistHead, decode_corrected, gaussian_target, hist_loss  # noqa: E402
-from budget_protocol import BudgetProtocol, assert_v2_output  # noqa: E402
+from budget_protocol import BudgetProtocol, assert_v2_output
+from initialization import resolve_init  # noqa: E402
 
 DATA = ROOT / 'data/emobank_processed'
-UVR = ROOT / 'pretrained/roberta-base-simcse'
+UVR = ROOT / 'pretrained/roberta-base'  # replaced by --init resolver
 AV = ROOT / 'Semi-Supervised-Regression-avrrc/outputs'
 A = ROOT / 'm1_v2_assets'
 DIMS = ('V', 'A', 'D')
@@ -140,6 +141,8 @@ def main():
     ap.add_argument('--device', default='cuda')
     a = ap.parse_args()
     out = a.out_dir.resolve()
+    init = resolve_init(a.init, a.protocol)
+    UVR = init.path
     assert_v2_output(a.protocol, out)
     if out.exists() and any(out.iterdir()):
         raise FileExistsError(out)
@@ -147,11 +150,16 @@ def main():
     dev = torch.device(a.device)
     set_seed(1000 * a.seed + a.fold)
 
-    P = BudgetProtocol(a.budget, a.seed, a.fold, protocol=a.protocol)
+    P = BudgetProtocol(a.budget, a.seed, a.fold, protocol=a.protocol, init=a.init, target='gauss')
     lb = P.load_labels()
     tr, ho = P.student_unit()
     u_ids, u_texts = P.load_unlabeled()
     z = np.load(a.fused, allow_pickle=True)
+    from artifact_meta import build_meta, validate_meta, config_sha, sha_file
+    if 'meta' not in z.files and P.protocol == 'v2':
+        raise SystemExit('fused cache lacks provenance metadata')
+    if 'meta' in z.files and P.protocol == 'v2':
+        validate_meta(json.loads(str(z['meta'])), P, {'init_kind': a.init, 'target': 'gauss'}, name='fused')
     assert list(z['u_ids']) == list(u_ids), 'U id order mismatch'
     assert list(z['u_ids']) == list(P.load_u_ids()), 'fused u_ids differ from protocol'
     q_prob = torch.tensor(z['u_probs'], device=dev)          # (N,3,K)
@@ -165,6 +173,10 @@ def main():
     model = HistVAD().to(dev)
     if a.encoder_init is not None:
         ck = torch.load(a.encoder_init, map_location='cpu', weights_only=False)
+        pmeta = json.loads(ck['meta']) if 'meta' in ck else {}
+        if P.protocol == 'v2':
+            validate_meta(pmeta, P, {'total_steps': P.pce_steps(), 'fused_sha256': sha_file(a.fused),
+                                     'init_kind': a.init, 'target': 'gauss'}, name='encoder_init')
         model.encoder.load_state_dict(ck['encoder'])
         print(f'encoder-init loaded from {a.encoder_init}', flush=True)
     opt = torch.optim.AdamW(param_groups(model, a.lr, a.layer_decay), weight_decay=a.weight_decay)
@@ -244,7 +256,12 @@ def main():
     torch.save({'model': ro.state_dict(), 'arm': a.arm, 'seed': a.seed, 'fold': a.fold}, out / 'readout.pth')
 
     Y = ho[['V_norm', 'A_norm', 'D_norm']].to_numpy(np.float32)
+    meta = build_meta(P, init_kind=a.init, init_sha256=init.weight_sha256, target='gauss',
+                      fused_sha256=sha_file(a.fused), config_sha256=config_sha(vars(a)),
+                      encoder_init_sha256=sha_file(a.encoder_init) if a.encoder_init else None,
+                      arm=a.arm)
     rep = {'arm': a.arm, 'seed': a.seed, 'fold': a.fold, 'lam': a.lam, 'budget': a.budget,
+           'meta': meta, 'init_kind': a.init, 'init_sha256': init.weight_sha256,
            'n_params': int(sum(p.numel() for p in model.parameters())),
            'base_metrics': metrics(Y, base_ho), 'metrics': metrics(Y, ro_ho),
            'train_log': logs, 'config': {k: (str(v) if isinstance(v, Path) else v) for k, v in vars(a).items()}}

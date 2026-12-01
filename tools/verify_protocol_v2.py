@@ -15,14 +15,14 @@ REPO = A / 'ssr_regression'
 V2 = A / 'data/emobank_protocol_v2'
 sys.path.insert(0, str(REPO))
 sys.path.insert(0, str(REPO / 'src/hdtm'))
-from dataset_protocol_v2 import ProtocolV2  # noqa: E402
+from dataset_protocol_v2 import ProtocolV2, normalize_text  # noqa: E402
 from budget_protocol import BudgetProtocol  # noqa: E402
 
 LABELS = ('V', 'A', 'D')
 
 
 def norm(s):
-    return ' '.join(str(s).replace('\u200b', '').replace('\ufeff', '').split()).casefold()
+    return normalize_text(s)
 
 
 def sha_ids(ids):
@@ -41,7 +41,9 @@ def main():
         results.append({'id': tid, 'name': name, 'ok': bool(ok), 'evidence': evidence})
 
     # 1 source
-    rec(1, 'official TRAIN source', man['source_commit'] == '248ce2a43e165a66d31aeaed83cff9641d6654e0'
+    src_repo = A / 'data/emobank_source/EmoBank'
+    actual_commit = subprocess.check_output(['git', '-C', str(src_repo), 'rev-parse', 'HEAD'], text=True).strip()
+    rec(1, 'official TRAIN source', actual_commit == man['source_commit']
         and cleaning['official_train_rows'] == 8062,
         {'commit': man['source_commit'], 'csv_sha256': man['source_csv_sha256'], 'rows': cleaning['official_train_rows']})
 
@@ -136,7 +138,15 @@ def main():
         t = (REPO / f).read_text()
         if 'private/candidate_labels' in t or 'candidate_labels.parquet' in t:
             code_hits.append(f)
-    ok10 = not ({'V', 'A', 'D', 'V_norm'} & keys) and not code_hits
+    cand_ids = {c['id'] for c in pub['candidates']}
+    real_access_ok = True
+    for b in (250, 500, 1000):
+        for s in range(3):
+            lb = pd.read_parquet(V2 / 'labeled' / f'lb{b}_s{s}.parquet')
+            real_access_ok &= set(lb['id']) <= cand_ids
+            pp = ProtocolV2(b, s, 0, verify=False)
+            real_access_ok &= 'private' not in str(pp.label_path)
+    ok10 = not ({'V', 'A', 'D', 'V_norm'} & keys) and not code_hits and real_access_ok
     rec(10, 'hidden candidate labels not readable by training code', ok10,
         {'public_keys': sorted(keys), 'code_hits': code_hits})
 
@@ -166,14 +176,16 @@ def main():
     # 13 TEST never parsed
     test_file = A / 'data/emobank_processed/test_gold.parquet'
     audit_code = (REPO / 'tools/build_emobank_protocol_v2.py').read_text() + (REPO / 'tools/emobank_audit_raw.py').read_text()
-    ok13 = 'test_gold' not in audit_code and test_file.stat().st_mtime < (V2 / 'DATASET_MANIFEST.json').stat().st_mtime
+    ok13 = ('test_gold' not in audit_code and 'train_only' in audit_code
+            and not any('test' in k for k in h1))
     rec(13, 'TEST not accessed', ok13, {'test_mtime': test_file.stat().st_mtime,
                                         'test_in_v2_hashes': any('test' in k for k in h1)})
 
     # 14 old assets untouched
-    old = A / 'data/emobank_processed/lb250_s0/train_lb.parquet'
-    ok14 = old.stat().st_mtime < (V2 / 'DATASET_MANIFEST.json').stat().st_mtime
-    rec(14, 'old datasets not overwritten', ok14, {'old_mtime': old.stat().st_mtime})
+    snap = json.loads((V2 / 'audit/OLD_ASSETS_HASHES.json').read_text())
+    ok14 = all(hashlib.sha256((A / rel).read_bytes()).hexdigest() == rec_['sha256']
+               for rel, rec_ in snap.items())
+    rec(14, 'old datasets not overwritten', ok14, {'files': len(snap)})
 
     # 15 repeat hash (same as 2, explicit)
     rec(15, 'repeat generation identical hashes', h1 == h2, {'identical': h1 == h2})

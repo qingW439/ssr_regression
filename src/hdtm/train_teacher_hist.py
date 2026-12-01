@@ -28,10 +28,11 @@ from semilearn.datasets.nlp_datasets.emobank import GoldData, TextCollator, read
 from scripts.vad_research.train_roberta_vad_supervised import RobertaVADRegressor, set_seed  # noqa: E402
 from hist_loss import (K, HistHead, decode_corrected, decode_expectation, gaussian_target,
                        hist_loss)  # noqa: E402
-from budget_protocol import BudgetProtocol, assert_v2_output  # noqa: E402
+from budget_protocol import BudgetProtocol, assert_v2_output
+from initialization import resolve_init  # noqa: E402
 
 DATA = ROOT / 'data/emobank_processed'
-UVR = ROOT / 'pretrained/roberta-base-simcse'
+UVR = ROOT / 'pretrained/roberta-base'  # replaced by --init resolver
 A = ROOT / 'm1_v2_assets'
 
 
@@ -142,11 +143,13 @@ def main():
     ap.add_argument('--readout-wd', type=float, default=0.01)
     ap.add_argument('--device', default='cuda')
     a = ap.parse_args()
+    init = resolve_init(a.init, a.protocol)
+    UVR = init.path
     assert_v2_output(a.protocol, a.out)
     dev = torch.device(a.device)
     set_seed(1000 * a.seed + a.fold)
 
-    P = BudgetProtocol(a.budget, a.seed, a.fold, protocol=a.protocol)
+    P = BudgetProtocol(a.budget, a.seed, a.fold, protocol=a.protocol, init=a.init, target=a.target)
     lb = P.load_labels()
     split = P.load_split()
     tr, ho, q = P.teacher_unit(a.j, lb=lb, split=split)
@@ -208,6 +211,9 @@ def main():
     u_probs = predict_probs(model, u_texts, tok, dev)
 
     a.out.parent.mkdir(parents=True, exist_ok=True)
+    from artifact_meta import build_meta, meta_json, config_sha
+    meta = build_meta(P, init_sha256=init.weight_sha256, teacher=int(a.j), target=a.target,
+                      config_sha256=config_sha(vars(a)))
     np.savez(a.out, hold_ids=np.array(ho['id'].tolist(), dtype=object),
              train_ids=np.array(tr['id'].tolist(), dtype=object),
              hold_y=ho[['V_norm', 'A_norm', 'D_norm']].to_numpy(np.float32),
@@ -218,7 +224,8 @@ def main():
              query_y=q[['V_norm', 'A_norm', 'D_norm']].to_numpy(np.float32) if len(q) else np.zeros((0, 3), np.float32),
              query_pred=q_pred.astype(np.float32),
              u_ids=u_ids, u_pred=u_pred.astype(np.float32), u_probs=u_probs.astype(np.float32),
-             budget=np.int64(a.budget), u_ids_sha256=np.array(P.u_ids_sha256()))
+             budget=np.int64(a.budget), u_ids_sha256=np.array(P.u_ids_sha256()),
+             init_sha256=np.array(init.weight_sha256), meta=np.array(meta_json(meta)))
     resid = ho[['V_norm', 'A_norm', 'D_norm']].to_numpy(np.float32) - ho_pred
     print('DONE', a.out, 'budget', a.budget, 'hold_mae', float(np.abs(resid).mean() * 4),
           'pred_sd', ho_pred.std(0).round(4).tolist(), flush=True)

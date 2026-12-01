@@ -73,7 +73,8 @@ class BudgetProtocol:
     """Resolve and validate every path needed by one (budget, seed, fold) unit."""
 
     def __init__(self, budget: int = 500, seed: int = 0, fold: int = 0,
-                 root: str | Path | None = None, protocol: str = 'v1'):
+                 root: str | Path | None = None, protocol: str = 'v1',
+                 init: str = 'raw', target: str = 'gauss'):
         if budget not in SUPPORTED_BUDGETS:
             raise ValueError(f'budget must be one of {SUPPORTED_BUDGETS}, got {budget}')
         if seed not in (0, 1, 2):
@@ -83,6 +84,8 @@ class BudgetProtocol:
         if protocol not in ('v1', 'v2'):
             raise ValueError(f'protocol must be v1/v2, got {protocol}')
         self.protocol = protocol
+        self.init_kind = init
+        self.target = target
         self.budget = int(budget)
         self.seed = int(seed)
         self.fold = int(fold)
@@ -99,10 +102,11 @@ class BudgetProtocol:
             self.u_ids_path = self.v2.u_ids_path
             self.manifest_path = self.v2.fold_manifest_path
             self.split_path = self.v2.split_path
-            self.teacher_dir = self.v2.teacher_dir
-            self.fused_dir = self.v2.fused_dir
-            self.pretrain_dir = self.v2.pretrain_dir
-            self.student_root = self.v2.student_root
+            self.teacher_dir = self.v2.teacher_dir(init, target)
+            self.fused_dir = self.v2.fused_dir(init, target)
+            self.pretrain_dir = self.v2.pretrain_dir(init, target)
+            self.student_root = self.v2.student_root(init, target)
+            self.unit_dir = self.v2.unit_dir(init, target)
             self.phase = 'v2'
         else:
             self.label_path = self.data / f'lb{self.budget}_s{self.seed}' / 'train_lb.parquet'
@@ -314,6 +318,10 @@ class BudgetProtocol:
 
 
 def assert_v2_output(protocol: str, path) -> None:
-    """Refuse to write a v2 run into a legacy v1 asset directory."""
-    if protocol == 'v2' and 'm1_v2_final' not in str(Path(path).resolve()):
-        raise SystemExit(f'v2 training must write under m1_v2_final/, got {path}')
+    """Real-path check: v2 outputs must live under <SSR_ASSETS>/m1_v2_final."""
+    if protocol != 'v2':
+        return
+    base = (Path(os.environ.get('SSR_ASSETS', '/root/autodl-tmp/rankup_project')) / 'm1_v2_final').resolve()
+    p = Path(path).resolve()
+    if not (p == base or base in p.parents):
+        raise SystemExit(f'v2 training must write under {base}, got {p}')

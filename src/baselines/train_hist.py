@@ -29,10 +29,11 @@ sys.path.insert(0, str(REPO / 'src/hdtm'))
 from semilearn.datasets.nlp_datasets.emobank import GoldData, TextCollator, read_gold  # noqa: E402
 from scripts.vad_research.train_roberta_vad_supervised import RobertaVADRegressor, set_seed  # noqa: E402
 from hist_loss import K, HistHead, decode_corrected, decode_expectation, decode_median, hist_loss  # noqa: E402
-from budget_protocol import BudgetProtocol, assert_v2_output  # noqa: E402
+from budget_protocol import BudgetProtocol, assert_v2_output
+from initialization import resolve_init  # noqa: E402
 
 DATA = ROOT / 'data/emobank_processed'
-UVR = ROOT / 'pretrained/roberta-base-simcse'
+UVR = ROOT / 'pretrained/roberta-base'  # replaced by --init resolver
 AV = ROOT / 'Semi-Supervised-Regression-avrrc/outputs'
 A = ROOT / 'm1_v2_assets'
 DIMS = ('V', 'A', 'D')
@@ -146,6 +147,8 @@ def main():
     ap.add_argument('--device', default='cuda')
     a = ap.parse_args()
     out = a.out_dir.resolve()
+    init = resolve_init(a.init, a.protocol)
+    UVR = init.path
     assert_v2_output(a.protocol, out)
     if out.exists() and any(out.iterdir()):
         raise FileExistsError(out)
@@ -153,7 +156,7 @@ def main():
     dev = torch.device(a.device)
     set_seed(1000 * a.seed + a.fold)
 
-    P = BudgetProtocol(a.budget, a.seed, a.fold, protocol=a.protocol)
+    P = BudgetProtocol(a.budget, a.seed, a.fold, protocol=a.protocol, init=a.init, target='gauss')
     lb = P.load_labels()
     tr, ho = P.student_unit()
     u_ids, u_texts = P.load_unlabeled()
@@ -248,7 +251,11 @@ def main():
     torch.save({'model': ro.state_dict(), 'arm': a.arm, 'seed': a.seed, 'fold': a.fold}, out / 'readout.pth')
 
     Y = ho[['V_norm', 'A_norm', 'D_norm']].to_numpy(np.float32)
+    from artifact_meta import build_meta, config_sha
+    meta = build_meta(P, init_kind=a.init, init_sha256=init.weight_sha256, target='gauss',
+                      config_sha256=config_sha(vars(a)), arm=a.arm)
     rep = {'arm': a.arm, 'seed': a.seed, 'fold': a.fold, 'bins': K,
+           'meta': meta, 'init_kind': a.init, 'init_sha256': init.weight_sha256,
            'base_metrics': metrics(Y, base_ho), 'metrics': metrics(Y, ro_ho),
            'diagnostic_median_metrics': metrics(Y, diag_ho),
            'diagnostic_raw_expectation_metrics': metrics(Y, raw_ho),

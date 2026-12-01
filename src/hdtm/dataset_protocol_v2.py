@@ -4,6 +4,8 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
+import unicodedata
 from pathlib import Path
 
 import numpy as np
@@ -29,6 +31,11 @@ def _sha_ids(ids) -> str:
     return h.hexdigest()
 
 
+def normalize_text(s) -> str:
+    s = unicodedata.normalize('NFKC', str(s)).replace('\u200b', '').replace('\ufeff', '')
+    return ' '.join(s.split()).casefold()
+
+
 class ProtocolV2Error(RuntimeError):
     pass
 
@@ -42,7 +49,8 @@ class ProtocolV2:
             raise ValueError((seed, fold))
         self.budget, self.seed, self.fold = int(budget), int(seed), int(fold)
         self.root = Path(root or V2)
-        self.namespace = self.root.parent / 'm1_v2_final'
+        self.project = self.root.parents[1]
+        self.namespace = Path(os.environ.get('SSR_V2_NAMESPACE', str(self.project / 'm1_v2_final')))
         self.manifest = json.loads((self.root / 'DATASET_MANIFEST.json').read_text())
         self.hashes = json.loads((self.root / 'HASHES.json').read_text())
         self.label_path = self.root / 'labeled' / f'lb{budget}_s{seed}.parquet'
@@ -114,30 +122,35 @@ class ProtocolV2:
         return (len(self.load_u_ids()) + bs - 1) // bs
 
     # ---------------------------------------------------------------- output paths
-    @property
-    def teacher_dir(self):
-        return self.namespace / 'teachers'
+    def unit_dir(self, init: str = 'raw', target: str = 'gauss') -> Path:
+        return self.namespace / f'lb{self.budget}' / f'init-{init}' / f'target-{target}'
 
-    @property
-    def fused_dir(self):
-        return self.namespace / 'fused'
+    def teacher_dir(self, init: str = 'raw', target: str = 'gauss') -> Path:
+        return self.unit_dir(init, target) / 'teachers'
 
-    @property
-    def pretrain_dir(self):
-        return self.namespace / 'pretrain'
+    def fused_dir(self, init: str = 'raw', target: str = 'gauss') -> Path:
+        return self.unit_dir(init, target) / 'fused'
 
-    @property
-    def student_root(self):
-        return self.namespace / 'students'
+    def pretrain_dir(self, init: str = 'raw', target: str = 'gauss') -> Path:
+        return self.unit_dir(init, target) / 'pretrain'
 
-    def teacher_path(self, j):
-        return self.teacher_dir / f'B_s{self.seed}_f{self.fold}_j{j}.npz'
+    def student_root(self, init: str = 'raw', target: str = 'gauss') -> Path:
+        return self.unit_dir(init, target) / 'students'
 
-    def fused_path(self):
-        return self.fused_dir / f'B_s{self.seed}_f{self.fold}.npz'
+    def teacher_path(self, j: int, init: str = 'raw', target: str = 'gauss') -> Path:
+        return self.teacher_dir(init, target) / f'B_s{self.seed}_f{self.fold}_j{j}.npz'
 
-    def pretrain_path(self, tag='pce'):
-        return self.pretrain_dir / f'{tag}_s{self.seed}_f{self.fold}.pth'
+    def fused_path(self, init: str = 'raw', target: str = 'gauss') -> Path:
+        return self.fused_dir(init, target) / f'B_s{self.seed}_f{self.fold}.npz'
+
+    def pretrain_path(self, tag: str = 'pce', init: str = 'raw', target: str = 'gauss') -> Path:
+        return self.pretrain_dir(init, target) / f'{tag}_s{self.seed}_f{self.fold}.pth'
+
+    def student_dir(self, arm: str, init: str = 'raw', target: str = 'gauss') -> Path:
+        return self.student_root(init, target) / f'{arm}_s{self.seed}_f{self.fold}'
+
+    def dataset_sha256(self) -> str:
+        return _sha_file(self.root / 'DATASET_MANIFEST.json')
 
     # ---------------------------------------------------------------- validation
     def validate(self) -> dict:
@@ -177,14 +190,13 @@ class ProtocolV2:
             raise ProtocolV2Error('labeled/unlabeled ID overlap')
         ulb = pd.read_parquet(self.ulb_path)
         lab = lb[['id', 'text']]
-        norm = lambda s: ' '.join(str(s).replace('\u200b', '').replace('\ufeff', '').split()).casefold()
-        lh = set(lab['text'].map(norm))
-        uh = set(ulb['text'].map(norm))
+        lh = set(lab['text'].map(normalize_text))
+        uh = set(ulb['text'].map(normalize_text))
         if lh & uh:
             raise ProtocolV2Error(f'labeled/unlabeled text overlap: {len(lh & uh)}')
         # DEV text isolation (id/text only; dev labels never read)
         dev = pd.read_parquet(A / 'data/emobank_processed/dev_gold.parquet', columns=['id', 'text'])
-        dh = set(dev['text'].map(norm))
+        dh = set(dev['text'].map(normalize_text))
         if (lh | uh) & dh:
             raise ProtocolV2Error('train pool overlaps DEV text')
         out['ok'] = True

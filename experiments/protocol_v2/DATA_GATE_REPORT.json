@@ -1,0 +1,23 @@
+{
+  "DATA_PROTOCOL_VALID": true,
+  "INITIALIZATION_VALID": true,
+  "CACHE_BINDING_VALID": true,
+  "TRAINING_ENTRY_VALID": true,
+  "details": {
+    "units": 45,
+    "teacher_splits": 180,
+    "unique_paths": {
+      "teacher": 180,
+      "fused": 45,
+      "pce": 45,
+      "student": 180
+    },
+    "train_only_sha256": "126a16acc31fd53572d2cbcbecfc2b02547e5f833a029a59958d52f67c4674be",
+    "raw_sha256": "5bde1d28afb363d0103324efeb5afc8b2b397fe5e04beabb9b1ef355255ade81",
+    "model_state_hash": "3fe9dbaaeb1f27331daf33b650d13b39e48cf003c64d15f250c0dea3159d4f81",
+    "entrypoints": 6
+  },
+  "GPU_AVAILABLE": false,
+  "UVR_V2_READY": false,
+  "all_true": true
+}

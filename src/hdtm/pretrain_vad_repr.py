@@ -24,6 +24,7 @@ from torch.utils.data import DataLoader, Dataset
 from transformers import AutoTokenizer
 
 A = Path(os.environ.get('SSR_ASSETS', '/root/autodl-tmp/rankup_project'))
+UVR = A / 'pretrained/roberta-base'  # replaced by --init resolver
 REPO = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(REPO / 'src/hdtm'))
 sys.path.insert(0, str(REPO))
@@ -31,7 +32,8 @@ from hist_loss import hist_loss  # noqa: E402
 from semilearn.datasets.nlp_datasets.emobank import TextCollator  # noqa: E402
 from scripts.vad_research.train_roberta_vad_supervised import RobertaVADRegressor, set_seed  # noqa: E402
 from hist_loss import HistHead  # noqa: E402
-from budget_protocol import BudgetProtocol, assert_v2_output  # noqa: E402
+from budget_protocol import BudgetProtocol, assert_v2_output
+from initialization import resolve_init  # noqa: E402
 
 DIMS = ('V', 'A', 'D')
 
@@ -52,7 +54,7 @@ class VADReprModel(torch.nn.Module):
 
     def __init__(self, dropout=0.1):
         super().__init__()
-        base = RobertaVADRegressor(str(A / 'pretrained/roberta-base-simcse'), dropout=dropout, offline=True)
+        base = RobertaVADRegressor(str(UVR), dropout=dropout, offline=True)
         self.encoder = base.encoder
         self.dropout = base.dropout
         self.head = HistHead(self.encoder.config.hidden_size)
@@ -119,13 +121,20 @@ def main():
     ap.add_argument('--layer-decay', type=float, default=0.75)
     ap.add_argument('--device', default='cuda')
     a = ap.parse_args()
+    init = resolve_init(a.init, a.protocol)
+    UVR = init.path
     assert_v2_output(a.protocol, a.out)
     dev = torch.device(a.device)
     set_seed(1000 * a.seed + a.fold)
 
-    P = BudgetProtocol(a.budget, a.seed, a.fold, protocol=a.protocol)
+    P = BudgetProtocol(a.budget, a.seed, a.fold, protocol=a.protocol, init=a.init, target='gauss')
     fused_path = P.fused_path()
     z = np.load(fused_path, allow_pickle=True)
+    from artifact_meta import build_meta, meta_json, validate_meta, config_sha
+    if 'meta' not in z.files and P.protocol == 'v2':
+        raise SystemExit('fused cache lacks provenance metadata')
+    if 'meta' in z.files and P.protocol == 'v2':
+        validate_meta(json.loads(str(z['meta'])), P, {'init_kind': a.init, 'target': 'gauss'}, name='fused')
     u_ids = P.load_u_ids()
     assert list(z['u_ids']) == list(u_ids), 'u id mismatch'
     q_val = torch.tensor(z['u_value'], dtype=torch.float32, device=dev)
@@ -134,7 +143,7 @@ def main():
     texts = [u_all.at[i, 'text'] for i in u_ids]
     print(f'pretrain budget={a.budget} mode={a.mode} unlabeled={len(u_ids)}', flush=True)
 
-    tok = AutoTokenizer.from_pretrained(str(A / 'pretrained/roberta-base-simcse'), local_files_only=True, use_fast=True)
+    tok = AutoTokenizer.from_pretrained(str(UVR), local_files_only=True, use_fast=True)
     model = VADReprModel().to(dev)
     opt = torch.optim.AdamW(param_groups(model, a.lr, a.layer_decay), weight_decay=a.weight_decay)
     dl = DataLoader(UTexts(texts), batch_size=a.batch_size, shuffle=True, drop_last=False,
@@ -181,8 +190,12 @@ def main():
             for chunk in iter(lambda: fh.read(1 << 20), b''):
                 h.update(chunk)
         return h.hexdigest()
+    meta = build_meta(P, init_kind=a.init, init_sha256=init.weight_sha256, target='gauss',
+                      fused_sha256=_sha(fused_path), config_sha256=config_sha(vars(a)),
+                      total_steps=total_steps, mode=a.mode)
     torch.save({'encoder': model.encoder.state_dict(), 'mode': a.mode, 'seed': a.seed, 'fold': a.fold,
-                'budget': a.budget,
+                'budget': a.budget, 'init_kind': a.init, 'init_sha256': init.weight_sha256,
+                'meta': meta_json(meta),
                 'total_steps': total_steps, 'peak_cuda_mb': peak_mb, 'finite_encoder': finite_enc,
                 'sha_fused': _sha(fused_path), 'sha_uids': _sha(P.u_ids_path),
                 'lambda_r': lam, 'sigma': sigma, 'steps': steps,

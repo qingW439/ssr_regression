@@ -42,7 +42,8 @@ from scripts.emobank.train_emobank_supervised import metric_report  # noqa: E402
 from scripts.vad_research.train_roberta_vad_supervised import set_seed  # noqa: E402
 from scripts.vad_research.retrieval_bank import RetrievalBank  # noqa: E402
 from scripts.vad_research.local_pl_calib import local_calibrate  # noqa: E402
-from budget_protocol import BudgetProtocol, assert_v2_output  # noqa: E402
+from budget_protocol import BudgetProtocol, assert_v2_output
+from initialization import resolve_init  # noqa: E402
 
 DIMS = ('V', 'A', 'D')
 
@@ -178,6 +179,7 @@ def main():
     ap.add_argument('--budget', type=int, default=250, choices=(250, 500, 1000))
     ap.add_argument('--protocol', choices=('v1', 'v2'), default='v2',
                     help='dataset protocol; v2 uses the frozen 6000-text pool')
+    ap.add_argument('--init', choices=('raw', 'uvr_v2', 'uvr_legacy'), default='raw')
     ap.add_argument('--seed', type=int, choices=(0, 1, 2), required=True)
     ap.add_argument('--fold', type=int, choices=(0, 1, 2, 3, 4), required=True)
     ap.add_argument('--out', type=Path, required=True)
@@ -213,6 +215,8 @@ def main():
     a = ap.parse_args()
 
     out = a.out.resolve()
+    init_spec = resolve_init(a.init, a.protocol)
+    a.pretrain_path = init_spec.path
     assert_v2_output(a.protocol, out)
     if out.exists() and any(out.iterdir()):
         raise FileExistsError(out)
@@ -220,7 +224,7 @@ def main():
     device = torch.device(a.device if torch.cuda.is_available() else 'cpu')
     set_seed(1000 * a.seed + a.fold)
 
-    P = BudgetProtocol(a.budget, a.seed, a.fold, protocol=a.protocol)
+    P = BudgetProtocol(a.budget, a.seed, a.fold, protocol=a.protocol, init=a.init, target='gauss')
     tr, ho = P.student_unit()
     u_ids, u_texts = P.load_unlabeled()
     print(f'rankup-oof budget={a.budget} s={a.seed} f={a.fold} train={len(tr)} hold={len(ho)} '
@@ -390,7 +394,11 @@ def main():
         final_pred = final_pred.mean(0) + (final_pred - final_pred.mean(0)) * a.eval_scale
 
     Y = ho[['V_norm', 'A_norm', 'D_norm']].to_numpy(np.float32)
+    from artifact_meta import build_meta, config_sha
+    meta = build_meta(P, init_kind=a.init, init_sha256=init_spec.weight_sha256, target='gauss',
+                      config_sha256=config_sha(vars(a)), model='RankUp-3D')
     rep = {'model': 'RankUp-3D', 'budget': a.budget, 'seed': a.seed, 'fold': a.fold,
+           'meta': meta, 'init_kind': a.init, 'init_sha256': init_spec.weight_sha256,
            'memory_opt': 'gradient_checkpointing',
            'metrics': metrics(Y, final_pred), 'p1_metrics': metrics(Y, p1_ho),
            'history': history,
