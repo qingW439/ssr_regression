@@ -111,7 +111,7 @@ def main():
             if status(P, 'run', arm=arm):
                 continue
             out = P.student_dir(arm)
-            cmd = [PY, REPO / ('src/baselines/train_hist.py' if arm == 'hs' else 'src/hdtm/train_hdt.py'),
+            cmd = [PY, REPO / ('src/hdtm/train_hdt.py' if arm in ('hdtm', 'hdtd') else 'src/baselines/train_hist.py'),
                    '--protocol', 'v2', '--budget', P.budget, '--seed', P.seed, '--fold', P.fold,
                    '--arm', arm, '--init', init, '--out-dir', out]
             if arm in ('hdtm', 'hdtd'):
