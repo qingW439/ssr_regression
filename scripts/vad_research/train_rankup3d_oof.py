@@ -42,7 +42,7 @@ from scripts.emobank.train_emobank_supervised import metric_report  # noqa: E402
 from scripts.vad_research.train_roberta_vad_supervised import set_seed  # noqa: E402
 from scripts.vad_research.retrieval_bank import RetrievalBank  # noqa: E402
 from scripts.vad_research.local_pl_calib import local_calibrate  # noqa: E402
-from budget_protocol import BudgetProtocol  # noqa: E402
+from budget_protocol import BudgetProtocol, assert_v2_output  # noqa: E402
 
 DIMS = ('V', 'A', 'D')
 
@@ -213,6 +213,7 @@ def main():
     a = ap.parse_args()
 
     out = a.out.resolve()
+    assert_v2_output(a.protocol, out)
     if out.exists() and any(out.iterdir()):
         raise FileExistsError(out)
     out.mkdir(parents=True, exist_ok=True)

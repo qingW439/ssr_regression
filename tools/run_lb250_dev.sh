@@ -18,7 +18,7 @@ UNITS="0:1 1:2 2:3"
 log() { echo "[$(date '+%F %T')] $*" >> "$LOG"; }
 
 verify_teacher() {
-  "$PY" "$REPO/tools/check_teacher_cache.py" "$1" "$2" --teacher "$3" --budget 250 >/dev/null 2>&1
+  "$PY" "$REPO/tools/check_teacher_cache.py" "$1" "$2" --teacher "$3" --budget 250 --protocol v1 >/dev/null 2>&1
 }
 
 run_teacher() {
@@ -26,7 +26,7 @@ run_teacher() {
   local out=$RUN/teachers/B_s${s}_f${f}_j${j}.npz
   if [ -f "$out" ] && verify_teacher "$s" "$f" "$j"; then log "SKIP teacher s$s f$f j$j"; return 0; fi
   local t0=$(date +%s)
-  "$PY" "$REPO/src/hdtm/train_teacher_hist.py" --budget 250 --seed "$s" --fold "$f" --j "$j" \
+  "$PY" "$REPO/src/hdtm/train_teacher_hist.py" --budget 250 --protocol v1 --seed "$s" --fold "$f" --j "$j" \
     --out "$out" > "$RUN/teachers/B_s${s}_f${f}_j${j}.log" 2>&1
   local rc=$?
   if [ $rc -ne 0 ]; then log "FAIL teacher s$s f$f j$j rc=$rc"; return 1; fi
@@ -37,15 +37,15 @@ run_teacher() {
 run_fusion() {
   local s=$1 f=$2
   local out=$RUN/fused/B_s${s}_f${f}.npz
-  if [ -f "$out" ] && "$PY" "$REPO/tools/check_teacher_cache.py" "$s" "$f" --fused --budget 250 >/dev/null 2>&1; then
+  if [ -f "$out" ] && "$PY" "$REPO/tools/check_teacher_cache.py" "$s" "$f" --fused --budget 250 --protocol v1 >/dev/null 2>&1; then
     log "SKIP fused s$s f$f"; return 0
   fi
   local t0=$(date +%s)
-  "$PY" "$REPO/src/hdtm/make_fused_fold.py" --budget 250 --seed "$s" --fold "$f" \
+  "$PY" "$REPO/src/hdtm/make_fused_fold.py" --budget 250 --protocol v1 --seed "$s" --fold "$f" \
     > "$RUN/fused/B_s${s}_f${f}.log" 2>&1
   local rc=$?
   if [ $rc -ne 0 ]; then log "FAIL fused s$s f$f rc=$rc"; return 1; fi
-  if ! "$PY" "$REPO/tools/check_teacher_cache.py" "$s" "$f" --fused --budget 250 >/dev/null 2>&1; then
+  if ! "$PY" "$REPO/tools/check_teacher_cache.py" "$s" "$f" --fused --budget 250 --protocol v1 >/dev/null 2>&1; then
     log "INVALID fused s$s f$f"; return 1
   fi
   log "DONE fused s$s f$f $(( $(date +%s) - t0 ))s"
@@ -55,7 +55,7 @@ run_hs() {
   local s=$1 f=$2 out=$RUN/students/hs_s${s}_f${f}
   if [ -f "$out/result.json" ]; then log "SKIP hs s$s f$f"; return 0; fi
   local t0=$(date +%s)
-  "$PY" "$REPO/src/baselines/train_hist.py" --budget 250 --arm hs --seed "$s" --fold "$f" \
+  "$PY" "$REPO/src/baselines/train_hist.py" --budget 250 --protocol v1 --arm hs --seed "$s" --fold "$f" \
     --out-dir "$out" > "$RUN/students/hs_s${s}_f${f}.log" 2>&1
   local rc=$?
   [ $rc -ne 0 ] && { log "FAIL hs s$s f$f rc=$rc"; return 1; }
@@ -66,7 +66,7 @@ run_hdtm() {
   local s=$1 f=$2 out=$RUN/students/hdtm_s${s}_f${f}
   if [ -f "$out/result.json" ]; then log "SKIP hdtm s$s f$f"; return 0; fi
   local t0=$(date +%s)
-  "$PY" "$REPO/src/hdtm/train_hdt.py" --budget 250 --arm hdtm --seed "$s" --fold "$f" \
+  "$PY" "$REPO/src/hdtm/train_hdt.py" --budget 250 --protocol v1 --arm hdtm --seed "$s" --fold "$f" \
     --fused "$RUN/fused/B_s${s}_f${f}.npz" --out-dir "$out" > "$RUN/students/hdtm_s${s}_f${f}.log" 2>&1
   local rc=$?
   [ $rc -ne 0 ] && { log "FAIL hdtm s$s f$f rc=$rc"; return 1; }
@@ -78,7 +78,7 @@ run_pce() {
   local ckpt=$RUN/pretrain/pce_s${s}_f${f}.pth
   if [ ! -f "$ckpt" ]; then
     local t0=$(date +%s)
-    "$PY" "$REPO/src/hdtm/pretrain_vad_repr.py" --budget 250 --mode pce --seed "$s" --fold "$f" \
+    "$PY" "$REPO/src/hdtm/pretrain_vad_repr.py" --budget 250 --protocol v1 --mode pce --seed "$s" --fold "$f" \
       --out "$ckpt" > "$RUN/pretrain/pce_s${s}_f${f}.log" 2>&1
     local rc=$?
     [ $rc -ne 0 ] && { log "FAIL pretrain s$s f$f rc=$rc"; return 1; }
@@ -87,7 +87,7 @@ run_pce() {
   local out=$RUN/students/pce_s${s}_f${f}
   if [ -f "$out/result.json" ]; then log "SKIP pce s$s f$f"; return 0; fi
   local t0=$(date +%s)
-  "$PY" "$REPO/src/hdtm/train_hdt.py" --budget 250 --arm hdtm --seed "$s" --fold "$f" \
+  "$PY" "$REPO/src/hdtm/train_hdt.py" --budget 250 --protocol v1 --arm hdtm --seed "$s" --fold "$f" \
     --fused "$RUN/fused/B_s${s}_f${f}.npz" --encoder-init "$ckpt" --out-dir "$out" \
     > "$RUN/students/pce_s${s}_f${f}.log" 2>&1
   local rc=$?

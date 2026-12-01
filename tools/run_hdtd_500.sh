@@ -19,7 +19,7 @@ exec 9>"$A/m1_hdt_gate/locks/hdtd.lock"
 if ! flock -n 9; then echo "another hdtd queue is running"; exit 3; fi
 log() { echo "[$(date '+%F %T')] $*" >> "$LOG"; }
 FAILED=0
-status() { "$PY" "$REPO/tools/lb250_status.py" run --budget 500 --seed "$1" --fold "$2" --arm hdtd --quiet; }
+status() { "$PY" "$REPO/tools/lb250_status.py" run --budget 500 --protocol v1 --seed "$1" --fold "$2" --arm hdtd --quiet; }
 
 {
   log "=== HDTD 500 FORMAL QUEUE START pid=$$"
@@ -28,7 +28,7 @@ status() { "$PY" "$REPO/tools/lb250_status.py" run --budget 500 --seed "$1" --fo
     out=$RUN/hdtd_s${s}_f${f}
     rm -rf "$out"
     t0=$(date +%s)
-    "$PY" "$REPO/src/hdtm/train_hdt.py" --budget 500 --arm hdtd --seed "$s" --fold "$f" \
+    "$PY" "$REPO/src/hdtm/train_hdt.py" --budget 500 --protocol v1 --arm hdtd --seed "$s" --fold "$f" \
       --fused "$A/m1_hdt_gate/fused/B_s${s}_f${f}.npz" --out-dir "$out" \
       > "$RUN/hdtd_s${s}_f${f}.log" 2>&1
     rc=$?

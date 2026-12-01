@@ -126,7 +126,11 @@
 
 - `src/hdtm/dataset_protocol_v2.py`：`ProtocolV2(budget,seed,fold)`，加载时校验文件 SHA256、无标签 ID 哈希、标签/无标签/DEV 文本隔离。
 - `src/hdtm/budget_protocol.py`：新增 `protocol='v2'` 分支；教师、学生、融合、P-CE、RankUp 入口均通过同一 `BudgetProtocol` 解析。
-- 所有训练入口新增 `--protocol {v1,v2}`，默认 `v2`；旧结果可用 `--protocol v1` 复现，但 v2 输出命名空间为 `m1_v2_final/`，不会读写旧缓存。
+- 所有训练入口新增 `--protocol {v1,v2}`，默认 `v2`；旧结果可用 `--protocol v1` 复现。
+- 旧队列脚本已显式固定 `--protocol v1`，不会在无提示下改用 v2 数据。
+- v2 训练入口带输出命名空间守卫：若 `--protocol v2` 但输出不在 `m1_v2_final/` 下，直接拒绝启动；
+  防止 v2 数据写入旧缓存目录。
+- v2 输出命名空间为 `m1_v2_final/`，不会读写旧缓存。
 - v2 缓存/输出必须绑定 budget/seed/fold/标签哈希/无标签哈希/文本哈希/初始化哈希/配置哈希；`ProtocolV2.verify_hashes()` 在不匹配时直接拒绝。
 - `check_status`/`lb250_status` 支持 `--protocol v2`。
 

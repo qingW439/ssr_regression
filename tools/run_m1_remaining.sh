@@ -17,9 +17,9 @@ fail() { log "FAIL $*"; echo "[$(date '+%F %T')] $*" >> "$FAILS"; FAILED=$((FAIL
 status_run() {
   local b=$1 s=$2 f=$3 arm=$4 d=${5:-}
   if [ -n "$d" ]; then
-    "$PY" "$REPO/tools/lb250_status.py" run --budget "$b" --seed "$s" --fold "$f" --arm "$arm" --run-dir "$d" --quiet
+    "$PY" "$REPO/tools/lb250_status.py" run --budget "$b" --protocol v1 --seed "$s" --fold "$f" --arm "$arm" --run-dir "$d" --quiet
   else
-    "$PY" "$REPO/tools/lb250_status.py" run --budget "$b" --seed "$s" --fold "$f" --arm "$arm" --quiet
+    "$PY" "$REPO/tools/lb250_status.py" run --budget "$b" --protocol v1 --seed "$s" --fold "$f" --arm "$arm" --quiet
   fi
 }
 
@@ -32,21 +32,21 @@ run_student() {  # budget arm seed fold [run_dir]
   [ -n "$d" ] && logf=$out.log
   local rc=0 t0=$(date +%s)
   case $arm in
-    hs) "$PY" "$REPO/src/baselines/train_hist.py" --budget "$b" --arm hs --seed "$s" --fold "$f" --out-dir "$out" > "$logf" 2>&1 || rc=$? ;;
-    hdtm) "$PY" "$REPO/src/hdtm/train_hdt.py" --budget "$b" --arm hdtm --seed "$s" --fold "$f" \
+    hs) "$PY" "$REPO/src/baselines/train_hist.py" --budget "$b" --protocol v1 --arm hs --seed "$s" --fold "$f" --out-dir "$out" > "$logf" 2>&1 || rc=$? ;;
+    hdtm) "$PY" "$REPO/src/hdtm/train_hdt.py" --budget "$b" --protocol v1 --arm hdtm --seed "$s" --fold "$f" \
             --fused "$A/m1_lb$b/fused/B_s${s}_f${f}.npz" --out-dir "$out" > "$logf" 2>&1 || rc=$? ;;
     pce)
-      if ! "$PY" "$REPO/tools/lb250_status.py" pce --budget "$b" --seed "$s" --fold "$f" --quiet; then
-        "$PY" "$REPO/src/hdtm/pretrain_vad_repr.py" --budget "$b" --mode pce --seed "$s" --fold "$f" \
+      if ! "$PY" "$REPO/tools/lb250_status.py" pce --budget "$b" --protocol v1 --seed "$s" --fold "$f" --quiet; then
+        "$PY" "$REPO/src/hdtm/pretrain_vad_repr.py" --budget "$b" --protocol v1 --mode pce --seed "$s" --fold "$f" \
           --out "$A/m1_lb$b/pretrain/pce_s${s}_f${f}.pth" > "$A/m1_lb$b/pretrain/pce_s${s}_f${f}.log" 2>&1 || rc=$?
       fi
       if [ $rc -eq 0 ]; then
-        "$PY" "$REPO/src/hdtm/train_hdt.py" --budget "$b" --arm hdtm --seed "$s" --fold "$f" \
+        "$PY" "$REPO/src/hdtm/train_hdt.py" --budget "$b" --protocol v1 --arm hdtm --seed "$s" --fold "$f" \
           --fused "$A/m1_lb$b/fused/B_s${s}_f${f}.npz" --encoder-init "$A/m1_lb$b/pretrain/pce_s${s}_f${f}.pth" \
           --out-dir "$out" > "$logf" 2>&1 || rc=$?
       fi ;;
     rankup3d)
-      "$PY" "$REPO/scripts/vad_research/train_rankup3d_oof.py" --budget "$b" --seed "$s" --fold "$f" --out "$out" > "$logf" 2>&1 || rc=$?
+      "$PY" "$REPO/scripts/vad_research/train_rankup3d_oof.py" --budget "$b" --protocol v1 --seed "$s" --fold "$f" --out "$out" > "$logf" 2>&1 || rc=$?
       d="" ;;
     *) fail "unknown arm $arm"; return 1 ;;
   esac
@@ -74,7 +74,7 @@ FAILED=0
   for unit in "0:0" "0:1" "0:2" "0:3" "0:4" "1:0" "1:1" "1:2" "1:3" "1:4" "2:0" "2:1" "2:2" "2:3" "2:4"; do
     set -- ${unit//:/ }
     for arm in hdtm hs pce; do
-      "$PY" "$REPO/tools/lb250_status.py" fused --budget 250 --seed "$1" --fold "$2" --quiet || { fail "250 fused invalid s$1 f$2"; continue; }
+      "$PY" "$REPO/tools/lb250_status.py" fused --budget 250 --protocol v1 --seed "$1" --fold "$2" --quiet || { fail "250 fused invalid s$1 f$2"; continue; }
       run_student 250 "$arm" "$1" "$2" || true
     done
   done
@@ -86,7 +86,7 @@ FAILED=0
   for unit in "0:0" "0:1" "0:2" "0:3" "0:4" "1:0" "1:1" "1:2" "1:3" "1:4" "2:0" "2:1" "2:2" "2:3" "2:4"; do
     set -- ${unit//:/ }
     for arm in hdtm hs pce; do
-      "$PY" "$REPO/tools/lb250_status.py" fused --budget 1000 --seed "$1" --fold "$2" --quiet || { fail "1000 fused invalid s$1 f$2"; continue; }
+      "$PY" "$REPO/tools/lb250_status.py" fused --budget 1000 --protocol v1 --seed "$1" --fold "$2" --quiet || { fail "1000 fused invalid s$1 f$2"; continue; }
       run_student 1000 "$arm" "$1" "$2" || true
     done
   done

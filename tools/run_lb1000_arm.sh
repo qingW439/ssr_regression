@@ -19,8 +19,8 @@ FAILS=$RUN/lane_${ARM}_failures.txt
 exec 9>"$RUN/locks/lane_${ARM}.lock"
 if ! flock -n 9; then echo "lane $ARM already running"; exit 3; fi
 log() { echo "[$(date '+%F %T')] $*" >> "$LOG"; }
-status_run() { "$PY" "$REPO/tools/lb250_status.py" run --budget 1000 --seed "$1" --fold "$2" --arm "$ARM" --quiet; }
-status_fused() { "$PY" "$REPO/tools/lb250_status.py" fused --budget 1000 --seed "$1" --fold "$2" --quiet; }
+status_run() { "$PY" "$REPO/tools/lb250_status.py" run --budget 1000 --protocol v1 --seed "$1" --fold "$2" --arm "$ARM" --quiet; }
+status_fused() { "$PY" "$REPO/tools/lb250_status.py" fused --budget 1000 --protocol v1 --seed "$1" --fold "$2" --quiet; }
 FAILED=0
 {
   log "=== LANE $ARM START pid=$$"
@@ -31,22 +31,22 @@ FAILED=0
     rm -rf "$out"
     t0=$(date +%s) rc=0
     case $ARM in
-      hs) "$PY" "$REPO/src/baselines/train_hist.py" --budget 1000 --arm hs --seed "$s" --fold "$f" --out-dir "$out" \
+      hs) "$PY" "$REPO/src/baselines/train_hist.py" --budget 1000 --protocol v1 --arm hs --seed "$s" --fold "$f" --out-dir "$out" \
             > "$RUN/students/${ARM}_s${s}_f${f}.log" 2>&1 || rc=$? ;;
-      hdtm) "$PY" "$REPO/src/hdtm/train_hdt.py" --budget 1000 --arm hdtm --seed "$s" --fold "$f" \
+      hdtm) "$PY" "$REPO/src/hdtm/train_hdt.py" --budget 1000 --protocol v1 --arm hdtm --seed "$s" --fold "$f" \
             --fused "$RUN/fused/B_s${s}_f${f}.npz" --out-dir "$out" > "$RUN/students/${ARM}_s${s}_f${f}.log" 2>&1 || rc=$? ;;
       pce)
         ck=$RUN/pretrain/pce_s${s}_f${f}.pth
-        if ! "$PY" "$REPO/tools/lb250_status.py" pce --budget 1000 --seed "$s" --fold "$f" --quiet; then
-          "$PY" "$REPO/src/hdtm/pretrain_vad_repr.py" --budget 1000 --mode pce --seed "$s" --fold "$f" \
+        if ! "$PY" "$REPO/tools/lb250_status.py" pce --budget 1000 --protocol v1 --seed "$s" --fold "$f" --quiet; then
+          "$PY" "$REPO/src/hdtm/pretrain_vad_repr.py" --budget 1000 --protocol v1 --mode pce --seed "$s" --fold "$f" \
             --out "$ck" > "$RUN/pretrain/pce_s${s}_f${f}.log" 2>&1 || rc=$?
         fi
         if [ $rc -eq 0 ]; then
-          "$PY" "$REPO/src/hdtm/train_hdt.py" --budget 1000 --arm hdtm --seed "$s" --fold "$f" \
+          "$PY" "$REPO/src/hdtm/train_hdt.py" --budget 1000 --protocol v1 --arm hdtm --seed "$s" --fold "$f" \
             --fused "$RUN/fused/B_s${s}_f${f}.npz" --encoder-init "$ck" --out-dir "$out" \
             > "$RUN/students/${ARM}_s${s}_f${f}.log" 2>&1 || rc=$?
         fi ;;
-      rankup3d) "$PY" "$REPO/scripts/vad_research/train_rankup3d_oof.py" --budget 1000 --seed "$s" --fold "$f" --out "$out" \
+      rankup3d) "$PY" "$REPO/scripts/vad_research/train_rankup3d_oof.py" --budget 1000 --protocol v1 --seed "$s" --fold "$f" --out "$out" \
             > "$RUN/students/${ARM}_s${s}_f${f}.log" 2>&1 || rc=$? ;;
       *) log "unknown arm $ARM"; exit 2 ;;
     esac

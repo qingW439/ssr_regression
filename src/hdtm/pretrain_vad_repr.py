@@ -31,7 +31,7 @@ from hist_loss import hist_loss  # noqa: E402
 from semilearn.datasets.nlp_datasets.emobank import TextCollator  # noqa: E402
 from scripts.vad_research.train_roberta_vad_supervised import RobertaVADRegressor, set_seed  # noqa: E402
 from hist_loss import HistHead  # noqa: E402
-from budget_protocol import BudgetProtocol  # noqa: E402
+from budget_protocol import BudgetProtocol, assert_v2_output  # noqa: E402
 
 DIMS = ('V', 'A', 'D')
 
@@ -119,6 +119,7 @@ def main():
     ap.add_argument('--layer-decay', type=float, default=0.75)
     ap.add_argument('--device', default='cuda')
     a = ap.parse_args()
+    assert_v2_output(a.protocol, a.out)
     dev = torch.device(a.device)
     set_seed(1000 * a.seed + a.fold)
 

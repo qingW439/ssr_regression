@@ -24,18 +24,18 @@ FAILED=0
     fused=$RUN/fused_single/B_s${s}_f${f}_j0.npz
     out=$RUN/runs/hdtm_single_s${s}_f${f}
     if [ ! -f "$fused" ]; then
-      "$PY" "$REPO/tools/make_single_teacher_fused.py" --budget 500 --seed "$s" --fold "$f" --j 0 --out "$fused" \
+      "$PY" "$REPO/tools/make_single_teacher_fused.py" --budget 500 --protocol v1 --seed "$s" --fold "$f" --j 0 --out "$fused" \
         >> "$LOG" 2>&1 || { log "FAIL fused s$s f$f"; FAILED=$((FAILED+1)); continue; }
     fi
-    if "$PY" "$REPO/tools/lb250_status.py" run --budget 500 --seed "$s" --fold "$f" --arm hdtm --run-dir "$out" --quiet; then
+    if "$PY" "$REPO/tools/lb250_status.py" run --budget 500 --protocol v1 --seed "$s" --fold "$f" --arm hdtm --run-dir "$out" --quiet; then
       log "SKIP hdtm-single s$s f$f"; continue
     fi
     rm -rf "$out"
     t0=$(date +%s)
-    "$PY" "$REPO/src/hdtm/train_hdt.py" --budget 500 --arm hdtm --seed "$s" --fold "$f" \
+    "$PY" "$REPO/src/hdtm/train_hdt.py" --budget 500 --protocol v1 --arm hdtm --seed "$s" --fold "$f" \
       --fused "$fused" --out-dir "$out" > "$RUN/runs/hdtm_single_s${s}_f${f}.log" 2>&1
     rc=$?
-    if [ $rc -ne 0 ] || ! "$PY" "$REPO/tools/lb250_status.py" run --budget 500 --seed "$s" --fold "$f" --arm hdtm --run-dir "$out" --quiet; then
+    if [ $rc -ne 0 ] || ! "$PY" "$REPO/tools/lb250_status.py" run --budget 500 --protocol v1 --seed "$s" --fold "$f" --arm hdtm --run-dir "$out" --quiet; then
       log "FAIL hdtm-single s$s f$f rc=$rc"; FAILED=$((FAILED+1))
     else
       log "DONE hdtm-single s$s f$f $(( $(date +%s) - t0 ))s"

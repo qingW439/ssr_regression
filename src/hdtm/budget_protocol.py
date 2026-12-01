@@ -311,3 +311,9 @@ class BudgetProtocol:
             'manifest_sha256': _sha256_file(self.manifest_path),
             'pce_steps_bs16': self.pce_steps(),
         }
+
+
+def assert_v2_output(protocol: str, path) -> None:
+    """Refuse to write a v2 run into a legacy v1 asset directory."""
+    if protocol == 'v2' and 'm1_v2_final' not in str(Path(path).resolve()):
+        raise SystemExit(f'v2 training must write under m1_v2_final/, got {path}')

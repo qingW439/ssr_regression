@@ -41,7 +41,7 @@ else
   UNIT_LIST=$UNITS
 fi
 
-check() { "$PY" "$REPO/tools/lb250_status.py" "$@" --budget 250 --quiet; }
+check() { "$PY" "$REPO/tools/lb250_status.py" "$@" --budget 250 --protocol v1 --quiet; }
 
 status_teacher() { check teacher --seed "$1" --fold "$2" --j "$3"; }
 status_fused()   { check fused --seed "$1" --fold "$2"; }
@@ -52,7 +52,7 @@ run_teacher() {
   local s=$1 f=$2 j=$3 out=$RUN/teachers/B_s${s}_f${f}_j${j}.npz
   if status_teacher "$s" "$f" "$j"; then record teacher "s${s}f${f}" "j${j}" SKIP_VALID; return 0; fi
   local t0=$(date +%s)
-  "$PY" "$REPO/src/hdtm/train_teacher_hist.py" --budget 250 --seed "$s" --fold "$f" --j "$j" --out "$out" \
+  "$PY" "$REPO/src/hdtm/train_teacher_hist.py" --budget 250 --protocol v1 --seed "$s" --fold "$f" --j "$j" --out "$out" \
     > "$RUN/teachers/B_s${s}_f${f}_j${j}.log" 2>&1
   local rc=$?
   if [ $rc -ne 0 ] || ! status_teacher "$s" "$f" "$j"; then
@@ -69,7 +69,7 @@ run_fusion() {
   local s=$1 f=$2
   if status_fused "$s" "$f"; then record fused "s${s}f${f}" - SKIP_VALID; return 0; fi
   local t0=$(date +%s)
-  "$PY" "$REPO/src/hdtm/make_fused_fold.py" --budget 250 --seed "$s" --fold "$f" \
+  "$PY" "$REPO/src/hdtm/make_fused_fold.py" --budget 250 --protocol v1 --seed "$s" --fold "$f" \
     > "$RUN/fused/B_s${s}_f${f}.log" 2>&1
   local rc=$?
   if [ $rc -ne 0 ] || ! status_fused "$s" "$f"; then
@@ -89,24 +89,24 @@ run_model() {
   local t0=$(date +%s) rc=0
   case $arm in
     hs)
-      "$PY" "$REPO/src/baselines/train_hist.py" --budget 250 --arm hs --seed "$s" --fold "$f" --out-dir "$out" \
+      "$PY" "$REPO/src/baselines/train_hist.py" --budget 250 --protocol v1 --arm hs --seed "$s" --fold "$f" --out-dir "$out" \
         > "$RUN/students/${arm}_s${s}_f${f}.log" 2>&1 || rc=$? ;;
     hdtm)
-      "$PY" "$REPO/src/hdtm/train_hdt.py" --budget 250 --arm hdtm --seed "$s" --fold "$f" \
+      "$PY" "$REPO/src/hdtm/train_hdt.py" --budget 250 --protocol v1 --arm hdtm --seed "$s" --fold "$f" \
         --fused "$RUN/fused/B_s${s}_f${f}.npz" --out-dir "$out" \
         > "$RUN/students/${arm}_s${s}_f${f}.log" 2>&1 || rc=$? ;;
     pce)
       if ! status_pce "$s" "$f"; then
-        "$PY" "$REPO/src/hdtm/pretrain_vad_repr.py" --budget 250 --mode pce --seed "$s" --fold "$f" \
+        "$PY" "$REPO/src/hdtm/pretrain_vad_repr.py" --budget 250 --protocol v1 --mode pce --seed "$s" --fold "$f" \
           --out "$RUN/pretrain/pce_s${s}_f${f}.pth" > "$RUN/pretrain/pce_s${s}_f${f}.log" 2>&1 || rc=$?
       fi
       if [ $rc -eq 0 ] && status_pce "$s" "$f"; then
-        "$PY" "$REPO/src/hdtm/train_hdt.py" --budget 250 --arm hdtm --seed "$s" --fold "$f" \
+        "$PY" "$REPO/src/hdtm/train_hdt.py" --budget 250 --protocol v1 --arm hdtm --seed "$s" --fold "$f" \
           --fused "$RUN/fused/B_s${s}_f${f}.npz" --encoder-init "$RUN/pretrain/pce_s${s}_f${f}.pth" \
           --out-dir "$out" > "$RUN/students/${arm}_s${s}_f${f}.log" 2>&1 || rc=$?
       fi ;;
     rankup3d)
-      "$PY" "$REPO/scripts/vad_research/train_rankup3d_oof.py" --budget 250 --seed "$s" --fold "$f" \
+      "$PY" "$REPO/scripts/vad_research/train_rankup3d_oof.py" --budget 250 --protocol v1 --seed "$s" --fold "$f" \
         --out "$out" > "$RUN/students/${arm}_s${s}_f${f}.log" 2>&1 || rc=$? ;;
     *) record "$arm" "s${s}f${f}" - UNKNOWN; fail "unknown model $arm"; return 1 ;;
   esac

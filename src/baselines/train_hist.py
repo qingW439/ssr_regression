@@ -29,7 +29,7 @@ sys.path.insert(0, str(REPO / 'src/hdtm'))
 from semilearn.datasets.nlp_datasets.emobank import GoldData, TextCollator, read_gold  # noqa: E402
 from scripts.vad_research.train_roberta_vad_supervised import RobertaVADRegressor, set_seed  # noqa: E402
 from hist_loss import K, HistHead, decode_corrected, decode_expectation, decode_median, hist_loss  # noqa: E402
-from budget_protocol import BudgetProtocol  # noqa: E402
+from budget_protocol import BudgetProtocol, assert_v2_output  # noqa: E402
 
 DATA = ROOT / 'data/emobank_processed'
 UVR = ROOT / 'pretrained/roberta-base-simcse'
@@ -146,6 +146,7 @@ def main():
     ap.add_argument('--device', default='cuda')
     a = ap.parse_args()
     out = a.out_dir.resolve()
+    assert_v2_output(a.protocol, out)
     if out.exists() and any(out.iterdir()):
         raise FileExistsError(out)
     out.mkdir(parents=True, exist_ok=True)

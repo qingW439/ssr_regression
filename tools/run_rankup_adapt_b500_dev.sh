@@ -19,11 +19,11 @@ FAILED=0
   for unit in "0 1" "1 2" "2 3"; do
     set -- $unit; s=$1; f=$2
     d=$OUT/rankup3d_s${s}_f${f}
-    if "$PY" "$REPO/tools/lb250_status.py" run --budget 500 --seed "$s" --fold "$f" --arm rankup3d --run-dir "$d" --quiet; then
+    if "$PY" "$REPO/tools/lb250_status.py" run --budget 500 --protocol v1 --seed "$s" --fold "$f" --arm rankup3d --run-dir "$d" --quiet; then
       echo "SKIP s$s f$f"; continue
     fi
     rm -rf "$d"
-    "$PY" "$REPO/scripts/vad_research/train_rankup3d_oof.py" --budget 500 --seed "$s" --fold "$f" --out "$d" \
+    "$PY" "$REPO/scripts/vad_research/train_rankup3d_oof.py" --budget 500 --protocol v1 --seed "$s" --fold "$f" --out "$d" \
       > "$d.log" 2>&1 || { echo "FAIL s$s f$f"; FAILED=$((FAILED+1)); continue; }
     echo "DONE s$s f$f"
   done

@@ -28,7 +28,7 @@ from semilearn.datasets.nlp_datasets.emobank import GoldData, TextCollator, read
 from scripts.vad_research.train_roberta_vad_supervised import RobertaVADRegressor, set_seed  # noqa: E402
 from hist_loss import (K, HistHead, decode_corrected, decode_expectation, gaussian_target,
                        hist_loss)  # noqa: E402
-from budget_protocol import BudgetProtocol  # noqa: E402
+from budget_protocol import BudgetProtocol, assert_v2_output  # noqa: E402
 
 DATA = ROOT / 'data/emobank_processed'
 UVR = ROOT / 'pretrained/roberta-base-simcse'
@@ -142,6 +142,7 @@ def main():
     ap.add_argument('--readout-wd', type=float, default=0.01)
     ap.add_argument('--device', default='cuda')
     a = ap.parse_args()
+    assert_v2_output(a.protocol, a.out)
     dev = torch.device(a.device)
     set_seed(1000 * a.seed + a.fold)
 
