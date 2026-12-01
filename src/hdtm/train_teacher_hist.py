@@ -32,14 +32,13 @@ from budget_protocol import BudgetProtocol, assert_v2_output
 from initialization import resolve_init  # noqa: E402
 
 DATA = ROOT / 'data/emobank_processed'
-UVR = ROOT / 'pretrained/roberta-base'  # replaced by --init resolver
 A = ROOT / 'm1_v2_assets'
 
 
 class HistVAD(torch.nn.Module):
-    def __init__(self, dropout=0.1):
+    def __init__(self, init_path, dropout=0.1):
         super().__init__()
-        base = RobertaVADRegressor(str(UVR), dropout=dropout, offline=True)
+        base = RobertaVADRegressor(str(init_path), dropout=dropout, offline=True)
         self.encoder = base.encoder
         self.dropout = base.dropout
         self.head = HistHead(self.encoder.config.hidden_size)
@@ -141,10 +140,11 @@ def main():
     ap.add_argument('--readout-steps', type=int, default=96)
     ap.add_argument('--readout-lr', type=float, default=5e-6)
     ap.add_argument('--readout-wd', type=float, default=0.01)
+    ap.add_argument('--init', choices=('raw', 'uvr_v2', 'uvr_legacy'), default='raw')
     ap.add_argument('--device', default='cuda')
     a = ap.parse_args()
     init = resolve_init(a.init, a.protocol)
-    UVR = init.path
+
     assert_v2_output(a.protocol, a.out)
     dev = torch.device(a.device)
     set_seed(1000 * a.seed + a.fold)
@@ -155,8 +155,8 @@ def main():
     tr, ho, q = P.teacher_unit(a.j, lb=lb, split=split)
     print(f'teacher budget={a.budget} j={a.j} train={len(tr)} hold={len(ho)} query={len(q)}', flush=True)
 
-    tok = AutoTokenizer.from_pretrained(str(UVR), local_files_only=True, use_fast=True)
-    model = HistVAD().to(dev)
+    tok = AutoTokenizer.from_pretrained(str(init.path), local_files_only=True, use_fast=True)
+    model = HistVAD(init.path).to(dev)
     opt = torch.optim.AdamW(param_groups(model, a.lr, a.layer_decay), weight_decay=a.weight_decay)
     dl = DataLoader(GoldData(tr), batch_size=a.batch_size, shuffle=True, collate_fn=TextCollator(tok, 128),
                     generator=torch.Generator().manual_seed(31_000 + 100 * a.seed + a.fold))
@@ -213,7 +213,8 @@ def main():
     a.out.parent.mkdir(parents=True, exist_ok=True)
     from artifact_meta import build_meta, meta_json, config_sha
     meta = build_meta(P, init_sha256=init.weight_sha256, teacher=int(a.j), target=a.target,
-                      config_sha256=config_sha(vars(a)))
+                      config_sha256=config_sha(vars(a)),
+                      train_config={k: (str(v) if isinstance(v, Path) else v) for k, v in vars(a).items()})
     np.savez(a.out, hold_ids=np.array(ho['id'].tolist(), dtype=object),
              train_ids=np.array(tr['id'].tolist(), dtype=object),
              hold_y=ho[['V_norm', 'A_norm', 'D_norm']].to_numpy(np.float32),

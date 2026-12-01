@@ -65,7 +65,19 @@ def meta_json(meta: dict) -> str:
     return json.dumps(meta, sort_keys=True, default=str)
 
 
-def validate_meta(meta: dict, P, require: dict | None = None, name: str = 'artifact') -> None:
+def parse_meta(value, name: str = 'artifact') -> dict:
+    if isinstance(value, str):
+        try:
+            value = json.loads(value)
+        except json.JSONDecodeError as exc:
+            raise SystemExit(f'{name}: invalid metadata JSON: {exc}') from exc
+    if not isinstance(value, dict):
+        raise SystemExit(f'{name}: metadata must be a JSON object or dictionary')
+    return value
+
+
+def validate_meta(meta: dict | str, P, require: dict | None = None, name: str = 'artifact') -> None:
+    meta = parse_meta(meta, name)
     if not isinstance(meta, dict) or meta.get('protocol_version') != 'v2':
         raise SystemExit(f'{name}: missing/invalid protocol metadata')
     checks = {

@@ -5,6 +5,8 @@ from __future__ import annotations
 import hashlib
 import json
 import os
+import numpy as np
+import pandas as pd
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -29,10 +31,70 @@ class InitSpec:
 
 _CACHE = {}
 
+
+def sha_ids(ids) -> str:
+    h = hashlib.sha256()
+    for value in ids:
+        h.update(str(value).encode('utf-8') + b'\n')
+    return h.hexdigest()
+
+
+def sha_texts(texts) -> str:
+    from dataset_protocol_v2 import normalize_text
+    h = hashlib.sha256()
+    for value in texts:
+        h.update(normalize_text(value).encode('utf-8') + b'\n')
+    return h.hexdigest()
+
+
+def frozen_pool(root: Path):
+    v2 = root / 'data/emobank_protocol_v2'
+    from dataset_protocol_v2 import ProtocolV2
+    ProtocolV2(500, 0, 0, root=v2, verify=True)
+    ids = [str(x) for x in np.load(v2 / 'unlabeled_ids.npy', allow_pickle=True)]
+    frame = pd.read_parquet(v2 / 'unlabeled_pool.parquet')
+    texts = frame['text'].tolist()
+    if (list(frame.columns) != ['id', 'text'] or len(ids) != 6000
+            or list(frame['id'].astype(str)) != ids or len(texts) != 6000):
+        raise SystemExit('frozen v2 unlabeled pool/ID order mismatch')
+    return ids, texts
+
+
+def validate_uvr_v2(root: Path) -> InitSpec:
+    path = root / 'pretrained/roberta-base-uvr-v2'
+    man, w = path / 'INIT_MANIFEST.json', path / 'model.safetensors'
+    if not man.is_file() or not w.is_file():
+        raise SystemExit('BLOCKED: uvr_v2 is not trained on the frozen 6000-text pool')
+    m = json.loads(man.read_text())
+    ids, texts = frozen_pool(root)
+    checks = {'protocol': 'v2', 'corpus_n': 6000,
+              'corpus_ids_sha256': sha_ids(ids), 'corpus_text_sha256': sha_texts(texts),
+              'base_weight_sha256': sha_file(root / 'pretrained/roberta-base/model.safetensors'),
+              'weight_sha256': sha_file(w), 'optimizer_updates': 94,
+              'epochs': 1, 'batch_size': 64, 'lr': 3e-5, 'temperature': 0.05,
+              'max_len': 128, 'weight_decay': 0.01, 'seed': 20261105,
+              'no_labels': True, 'no_dev': True, 'no_test': True}
+    for key, expected in checks.items():
+        if m.get(key) != expected:
+            raise SystemExit(f'uvr_v2 {key} provenance mismatch; refusing to load')
+    if m.get('access_ids_sha256') != checks['corpus_ids_sha256'] or m.get('access_text_sha256') != checks['corpus_text_sha256']:
+        raise SystemExit('uvr_v2 real corpus access trace mismatch')
+    trace_path = path / 'ACCESS_TRACE.json'
+    if not trace_path.is_file() or sha_file(trace_path) != m.get('access_trace_sha256'):
+        raise SystemExit('uvr_v2 access trace missing or corrupt')
+    trace = json.loads(trace_path.read_text())
+    batches = trace.get('batch_ids', [])
+    accessed = [str(x) for batch in batches for x in batch]
+    if (trace.get('optimizer_updates') != 94 or len(batches) != 94
+            or len(accessed) != 6000 or sorted(accessed) != sorted(ids)
+            or len(set(accessed)) != 6000):
+        raise SystemExit('uvr_v2 actual per-step ID access differs from frozen pool')
+    return InitSpec('uvr_v2', path, checks['weight_sha256'])
+
 def resolve_init(kind: str, protocol: str = 'v2', root: Path | None = None) -> InitSpec:
     root = Path(root or A)
     key = (kind, protocol, str(root))
-    if key in _CACHE:
+    if key in _CACHE and kind != 'uvr_v2':
         return _CACHE[key]
     if kind not in KINDS:
         raise ValueError(f'init must be one of {KINDS}, got {kind}')
@@ -45,16 +107,7 @@ def resolve_init(kind: str, protocol: str = 'v2', root: Path | None = None) -> I
             raise SystemExit(f'missing raw initialization: {w}')
         spec = InitSpec('raw', path, sha_file(w)); _CACHE[key] = spec; return spec
     if kind == 'uvr_v2':
-        path = root / 'pretrained/roberta-base-uvr-v2'
-        man = path / 'INIT_MANIFEST.json'
-        w = path / 'model.safetensors'
-        if not man.is_file() or not w.is_file():
-            raise SystemExit('uvr_v2 initialization is absent; train it on the frozen 6000-text pool first')
-        m = json.loads(man.read_text())
-        got = sha_file(w)
-        if m.get('weight_sha256') != got or m.get('protocol') != 'v2' or int(m.get('corpus_n', -1)) != 6000:
-            raise SystemExit('uvr_v2 manifest/hash/protocol mismatch; refusing to load')
-        spec = InitSpec('uvr_v2', path, got); _CACHE[key] = spec; return spec
+        return validate_uvr_v2(root)
     # legacy
     path = root / 'pretrained/roberta-base-simcse'
     w = path / 'model.safetensors'

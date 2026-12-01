@@ -1,53 +1,86 @@
 #!/bin/bash
-# 500-label matched development: H-S/HDT-M with raw vs uvr_v2, plus P-CE (uvr_v2).
-set -u
+# Frozen v2 development queue. Resume only after validating every dependency.
+set -euo pipefail
 REPO=/root/autodl-tmp/rankup_project/ssr_regression
 PY=/root/autodl-tmp/rankup_project/envs/rankup/bin/python
 A=/root/autodl-tmp/rankup_project
-export SSR_ASSETS=$A
-export PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
-mkdir -p "$A/locks"
+export SSR_ASSETS=$A PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
+if [ ! -e /dev/nvidia0 ] || ! "$PY" -c 'import torch; assert torch.cuda.is_available()'; then
+  echo 'BLOCKED: GPU device and torch.cuda are required' >&2; exit 2
+fi
+mkdir -p "$A/locks" "$A/m1_v2_final"
 exec 8>"$A/locks/gpu0.lock"; flock 8
 LOG=$A/m1_v2_final/v2_500_matched.log
-mkdir -p "$(dirname "$LOG")"
-status() { "$PY" "$REPO/tools/lb250_status.py" run --protocol v2 --budget 500 --seed "$1" --fold "$2" --arm "$3" --init "$4" --quiet; }
-log() { echo "[$(date '+%F %T')] $*" >> "$LOG"; }
-for unit in "0 1" "1 2" "2 3"; do
-  set -- $unit; s=$1; f=$2
+status() { "$PY" "$REPO/tools/lb250_status.py" "$1" --protocol v2 --budget 500 --seed "$s" --fold "$f" --init "$init" "${@:2}" --quiet; }
+log() { echo "[$(date '+%F %T')] $*" | tee -a "$LOG"; }
+quarantine() {
+  local path=$1
+  if [ -e "$path" ]; then
+    local dest="${path}.incomplete.$(date +%s).$$"
+    mv -- "$path" "$dest"
+    log "isolated $path -> $dest"
+  fi
+}
+run() {
+  local label=$1; shift
+  local start=$SECONDS
+  log "START $label"
+  if /usr/bin/time -v "$@" >> "$LOG" 2>&1; then
+    log "END $label elapsed_sec=$((SECONDS-start))"
+  else
+    log "FAIL $label elapsed_sec=$((SECONDS-start))"
+    return 1
+  fi
+}
+for unit in '0 1' '1 2' '2 3'; do
+  read -r s f <<< "$unit"
   for init in raw uvr_v2; do
+    "$PY" -c "import sys; sys.path.insert(0, '$REPO/src/hdtm'); from initialization import resolve_init; resolve_init('$init','v2')"
+    B=$A/m1_v2_final/lb500/init-${init}/target-gauss
     for j in 0 1 2 3; do
-      out=$A/m1_v2_final/lb500/init-${init}/target-gauss/teachers/B_s${s}_f${f}_j${j}.npz
-      [ -f "$out" ] && continue
-      log "teacher init=$init s$s f$f j$j"
-      "$PY" "$REPO/src/hdtm/train_teacher_hist.py" --protocol v2 --budget 500 --seed "$s" --fold "$f" --j "$j" \
-        --init "$init" --target gauss --out "$out" >> "$LOG" 2>&1 || log "FAIL teacher $init s$s f$f j$j"
+      out=$B/teachers/B_s${s}_f${f}_j${j}.npz
+      if status teacher --j "$j"; then log "REUSE teacher $init s$s f$f j$j"; continue; fi
+      quarantine "$out"
+      run "teacher $init s$s f$f j$j" "$PY" "$REPO/src/hdtm/train_teacher_hist.py" \
+        --protocol v2 --budget 500 --seed "$s" --fold "$f" --j "$j" --init "$init" --target gauss --out "$out"
+      status teacher --j "$j" || { quarantine "$out"; exit 1; }
     done
-    "$PY" "$REPO/src/hdtm/make_fused_fold.py" --protocol v2 --budget 500 --seed "$s" --fold "$f" \
-      --init "$init" --target gauss >> "$LOG" 2>&1 || log "FAIL fused $init s$s f$f"
+    fused=$B/fused/B_s${s}_f${f}.npz
+    if ! status fused; then
+      quarantine "$fused"
+      run "fused $init s$s f$f" "$PY" "$REPO/src/hdtm/make_fused_fold.py" \
+        --protocol v2 --budget 500 --seed "$s" --fold "$f" --init "$init" --target gauss
+      status fused || { quarantine "$fused"; exit 1; }
+    else log "REUSE fused $init s$s f$f"; fi
     for arm in hs hdtm; do
-      status "$s" "$f" "$arm" "$init" && continue
-      log "$arm init=$init s$s f$f"
-      out=$A/m1_v2_final/lb500/init-${init}/target-gauss/students/${arm}_s${s}_f${f}
+      out=$B/students/${arm}_s${s}_f${f}
+      if status run --arm "$arm"; then log "REUSE $arm $init s$s f$f"; continue; fi
+      quarantine "$out"
       if [ "$arm" = hs ]; then
-        "$PY" "$REPO/src/baselines/train_hist.py" --protocol v2 --budget 500 --seed "$s" --fold "$f" --arm hs \
-          --init "$init" --out-dir "$out" >> "$LOG" 2>&1 || log "FAIL hs $init s$s f$f"
+        run "hs $init s$s f$f" "$PY" "$REPO/src/baselines/train_hist.py" --protocol v2 --budget 500 \
+          --seed "$s" --fold "$f" --arm hs --init "$init" --out-dir "$out"
       else
-        "$PY" "$REPO/src/hdtm/train_hdt.py" --protocol v2 --budget 500 --seed "$s" --fold "$f" --arm hdtm \
-          --init "$init" --fused "$A/m1_v2_final/lb500/init-${init}/target-gauss/fused/B_s${s}_f${f}.npz" \
-          --out-dir "$out" >> "$LOG" 2>&1 || log "FAIL hdtm $init s$s f$f"
+        run "hdtm $init s$s f$f" "$PY" "$REPO/src/hdtm/train_hdt.py" --protocol v2 --budget 500 \
+          --seed "$s" --fold "$f" --arm hdtm --init "$init" --fused "$fused" --out-dir "$out"
       fi
+      status run --arm "$arm" || { quarantine "$out"; exit 1; }
     done
   done
-  # P-CE with uvr_v2 initialization
-  status "$s" "$f" pce uvr_v2 && continue
-  log "P-CE s$s f$f"
-  ck=$A/m1_v2_final/lb500/init-uvr_v2/target-gauss/pretrain/pce_s${s}_f${f}.pth
-  "$PY" "$REPO/src/hdtm/pretrain_vad_repr.py" --protocol v2 --budget 500 --seed "$s" --fold "$f" --mode pce \
-    --init uvr_v2 --out "$ck" >> "$LOG" 2>&1 || log "FAIL pce pretrain s$s f$f"
-  "$PY" "$REPO/src/hdtm/train_hdt.py" --protocol v2 --budget 500 --seed "$s" --fold "$f" --arm hdtm \
-    --init uvr_v2 --fused "$A/m1_v2_final/lb500/init-uvr_v2/target-gauss/fused/B_s${s}_f${f}.npz" \
-    --encoder-init "$ck" --out-dir "$A/m1_v2_final/lb500/init-uvr_v2/target-gauss/students/pce_s${s}_f${f}" \
-    >> "$LOG" 2>&1 || log "FAIL pce student s$s f$f"
+  init=uvr_v2
+  B=$A/m1_v2_final/lb500/init-${init}/target-gauss
+  ck=$B/pretrain/pce_s${s}_f${f}.pth
+  if ! status pce; then
+    quarantine "$ck"
+    run "pce pretrain s$s f$f" "$PY" "$REPO/src/hdtm/pretrain_vad_repr.py" --protocol v2 \
+      --budget 500 --seed "$s" --fold "$f" --mode pce --init uvr_v2 --out "$ck"
+    status pce || { quarantine "$ck"; exit 1; }
+  else log "REUSE pce pretrain s$s f$f"; fi
+  out=$B/students/pce_s${s}_f${f}
+  if status run --arm pce; then log "REUSE pce student s$s f$f"; continue; fi
+  quarantine "$out"
+  run "pce student s$s f$f" "$PY" "$REPO/src/hdtm/train_hdt.py" --protocol v2 --budget 500 \
+    --seed "$s" --fold "$f" --arm hdtm --init uvr_v2 --fused "$B/fused/B_s${s}_f${f}.npz" \
+    --encoder-init "$ck" --out-dir "$out"
+  status run --arm pce || { quarantine "$out"; exit 1; }
 done
-log "=== v2 500 matched DONE"
-echo "done: $LOG"
+log 'v2 500 matched DONE'

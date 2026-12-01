@@ -17,7 +17,9 @@
     "model_state_hash": "3fe9dbaaeb1f27331daf33b650d13b39e48cf003c64d15f250c0dea3159d4f81",
     "entrypoints": 6
   },
+  "UVR_V2_STATUS": "BLOCKED",
   "GPU_AVAILABLE": false,
   "UVR_V2_READY": false,
-  "all_true": true
+  "CPU_GATE_PASS": true,
+  "all_true": false
 }

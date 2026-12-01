@@ -17,6 +17,7 @@ sys.path.insert(0, str(REPO))
 sys.path.insert(0, str(REPO / 'src/hdtm'))
 from dataset_protocol_v2 import ProtocolV2, normalize_text  # noqa: E402
 from budget_protocol import BudgetProtocol  # noqa: E402
+from initialization import resolve_init  # noqa: E402
 
 LABELS = ('V', 'A', 'D')
 
@@ -68,9 +69,8 @@ def main():
     rec(3, 'label range and normalization', ok3, 'all 9 budget/seed files within [1,5] and (y-1)/4')
 
     # 4 IDs / duplicate groups
-    tr = pd.read_csv(A / 'data/emobank_source/EmoBank/corpus/emobank.csv', dtype={'id': str},
-                     keep_default_na=False)
-    train = tr[tr['split'].str.lower() == 'train']
+    train = pd.read_csv(A / 'data/emobank_source/EmoBank/corpus/train_only.csv',
+                        dtype={'id': str}, keep_default_na=False)
     dup = json.loads((V2 / 'DUPLICATE_GROUPS.json').read_text())
     unl = pd.read_parquet(V2 / 'unlabeled_pool.parquet')
     cand = json.loads((V2 / 'labeled_candidate_manifest.json').read_text())['candidates']
@@ -152,9 +152,21 @@ def main():
 
     # 11 UVR provenance / exclusion
     uvr = json.loads((V2 / 'audit/UVR_AUDIT.json').read_text())
-    ok11 = uvr.get('v2_reuse_allowed', False)
-    rec(11, 'UVR provenance traceable and v2-legal', ok11,
-        {'weight_sha256': uvr['weight_sha256'], 'corpus': uvr['corpus'], 'reuse': uvr.get('v2_reuse_allowed')})
+    legacy_forbidden = not uvr.get('v2_reuse_allowed', False)
+    try:
+        resolve_init('uvr_legacy', 'v2')
+        legacy_forbidden = False
+    except SystemExit:
+        pass
+    try:
+        new_uvr = resolve_init('uvr_v2', 'v2')
+        new_status = 'PASS'
+    except SystemExit:
+        new_uvr, new_status = None, 'BLOCKED'
+    ok11 = legacy_forbidden
+    rec(11, 'legacy UVR forbidden; new UVR provenance independent', ok11,
+        {'legacy_weight_sha256': uvr['weight_sha256'], 'legacy_forbidden': legacy_forbidden,
+         'uvr_v2_status': new_status, 'uvr_v2_weight_sha256': new_uvr.weight_sha256 if new_uvr else None})
 
     # 12 all entries resolve same protocol
     entry_ok = True; paths_ok = True
@@ -174,12 +186,10 @@ def main():
         {'entrypoints_have_protocol': entry_ok, 'resolver_paths_match': paths_ok})
 
     # 13 TEST never parsed
-    test_file = A / 'data/emobank_processed/test_gold.parquet'
     audit_code = (REPO / 'tools/build_emobank_protocol_v2.py').read_text() + (REPO / 'tools/emobank_audit_raw.py').read_text()
     ok13 = ('test_gold' not in audit_code and 'train_only' in audit_code
             and not any('test' in k for k in h1))
-    rec(13, 'TEST not accessed', ok13, {'test_mtime': test_file.stat().st_mtime,
-                                        'test_in_v2_hashes': any('test' in k for k in h1)})
+    rec(13, 'TEST not accessed', ok13, {'test_in_v2_hashes': any('test' in k for k in h1)})
 
     # 14 old assets untouched
     snap = json.loads((V2 / 'audit/OLD_ASSETS_HASHES.json').read_text())
@@ -190,14 +200,15 @@ def main():
     # 15 repeat hash (same as 2, explicit)
     rec(15, 'repeat generation identical hashes', h1 == h2, {'identical': h1 == h2})
 
-    accepted = all(r['ok'] for r in results if r['id'] != 11)
+    accepted = all(r['ok'] for r in results)
     report = {'tests': results, 'data_protocol_ok': accepted,
-              'uvr_reuse_allowed': ok11,
-              'note': 'test 11 fails by design: old UVR corpus contains eval/label text; v2 forbids reuse and schedules a clean UVR retrain'}
-    (V2 / 'ACCEPTANCE_TESTS.json').write_text(json.dumps(report, indent=2) + '\n')
+              'legacy_uvr_forbidden': legacy_forbidden, 'uvr_v2_status': new_status}
+    out = REPO / 'experiments/protocol_v2/ACCEPTANCE_RUNTIME.json'
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(json.dumps(report, indent=2) + '\n')
     for r in results:
         print(f"{r['id']:2d} {'PASS' if r['ok'] else 'FAIL'}  {r['name']}")
-    print('data_protocol_ok', accepted, 'uvr_reuse_allowed', ok11)
+    print('data_protocol_ok', accepted, 'uvr_v2_status', new_status)
 
 
 if __name__ == '__main__':

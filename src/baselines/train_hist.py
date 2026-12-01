@@ -33,7 +33,6 @@ from budget_protocol import BudgetProtocol, assert_v2_output
 from initialization import resolve_init  # noqa: E402
 
 DATA = ROOT / 'data/emobank_processed'
-UVR = ROOT / 'pretrained/roberta-base'  # replaced by --init resolver
 AV = ROOT / 'Semi-Supervised-Regression-avrrc/outputs'
 A = ROOT / 'm1_v2_assets'
 DIMS = ('V', 'A', 'D')
@@ -51,9 +50,9 @@ class UTexts(Dataset):
 
 
 class HistVAD(nn.Module):
-    def __init__(self, dropout=0.1):
+    def __init__(self, init_path, dropout=0.1):
         super().__init__()
-        base = RobertaVADRegressor(str(UVR), dropout=dropout, offline=True)
+        base = RobertaVADRegressor(str(init_path), dropout=dropout, offline=True)
         self.encoder = base.encoder
         self.dropout = base.dropout
         self.head = HistHead(self.encoder.config.hidden_size)
@@ -144,11 +143,12 @@ def main():
     ap.add_argument('--readout-steps', type=int, default=96)
     ap.add_argument('--readout-lr', type=float, default=5e-6)
     ap.add_argument('--readout-wd', type=float, default=0.01)
+    ap.add_argument('--init', choices=('raw', 'uvr_v2', 'uvr_legacy'), default='raw')
     ap.add_argument('--device', default='cuda')
     a = ap.parse_args()
     out = a.out_dir.resolve()
     init = resolve_init(a.init, a.protocol)
-    UVR = init.path
+
     assert_v2_output(a.protocol, out)
     if out.exists() and any(out.iterdir()):
         raise FileExistsError(out)
@@ -168,8 +168,8 @@ def main():
         target = torch.tensor(z['target_raw'], device=dev, dtype=torch.float32)
 
     use_l1 = a.arm in ('cs', 'cu')
-    tok = AutoTokenizer.from_pretrained(str(UVR), local_files_only=True, use_fast=True)
-    model = HistVAD().to(dev)
+    tok = AutoTokenizer.from_pretrained(str(init.path), local_files_only=True, use_fast=True)
+    model = HistVAD(init.path).to(dev)
     print(f'arm={a.arm} bins={K} head_params={sum(p.numel() for p in model.head.parameters())}', flush=True)
     opt = torch.optim.AdamW(param_groups(model, a.lr, a.layer_decay), weight_decay=a.weight_decay)
     lb_dl = DataLoader(GoldData(tr), batch_size=a.batch_size, shuffle=True, collate_fn=TextCollator(tok, 128),

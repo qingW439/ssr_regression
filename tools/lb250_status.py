@@ -22,7 +22,7 @@ sys.path.insert(0, str(REPO))
 sys.path.insert(0, str(REPO / 'src/hdtm'))
 from budget_protocol import BudgetProtocol  # noqa: E402
 from initialization import resolve_init  # noqa: E402
-from artifact_meta import validate_meta  # noqa: E402
+from artifact_meta import validate_meta, parse_meta, config_sha  # noqa: E402
 
 DIMS = ('V', 'A', 'D')
 ARMS = ('hs', 'hdtm', 'pce', 'rankup3d', 'hdtd')
@@ -55,6 +55,48 @@ def _v2_meta_dict(meta, P, require, name):
         return [str(e)]
 
 
+def _formal_config(cfg, P, *, teacher=None, arm=None, pretrain=False):
+    """Check settings that define the matched formal experiment."""
+    if not isinstance(cfg, dict):
+        return ['missing training config']
+    expected = {'protocol': 'v2', 'budget': P.budget, 'seed': P.seed, 'fold': P.fold,
+                'init': P.init_kind, 'batch_size': 16, 'lr': 1e-5,
+                'weight_decay': 5e-4, 'layer_decay': 0.75, 'device': 'cuda'}
+    if teacher is not None:
+        expected.update(j=teacher, target=P.target, steps=3200, readout_steps=96,
+                        readout_lr=5e-6, readout_wd=0.01)
+    elif pretrain:
+        expected.update(mode='pce', epochs=1, lambda_r=1.0)
+    else:
+        expected.update(arm='hdtm' if arm == 'pce' else arm, steps=3200,
+                        readout_steps=96, readout_lr=5e-6, readout_wd=0.01)
+        if arm == 'hs':
+            expected['lambda_u'] = 0.25
+        if arm in ('hdtm', 'pce', 'hdtd'):
+            expected['lam'] = 0.25
+            expected['fused'] = str(P.fused_path())
+            expected['encoder_init'] = str(P.pretrain_path('pce')) if arm == 'pce' else None
+    return [f'config {key}={cfg.get(key)!r} != {value!r}'
+            for key, value in expected.items() if cfg.get(key) != value]
+
+
+def _weight_issues(path: Path, field: str) -> list[str]:
+    import torch
+    if not path.is_file():
+        return [f'missing {path}']
+    try:
+        ck = torch.load(path, map_location='cpu', weights_only=False)
+        state = ck.get(field)
+        if not isinstance(state, dict) or not state:
+            return [f'{path}: missing {field} state']
+        if not all(isinstance(v, torch.Tensor) and torch.isfinite(v).all().item()
+                   for v in state.values()):
+            return [f'{path}: nonfinite or non-tensor weights']
+        return []
+    except Exception as exc:
+        return [f'{path}: unreadable checkpoint: {exc}']
+
+
 def check_teacher(P: BudgetProtocol, j: int) -> list[str]:
     issues: list[str] = []
     path = P.teacher_path(j)
@@ -82,6 +124,11 @@ def check_teacher(P: BudgetProtocol, j: int) -> list[str]:
             init = resolve_init(P.init_kind, P.protocol)
             issues += _v2_meta(z, P, {'teacher': j, 'target': P.target, 'init_kind': P.init_kind,
                                       'init_sha256': init.weight_sha256}, f'teacher{j}')
+            meta = parse_meta(str(z['meta']), f'teacher{j}')
+            cfg = meta.get('train_config')
+            issues += _formal_config(cfg, P, teacher=j)
+            if cfg and meta.get('config_sha256') != config_sha(cfg):
+                issues.append('teacher config hash mismatch')
         y, hp, up, pr = z['hold_y'], z['hold_pred'], z['u_pred'], z['u_probs']
         if y.shape != (len(ho), 3) or hp.shape != (len(ho), 3):
             issues.append(f'hold shapes {y.shape} {hp.shape}')
@@ -126,7 +173,8 @@ def check_fused(P: BudgetProtocol) -> list[str]:
         if P.protocol == 'v2':
             init = resolve_init(P.init_kind, P.protocol)
             issues += _v2_meta(z, P, {'init_kind': P.init_kind, 'target': P.target,
-                                      'init_sha256': init.weight_sha256}, 'fused')
+                                      'init_sha256': init.weight_sha256,
+                                      'teacher_sha256': [sha_file(P.teacher_path(j)) for j in range(4)]}, 'fused')
             import torch
             from hist_loss import decode_corrected
             q = torch.tensor(pr, dtype=torch.float32)
@@ -156,12 +204,19 @@ def check_pce(P: BudgetProtocol) -> list[str]:
             issues.append('pce sha_uids differs')
         if not ck.get('finite_encoder', False):
             issues.append('pce encoder nonfinite')
+        if not isinstance(ck.get('encoder'), dict) or not ck['encoder'] or not all(
+                isinstance(v, torch.Tensor) and torch.isfinite(v).all().item()
+                for v in ck['encoder'].values()):
+            issues.append('pce actual encoder weights invalid')
         if P.protocol == 'v2':
             init = resolve_init(P.init_kind, P.protocol)
             issues += _v2_meta_dict(ck.get('meta', {}), P,
                                     {'total_steps': P.pce_steps(), 'fused_sha256': sha_file(P.fused_path()),
                                      'init_kind': P.init_kind, 'target': P.target,
                                      'init_sha256': init.weight_sha256}, 'pce')
+            issues += _formal_config(ck.get('config'), P, pretrain=True)
+            if ck.get('meta') and parse_meta(ck['meta'], 'pce').get('config_sha256') != config_sha(ck.get('config', {})):
+                issues.append('pce config hash mismatch')
     except Exception as exc:
         issues.append(f'pce read error: {exc}')
     return issues
@@ -188,11 +243,17 @@ def check_run(P: BudgetProtocol, arm: str, run_dir: str | Path | None = None) ->
             if arm in ('hdtm', 'pce', 'hdtd'):
                 req['fused_sha256'] = sha_file(P.fused_path())
             issues += _v2_meta_dict(rep.get('meta', {}), P, req, f'run-{arm}')
+            issues += _formal_config(cfg, P, arm=arm)
+            if rep.get('meta') and parse_meta(rep['meta'], f'run-{arm}').get('config_sha256') != config_sha(cfg):
+                issues.append('run config hash mismatch')
         if arm in ('hs', 'hdtm', 'pce', 'hdtd'):
             if int(rep.get('seed', -1)) != P.seed or int(rep.get('fold', -1)) != P.fold:
                 issues.append('result seed/fold mismatch')
             if not (d / 'readout.pth').is_file() or (d / 'readout.pth').stat().st_size < 1_000_000:
                 issues.append('missing/short readout.pth')
+            if P.protocol == 'v2':
+                issues += _weight_issues(d / 'base.pth', 'model')
+                issues += _weight_issues(d / 'readout.pth', 'model')
             if arm == 'hs' and rep.get('arm') != 'hs':
                 issues.append('arm != hs')
             if arm in ('hdtm', 'pce') and rep.get('arm') != 'hdtm':
@@ -219,6 +280,8 @@ def check_run(P: BudgetProtocol, arm: str, run_dir: str | Path | None = None) ->
                 if enc != P.pretrain_path('pce'):
                     issues.append('encoder_init path mismatch')
                 issues += [f'pce: {x}' for x in check_pce(P)]
+                if P.protocol == 'v2' and rep.get('meta', {}).get('encoder_init_sha256') != sha_file(enc):
+                    issues.append('pce encoder_init sha mismatch')
         elif arm == 'rankup3d':
             if rep.get('model') != 'RankUp-3D' and rep.get('arm') != 'rankup3d':
                 issues.append('not a RankUp-3D result')

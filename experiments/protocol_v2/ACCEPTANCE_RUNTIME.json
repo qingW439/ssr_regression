@@ -1,0 +1,139 @@
+{
+  "tests": [
+    {
+      "id": 1,
+      "name": "official TRAIN source",
+      "ok": true,
+      "evidence": {
+        "commit": "248ce2a43e165a66d31aeaed83cff9641d6654e0",
+        "csv_sha256": "6d9dead0323aba602f8e4dc3d23930dbcf81810005299abcfac1480e9fa6450f",
+        "rows": 8062
+      }
+    },
+    {
+      "id": 2,
+      "name": "cleaning reproducible",
+      "ok": true,
+      "evidence": {
+        "n_files": 69,
+        "hash_maps_identical": true
+      }
+    },
+    {
+      "id": 3,
+      "name": "label range and normalization",
+      "ok": true,
+      "evidence": "all 9 budget/seed files within [1,5] and (y-1)/4"
+    },
+    {
+      "id": 4,
+      "name": "ID and duplicate-group management",
+      "ok": true,
+      "evidence": {
+        "train": 8062,
+        "dup_groups": 71,
+        "unlabeled": 6000,
+        "candidates": 1866
+      }
+    },
+    {
+      "id": 5,
+      "name": "identical unlabeled pool across budgets/seeds",
+      "ok": true,
+      "evidence": {
+        "n": 6000,
+        "sha": "640d1abc89713a65c491ad7984224fbbf5df2a504b83d2b017cd08b125319c6b"
+      }
+    },
+    {
+      "id": 6,
+      "name": "nested 250 subset 500 subset 1000",
+      "ok": true,
+      "evidence": "all 3 seeds"
+    },
+    {
+      "id": 7,
+      "name": "labeled/unlabeled ID and text isolation",
+      "ok": true,
+      "evidence": {
+        "max_text_overlap": 0
+      }
+    },
+    {
+      "id": 8,
+      "name": "outer train/eval isolation",
+      "ok": true,
+      "evidence": {
+        "bad": []
+      }
+    },
+    {
+      "id": 9,
+      "name": "teacher group isolation",
+      "ok": true,
+      "evidence": {
+        "bad": []
+      }
+    },
+    {
+      "id": 10,
+      "name": "hidden candidate labels not readable by training code",
+      "ok": true,
+      "evidence": {
+        "public_keys": [
+          "group_size",
+          "id",
+          "text_sha256"
+        ],
+        "code_hits": []
+      }
+    },
+    {
+      "id": 11,
+      "name": "legacy UVR forbidden; new UVR provenance independent",
+      "ok": true,
+      "evidence": {
+        "legacy_weight_sha256": "5f42264fc2e7dfe7201e4e05fde01b402ee16a10e3eaabcf67116381cddbf499",
+        "legacy_forbidden": true,
+        "uvr_v2_status": "BLOCKED",
+        "uvr_v2_weight_sha256": null
+      }
+    },
+    {
+      "id": 12,
+      "name": "unified protocol entry for all models",
+      "ok": true,
+      "evidence": {
+        "entrypoints_have_protocol": true,
+        "resolver_paths_match": true
+      }
+    },
+    {
+      "id": 13,
+      "name": "TEST not accessed",
+      "ok": true,
+      "evidence": {
+        "test_in_v2_hashes": false
+      }
+    },
+    {
+      "id": 14,
+      "name": "old datasets not overwritten",
+      "ok": true,
+      "evidence": {
+        "files": 21
+      }
+    },
+    {
+      "id": 15,
+      "name": "repeat generation identical hashes",
+      "ok": true,
+      "evidence": {
+        "identical": true
+      }
+    }
+  ],
+  "data_protocol_ok": true,
+  "legacy_uvr_forbidden": true,
+  "uvr_v2_status": "BLOCKED"
+}

@@ -74,12 +74,16 @@ def main():
     # initialization resolver
     raw = resolve_init('raw', 'v2')
     assert raw.weight_sha256 and raw.path.is_dir()
-    for kind, prot in (('uvr_legacy', 'v2'), ('uvr_v2', 'v2')):
-        try:
-            resolve_init(kind, prot)
-            raise AssertionError(f'{kind}/{prot} should be rejected')
-        except SystemExit:
-            pass
+    try:
+        resolve_init('uvr_legacy', 'v2')
+        raise AssertionError('legacy UVR was accepted for v2')
+    except SystemExit:
+        pass
+    try:
+        resolve_init('uvr_v2', 'v2')
+        report['UVR_V2_STATUS'] = 'PASS'
+    except SystemExit:
+        report['UVR_V2_STATUS'] = 'BLOCKED'
     assert resolve_init('uvr_legacy', 'v1').kind == 'uvr_legacy'
     report['details']['raw_sha256'] = raw.weight_sha256
 
@@ -123,7 +127,9 @@ def main():
                'src/hdtm/make_fused_fold.py', 'scripts/vad_research/train_rankup3d_oof.py']
     for f in entries:
         t = (REPO / f).read_text()
-        assert 'resolve_init' in t and '--init' in t and 'protocol=a.protocol' in t
+        assert 'resolve_init' in t and 'protocol=a.protocol' in t
+        if f in entries[:4]:
+            assert "ap.add_argument('--init'" in t and 'init.path).to(dev)' in t
         assert 'roberta-base-simcse' not in t, f'legacy UVR still hard-coded in {f}'
         assert 'protocol=a.protocol, init=a.init' in t or 'protocol=a.protocol, init=a.init, target=' in t
     from transformers import AutoModel
@@ -144,14 +150,15 @@ def main():
     report['CACHE_BINDING_VALID'] = True
     report['TRAINING_ENTRY_VALID'] = True
     import torch
-    report['GPU_AVAILABLE'] = bool(torch.cuda.is_available())
+    report['GPU_AVAILABLE'] = bool(Path('/dev/nvidia0').exists() and torch.cuda.is_available())
     try:
         resolve_init('uvr_v2', 'v2')
         report['UVR_V2_READY'] = True
     except SystemExit:
         report['UVR_V2_READY'] = False
-    report['all_true'] = all(report[k] for k in ('DATA_PROTOCOL_VALID', 'INITIALIZATION_VALID',
-                                                 'CACHE_BINDING_VALID', 'TRAINING_ENTRY_VALID'))
+    report['CPU_GATE_PASS'] = all(report[k] for k in ('DATA_PROTOCOL_VALID', 'INITIALIZATION_VALID',
+                                                     'CACHE_BINDING_VALID', 'TRAINING_ENTRY_VALID'))
+    report['all_true'] = report['CPU_GATE_PASS'] and report['GPU_AVAILABLE'] and report['UVR_V2_READY']
     out = REPO / 'experiments/protocol_v2/DATA_GATE_REPORT.json'
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(report, indent=2) + '\n')

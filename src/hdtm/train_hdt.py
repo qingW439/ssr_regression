@@ -34,7 +34,6 @@ from budget_protocol import BudgetProtocol, assert_v2_output
 from initialization import resolve_init  # noqa: E402
 
 DATA = ROOT / 'data/emobank_processed'
-UVR = ROOT / 'pretrained/roberta-base'  # replaced by --init resolver
 AV = ROOT / 'Semi-Supervised-Regression-avrrc/outputs'
 A = ROOT / 'm1_v2_assets'
 DIMS = ('V', 'A', 'D')
@@ -52,9 +51,9 @@ class UTexts(Dataset):
 
 
 class HistVAD(torch.nn.Module):
-    def __init__(self, dropout=0.1):
+    def __init__(self, init_path, dropout=0.1):
         super().__init__()
-        base = RobertaVADRegressor(str(UVR), dropout=dropout, offline=True)
+        base = RobertaVADRegressor(str(init_path), dropout=dropout, offline=True)
         self.encoder = base.encoder
         self.dropout = base.dropout
         self.head = HistHead(self.encoder.config.hidden_size)
@@ -138,11 +137,12 @@ def main():
     ap.add_argument('--readout-wd', type=float, default=0.01)
     ap.add_argument('--encoder-init', type=Path, default=None,
                     help='P-CE/P-VAD pretrained encoder checkpoint (encoder weights only)')
+    ap.add_argument('--init', choices=('raw', 'uvr_v2', 'uvr_legacy'), default='raw')
     ap.add_argument('--device', default='cuda')
     a = ap.parse_args()
     out = a.out_dir.resolve()
     init = resolve_init(a.init, a.protocol)
-    UVR = init.path
+
     assert_v2_output(a.protocol, out)
     if out.exists() and any(out.iterdir()):
         raise FileExistsError(out)
@@ -155,11 +155,12 @@ def main():
     tr, ho = P.student_unit()
     u_ids, u_texts = P.load_unlabeled()
     z = np.load(a.fused, allow_pickle=True)
-    from artifact_meta import build_meta, validate_meta, config_sha, sha_file
+    from artifact_meta import build_meta, validate_meta, parse_meta, config_sha, sha_file
     if 'meta' not in z.files and P.protocol == 'v2':
         raise SystemExit('fused cache lacks provenance metadata')
     if 'meta' in z.files and P.protocol == 'v2':
-        validate_meta(json.loads(str(z['meta'])), P, {'init_kind': a.init, 'target': 'gauss'}, name='fused')
+        validate_meta(json.loads(str(z['meta'])), P, {'init_kind': a.init, 'target': 'gauss',
+                     'init_sha256': init.weight_sha256}, name='fused')
     assert list(z['u_ids']) == list(u_ids), 'U id order mismatch'
     assert list(z['u_ids']) == list(P.load_u_ids()), 'fused u_ids differ from protocol'
     q_prob = torch.tensor(z['u_probs'], device=dev)          # (N,3,K)
@@ -169,14 +170,15 @@ def main():
     assert bool(torch.isfinite(q_prob).all() and torch.isfinite(q_val).all()), 'nonfinite fused targets'
     print(f'student budget={a.budget} arm={a.arm} train={len(tr)} hold={len(ho)} unlabeled={len(u_ids)}', flush=True)
 
-    tok = AutoTokenizer.from_pretrained(str(UVR), local_files_only=True, use_fast=True)
-    model = HistVAD().to(dev)
+    tok = AutoTokenizer.from_pretrained(str(init.path), local_files_only=True, use_fast=True)
+    model = HistVAD(init.path).to(dev)
     if a.encoder_init is not None:
         ck = torch.load(a.encoder_init, map_location='cpu', weights_only=False)
-        pmeta = json.loads(ck['meta']) if 'meta' in ck else {}
+        pmeta = parse_meta(ck['meta'], 'pce') if 'meta' in ck else {}
         if P.protocol == 'v2':
             validate_meta(pmeta, P, {'total_steps': P.pce_steps(), 'fused_sha256': sha_file(a.fused),
-                                     'init_kind': a.init, 'target': 'gauss'}, name='encoder_init')
+                                     'init_kind': a.init, 'target': 'gauss',
+                                     'init_sha256': init.weight_sha256}, name='encoder_init')
         model.encoder.load_state_dict(ck['encoder'])
         print(f'encoder-init loaded from {a.encoder_init}', flush=True)
     opt = torch.optim.AdamW(param_groups(model, a.lr, a.layer_decay), weight_decay=a.weight_decay)
