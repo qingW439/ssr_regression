@@ -1,8 +1,8 @@
 # M1_V2.1 全矩阵执行状态（NOT READY FOR FORMAL）
 
 日期：2026-12-01
-HEAD：`6620ba9` + 本轮全队列修复
-状态：**未启动正式实验；`M1_V2_COMPLETE` 未达成。**
+HEAD：`f0b9392`
+状态：**E1–E6 核心已可运行（UVR-v2 与 smoke 已通过）；补充实验未实现，正式矩阵未启动，`M1_V2_COMPLETE` 未达成。**
 
 ## 1. 已完成
 
@@ -44,9 +44,11 @@ HEAD：`6620ba9` + 本轮全队列修复
 
 ## 3. 资源阻塞
 
-- `/dev/nvidia0` 不存在；`torch.cuda.is_available()==False`。
-- cgroup `memory.max=2 GiB`；CPU 已通过 lazy import/线程/fadvise 适配，真实训练建议 ≥8 GiB。
-- UVR-v2 未训练，所有 `uvr_v2` 分支按设计拒绝启动。
+- GPU 已恢复：RTX 4090 24 GB，`torch.cuda.is_available()==True`；`/dev/nvidia0` 节点缺失但 CUDA 可用，守卫已改为只检查 `torch.cuda`。
+- cgroup `memory.max=90 GiB`，CPU/GPU 前置检查通过。
+- UVR-v2 已训练：weight SHA `49f9549e…`，94 updates，access trace 覆盖 6000 IDs。
+- `run_v2_smoke.sh` 已通过：raw/UVR 的 teacher、fusion、H-S、HDT-M、HDT-D、P-CE、RankUp 短步数均成功。
+- 正式矩阵仍未启动。
 
 ## 4. 结论
 
