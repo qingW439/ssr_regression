@@ -5,6 +5,7 @@ REPO=/root/autodl-tmp/rankup_project/ssr_regression
 PY=/root/autodl-tmp/rankup_project/envs/rankup/bin/python
 A=/root/autodl-tmp/rankup_project
 export SSR_ASSETS=$A PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 MALLOC_ARENA_MAX=1
 if [ ! -e /dev/nvidia0 ] || ! "$PY" -c 'import torch; assert torch.cuda.is_available()'; then
   echo 'BLOCKED: GPU device and torch.cuda are required' >&2; exit 2
 fi
@@ -25,7 +26,7 @@ run() {
   local label=$1; shift
   local start=$SECONDS
   log "START $label"
-  if /usr/bin/time -v "$@" >> "$LOG" 2>&1; then
+  if "$@" >> "$LOG" 2>&1; then
     log "END $label elapsed_sec=$((SECONDS-start))"
   else
     log "FAIL $label elapsed_sec=$((SECONDS-start))"
@@ -52,7 +53,7 @@ for unit in '0 1' '1 2' '2 3'; do
         --protocol v2 --budget 500 --seed "$s" --fold "$f" --init "$init" --target gauss
       status fused || { quarantine "$fused"; exit 1; }
     else log "REUSE fused $init s$s f$f"; fi
-    for arm in hs hdtm; do
+    for arm in hs hdtm hdtd; do
       out=$B/students/${arm}_s${s}_f${f}
       if status run --arm "$arm"; then log "REUSE $arm $init s$s f$f"; continue; fi
       quarantine "$out"
@@ -60,27 +61,26 @@ for unit in '0 1' '1 2' '2 3'; do
         run "hs $init s$s f$f" "$PY" "$REPO/src/baselines/train_hist.py" --protocol v2 --budget 500 \
           --seed "$s" --fold "$f" --arm hs --init "$init" --out-dir "$out"
       else
-        run "hdtm $init s$s f$f" "$PY" "$REPO/src/hdtm/train_hdt.py" --protocol v2 --budget 500 \
-          --seed "$s" --fold "$f" --arm hdtm --init "$init" --fused "$fused" --out-dir "$out"
+        run "$arm $init s$s f$f" "$PY" "$REPO/src/hdtm/train_hdt.py" --protocol v2 --budget 500 \
+          --seed "$s" --fold "$f" --arm "$arm" --init "$init" --fused "$fused" --out-dir "$out"
       fi
       status run --arm "$arm" || { quarantine "$out"; exit 1; }
     done
+    # P-CE for both raw and uvr_v2; only initialization changes.
+    ck=$B/pretrain/pce_s${s}_f${f}.pth
+    if ! status pce; then
+      quarantine "$ck"
+      run "pce pretrain $init s$s f$f" "$PY" "$REPO/src/hdtm/pretrain_vad_repr.py" --protocol v2 \
+        --budget 500 --seed "$s" --fold "$f" --mode pce --init "$init" --out "$ck"
+      status pce || { quarantine "$ck"; exit 1; }
+    else log "REUSE pce pretrain $init s$s f$f"; fi
+    out=$B/students/pce_s${s}_f${f}
+    if status run --arm pce; then log "REUSE pce student $init s$s f$f"; continue; fi
+    quarantine "$out"
+    run "pce student $init s$s f$f" "$PY" "$REPO/src/hdtm/train_hdt.py" --protocol v2 --budget 500 \
+      --seed "$s" --fold "$f" --arm hdtm --init "$init" --fused "$fused" \
+      --encoder-init "$ck" --out-dir "$out"
+    status run --arm pce || { quarantine "$out"; exit 1; }
   done
-  init=uvr_v2
-  B=$A/m1_v2_final/lb500/init-${init}/target-gauss
-  ck=$B/pretrain/pce_s${s}_f${f}.pth
-  if ! status pce; then
-    quarantine "$ck"
-    run "pce pretrain s$s f$f" "$PY" "$REPO/src/hdtm/pretrain_vad_repr.py" --protocol v2 \
-      --budget 500 --seed "$s" --fold "$f" --mode pce --init uvr_v2 --out "$ck"
-    status pce || { quarantine "$ck"; exit 1; }
-  else log "REUSE pce pretrain s$s f$f"; fi
-  out=$B/students/pce_s${s}_f${f}
-  if status run --arm pce; then log "REUSE pce student s$s f$f"; continue; fi
-  quarantine "$out"
-  run "pce student s$s f$f" "$PY" "$REPO/src/hdtm/train_hdt.py" --protocol v2 --budget 500 \
-    --seed "$s" --fold "$f" --arm hdtm --init uvr_v2 --fused "$B/fused/B_s${s}_f${f}.npz" \
-    --encoder-init "$ck" --out-dir "$out"
-  status run --arm pce || { quarantine "$out"; exit 1; }
 done
 log 'v2 500 matched DONE'

@@ -163,9 +163,28 @@ def main():
     print(f'arm={a.arm} budget={a.budget} train={len(tr)} hold={len(ho)} unlabeled={len(u_ids)}', flush=True)
     target = None
     if a.arm in ('hu', 'cu'):
+        if a.targets is None:
+            a.targets = Path(P.hu_target_path)
         z = np.load(a.targets, allow_pickle=True)
-        assert list(z['u_ids']) == list(u_ids)
-        target = torch.tensor(z['target_raw'], device=dev, dtype=torch.float32)
+        from artifact_meta import parse_meta, validate_meta, sha_file
+        tmeta = parse_meta(str(z['meta']), 'hu_target')
+        fused_path = P.fused_path()
+        fz = np.load(fused_path, allow_pickle=True)
+        fmeta = parse_meta(str(fz['meta']), 'fused')
+        validate_meta(fmeta, P, {'init_kind': a.init, 'target': 'gauss',
+                                 'init_sha256': init.weight_sha256}, name='fused')
+        validate_meta(tmeta, P, {'kind': 'hu', 'fused_sha256': sha_file(fused_path),
+                                 'teacher_sha256': fmeta.get('teacher_sha256'),
+                                 'init_kind': a.init, 'init_sha256': init.weight_sha256},
+                      name='hu_target')
+        if list(z['u_ids']) != list(u_ids):
+            raise SystemExit('H-U target u_ids order differs from protocol')
+        target_np = np.asarray(z['target_raw'], dtype=np.float32)
+        if target_np.shape != (len(u_ids), 3) or not np.isfinite(target_np).all():
+            raise SystemExit(f'H-U target shape/value invalid: {target_np.shape}')
+        if target_np.min() < 0 or target_np.max() > 1:
+            raise SystemExit('H-U target outside normalized [0,1]')
+        target = torch.tensor(target_np, device=dev, dtype=torch.float32)
 
     use_l1 = a.arm in ('cs', 'cu')
     tok = AutoTokenizer.from_pretrained(str(init.path), local_files_only=True, use_fast=True)

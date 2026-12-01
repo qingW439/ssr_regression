@@ -5,6 +5,7 @@ REPO=/root/autodl-tmp/rankup_project/ssr_regression
 PY=/root/autodl-tmp/rankup_project/envs/rankup/bin/python
 A=/root/autodl-tmp/rankup_project
 export SSR_ASSETS=$A
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 MALLOC_ARENA_MAX=1
 export SSR_V2_NAMESPACE=$A/m1_v2_final/_smoke
 export PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
 mkdir -p "$A/locks"

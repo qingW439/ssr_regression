@@ -107,6 +107,7 @@ class BudgetProtocol:
             self.pretrain_dir = self.v2.pretrain_dir(init, target)
             self.student_root = self.v2.student_root(init, target)
             self.unit_dir = self.v2.unit_dir(init, target)
+            self.hu_target_path = self.v2.hu_target_path(init, target)
             self.phase = 'v2'
         else:
             self.label_path = self.data / f'lb{self.budget}_s{self.seed}' / 'train_lb.parquet'

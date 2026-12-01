@@ -17,8 +17,18 @@ KINDS = ('raw', 'uvr_v2', 'uvr_legacy')
 def sha_file(p: Path) -> str:
     h = hashlib.sha256()
     with open(p, 'rb') as f:
-        for c in iter(lambda: f.read(1 << 20), b''):
+        offset = 0
+        while True:
+            c = f.read(8 << 20)
+            if not c:
+                break
             h.update(c)
+            if hasattr(os, 'posix_fadvise'):
+                try:
+                    os.posix_fadvise(f.fileno(), offset, len(c), os.POSIX_FADV_DONTNEED)
+                except OSError:
+                    pass
+            offset += len(c)
     return h.hexdigest()
 
 

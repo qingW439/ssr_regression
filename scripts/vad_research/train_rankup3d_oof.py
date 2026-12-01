@@ -221,7 +221,11 @@ def main():
     if out.exists() and any(out.iterdir()):
         raise FileExistsError(out)
     out.mkdir(parents=True, exist_ok=True)
-    device = torch.device(a.device if torch.cuda.is_available() else 'cpu')
+    if not torch.cuda.is_available():
+        raise SystemExit('BLOCKED: RankUp-3D requires CUDA; CPU fallback is disabled')
+    if not str(a.device).startswith('cuda'):
+        raise SystemExit(f'RankUp-3D requires a CUDA device, got {a.device!r}')
+    device = torch.device(a.device)
     set_seed(1000 * a.seed + a.fold)
 
     P = BudgetProtocol(a.budget, a.seed, a.fold, protocol=a.protocol, init=a.init, target='gauss')
@@ -263,7 +267,6 @@ def main():
             if (step + 1) % 800 == 0:
                 print(json.dumps({'p1_step': step + 1, 'l1': float(loss)}), flush=True)
     p1_time = time.time() - t_start
-    p1_ho = predict(model, ho, tok, device)
 
     teacher = copy.deepcopy(model).to(device)
     teacher.requires_grad_(False)
@@ -379,10 +382,6 @@ def main():
         torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
         optim.step()
         ema_step(teacher, model, a.ema_decay)
-        if step % 32 == 0 or step == a.steps:
-            m = metrics(ho[['V_norm', 'A_norm', 'D_norm']].to_numpy(np.float32), predict(model, ho, tok, device))
-            history.append({'step': step, 'mae': m['mae'], 'ccc': m['ccc']})
-            print(json.dumps(history[-1]), flush=True)
     rank_time = time.time() - t_rank
 
     final_pred = predict(model, ho, tok, device)
@@ -394,13 +393,18 @@ def main():
         final_pred = final_pred.mean(0) + (final_pred - final_pred.mean(0)) * a.eval_scale
 
     Y = ho[['V_norm', 'A_norm', 'D_norm']].to_numpy(np.float32)
-    from artifact_meta import build_meta, config_sha
+    from artifact_meta import build_meta, config_sha, meta_json
     meta = build_meta(P, init_kind=a.init, init_sha256=init_spec.weight_sha256, target='gauss',
                       config_sha256=config_sha(vars(a)), model='RankUp-3D')
+    torch.save({'model': model.state_dict(), 'meta': meta_json(meta),
+                'budget': a.budget, 'seed': a.seed, 'fold': a.fold,
+                'init_kind': a.init, 'init_sha256': init_spec.weight_sha256,
+                'steps': a.steps, 'p1_steps': a.p1_steps},
+               out / 'checkpoint.pth')
     rep = {'model': 'RankUp-3D', 'budget': a.budget, 'seed': a.seed, 'fold': a.fold,
            'meta': meta, 'init_kind': a.init, 'init_sha256': init_spec.weight_sha256,
            'memory_opt': 'gradient_checkpointing',
-           'metrics': metrics(Y, final_pred), 'p1_metrics': metrics(Y, p1_ho),
+           'metrics': metrics(Y, final_pred),
            'history': history,
            'n_params': int(sum(p.numel() for p in model.parameters())),
            'cost_sec': {'p1': round(p1_time, 1), 'rankup': round(rank_time, 1)},
@@ -411,9 +415,8 @@ def main():
     for i, d in enumerate(DIMS):
         df[f'y_{d}'] = Y[:, i]
         df[f'raw_{d}'] = final_pred[:, i]
-        df[f'p1_{d}'] = p1_ho[:, i]
     df.to_parquet(out / 'oof_predictions.parquet', index=False)
-    print(f'DONE rankup-oof s{a.seed} f{a.fold} p1={rep["p1_metrics"]["mae"]:.6f} '
+    print(f'DONE rankup-oof s{a.seed} f{a.fold} '
           f'final={rep["metrics"]["mae"]:.6f} ccc={rep["metrics"]["ccc"]:.4f}', flush=True)
 
 

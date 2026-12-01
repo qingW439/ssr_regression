@@ -25,7 +25,7 @@ from initialization import resolve_init  # noqa: E402
 from artifact_meta import validate_meta, parse_meta, config_sha  # noqa: E402
 
 DIMS = ('V', 'A', 'D')
-ARMS = ('hs', 'hdtm', 'pce', 'rankup3d', 'hdtd')
+ARMS = ('hs', 'hdtm', 'pce', 'rankup3d', 'hdtd', 'hu')
 
 
 def sha_file(p: Path) -> str:
@@ -62,7 +62,14 @@ def _formal_config(cfg, P, *, teacher=None, arm=None, pretrain=False):
     expected = {'protocol': 'v2', 'budget': P.budget, 'seed': P.seed, 'fold': P.fold,
                 'init': P.init_kind, 'batch_size': 16, 'lr': 1e-5,
                 'weight_decay': 5e-4, 'layer_decay': 0.75, 'device': 'cuda'}
-    if teacher is not None:
+    if arm == 'rankup3d':
+        expected = {'protocol': 'v2', 'budget': P.budget, 'seed': P.seed, 'fold': P.fold,
+                    'init': P.init_kind, 'device': 'cuda', 'batch_size': 16,
+                    'p1_batch_size': 16, 'p1_steps': 3200, 'p1_lr': 1e-5,
+                    'steps': 160, 'lr': 5e-6, 'weight_decay': 0.01}
+    if arm == 'rankup3d':
+        pass
+    elif teacher is not None:
         expected.update(j=teacher, target=P.target, steps=3200, readout_steps=96,
                         readout_lr=5e-6, readout_wd=0.01)
     elif pretrain:
@@ -222,6 +229,44 @@ def check_pce(P: BudgetProtocol) -> list[str]:
     return issues
 
 
+def check_hu_target(P: BudgetProtocol, path: Path | None = None) -> list[str]:
+    issues = []
+    path = Path(path or Path(P.hu_target_path))
+    if not path.is_file():
+        return [f'missing H-U target {path}']
+    try:
+        z = np.load(path, allow_pickle=True)
+        need = {'u_ids', 'target_raw', 'fused_sha256', 'teacher_sha256', 'init_sha256', 'meta'}
+        missing = need - set(z.files)
+        if missing:
+            return [f'H-U target missing keys {sorted(missing)}']
+        if list(z['u_ids']) != P.load_u_ids():
+            issues.append('H-U target u_ids order differs from protocol')
+        t = np.asarray(z['target_raw'], dtype=np.float32)
+        if t.shape != (len(P.load_u_ids()), 3) or not np.isfinite(t).all():
+            issues.append(f'H-U target shape/value invalid: {t.shape}')
+        elif t.min() < 0 or t.max() > 1:
+            issues.append('H-U target outside normalized [0,1]')
+        fused = P.fused_path()
+        fz = np.load(fused, allow_pickle=True)
+        fmeta = parse_meta(str(fz['meta']), 'fused')
+        init = resolve_init(P.init_kind, P.protocol)
+        validate_meta(parse_meta(str(z['meta']), 'hu_target'), P,
+                      {'kind': 'hu', 'fused_sha256': sha_file(fused),
+                       'teacher_sha256': fmeta.get('teacher_sha256'),
+                       'init_kind': P.init_kind, 'init_sha256': init.weight_sha256},
+                      name='hu_target')
+        if str(z['init_sha256']) != init.weight_sha256:
+            issues.append('H-U target init sha mismatch')
+        if str(z['fused_sha256']) != sha_file(fused):
+            issues.append('H-U target fused sha mismatch')
+    except SystemExit as exc:
+        issues.append(str(exc))
+    except Exception as exc:
+        issues.append(f'H-U target read error: {exc}')
+    return issues
+
+
 def check_run(P: BudgetProtocol, arm: str, run_dir: str | Path | None = None) -> list[str]:
     issues: list[str] = []
     d = Path(run_dir) if run_dir is not None else P.student_dir(arm)
@@ -282,6 +327,10 @@ def check_run(P: BudgetProtocol, arm: str, run_dir: str | Path | None = None) ->
                 issues += [f'pce: {x}' for x in check_pce(P)]
                 if P.protocol == 'v2' and rep.get('meta', {}).get('encoder_init_sha256') != sha_file(enc):
                     issues.append('pce encoder_init sha mismatch')
+        elif arm == 'hu':
+            if rep.get('arm') != 'hu':
+                issues.append('arm != hu')
+            issues += check_hu_target(P, Path(str(cfg.get('targets', ''))) if cfg.get('targets') else None)
         elif arm == 'rankup3d':
             if rep.get('model') != 'RankUp-3D' and rep.get('arm') != 'rankup3d':
                 issues.append('not a RankUp-3D result')
@@ -291,6 +340,30 @@ def check_run(P: BudgetProtocol, arm: str, run_dir: str | Path | None = None) ->
                 issues.append(f'rankup train/hold count mismatch ({exp_train}/{exp_hold})')
             if int(rep.get('n_unlabeled', -1)) != len(P.load_u_ids()):
                 issues.append('rankup unlabeled count mismatch')
+            ckpt = (run_dir / 'checkpoint.pth') if run_dir else Path(str(cfg.get('out', ''))) / 'checkpoint.pth'
+            if not ckpt.is_file():
+                issues.append(f'missing checkpoint {ckpt}')
+            else:
+                try:
+                    import torch
+                    import io
+                    ck = torch.load(io.BytesIO(ckpt.read_bytes()), map_location='cpu', weights_only=False)
+                    if 'model' not in ck or 'meta' not in ck:
+                        issues.append('checkpoint missing model/meta')
+                    else:
+                        init = resolve_init(P.init_kind, P.protocol)
+                        validate_meta(parse_meta(ck['meta'], 'rankup_checkpoint'), P,
+                                      {'model': 'RankUp-3D', 'init_kind': P.init_kind,
+                                       'init_sha256': init.weight_sha256}, name='rankup_checkpoint')
+                        if int(ck.get('budget', -1)) != P.budget or int(ck.get('seed', -1)) != P.seed \
+                                or int(ck.get('fold', -1)) != P.fold:
+                            issues.append('checkpoint budget/seed/fold mismatch')
+                        if ck.get('init_sha256') != init.weight_sha256:
+                            issues.append('checkpoint init sha mismatch')
+                except SystemExit as exc:
+                    issues.append(str(exc))
+                except Exception as exc:
+                    issues.append(f'checkpoint read error: {exc}')
         else:
             issues.append(f'unknown arm {arm}')
         if not isinstance(rep.get('metrics'), dict) or 'mae' not in rep['metrics']:
