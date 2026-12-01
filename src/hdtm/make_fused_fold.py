@@ -15,6 +15,7 @@ import torch
 
 REPO = Path(__file__).resolve().parents[2]
 ASSETS = Path(os.environ.get('SSR_ASSETS', '/root/autodl-tmp/rankup_project'))
+sys.path.insert(0, str(REPO))
 sys.path.insert(0, str(REPO / 'src/hdtm'))
 from hist_loss import decode_corrected  # noqa: E402
 from budget_protocol import BudgetProtocol, ProtocolError
