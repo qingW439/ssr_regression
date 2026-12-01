@@ -53,14 +53,12 @@ def main():
     ap.add_argument('--budgets', type=int, nargs='+', default=list(BUDGETS))
     a = ap.parse_args()
     if a.execute:
-        if not torch.cuda.is_available():
-            raise SystemExit('BLOCKED: torch.cuda unavailable')
         try:
             import torch
-            if not torch.cuda.is_available():
-                raise SystemExit('BLOCKED: torch.cuda unavailable')
         except ImportError:
             raise SystemExit('BLOCKED: torch unavailable')
+        if not torch.cuda.is_available():
+            raise SystemExit('BLOCKED: torch.cuda unavailable')
     os.environ.setdefault('SSR_ASSETS', str(A))
     os.environ.setdefault('SSR_V2_NAMESPACE', str(A / 'm1_v2_final/formal'))
     os.environ['PYTORCH_CUDA_ALLOC_CONF'] = 'expandable_segments:True'
