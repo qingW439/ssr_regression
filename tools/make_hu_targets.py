@@ -29,7 +29,7 @@ def main():
 
     init = resolve_init(a.init, a.protocol)
     P = BudgetProtocol(a.budget, a.seed, a.fold, protocol=a.protocol, init=a.init, target='gauss')
-    out = (a.out or P.hu_target_path()).resolve()
+    out = (a.out or P.hu_target_path).resolve()
     assert_v2_output(a.protocol, out)
     if out.exists():
         raise SystemExit(f'refusing to overwrite existing H-U target: {out}')
