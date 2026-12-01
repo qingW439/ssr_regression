@@ -2,7 +2,7 @@
 
 日期：2026-12-01
 基线：`research/m1-paper-gate` / `3da6c78`
-代码提交：`5383259` — `fix: executable v2 CPU gate (lazy semilearn, H-U targets, rankup checkpoint, queue)`
+代码提交：`5383259`（主修复）、`c904924`（报告）、`f06194a`（H-U 默认输出路径小修复）；当前 HEAD `f06194a`。
 范围：仅 CPU 修复与验收；**未启动 UVR、smoke 或任何 GPU 训练**。
 
 ## 1. 修改文件
