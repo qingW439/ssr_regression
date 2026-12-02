@@ -43,4 +43,34 @@ data = {'git_head': head, 'worktree_clean': not bool(status), 'files': out,
         'model_calculation_changed': False,
         'note': 'H-U target path and dispatch are interface-only fixes; no model/loss/hyperparameter change.'}
 (A / 'm1_v2_final/FINAL_CODE_SHA256.json').write_text(json.dumps(data, indent=2) + '\n')
-print(json.dumps({'head': head, 'clean': data['worktree_clean'], 'files': len(out)}, indent=2))
+
+config = {'git_head': head, 'worktree_clean': not bool(status),
+          'budgets': [500, 250, 1000],
+          'matrix': {'units_per_budget': 30, 'stages_per_budget': 390,
+                     'teacher_runs_per_budget': 120, 'student_runs_per_budget': 180,
+                     'pce_pretrain_per_budget': 30, 'fusion_per_budget': 30,
+                     'hu_target_per_budget': 30},
+          'files': {}}
+config_files = [
+    'm1_v2_final/EXECUTION_MANIFEST.json',
+    'm1_v2_final/EXECUTION_MANIFEST_budget_500.json',
+    'm1_v2_final/EXECUTION_MANIFEST_budget_250.json',
+    'm1_v2_final/EXECUTION_MANIFEST_budget_1000.json',
+    'm1_v2_final/INTERFACE_AUDIT.json',
+    'm1_v2_final/EXISTING_ARTIFACTS_AUDIT.json',
+    'm1_v2_final/_smoke_all/SMOKE_RESULTS.json',
+    'm1_v2_final/PREFLIGHT_REPORT.json',
+    'm1_v2_final/RECOVERY_DRILL.json',
+    'm1_v2_final/HU_RECOVERY_RETRAIN.json',
+    'data/emobank_protocol_v2/DATASET_MANIFEST.json',
+    'data/emobank_protocol_v2/HASHES.json',
+    'pretrained/roberta-base-uvr-v2/INIT_MANIFEST.json',
+    'pretrained/roberta-base-uvr-v2/ACCESS_TRACE.json',
+]
+for rel in config_files:
+    p = A / rel
+    if p.is_file():
+        config['files'][rel] = sha(p)
+(A / 'm1_v2_final/FINAL_CONFIG_SHA256.json').write_text(json.dumps(config, indent=2) + '\n')
+print(json.dumps({'head': head, 'clean': data['worktree_clean'], 'files': len(out),
+                  'config_files': len(config['files'])}, indent=2))

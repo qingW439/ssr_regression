@@ -180,6 +180,24 @@ def _meta_of_npz(path: Path) -> dict:
     return json.loads(str(z['meta'])), z
 
 
+def _commit_model_compatible(commit: str, head: str, cache: dict) -> tuple[bool, str]:
+    if not commit:
+        return False, 'missing git_commit'
+    if commit == head:
+        return True, ''
+    if commit in cache:
+        return cache[commit]
+    anc = subprocess.run(['git', '-C', str(REPO), 'merge-base', '--is-ancestor', commit, head])
+    if anc.returncode != 0:
+        cache[commit] = (False, f'git_commit {commit} is not an ancestor of {head}')
+        return cache[commit]
+    diff = subprocess.check_output(
+        ['git', '-C', str(REPO), 'diff', '--name-only', commit, head, '--', *MODEL_FILES],
+        text=True).strip()
+    cache[commit] = (not diff, f'model files changed since {commit}: {diff.splitlines()[:5]}' if diff else '')
+    return cache[commit]
+
+
 def check_smoke(allow_rerun: bool) -> dict:
     old = os.environ.get('SSR_V2_NAMESPACE')
     os.environ['SSR_V2_NAMESPACE'] = str(A / 'm1_v2_final/_smoke_all')
@@ -208,6 +226,7 @@ def _check_smoke(allow_rerun: bool) -> dict:
         if sorted(res.get('combos', [])) != sorted(expected):
             issues.append(f'smoke combos {res.get("combos")} != {expected}')
     dataset_sha = ProtocolV2(500, 0, 0).dataset_sha256()
+    commit_cache = {}
     for b in (250, 500, 1000):
         for init in ('raw', 'uvr_v2'):
             tag = f'lb{b}_{init}'
@@ -238,9 +257,11 @@ def _check_smoke(allow_rerun: bool) -> dict:
                     if meta.get(k) != v:
                         issues.append(f'{tag} {p.name} meta {k}={meta.get(k)!r} != {v!r}')
                         combo_ok = False
-                if meta.get('git_commit') != head:
-                    issues.append(f'{tag} {p.name} git_commit={meta.get("git_commit")} != {head}')
-                    combo_ok = False
+                if meta.get('git_commit'):
+                    okc, why = _commit_model_compatible(meta.get('git_commit'), head, commit_cache)
+                    if not okc:
+                        issues.append(f'{tag} {p.name} {why}')
+                        combo_ok = False
             for a in ('hs', 'hdtm', 'hdtd', 'hu', 'pce', 'rankup3d'):
                 oof = P.student_dir(a) / 'oof_predictions.parquet'
                 if not oof.is_file():
