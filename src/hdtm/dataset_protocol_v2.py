@@ -150,7 +150,7 @@ class ProtocolV2:
         return self.student_root(init, target) / f'{arm}_s{self.seed}_f{self.fold}'
 
     def hu_target_path(self, init: str = 'raw', target: str = 'gauss') -> Path:
-        return self.unit_dir(init, target) / 'targets' / 'hu_targets.npz'
+        return self.unit_dir(init, target) / 'targets' / f'hu_targets_s{self.seed}_f{self.fold}.npz'
 
     def dataset_sha256(self) -> str:
         return _sha_file(self.root / 'DATASET_MANIFEST.json')
