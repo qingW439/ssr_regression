@@ -35,7 +35,7 @@ def norms(model):
 
 def main():
     dev = torch.device('cuda' if torch.cuda.is_available() else 'cpu')
-    tok = AutoTokenizer.from_pretrained(str(A / 'pretrained/roberta-base-simcse'), local_files_only=True, use_fast=True)
+    tok = AutoTokenizer.from_pretrained(str(A / 'pretrained/roberta-base-uvr-clean'), local_files_only=True, use_fast=True)
     out = {'device': str(dev), 'units': {}, 'batches_per_unit': 4}
     ratios = []
     for s, f in DEV:

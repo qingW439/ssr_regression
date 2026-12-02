@@ -29,7 +29,7 @@ from scripts.vad_research.train_acvr import mask_tokens  # noqa: E402
 ROOT = Path("/root/autodl-tmp/rankup_project")
 DATA = ROOT / "data/emobank_processed"
 RAW = ROOT / "pretrained/roberta-base"
-UVR = ROOT / "pretrained/roberta-base-simcse"
+UVR = ROOT / "pretrained/roberta-base-uvr-clean"
 
 
 class Texts(Dataset):

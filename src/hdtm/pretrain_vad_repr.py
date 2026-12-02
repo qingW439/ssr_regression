@@ -52,7 +52,7 @@ class VADReprModel(torch.nn.Module):
 
     def __init__(self, dropout=0.1):
         super().__init__()
-        base = RobertaVADRegressor(str(A / 'pretrained/roberta-base-simcse'), dropout=dropout, offline=True)
+        base = RobertaVADRegressor(str(A / 'pretrained/roberta-base-uvr-clean'), dropout=dropout, offline=True)
         self.encoder = base.encoder
         self.dropout = base.dropout
         self.head = HistHead(self.encoder.config.hidden_size)
@@ -109,6 +109,8 @@ def main():
     ap.add_argument('--seed', type=int, required=True)
     ap.add_argument('--fold', type=int, required=True)
     ap.add_argument('--out', type=Path, required=True)
+    ap.add_argument('--fused', type=Path, default=None,
+                    help='TEST_ONLY override; formal default is P.fused_path()')
     ap.add_argument('--lambda-r', type=float, default=1.0)
     ap.add_argument('--epochs', type=int, default=1)
     ap.add_argument('--batch-size', type=int, default=16)
@@ -121,7 +123,7 @@ def main():
     set_seed(1000 * a.seed + a.fold)
 
     P = BudgetProtocol(a.budget, a.seed, a.fold)
-    fused_path = P.fused_path()
+    fused_path = (a.fused or P.fused_path()).resolve()
     z = np.load(fused_path, allow_pickle=True)
     u_ids = P.load_u_ids()
     assert list(z['u_ids']) == list(u_ids), 'u id mismatch'
@@ -131,7 +133,7 @@ def main():
     texts = [u_all.at[i, 'text'] for i in u_ids]
     print(f'pretrain budget={a.budget} mode={a.mode} unlabeled={len(u_ids)}', flush=True)
 
-    tok = AutoTokenizer.from_pretrained(str(A / 'pretrained/roberta-base-simcse'), local_files_only=True, use_fast=True)
+    tok = AutoTokenizer.from_pretrained(str(A / 'pretrained/roberta-base-uvr-clean'), local_files_only=True, use_fast=True)
     model = VADReprModel().to(dev)
     opt = torch.optim.AdamW(param_groups(model, a.lr, a.layer_decay), weight_decay=a.weight_decay)
     dl = DataLoader(UTexts(texts), batch_size=a.batch_size, shuffle=True, drop_last=False,

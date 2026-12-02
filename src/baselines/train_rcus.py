@@ -38,7 +38,7 @@ from rcus_loss import (labeled_ranking_loss, mixup_features, mixup_ranking_loss,
                        pseudo_rank)
 
 DATA = ROOT / 'data/emobank_processed'
-UVR = ROOT / 'pretrained/roberta-base-simcse'
+UVR = ROOT / 'pretrained/roberta-base-uvr-clean'
 AV = ROOT / 'Semi-Supervised-Regression-avrrc/outputs'
 A = ROOT / 'm1_v2_assets'
 DIMS = ('V', 'A', 'D')

@@ -79,7 +79,7 @@ def decoder_comparison():
     from train_hdt import HistVAD
 
     dev = torch.device('cuda' if torch.cuda.is_available() else 'cpu')
-    tok = AutoTokenizer.from_pretrained(str(A / 'pretrained/roberta-base-simcse'), local_files_only=True, use_fast=True)
+    tok = AutoTokenizer.from_pretrained(str(A / 'pretrained/roberta-base-uvr-clean'), local_files_only=True, use_fast=True)
     rows = []
     for s in range(3):
         for f in range(5):

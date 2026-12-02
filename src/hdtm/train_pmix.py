@@ -80,7 +80,7 @@ def main():
                            else f'Semi-Supervised-Regression-avrrc/outputs/p0_s{a.seed}') / 'fold_manifest.json').read_text())
     tr = lb[~lb['id'].isin(set(man['fold_ids'][str(a.fold)]))].reset_index(drop=True)
     ho = lb[lb['id'].isin(set(man['fold_ids'][str(a.fold)]))].reset_index(drop=True)
-    tok = AutoTokenizer.from_pretrained(str(A / 'pretrained/roberta-base-simcse'), local_files_only=True, use_fast=True)
+    tok = AutoTokenizer.from_pretrained(str(A / 'pretrained/roberta-base-uvr-clean'), local_files_only=True, use_fast=True)
 
     model = HistVAD().to(dev)
     aux = HistHead(model.encoder.config.hidden_size).to(dev)

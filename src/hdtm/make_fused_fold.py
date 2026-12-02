@@ -26,13 +26,18 @@ def main():
                     help='human-label budget; 500 reproduces the historical protocol')
     ap.add_argument('--seed', type=int, required=True)
     ap.add_argument('--fold', type=int, required=True)
+    ap.add_argument('--out', type=Path, default=None,
+                    help='TEST_ONLY override; formal default is P.fused_path()')
+    ap.add_argument('--teacher-dir', type=Path, default=None,
+                    help='TEST_ONLY override; formal default is P.teacher_dir')
     a = ap.parse_args()
 
     P = BudgetProtocol(a.budget, a.seed, a.fold)
     u_ids = P.load_u_ids()
     probs, vals = [], []
+    teacher_dir = (a.teacher_dir or P.teacher_dir)
     for j in range(4):
-        path = P.teacher_path(j)
+        path = teacher_dir / f'B_s{P.seed}_f{P.fold}_j{j}.npz'
         if not path.is_file():
             raise FileNotFoundError(path)
         z = np.load(path, allow_pickle=True)
@@ -54,7 +59,7 @@ def main():
     q_value = decode_corrected(torch.log(Q.clamp_min(1e-12)))
     mean_value = torch.stack(vals).mean(0)
     gap = float(((q_value - mean_value).abs() * 4).mean())
-    out = P.fused_path()
+    out = (a.out or P.fused_path()).resolve()
     out.parent.mkdir(parents=True, exist_ok=True)
     np.savez(out,
              u_ids=np.array(u_ids, dtype=object),

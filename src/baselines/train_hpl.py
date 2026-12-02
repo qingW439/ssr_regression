@@ -41,7 +41,7 @@ from semilearn.datasets.nlp_datasets.emobank import GoldData, TextCollator, read
 from scripts.vad_research.train_roberta_vad_supervised import set_seed  # noqa: E402
 
 DATA = ROOT / 'data/emobank_processed'
-UVR = ROOT / 'pretrained/roberta-base-simcse'
+UVR = ROOT / 'pretrained/roberta-base-uvr-clean'
 AV = ROOT / 'Semi-Supervised-Regression-avrrc/outputs'
 A = ROOT / 'm1_v2_assets'
 DIMS = ('V', 'A', 'D')

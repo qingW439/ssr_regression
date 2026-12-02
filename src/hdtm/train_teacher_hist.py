@@ -31,7 +31,7 @@ from hist_loss import (K, HistHead, decode_corrected, decode_expectation, gaussi
 from budget_protocol import BudgetProtocol  # noqa: E402
 
 DATA = ROOT / 'data/emobank_processed'
-UVR = ROOT / 'pretrained/roberta-base-simcse'
+UVR = ROOT / 'pretrained/roberta-base-uvr-clean'
 A = ROOT / 'm1_v2_assets'
 
 

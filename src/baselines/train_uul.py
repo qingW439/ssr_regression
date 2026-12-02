@@ -23,7 +23,7 @@ sys.path.insert(0, str(REPO))
 from semilearn.datasets.nlp_datasets.emobank import GoldData, TextCollator, read_gold  # noqa: E402
 from scripts.vad_research.train_roberta_vad_supervised import RobertaVADRegressor, set_seed  # noqa: E402
 
-DATA = ROOT/'data/emobank_processed'; UVR = ROOT/'pretrained/roberta-base-simcse'
+DATA = ROOT/'data/emobank_processed'; UVR = ROOT/'pretrained/roberta-base-uvr-clean'
 AV = ROOT/'Semi-Supervised-Regression-avrrc/outputs'; A = ROOT/'m1_v2_assets'
 DIMS = ('V','A','D')
 

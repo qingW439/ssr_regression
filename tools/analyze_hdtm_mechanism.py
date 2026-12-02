@@ -26,7 +26,7 @@ DIMS = ('V', 'A', 'D')
 class HistVAD(torch.nn.Module):
     def __init__(self):
         super().__init__()
-        base = RobertaVADRegressor(str(A / 'pretrained/roberta-base-simcse'), dropout=0.1, offline=True)
+        base = RobertaVADRegressor(str(A / 'pretrained/roberta-base-uvr-clean'), dropout=0.1, offline=True)
         self.encoder = base.encoder
         self.dropout = base.dropout
         self.head = HistHead(self.encoder.config.hidden_size)
@@ -82,7 +82,7 @@ def grad_table(P, model, unit, budget, steps=8):
     z = np.load(P.fused_path(), allow_pickle=True)
     q_val = torch.tensor(z['u_value'], dtype=torch.float32)
     tok = __import__('transformers').AutoTokenizer.from_pretrained(
-        str(A / 'pretrained/roberta-base-simcse'), local_files_only=True, use_fast=True)
+        str(A / 'pretrained/roberta-base-uvr-clean'), local_files_only=True, use_fast=True)
     lb_dl = DataLoader(GoldData(tr), batch_size=16, shuffle=True, collate_fn=TextCollator(tok, 128),
                        generator=torch.Generator().manual_seed(123))
     u_dl = DataLoader(list(range(len(u_texts))), batch_size=16, shuffle=True,

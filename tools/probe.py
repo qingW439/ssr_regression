@@ -49,7 +49,7 @@ def metrics(y, p):
 class Enc(torch.nn.Module):
     def __init__(self):
         super().__init__()
-        self.encoder = RobertaVADRegressor(str(A / 'pretrained/roberta-base-simcse'), dropout=0.1, offline=True).encoder
+        self.encoder = RobertaVADRegressor(str(A / 'pretrained/roberta-base-uvr-clean'), dropout=0.1, offline=True).encoder
 
     def forward(self, **b):
         st = self.encoder(**b, return_dict=True).last_hidden_state
@@ -103,7 +103,7 @@ def main():
     ap.add_argument('--steps', type=int, default=400)
     a = ap.parse_args()
     a.out_dir.mkdir(parents=True, exist_ok=True)
-    tok = AutoTokenizer.from_pretrained(str(A / 'pretrained/roberta-base-simcse'), local_files_only=True, use_fast=True)
+    tok = AutoTokenizer.from_pretrained(str(A / 'pretrained/roberta-base-uvr-clean'), local_files_only=True, use_fast=True)
     rows, preds = [], []
     for unit in a.units.split(','):
         s, f = (int(x) for x in unit.split(':'))
