@@ -13,7 +13,9 @@ R = A / 'ssr_regression'
 PY = A / 'envs/rankup/bin/python'
 sys.path.insert(0, str(R))
 sys.path.insert(0, str(R / 'src/hdtm'))
+sys.path.insert(0, str(R / 'tools'))
 from budget_protocol import BudgetProtocol  # noqa: E402
+import v2_stage_recovery as recovery  # noqa: E402
 
 
 def run(cmd, log):
@@ -33,12 +35,16 @@ def main():
     os.environ['MALLOC_ARENA_MAX'] = '1'
     lock = open(A / 'locks/gpu0.lock', 'w')
     fcntl.flock(lock, fcntl.LOCK_EX)
+    recovery.QUARANTINE = A / 'm1_v2_final/_smoke_all/quarantine'
     ok = []
     for b in (250, 500, 1000):
         for init in ('raw', 'uvr_v2'):
             tag = f'lb{b}_{init}'
             log = A / 'm1_v2_final/_smoke_all' / f'{tag}.log'
             P = BudgetProtocol(b, 0, 1, protocol='v2', init=init, target='gauss')
+            unit_dir = P.unit_dir(init, 'gauss')
+            if unit_dir.exists():
+                recovery.quarantine(unit_dir, tag, 'smoke_unit', 'refresh smoke at current code')
             print('SMOKE', tag, flush=True)
             for j in range(4):
                 rc = run([PY, R / 'src/hdtm/train_teacher_hist.py', '--protocol', 'v2', '--budget', b,
