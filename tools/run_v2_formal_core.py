@@ -101,13 +101,15 @@ def main():
             rc = run([PY, REPO / 'src/hdtm/make_fused_fold.py', '--protocol', 'v2',
                       '--budget', P.budget, '--seed', P.seed, '--fold', P.fold,
                       '--init', init, '--target', 'gauss'], log)
-            if rc:
+            if rc or not status(P, 'fused'):
                 raise SystemExit(f'failed fused {tag}')
-        if not P.hu_target_path.is_file():
+        if not status(P, 'hu_target'):
+            if P.hu_target_path.exists():
+                raise SystemExit(f'invalid H-U target {tag}: isolate existing artifact before retry')
             rc = run([PY, REPO / 'tools/make_hu_targets.py', '--protocol', 'v2',
                       '--budget', P.budget, '--seed', P.seed, '--fold', P.fold,
                       '--init', init], log)
-            if rc:
+            if rc or not status(P, 'hu_target'):
                 raise SystemExit(f'failed H-U target {tag}')
         for arm in ARMS:
             if status(P, 'run', arm=arm):

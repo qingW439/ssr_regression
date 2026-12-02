@@ -77,8 +77,10 @@ def _formal_config(cfg, P, *, teacher=None, arm=None, pretrain=False):
     else:
         expected.update(arm='hdtm' if arm == 'pce' else arm, steps=3200,
                         readout_steps=96, readout_lr=5e-6, readout_wd=0.01)
-        if arm == 'hs':
+        if arm in ('hs', 'hu'):
             expected['lambda_u'] = 0.25
+        if arm == 'hu':
+            expected['targets'] = str(P.hu_target_path)
         if arm in ('hdtm', 'pce', 'hdtd'):
             expected['lam'] = 0.25
             expected['fused'] = str(P.fused_path())
@@ -175,6 +177,12 @@ def check_fused(P: BudgetProtocol) -> list[str]:
         mean = np.mean([np.load(P.teacher_path(j), allow_pickle=True)['u_probs'] for j in range(4)], axis=0)
         if pr.shape == mean.shape and not np.allclose(pr, mean, atol=1e-5):
             issues.append('fused probs differ from teacher mean')
+        teacher_value_mean = np.mean([np.load(P.teacher_path(j), allow_pickle=True)['u_pred']
+                                      for j in range(4)], axis=0)
+        stored_mean = z['u_value_mean']
+        if (stored_mean.shape != (len(u_ids), 3) or not np.isfinite(stored_mean).all()
+                or not np.allclose(stored_mean, teacher_value_mean, atol=1e-6)):
+            issues.append('fused u_value_mean differs from four teacher predictions')
         if 'u_ids_sha256' in z.files and str(z['u_ids_sha256']) != P.u_ids_sha256():
             issues.append('fused u_ids_sha256 differs')
         if P.protocol == 'v2':
@@ -250,6 +258,9 @@ def check_hu_target(P: BudgetProtocol, path: Path | None = None) -> list[str]:
         fused = P.fused_path()
         fz = np.load(fused, allow_pickle=True)
         fmeta = parse_meta(str(fz['meta']), 'fused')
+        expected_target = np.asarray(fz['u_value_mean'], dtype=np.float32)
+        if t.shape != expected_target.shape or not np.array_equal(t, expected_target):
+            issues.append('H-U target values differ from fused four-teacher mean')
         init = resolve_init(P.init_kind, P.protocol)
         validate_meta(parse_meta(str(z['meta']), 'hu_target'), P,
                       {'kind': 'hu', 'fused_sha256': sha_file(fused),
@@ -330,6 +341,12 @@ def check_run(P: BudgetProtocol, arm: str, run_dir: str | Path | None = None) ->
         elif arm == 'hu':
             if rep.get('arm') != 'hu':
                 issues.append('arm != hu')
+            if P.protocol == 'v2':
+                issues += _weight_issues(d / 'base.pth', 'model')
+                issues += _weight_issues(d / 'readout.pth', 'model')
+            if Path(str(cfg.get('targets', ''))) != P.hu_target_path:
+                issues.append('H-U target path mismatch')
+            issues += [f'fused: {x}' for x in check_fused(P)]
             issues += check_hu_target(P, Path(str(cfg.get('targets', ''))) if cfg.get('targets') else None)
         elif arm == 'rankup3d':
             if rep.get('model') != 'RankUp-3D' and rep.get('arm') != 'rankup3d':
@@ -394,7 +411,7 @@ def check_run(P: BudgetProtocol, arm: str, run_dir: str | Path | None = None) ->
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument('stage', choices=('teacher', 'fused', 'pce', 'run'))
+    ap.add_argument('stage', choices=('teacher', 'fused', 'hu_target', 'pce', 'run'))
     ap.add_argument('--budget', type=int, default=250, choices=(250, 500, 1000))
     ap.add_argument('--seed', type=int, required=True)
     ap.add_argument('--fold', type=int, required=True)
@@ -412,6 +429,8 @@ def main():
         issues = check_teacher(P, a.j)
     elif a.stage == 'fused':
         issues = check_fused(P)
+    elif a.stage == 'hu_target':
+        issues = check_hu_target(P)
     elif a.stage == 'pce':
         issues = check_pce(P)
     else:
