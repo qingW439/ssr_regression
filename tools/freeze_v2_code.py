@@ -18,7 +18,9 @@ FILES = [
     'tools/supervise_m1_v2.py', 'tools/audit_v2_interfaces.py',
     'tools/audit_existing_v2.py', 'tools/test_v2_dispatch_matrix.py',
     'tools/run_v2_smoke_all.py', 'tools/start_m1_v2_supervisor.sh',
-    'tools/freeze_v2_code.py',
+    'tools/freeze_v2_code.py', 'tools/test_v2_cpu_e2e.py',
+    'tools/test_hu_target.py', 'tools/test_rankup_artifact.py',
+    'tools/test_v2_oof_faults.py',
 ]
 
 
