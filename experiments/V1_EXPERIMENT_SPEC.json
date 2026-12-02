@@ -1,0 +1,75 @@
+{
+  "schema": 1,
+  "status": "V1_SPEC_DRAFT_BLOCKED_MATRIX_SCOPE",
+  "generated": "2026-12-02",
+  "sources": [
+    "git commit 891c8c4 (V1 formal finalization)",
+    "experiments/registry.json at 891c8c4",
+    "experiments/ASSET_MATRIX.json at 891c8c4",
+    "experiments/FORMAL_B500_SUMMARY.json",
+    "experiments/FORMAL_HDTD_SUMMARY.json",
+    "docs/M1_FORMAL_REPORT_20261130.md",
+    "docs/M1_FINAL_EVIDENCE_20261130.md",
+    "original result.json/config.json/log files under m1_hdt_runs, m1_hist_runs, m1_lb250, m1_lb1000, m1_hpl_runs, m1_rcus_runs, m1_aan_runs, m1_shallow_runs"
+  ],
+  "common_config": {
+    "student_steps": 3200,
+    "batch_size": 16,
+    "lr": 1e-5,
+    "weight_decay": 5e-4,
+    "layer_decay": 0.75,
+    "readout_steps": 96,
+    "readout_lr": 5e-6,
+    "readout_wd": 0.01,
+    "lambda_u": 0.25,
+    "teacher_steps": 3200,
+    "teacher_groups": 4,
+    "outer_folds": 5,
+    "seeds": [0, 1, 2],
+    "optimizer": "AdamW",
+    "init_formal": "UVR (clean SimCSE)",
+    "eval": "OOF macro MAE/CCC/Pearson/SRCC/R2, V/A/D separately"
+  },
+  "matrix_tiers": {
+    "tier_main": ["H-S", "HDT-M", "P-CE", "H-U", "T-HS", "HDT-D", "RankUp-3D-v2", "RankUp-3D-adapt"],
+    "tier_comparison": ["U0", "U1", "HPL", "AAN", "RCUS", "SUP-6", "UUL-6", "C-S", "C-U"],
+    "tier_ablation": ["GGL", "P-Mix", "P-Mix-Step", "single-teacher", "encoder-probe", "mechanism-gradient", "mechanism-residual"]
+  },
+  "models": [
+    {"name": "H-S", "tier": "main", "budgets": [500, 250, 1000], "entry": "src/baselines/train_hist.py --arm hs", "model": "HistVAD (60-bin CE + corrected decode)", "teacher": null, "pseudo_label": null, "init": "UVR", "config": {"steps": 3200, "batch_size": 16, "lr": 1e-5, "weight_decay": 5e-4, "layer_decay": 0.75, "readout_steps": 96, "readout_lr": 5e-6, "readout_wd": 0.01}, "historical": "m1_hist_runs/hs_s*_f*; m1_lb250/students/hs_*; m1_lb1000/students/hs_*"},
+    {"name": "HDT-M", "tier": "main", "budgets": [500, 250, 1000], "entry": "src/hdtm/train_hdt.py --arm hdtm", "model": "HistVAD", "teacher": "4 x HDT (train_teacher_hist.py) cross-fit", "pseudo_label": "fused four-teacher distribution -> continuous u_value", "init": "UVR", "config": {"steps": 3200, "batch_size": 16, "lr": 1e-5, "weight_decay": 5e-4, "layer_decay": 0.75, "lambda_u": 0.25, "readout_steps": 96, "readout_lr": 5e-6, "readout_wd": 0.01}, "historical": "m1_hdt_runs/hdtm_s*_f*; m1_lb250/students/hdtm_*; m1_lb1000/students/hdtm_*"},
+    {"name": "P-CE", "tier": "main", "budgets": [500, 250, 1000], "entry": "src/hdtm/pretrain_vad_repr.py + src/hdtm/train_hdt.py --arm hdtm --encoder-init", "model": "HistVAD", "teacher": "same fused HDT as HDT-M", "pseudo_label": "same fused four-teacher", "init": "UVR + P-CE pretrain", "config": {"pretrain_steps": 375, "lambda_r": 1.0, "student_steps": 3200, "batch_size": 16, "lr": 1e-5, "weight_decay": 5e-4, "layer_decay": 0.75, "lambda_u": 0.25, "readout_steps": 96}, "historical": "m1_hdt_runs/pce_s*_f*; m1_lb250/students/pce_*; m1_lb1000/students/pce_*"},
+    {"name": "H-U", "tier": "main", "budgets": [500], "entry": "src/baselines/train_hist.py --arm hu --targets <V1 point-teacher target>", "model": "HistVAD", "teacher": "4 x V1 point-regression xfit teachers (RobertaVADRegressor), 3200-step base + 96-step readout", "pseudo_label": "continuous target_raw = mean of 4 xfit u_pred", "init": "UVR", "config": {"steps": 3200, "batch_size": 16, "lr": 1e-5, "weight_decay": 5e-4, "layer_decay": 0.75, "lambda_u": 0.25, "readout_steps": 96}, "historical": "m1_hist_runs/hu_s*_f*; targets m1_v2_assets/targets/B_s*_f*.npz", "must_not_use": "HistVAD-teacher H-U results from V2 pre-clean"},
+    {"name": "T-HS", "tier": "main/control", "budgets": [500], "protocol": "development3", "entry": "src/hdtm/train_hdt.py --arm raw --targets targets_th", "model": "HistVAD", "teacher": "teacher-histogram hard targets", "pseudo_label": "teacher histogram target (targets_th)", "init": "UVR", "historical": "m1_hdt_runs/ths_s*_f* (only 3 dev units in ASSET_MATRIX; report cites 15-fold)"},
+    {"name": "HDT-D", "tier": "main/control", "budgets": [500], "protocol": "development3", "entry": "src/hdtm/train_hdt.py --arm hdtd", "model": "HistVAD direct probability", "teacher": "same fused HDT", "pseudo_label": "direct probability transfer", "init": "UVR", "historical": "m1_hdt_runs/hdtd_s*_f* (ASSET_MATRIX says 6 units/3 OOF; report cites 15-fold)"},
+    {"name": "RankUp-3D-v2", "tier": "main", "budgets": [500], "entry": "train_rankup_official_v2.py", "model": "RankUp-3D official v2", "init": "UVR", "config": {"steps": 3200, "batch_size": 16, "arc_ratio": 0.2, "arc_ulb_ratio": 1.0, "no_p1": true, "no_gcf": true, "no_rda": true}, "historical": "Semi-Supervised-Regression-rankup-m1/outputs/rankup_m1_v2/off_b3v2_seed*_fold*"},
+    {"name": "RankUp-3D-adapt", "tier": "main", "budgets": [250], "entry": "scripts/vad_research/train_rankup3d_oof.py", "model": "RankUp-3D adapted", "init": "raw roberta-base", "config": {"p1_steps": 3200, "steps": 160, "batch_size": 16, "ulb_batch_size": 64, "arc_loss_ratio": 0.05, "arc_ulb_ratio": 1.0, "gcf_views": 3, "pl_calib": "local"}, "historical": "m1_lb250/students/rankup3d_s*_f*"},
+    {"name": "U0", "tier": "comparison", "budgets": [500], "entry": "m1_recovery/frozen/code/train_m1.py --arm off", "model": "RobertaVADRegressor point regression", "pseudo_label": null, "lambda_u": 0.0, "init": "UVR", "historical": "m1_uul_runs/U0_s*_f*", "evidence": "15 OOF + weights in ASSET_MATRIX"},
+    {"name": "U1", "tier": "comparison", "budgets": [500], "entry": "m1_recovery/frozen/code/train_m1.py --arm raw", "model": "RobertaVADRegressor", "pseudo_label": "mean of 4 point xfit teachers", "lambda_u": 0.25, "init": "UVR", "historical": "m1_uul_runs/U1_s*_f*", "evidence": "15 OOF + weights in ASSET_MATRIX"},
+    {"name": "HPL", "tier": "comparison", "budgets": [500], "entry": "HPL official mechanism port (m1_hpl_runs)", "model": "HPL-style heteroscedastic + bilevel", "init": "UVR", "historical": "m1_hpl_runs/HPL_s*_f*", "evidence": "15 OOF + weights in ASSET_MATRIX; source repository needs port audit"},
+    {"name": "AAN", "tier": "comparison", "budgets": [500], "status": "BLOCKED_MISSING_WEIGHTS", "historical": "m1_aan_runs/aan_s*_f*", "evidence": "ASSET_MATRIX: 15 OOF/result, readout=0, weights missing"},
+    {"name": "RCUS", "tier": "comparison", "budgets": [500], "status": "BLOCKED_STATUS_UNKNOWN", "historical": "m1_rcus_runs/RCUS2_s*_f*", "evidence": "ASSET_MATRIX unknown; separate repo Semi-Supervised-Regression-rcus3d exists"},
+    {"name": "SUP-6", "tier": "comparison", "budgets": [500], "status": "BLOCKED_MISSING_WEIGHTS", "historical": "m1_shallow_runs/sup6_s*_f*", "evidence": "ASSET_MATRIX: 15 OOF/result, readout=0"},
+    {"name": "UUL-6", "tier": "comparison", "budgets": [500], "status": "BLOCKED_MISSING_WEIGHTS", "historical": "m1_shallow_runs/uul6_s*_f*", "evidence": "ASSET_MATRIX: 15 OOF/result, readout=0"},
+    {"name": "C-S", "tier": "comparison", "budgets": [500], "protocol": "development3", "historical": "m1_hist_runs/cs_s*_f*", "evidence": "3 units only"},
+    {"name": "C-U", "tier": "comparison", "budgets": [500], "protocol": "development3", "historical": "m1_hist_runs/cu_s*_f*", "evidence": "3 units only"},
+    {"name": "GGL", "tier": "ablation", "budgets": [500], "protocol": "development3", "historical": "m1_hdt_runs/ggl? / GGL_TEACHER.json", "evidence": "V1 docs report negative result; target construction only, not a main model"},
+    {"name": "P-Mix", "tier": "ablation", "budgets": [500], "protocol": "development3", "historical": "m1_hdt_runs/pmix_s*; m1_hdt_runs/pmixstep_s*", "evidence": "3 units each; front mismatch documented"},
+    {"name": "single-teacher", "tier": "ablation", "budgets": [500], "protocol": "development3", "historical": "experiments/TEACHER_FINAL.csv; report §5", "evidence": "3 units"},
+    {"name": "encoder-probe", "tier": "ablation", "budgets": [500], "protocol": "development3", "historical": "experiments/PROBE.json; PROBE_PREDICTIONS.csv", "evidence": "frozen encoder probe, not a full model"},
+    {"name": "mechanism", "tier": "ablation", "budgets": [500], "protocol": "analysis", "historical": "experiments/RESIDUAL_PROFILE.csv; experiments/TARGET_CONSTRUCTION.json; tools/analyze_hdtm_mechanism.py", "evidence": "analysis, no separate OOF model"}
+  ],
+  "matrix_budget_coverage": {
+    "500": ["H-S", "HDT-M", "P-CE", "H-U", "T-HS", "HDT-D", "RankUp-3D-v2", "U0", "U1", "HPL", "AAN", "RCUS", "SUP-6", "UUL-6", "C-S", "C-U"],
+    "250": ["H-S", "HDT-M", "P-CE", "RankUp-3D-adapt"],
+    "1000": ["H-S", "HDT-M", "P-CE"]
+  },
+  "blocking_issues": [
+    "ASSET_MATRIX vs M1_FORMAL_REPORT disagree on T-HS/HDT-D formal status (3 dev units vs 15-fold table).",
+    "AAN, SUP-6, UUL-6 have OOF/result but no weights; cannot be a clean rerun of the same implementation without code recovery.",
+    "RCUS has separate repositories and 30 result.json files but ASSET_MATRIX reports unknown; entry/config not yet unified.",
+    "HPL exists only as a separate mechanism port; its source repository must be audited before claiming V1-identical.",
+    "The exact 'formal main table' scope must not guess-include dev-only or metrics-only candidates."
+  ],
+  "proposed_resolution": "Run the unambiguous tier_main models and preserve tier_comparison/tier_ablation statuses separately. Do not put AAN/SUP-6/UUL-6/RCUS/HPL into the final main table until their V1 code and weights are recovered and audited."
+}
