@@ -30,6 +30,6 @@
 
 ## 冻结与放行状态
 
-`FINAL_CODE_SHA256.json` 记录主仓库 Git HEAD 和 21 个代码文件 SHA；`FINAL_CONFIG_SHA256.json` 记录执行 manifest、数据集 manifest 和 69 文件哈希清单的 SHA。`EXECUTION_MANIFEST.json` 固定 90 单元路径。
+`FINAL_CODE_SHA256.json` 记录主仓库 Git HEAD 和 25 个代码文件 SHA；`FINAL_CONFIG_SHA256.json` 记录执行 manifest、数据集 manifest 和 69 文件哈希清单的 SHA。`EXECUTION_MANIFEST.json` 固定 90 单元路径。
 
 **尚未放行**：故障恢复在 90 单元全范围的实跑验证尚未完成；两个被隔离的 H-U f0 正式结果需按新路径重跑。当前指令禁止启动新的正式训练，因此 90 单元队列继续暂停。恢复前必须重新核对 Git HEAD、SHA、锁和上述门槛，不得直接移除 STOP 标记。
