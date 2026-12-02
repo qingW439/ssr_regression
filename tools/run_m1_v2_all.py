@@ -45,6 +45,8 @@ def main():
     if a.dry_run:
         print('dry-run: core matrix 90 units; supplements not implemented')
         return
+    if (A / 'm1_v2_final/SUPERVISOR_STOP').exists():
+        raise SystemExit('MAINTENANCE: formal queue disabled until explicit release')
     append('AUTONOMOUS START')
     import torch
     if not torch.cuda.is_available():
