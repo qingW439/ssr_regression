@@ -165,7 +165,7 @@ def start_runner(budgets):
     LOG.parent.mkdir(parents=True, exist_ok=True)
     out = open(AUTO_LOG, 'a')
     cmd = ['bash', str(RUN_SH), '--execute', '--resume', '--no-prompt',
-           '--budgets', *[str(b) for b in budgets]]
+           '--preflight', 'skip', '--budgets', *[str(b) for b in budgets]]
     p = subprocess.Popen(cmd, cwd=str(REPO), stdout=out, stderr=subprocess.STDOUT,
                          start_new_session=True, env=dict(os.environ, SSR_ASSETS=str(A)))
     out.close()
