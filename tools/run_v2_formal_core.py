@@ -53,6 +53,8 @@ def main():
     ap.add_argument('--budgets', type=int, nargs='+', default=list(BUDGETS))
     a = ap.parse_args()
     if a.execute:
+        if (A / 'm1_v2_final/SUPERVISOR_STOP').exists():
+            raise SystemExit('MAINTENANCE: formal queue disabled until explicit release')
         try:
             import torch
         except ImportError:

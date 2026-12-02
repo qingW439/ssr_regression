@@ -3,7 +3,10 @@ set -euo pipefail
 A=/root/autodl-tmp/rankup_project
 REPO=$A/ssr_regression
 PY=$A/envs/rankup/bin/python
-rm -f "$A/m1_v2_final/SUPERVISOR_STOP"
+if [ -e "$A/m1_v2_final/SUPERVISOR_STOP" ]; then
+  echo "MAINTENANCE: supervisor restart requires explicit release of stop marker" >&2
+  exit 2
+fi
 mkdir -p "$A/m1_v2_final" "$A/locks"
 if [ -f "$A/m1_v2_final/SUPERVISOR_STATE.json" ]; then
   PID=$($PY -c "import json;print(json.load(open('$A/m1_v2_final/SUPERVISOR_STATE.json')).get('supervisor_pid',''))" 2>/dev/null || true)
