@@ -51,10 +51,11 @@ def model_hash():
 
 
 def status(P, arm):
-    return subprocess.run([PY, REPO / 'tools/lb250_status.py', 'run', '--protocol', 'v2',
-                           '--budget', P.budget, '--seed', P.seed, '--fold', P.fold,
-                           '--init', P.init_kind, '--arm', arm, '--quiet'],
-                          stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL).returncode == 0
+    cmd = [PY, REPO / 'tools/lb250_status.py', 'run', '--protocol', 'v2',
+           '--budget', P.budget, '--seed', P.seed, '--fold', P.fold,
+           '--init', P.init_kind, '--arm', arm, '--quiet']
+    return subprocess.run([str(x) for x in cmd], stdout=subprocess.DEVNULL,
+                          stderr=subprocess.DEVNULL).returncode == 0
 
 
 def launch(P, out: Path, log: Path):
