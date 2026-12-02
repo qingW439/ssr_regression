@@ -125,6 +125,8 @@ def config_hashes(budgets, rows):
         if p.is_file():
             cfg['init'][rel] = sha_file(p)
     for rel in ('m1_v2_final/_smoke_all/SMOKE_RESULTS.json',
+                'm1_v2_final/SMOKE_VERIFIED.json',
+                'm1_v2_final/SMOKE_RESULTS_FINAL.json',
                 'm1_v2_final/PREFLIGHT_REPORT.json',
                 'm1_v2_final/RECOVERY_DRILL.json',
                 'm1_v2_final/HU_RECOVERY_RETRAIN.json',

@@ -21,6 +21,7 @@ FILES = [
     'tools/test_v2_dispatch_matrix.py', 'tools/summarize_budget_v2.py',
     'tools/preflight_m1_v2.py', 'tools/recovery_drill_v2.py',
     'tools/hu_retrain_v2.py', 'tools/build_m1_v2_ledger.py',
+    'tools/verify_smoke_artifacts.py',
     'tools/start_m1_v2_supervisor.sh', 'tools/run_m1_v2_all.sh',
 ]
 
@@ -59,6 +60,8 @@ config_files = [
     'm1_v2_final/INTERFACE_AUDIT.json',
     'm1_v2_final/EXISTING_ARTIFACTS_AUDIT.json',
     'm1_v2_final/_smoke_all/SMOKE_RESULTS.json',
+    'm1_v2_final/SMOKE_VERIFIED.json',
+    'm1_v2_final/SMOKE_RESULTS_FINAL.json',
     'm1_v2_final/PREFLIGHT_REPORT.json',
     'm1_v2_final/RECOVERY_DRILL.json',
     'm1_v2_final/HU_RECOVERY_RETRAIN.json',

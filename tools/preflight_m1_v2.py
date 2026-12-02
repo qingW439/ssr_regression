@@ -212,8 +212,21 @@ def check_smoke(allow_rerun: bool) -> dict:
 
 def _check_smoke(allow_rerun: bool) -> dict:
     res_p = A / 'm1_v2_final/_smoke_all/SMOKE_RESULTS.json'
+    verified_p = A / 'm1_v2_final/SMOKE_VERIFIED.json'
     head = git('rev-parse', 'HEAD')
     expected = [f'lb{b}_{init}' for b in (250, 500, 1000) for init in ('raw', 'uvr_v2')]
+    if not res_p.is_file() and verified_p.is_file():
+        v = json.loads(verified_p.read_text())
+        ok = (v.get('status') == 'PASS' and sorted(v.get('combos', [])) == sorted(expected)
+              and v.get('PASS') is True)
+        if ok and v.get('git_head'):
+            ok, why = _commit_model_compatible(v['git_head'], head, {})
+        else:
+            why = ''
+        return {'pass': bool(ok), 'verified_stamp': str(verified_p),
+                'note': 'test-only smoke artifacts were hashed and removed after verification'
+                        if ok else why,
+                'issues': [] if ok else [why or 'SMOKE_VERIFIED.json invalid']}
     issues = []
     combos = []
     if not res_p.is_file():
