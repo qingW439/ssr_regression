@@ -200,6 +200,9 @@ def main():
     state['budgets'] = budgets
     state.setdefault('started', time.strftime('%F %T'))
     state.setdefault('restarts', 0)
+    state.setdefault('retry_limit', 5)
+    state.setdefault('started_once', False)
+    state.setdefault('last_progress_unit', None)
     state.setdefault('managed_pid', None)
     state['supervisor_pid'] = os.getpid()
     state['budget_status'] = batch_summary(budgets)
@@ -225,6 +228,7 @@ def main():
             state['managed_pid'] = existing['pid']
             state['managed_start'] = existing['start']
             state['runner'] = 'RUNNING'
+            state['started_once'] = True
         else:
             state['runner'] = 'STOPPED'
         logp = BATCH_LOG / f'budget_{cur}.log'
@@ -237,6 +241,9 @@ def main():
         else:
             state['current_unit'] = None
             state['log_age_sec'] = 0
+        if state.get('current_unit') and state['current_unit'] != state.get('last_progress_unit'):
+            state['last_progress_unit'] = state['current_unit']
+            state['restarts'] = 0
         all_done = all(batch_state(b).get('status') == 'ACCEPTED' for b in budgets)
         state['gpu'] = gpu()
         state['gpu_lock_free'] = lock_free()
@@ -253,7 +260,13 @@ def main():
                 state['status'] = 'STOPPED_NO_RESTART'
             elif state.get('code_drift'):
                 state['status'] = 'BLOCKED_CODE_DRIFT'
-            elif state['restarts'] >= 3:
+            elif not state.get('started_once'):
+                pid = start_runner(budgets)
+                state['managed_pid'] = pid
+                state['started_once'] = True
+                state['status'] = 'STARTED'
+                log(f'initial runner started pid={pid} budgets={budgets}')
+            elif state['restarts'] >= state.get('retry_limit', 5):
                 state['status'] = 'BLOCKED_RETRY_LIMIT'
                 log('retry limit reached')
             else:
