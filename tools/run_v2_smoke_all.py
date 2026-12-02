@@ -42,7 +42,7 @@ def main():
             tag = f'lb{b}_{init}'
             log = A / 'm1_v2_final/_smoke_all' / f'{tag}.log'
             P = BudgetProtocol(b, 0, 1, protocol='v2', init=init, target='gauss')
-            unit_dir = P.unit_dir(init, 'gauss')
+            unit_dir = P.teacher_dir.parent
             if unit_dir.exists():
                 recovery.quarantine(unit_dir, tag, 'smoke_unit', 'refresh smoke at current code')
             print('SMOKE', tag, flush=True)
