@@ -19,7 +19,9 @@ REPO = A / 'ssr_regression'
 PY = A / 'envs/rankup/bin/python'
 sys.path.insert(0, str(REPO))
 sys.path.insert(0, str(REPO / 'src/hdtm'))
+sys.path.insert(0, str(REPO / 'tools'))
 from budget_protocol import BudgetProtocol  # noqa: E402
+from v2_stage_recovery import ensure_clean  # noqa: E402
 
 BUDGETS = (250, 500, 1000)
 SEEDS = (0, 1, 2)
@@ -87,9 +89,10 @@ def main():
         log = A / 'm1_v2_final/formal/logs' / f'{tag}.log'
         print(f'[{i}/{len(units)}] {tag}', flush=True)
         for j in range(4):
-            if status(P, 'teacher', j=j):
-                continue
             out = P.teacher_path(j)
+            reuse, _ = ensure_clean(out, tag, f'teacher{j}', lambda j=j: status(P, 'teacher', j=j))
+            if reuse:
+                continue
             out.parent.mkdir(parents=True, exist_ok=True)
             rc = run([PY, REPO / 'src/hdtm/train_teacher_hist.py', '--protocol', 'v2',
                       '--budget', P.budget, '--seed', P.seed, '--fold', P.fold, '--j', j,
@@ -97,52 +100,58 @@ def main():
             if rc or not status(P, 'teacher', j=j):
                 (failures / f'{tag}_teacher{j}.txt').write_text(f'rc={rc}\n{out}\n')
                 raise SystemExit(f'failed teacher {tag} j{j}')
-        if not status(P, 'fused'):
+        fused = P.fused_path()
+        reuse, _ = ensure_clean(fused, tag, 'fused', lambda: status(P, 'fused'))
+        if not reuse:
             rc = run([PY, REPO / 'src/hdtm/make_fused_fold.py', '--protocol', 'v2',
                       '--budget', P.budget, '--seed', P.seed, '--fold', P.fold,
                       '--init', init, '--target', 'gauss'], log)
             if rc or not status(P, 'fused'):
                 raise SystemExit(f'failed fused {tag}')
-        if not status(P, 'hu_target'):
-            if P.hu_target_path.exists():
-                raise SystemExit(f'invalid H-U target {tag}: isolate existing artifact before retry')
+        hu = P.hu_target_path
+        reuse, _ = ensure_clean(hu, tag, 'hu_target', lambda: status(P, 'hu_target'))
+        if not reuse:
             rc = run([PY, REPO / 'tools/make_hu_targets.py', '--protocol', 'v2',
                       '--budget', P.budget, '--seed', P.seed, '--fold', P.fold,
                       '--init', init], log)
             if rc or not status(P, 'hu_target'):
                 raise SystemExit(f'failed H-U target {tag}')
         for arm in ARMS:
-            if status(P, 'run', arm=arm):
-                continue
             out = P.student_dir(arm)
+            reuse, _ = ensure_clean(out, tag, arm, lambda arm=arm: status(P, 'run', arm=arm))
+            if reuse:
+                continue
             cmd = [PY, REPO / ('src/hdtm/train_hdt.py' if arm in ('hdtm', 'hdtd') else 'src/baselines/train_hist.py'),
                    '--protocol', 'v2', '--budget', P.budget, '--seed', P.seed, '--fold', P.fold,
                    '--arm', arm, '--init', init, '--out-dir', out]
             if arm in ('hdtm', 'hdtd'):
-                cmd += ['--fused', P.fused_path()]
+                cmd += ['--fused', fused]
             if arm == 'hu':
-                cmd += ['--targets', P.hu_target_path]
+                cmd += ['--targets', hu]
             rc = run(cmd, log)
             if rc or not status(P, 'run', arm=arm):
                 (failures / f'{tag}_{arm}.txt').write_text(f'rc={rc}\n{out}\n')
                 raise SystemExit(f'failed {arm} {tag}')
         ck = P.pretrain_path('pce')
-        if not status(P, 'pce'):
+        reuse, _ = ensure_clean(ck, tag, 'pce_pretrain', lambda: status(P, 'pce'))
+        if not reuse:
             rc = run([PY, REPO / 'src/hdtm/pretrain_vad_repr.py', '--protocol', 'v2',
                       '--budget', P.budget, '--seed', P.seed, '--fold', P.fold,
                       '--mode', 'pce', '--init', init, '--out', ck], log)
             if rc or not status(P, 'pce'):
                 raise SystemExit(f'failed P-CE pretrain {tag}')
-        if not status(P, 'run', arm='pce'):
-            out = P.student_dir('pce')
+        out = P.student_dir('pce')
+        reuse, _ = ensure_clean(out, tag, 'pce_student', lambda: status(P, 'run', arm='pce'))
+        if not reuse:
             rc = run([PY, REPO / 'src/hdtm/train_hdt.py', '--protocol', 'v2',
                       '--budget', P.budget, '--seed', P.seed, '--fold', P.fold,
-                      '--arm', 'hdtm', '--init', init, '--fused', P.fused_path(),
+                      '--arm', 'hdtm', '--init', init, '--fused', fused,
                       '--encoder-init', ck, '--out-dir', out], log)
             if rc or not status(P, 'run', arm='pce'):
                 raise SystemExit(f'failed P-CE student {tag}')
-        if not status(P, 'run', arm='rankup3d'):
-            out = P.student_dir('rankup3d')
+        out = P.student_dir('rankup3d')
+        reuse, _ = ensure_clean(out, tag, 'rankup3d', lambda: status(P, 'run', arm='rankup3d'))
+        if not reuse:
             rc = run([PY, REPO / 'scripts/vad_research/train_rankup3d_oof.py', '--protocol', 'v2',
                       '--budget', P.budget, '--seed', P.seed, '--fold', P.fold,
                       '--init', init, '--out', out], log)
