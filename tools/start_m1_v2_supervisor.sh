@@ -14,5 +14,6 @@ if [ -f "$A/m1_v2_final/SUPERVISOR_STATE.json" ]; then
     echo "supervisor already running pid=$PID"; exit 0
   fi
 fi
-nohup setsid "$PY" "$REPO/tools/supervise_m1_v2.py" --interval 30 >> "$A/m1_v2_final/SUPERVISOR.log" 2>&1 < /dev/null &
+# Forward --budgets / --reset-state / --interval without rewriting them.
+nohup setsid "$PY" "$REPO/tools/supervise_m1_v2.py" --interval 30 "$@" >> "$A/m1_v2_final/SUPERVISOR.log" 2>&1 < /dev/null &
 echo "supervisor pid $!"

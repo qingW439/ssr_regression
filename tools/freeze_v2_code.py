@@ -18,7 +18,10 @@ FILES = [
     'tools/supervise_m1_v2.py', 'tools/audit_v2_interfaces.py',
     'tools/audit_existing_v2.py', 'tools/v2_stage_recovery.py',
     'tools/test_v2_recovery_matrix.py', 'tools/test_v2_supervisor.py',
-    'tools/test_v2_dispatch_matrix.py',
+    'tools/test_v2_dispatch_matrix.py', 'tools/summarize_budget_v2.py',
+    'tools/preflight_m1_v2.py', 'tools/recovery_drill_v2.py',
+    'tools/hu_retrain_v2.py', 'tools/build_m1_v2_ledger.py',
+    'tools/start_m1_v2_supervisor.sh', 'tools/run_m1_v2_all.sh',
 ]
 
 

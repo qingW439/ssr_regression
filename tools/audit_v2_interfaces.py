@@ -105,6 +105,9 @@ def main():
            'PASS': not issues}
     (A / 'm1_v2_final/INTERFACE_AUDIT.json').write_text(json.dumps(out, indent=2) + '\n')
     (A / 'm1_v2_final/EXECUTION_MANIFEST.json').write_text(json.dumps(units, indent=2) + '\n')
+    for b in (500, 250, 1000):
+        sub = [u for u in units if u['budget'] == b]
+        (A / f'm1_v2_final/EXECUTION_MANIFEST_budget_{b}.json').write_text(json.dumps(sub, indent=2) + '\n')
     (A / 'm1_v2_final/INTERFACE_TEST_RESULTS.json').write_text(json.dumps({'fault_injection': fault}, indent=2) + '\n')
     print(json.dumps({'units': len(units), 'unique_paths': len(paths), 'duplicates': len(dup),
                       'issues': issues, 'PASS': out['PASS']}, indent=2))

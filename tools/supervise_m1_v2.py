@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
-"""Persistent supervisor for the M1 V2 autonomous queue.
+"""Persistent supervisor for the budget-gated M1 V2 queue.
 
-It monitors (does not duplicate) the runner, snapshots failures, detects model-code
-drift, and restarts a dead runner with --resume up to a fixed retry limit.
-It never edits model/loss/training code and never changes the experiment protocol.
+It monitors (does not duplicate) the runner, snapshots failures, detects
+model/acceptance-code drift, and restarts a dead runner with exactly the same
+budget list.  It never edits model/loss/training code and never changes the
+experiment protocol.
 """
 import argparse
 import fcntl
@@ -26,14 +27,27 @@ AUTO_STATE = A / 'm1_v2_final/AUTONOMOUS_RUN_STATE.json'
 AUTO_LOG = A / 'm1_v2_final/AUTONOMOUS_RUN.log'
 STOP = A / 'm1_v2_final/SUPERVISOR_STOP'
 LOCK = A / 'locks/supervisor.lock'
+RUN_STATE = A / 'm1_v2_final/run_state'
+BATCH_LOG = A / 'm1_v2_final/logs'
+CANONICAL_BUDGETS = (500, 250, 1000)
 MODEL_FILES = [
     'src/hdtm/train_teacher_hist.py', 'src/hdtm/train_hdt.py',
     'src/baselines/train_hist.py', 'src/hdtm/pretrain_vad_repr.py',
     'src/hdtm/dataset_protocol_v2.py', 'src/hdtm/budget_protocol.py',
     'src/hdtm/initialization.py', 'src/hdtm/artifact_meta.py',
     'src/hdtm/hist_loss.py', 'scripts/vad_research/train_rankup3d_oof.py',
-    'tools/make_hu_targets.py', 'tools/run_v2_formal_core.py', 'tools/run_m1_v2_all.py',
+    'tools/make_hu_targets.py', 'tools/run_v2_formal_core.py',
+    'tools/run_m1_v2_all.py', 'tools/lb250_status.py',
 ]
+
+
+def canonical_budgets(values):
+    if not values:
+        return list(CANONICAL_BUDGETS)
+    unknown = sorted(set(values) - set(CANONICAL_BUDGETS))
+    if unknown:
+        raise SystemExit(f'unsupported budgets: {unknown}; expected {CANONICAL_BUDGETS}')
+    return [b for b in CANONICAL_BUDGETS if b in set(values)]
 
 
 def log(msg):
@@ -51,10 +65,34 @@ def save(state):
     tmp.replace(STATE)
 
 
-def save_auto(auto):
+def batch_state(b):
+    p = RUN_STATE / f'budget_{b}.json'
+    try:
+        return json.loads(p.read_text())
+    except Exception:
+        return {}
+
+
+def batch_summary(budgets):
+    return {str(b): batch_state(b).get('status', 'NOT_STARTED') for b in budgets}
+
+
+def current_budget(budgets):
+    for b in budgets:
+        if batch_state(b).get('status') != 'ACCEPTED':
+            return b
+    return budgets[-1]
+
+
+def save_auto(budgets, state):
     AUTO_STATE.parent.mkdir(parents=True, exist_ok=True)
+    data = {'budgets': budgets, 'per_budget': batch_summary(budgets),
+            'current_budget': current_budget(budgets),
+            'current_unit': state.get('current_unit'),
+            'runner': state.get('runner'), 'updated': time.strftime('%F %T'),
+            'runner_pid': state.get('managed_pid'), 'status': state.get('status')}
     tmp = AUTO_STATE.with_suffix('.tmp')
-    tmp.write_text(json.dumps(auto, indent=2) + '\n')
+    tmp.write_text(json.dumps(data, indent=2) + '\n')
     tmp.replace(AUTO_STATE)
 
 
@@ -64,16 +102,6 @@ def sha(p):
 
 def model_hash():
     return {str(p.relative_to(REPO)): sha(p) for p in map(lambda x: REPO / x, MODEL_FILES) if p.is_file()}
-
-
-def proc(pid):
-    try:
-        cmd = Path(f'/proc/{pid}/cmdline').read_bytes().replace(b'\0', b' ').decode(errors='replace').strip()
-        stat = Path(f'/proc/{pid}/stat').read_text().split()
-        start = stat[21]
-        return {'pid': pid, 'cmd': cmd, 'start': start, 'alive': True}
-    except Exception:
-        return {'pid': pid, 'alive': False}
 
 
 def find_runner():
@@ -116,11 +144,12 @@ def gpu():
         return {'cuda': False, 'error': str(exc)}
 
 
-def snapshot(reason, info):
+def snapshot(reason, info, budget):
     stamp = time.strftime('%Y%m%dT%H%M%S')
     d = A / 'm1_v2_final/failures' / f'{stamp}_{reason}'
     d.mkdir(parents=True, exist_ok=True)
-    tail = AUTO_LOG.read_text(errors='replace').splitlines()[-4000:] if AUTO_LOG.exists() else []
+    logp = BATCH_LOG / f'budget_{budget}.log'
+    tail = logp.read_text(errors='replace').splitlines()[-4000:] if logp.exists() else []
     (d / 'autonomous_tail.log').write_text('\n'.join(tail))
     (d / 'meta.json').write_text(json.dumps(info, indent=2) + '\n')
     (d / 'git.txt').write_text(subprocess.check_output(['git', '-C', str(REPO), 'status', '--short'], text=True)
@@ -132,13 +161,15 @@ def snapshot(reason, info):
     return d
 
 
-def start_runner():
+def start_runner(budgets):
     LOG.parent.mkdir(parents=True, exist_ok=True)
     out = open(AUTO_LOG, 'a')
-    p = subprocess.Popen(['bash', str(RUN_SH), '--execute', '--resume', '--no-prompt'],
-                         cwd=str(REPO), stdout=out, stderr=subprocess.STDOUT,
+    cmd = ['bash', str(RUN_SH), '--execute', '--resume', '--no-prompt',
+           '--budgets', *[str(b) for b in budgets]]
+    p = subprocess.Popen(cmd, cwd=str(REPO), stdout=out, stderr=subprocess.STDOUT,
                          start_new_session=True, env=dict(os.environ, SSR_ASSETS=str(A)))
     out.close()
+    log(f'spawned runner pid={p.pid} budgets={budgets}')
     return p.pid
 
 
@@ -147,6 +178,9 @@ def main():
     ap.add_argument('--once', action='store_true')
     ap.add_argument('--no-restart', action='store_true')
     ap.add_argument('--interval', type=int, default=30)
+    ap.add_argument('--budgets', type=int, nargs='+', default=None)
+    ap.add_argument('--reset-state', action='store_true',
+                    help='back up supervisor state and start a fresh run with the requested budgets')
     a = ap.parse_args()
     LOCK.parent.mkdir(parents=True, exist_ok=True)
     lf = open(LOCK, 'w')
@@ -154,50 +188,66 @@ def main():
         fcntl.flock(lf, fcntl.LOCK_EX | fcntl.LOCK_NB)
     except OSError:
         raise SystemExit('another supervisor is active')
+    if a.reset_state and STATE.exists():
+        backup = STATE.with_name(f"SUPERVISOR_STATE.pre_budget_{time.strftime('%Y%m%dT%H%M%S')}.json")
+        STATE.replace(backup)
+        log(f'state reset requested; old state backed up to {backup}')
     state = json.loads(STATE.read_text()) if STATE.exists() else {}
+    persisted = canonical_budgets(state.get('budgets')) if state.get('budgets') else None
+    budgets = canonical_budgets(a.budgets) if a.budgets else (persisted or list(CANONICAL_BUDGETS))
+    if persisted and budgets != persisted and not a.reset_state:
+        raise SystemExit(f'budget set changed {persisted} -> {budgets}; use --reset-state after review')
+    state['budgets'] = budgets
     state.setdefault('started', time.strftime('%F %T'))
     state.setdefault('restarts', 0)
     state.setdefault('managed_pid', None)
-    state.setdefault('model_hash', model_hash())
     state['supervisor_pid'] = os.getpid()
-    drift = model_hash() != state['model_hash']
-    if drift:
+    state['budget_status'] = batch_summary(budgets)
+    current_hash = model_hash()
+    if state.get('model_hash') and current_hash != state['model_hash']:
         state['code_drift'] = True
-        log('MODEL CODE DRIFT detected; automatic restart disabled until reviewed')
+        log('MODEL/ACCEPTANCE CODE DRIFT detected; automatic restart disabled until reviewed')
+    else:
+        state['code_drift'] = False
+    state['model_hash'] = current_hash
     save(state)
     while True:
         if STOP.exists():
             log('stop flag found; supervisor exits without touching training')
+            state['status'] = 'STOPPED_BY_FLAG'
+            save(state)
             break
         existing = find_runner()
+        state['budget_status'] = batch_summary(budgets)
+        cur = current_budget(budgets)
+        state['current_budget'] = cur
         if existing:
             state['managed_pid'] = existing['pid']
             state['managed_start'] = existing['start']
             state['runner'] = 'RUNNING'
         else:
             state['runner'] = 'STOPPED'
-        auto = json.loads(AUTO_STATE.read_text()) if AUTO_STATE.exists() else {}
-        state['core_phase'] = auto.get('phases', {}).get('core')
-        if AUTO_LOG.exists():
-            state['log_mtime'] = time.strftime('%F %T', time.localtime(AUTO_LOG.stat().st_mtime))
-            lines = AUTO_LOG.read_text(errors='replace').splitlines()
-            cur = [l for l in lines if l.startswith('[') and '/90]' in l]
-            state['current_unit'] = cur[-1] if cur else None
-            state['log_age_sec'] = int(time.time() - AUTO_LOG.stat().st_mtime)
-        if existing:
-            auto.setdefault('phases', {})['core'] = 'RUNNING'
-            auto['current_unit'] = state.get('current_unit')
-            auto['updated'] = time.strftime('%F %T')
-            auto['runner_pid'] = existing['pid']
-            save_auto(auto)
+        logp = BATCH_LOG / f'budget_{cur}.log'
+        if logp.exists():
+            state['log_mtime'] = time.strftime('%F %T', time.localtime(logp.stat().st_mtime))
+            lines = logp.read_text(errors='replace').splitlines()
+            cur_lines = [l for l in lines if 'UNIT ' in l and '/30 START ' in l]
+            state['current_unit'] = cur_lines[-1].split('START ', 1)[-1].strip() if cur_lines else None
+            state['log_age_sec'] = int(time.time() - logp.stat().st_mtime)
+        else:
+            state['current_unit'] = None
+            state['log_age_sec'] = 0
+        all_done = all(batch_state(b).get('status') == 'ACCEPTED' for b in budgets)
         state['gpu'] = gpu()
         state['gpu_lock_free'] = lock_free()
         state['last_check'] = time.strftime('%F %T')
+        state['core_phase'] = batch_state(cur).get('status')
         if not existing:
-            if auto.get('phases', {}).get('core') == 'SUCCESS':
+            if all_done:
                 state['status'] = 'CORE_COMPLETE'
                 save(state)
-                log('core phase SUCCESS; supervisor idle')
+                save_auto(budgets, state)
+                log('all budgets ACCEPTED; supervisor idle')
                 break
             if a.no_restart:
                 state['status'] = 'STOPPED_NO_RESTART'
@@ -207,18 +257,16 @@ def main():
                 state['status'] = 'BLOCKED_RETRY_LIMIT'
                 log('retry limit reached')
             else:
-                snapshot('runner_exit', {'state': state, 'auto': auto})
+                snapshot('runner_exit', {'state': state, 'budget': cur}, cur)
                 state['restarts'] += 1
-                pid = start_runner()
+                pid = start_runner(budgets)
                 state['managed_pid'] = pid
                 state['status'] = 'RESTARTED'
-                log(f'runner exited; restarted pid={pid} attempt={state["restarts"]}')
+                log(f'runner exited; restarted pid={pid} attempt={state["restarts"]} budgets={budgets}')
         else:
-            if state.get('log_age_sec', 0) > 5400:
-                state['status'] = 'STALL_WARNING'
-            else:
-                state['status'] = 'MONITORING'
+            state['status'] = 'STALL_WARNING' if state.get('log_age_sec', 0) > 5400 else 'MONITORING'
         save(state)
+        save_auto(budgets, state)
         if a.once:
             break
         time.sleep(a.interval)
