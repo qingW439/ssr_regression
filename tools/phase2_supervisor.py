@@ -219,6 +219,34 @@ def inspect(model):
             'active_runner_cmd': cmd, 'stop_marker': STOP.exists(),
             'maintenance': MAINT.exists()}
 
+def write_audit(model):
+    GATES.mkdir(parents=True, exist_ok=True)
+    path = GATES / f'{model}_500_AUDIT.json'
+    if path.exists():
+        raise FileExistsError(f'preserving existing audit: {path}')
+    units = []
+    for seed in range(3):
+        for fold in range(5):
+            P = BudgetProtocol(500, seed, fold)
+            d = P.student_dir(model)
+            rep = json.loads((d / 'result.json').read_text())
+            units.append({'seed': seed, 'fold': fold, 'metrics': rep['metrics'],
+                          'result_sha256': sha(d / 'result.json'),
+                          'oof_sha256': sha(d / 'oof_predictions.parquet'),
+                          'base_sha256': sha(d / 'base.pth'),
+                          'readout_sha256': sha(d / 'readout.pth')})
+    doc = {'model': model, 'budget': 500, 'PASS': True, 'n_units': 15,
+           'git_commit': subprocess.check_output(['git','rev-parse','HEAD'],
+                                                 cwd=REPO, text=True).strip(),
+           'checks': ['15 clean split IDs, OOF gold and MAE/CCC',
+                      '15 base and readout checkpoint identities and finite tensors',
+                      'validated teacher target/cache source'],
+           'units': units}
+    part = path.with_suffix('.json.part')
+    part.write_text(json.dumps(doc, indent=2) + '\n')
+    part.replace(path)
+    return sha(path)
+
 def execute(model):
     LOCK.parent.mkdir(parents=True, exist_ok=True)
     with LOCK.open('w') as lock:
@@ -256,13 +284,23 @@ def execute(model):
         for s in range(3):
             for f in range(5):
                 P = BudgetProtocol(500,s,f)
-                ok = ths_student_valid(P) if model == 'ths' else student_basic(P, 'hdtd')
+                ok = ths_student_valid(P) if model == 'ths' else student_basic(P, 'hdtd') and fused_valid(P)
                 if not ok:
                     save('AUDIT_FAILED_WAIT_USER', model, runner_pid=proc.pid,
                          release_sha256=release_hash, failed_unit=f's{s}f{f}')
                     return 2
+        try:
+            audit_hash = write_audit(model)
+        except Exception as exc:
+            save('AUDIT_REPORT_FAILED_WAIT_USER', model, runner_pid=proc.pid,
+                 release_sha256=release_hash, error=str(exc))
+            return 3
+        next_model = 'hdtd' if model == 'ths' else None
+        next_check = preflight_valid(next_model) if next_model else (False, 'validator not implemented')
         save('COMPLETE_WAIT_USER', model, runner_pid=proc.pid,
-             release_sha256=release_hash, n_units=15)
+             release_sha256=release_hash, n_units=15,
+             audit_sha256=audit_hash, next_model=next_model,
+             next_preflight={'PASS': next_check[0], 'reason': next_check[1]})
         return 0
 
 def main():

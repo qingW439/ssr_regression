@@ -85,16 +85,36 @@ class SupervisorTests(unittest.TestCase):
             s.RELEASE.write_text(json.dumps(release))
             self.assertFalse(s.release_valid('ths')[0])
 
+    def test_audit_report_failure_stops_without_next_model(self):
+        facts={'previous_audit':True,'next_preflight':True,'release':True}
+        proc=Mock(pid=44)
+        proc.wait.return_value=0
+        with patch.object(s,'active_runner',return_value=(None,None)), \
+             patch.object(s,'inspect',return_value=facts), \
+             patch.object(s.subprocess,'Popen',return_value=proc) as popen, \
+             patch.object(s.subprocess,'check_output',return_value='abc\n'), \
+             patch.object(s,'BudgetProtocol',side_effect=lambda _,seed,fold:(seed,fold)), \
+             patch.object(s,'ths_student_valid',return_value=True), \
+             patch.object(s,'write_audit',side_effect=OSError('disk failure')), \
+             patch.object(s,'preflight_valid') as next_preflight:
+            self.assertEqual(s.execute('ths'),3)
+            popen.assert_called_once()
+            next_preflight.assert_not_called()
+        self.assertEqual(json.loads(s.STATE.read_text())['status'],'AUDIT_REPORT_FAILED_WAIT_USER')
+
     def test_success_waits_for_user_after_15_units(self):
         facts={'previous_audit':True,'next_preflight':True,'release':True}
         proc=Mock(pid=43)
         proc.wait.return_value=0
-        with patch.object(s,'active_runner',return_value=(None,None)),              patch.object(s,'inspect',return_value=facts),              patch.object(s.subprocess,'Popen',return_value=proc) as popen,              patch.object(s.subprocess,'check_output',return_value='abc\n'),              patch.object(s,'BudgetProtocol',side_effect=lambda _,seed,fold:(seed,fold)),              patch.object(s,'ths_student_valid',return_value=True) as verify:
+        with patch.object(s,'active_runner',return_value=(None,None)),              patch.object(s,'inspect',return_value=facts),              patch.object(s.subprocess,'Popen',return_value=proc) as popen,              patch.object(s.subprocess,'check_output',return_value='abc\n'),              patch.object(s,'BudgetProtocol',side_effect=lambda _,seed,fold:(seed,fold)),              patch.object(s,'ths_student_valid',return_value=True) as verify, \
+             patch.object(s,'write_audit',return_value='audithash'), \
+             patch.object(s,'preflight_valid',return_value=(True,'PASS')):
             self.assertEqual(s.execute('ths'),0)
             popen.assert_called_once()
             self.assertEqual(verify.call_count,15)
         state=json.loads(s.STATE.read_text())
         self.assertEqual((state['status'],state['n_units']),('COMPLETE_WAIT_USER',15))
+        self.assertEqual(state['audit_sha256'],'audithash')
 
 
 if __name__ == '__main__':

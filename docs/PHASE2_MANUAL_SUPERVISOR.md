@@ -19,6 +19,6 @@ A release record is created **only after the user explicitly authorizes that mod
 - Read-only inspection: `python tools/phase2_supervisor.py --model hdtd`
 - After audit, preflight and explicit user release: `python tools/phase2_supervisor.py --model hdtd --execute`
 
-Keep `m1_v2_final/SUPERVISOR_STOP` in place to disable the old automatic queue. A `MAINTENANCE` marker blocks new manual runs. The model runner still uses the global GPU lock. This controller writes only its own state and log, waits for the single runner, audits all 15 units after success, and stops in `COMPLETE_WAIT_USER` or a failure state.
+Keep `m1_v2_final/SUPERVISOR_STOP` in place to disable the old automatic queue. A `MAINTENANCE` marker blocks new manual runs. The model runner still uses the global GPU lock. This controller writes only its own state and log, waits for the single runner, audits all 15 units after success, writes a SHA256-bound model audit JSON, checks the next supported model, and stops in `COMPLETE_WAIT_USER` or a failure state.
 
 The user canceled periodic Codex monitoring. This controller writes a reportable state file; it does not send messages. Review the state and audit report before authorizing another model.
