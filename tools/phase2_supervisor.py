@@ -16,18 +16,19 @@ LOCK = A / 'locks/phase2_manual_supervisor.lock'
 STATE = NS / 'PHASE2_MANUAL_SUPERVISOR_STATE.json'
 RELEASE = NS / 'PHASE2_USER_RELEASE.json'
 GATES = NS / 'model_gates'
-PREVIOUS = {'ths': 'hu', 'hdtd': 'ths', 'rankup': 'hdtd', 'aan': 'rankup', 'sup6': 'aan', 'uul6': 'sup6', 'hpl': 'uul6'}
-ARMS = {'ths': 'ths', 'hdtd': 'hdtd', 'rankup': 'rankup3d', 'aan': 'aan', 'sup6': 'sup6', 'uul6': 'uul6', 'hpl': 'hpl'}
+PREVIOUS = {'ths': 'hu', 'hdtd': 'ths', 'rankup': 'hdtd', 'aan': 'rankup', 'sup6': 'aan', 'uul6': 'sup6', 'hpl': 'uul6', 'rcus': 'hpl'}
+ARMS = {'ths': 'ths', 'hdtd': 'hdtd', 'rankup': 'rankup3d', 'aan': 'aan', 'sup6': 'sup6', 'uul6': 'uul6', 'hpl': 'hpl', 'rcus': 'rcus'}
 SCRIPTS = {'ths': REPO / 'src/baselines/train_m1_clean.py',
            'hdtd': REPO / 'src/hdtm/train_hdt.py',
            'rankup': REPO / 'scripts/vad_research/train_rankup3d_oof.py',
            'aan': REPO / 'src/baselines/train_aan.py',
            'sup6': REPO / 'src/baselines/train_shallow.py',
            'uul6': REPO / 'src/baselines/train_shallow.py',
-           'hpl': REPO / 'src/baselines/train_hpl.py'}
+           'hpl': REPO / 'src/baselines/train_hpl.py',
+           'rcus': REPO / 'src/baselines/train_rcus.py'}
 sys.path[:0] = [str(Path(__file__).resolve().parent), str(REPO), str(REPO / 'src/hdtm'), str(REPO / 'tools')]
 from budget_protocol import BudgetProtocol
-from phase2_guard import fused_valid, hu_archives_valid, point_cache_valid, target_valid, ths_student_valid, rankup_valid, aan_valid, shallow_valid, hpl_valid
+from phase2_guard import fused_valid, hu_archives_valid, point_cache_valid, target_valid, ths_student_valid, rankup_valid, aan_valid, shallow_valid, hpl_valid, rcus_valid
 
 def sha(path):
     h = hashlib.sha256()
@@ -108,8 +109,10 @@ def previous_valid(model):
                 ok = aan_valid(P)
             elif prev == 'sup6':
                 ok = shallow_valid(P,'sup6')
-            else:
+            elif prev == 'uul6':
                 ok = shallow_valid(P,'uul6')
+            else:
+                ok = hpl_valid(P)
             if not ok:
                 return False, f'{prev} s{s}f{f} audit failed'
     return True, 'PASS'
@@ -123,6 +126,11 @@ EXPECTED_DEFAULTS = {
              '--lr': 1e-5, '--weight-decay': 5e-4, '--layer-decay': 0.75,
              '--lam': 0.25, '--readout-steps': 96,
              '--readout-lr': 5e-6, '--readout-wd': 0.01, '--device': 'cuda'},
+    'rcus': {'--steps':3200,'--batch-size':16,'--lr':1e-5,
+             '--weight-decay':5e-4,'--layer-decay':0.75,'--w-u':0.1,
+             '--w-r':0.1,'--alpha':0.5,'--tau':0.95,
+             '--readout-steps':96,'--readout-lr':5e-6,'--readout-wd':0.01,
+             '--device':'cuda'},
     'hpl': {'--steps':3200,'--batch-size':16,'--lr':1e-5,'--fc-lr':1e-4,
             '--unc-lr':1e-4,'--weight-decay':5e-4,'--layer-decay':0.75,
             '--w-ulb':1.0,'--lambda2':1.0,'--mask-p':0.15,'--inner-every':5,
@@ -162,7 +170,7 @@ def script_defaults_valid(model):
             return False
     elif "pretrained/roberta-base-uvr-clean" not in source:
         return False
-    if model in ('aan','sup6','uul6','hpl'):
+    if model in ('aan','sup6','uul6','hpl','rcus'):
         runner_source = (REPO / 'tools/run_phase2.py').read_text()
         if "cmd += ['--budget', a.budget]" not in runner_source or 'BudgetProtocol(a.budget, a.seed, a.fold' not in source:
             return False
@@ -208,13 +216,13 @@ def preflight_valid(model):
             for f in range(5):
                 P = BudgetProtocol(500, s, f)
                 P.validate()
-                if model not in ('rankup','aan','sup6','uul6','hpl') and not fused_valid(P):
+                if model not in ('rankup','aan','sup6','uul6','hpl','rcus') and not fused_valid(P):
                     return False, f'fused s{s}f{f} invalid'
                 if model == 'uul6' and not target_valid(P,'point'):
                     return False, f'point target s{s}f{f} invalid'
                 out = P.student_dir(ARMS[model])
                 if out.exists() and any(out.iterdir()):
-                    valid = ths_student_valid(P) if model == 'ths' else rankup_valid(P) if model == 'rankup' else aan_valid(P) if model == 'aan' else shallow_valid(P,model) if model in ('sup6','uul6') else hpl_valid(P) if model == 'hpl' else student_basic(P, 'hdtd')
+                    valid = ths_student_valid(P) if model == 'ths' else rankup_valid(P) if model == 'rankup' else aan_valid(P) if model == 'aan' else shallow_valid(P,model) if model in ('sup6','uul6') else hpl_valid(P) if model == 'hpl' else rcus_valid(P) if model == 'rcus' else student_basic(P, 'hdtd')
                     if not valid:
                         return False, f'incomplete existing {model} s{s}f{f}'
         return True, 'PASS'
@@ -310,6 +318,9 @@ def write_audit(model):
                '15 base uncertainty and readout weights with UVR source',
                '6000 public unlabeled IDs and strong masking recorded'] if model == 'hpl' else
               ['15 clean split IDs, OOF gold and MAE/CCC',
+               '15 ranking base and readout weights with UVR source',
+               '6000 public unlabeled IDs and ranking loss recorded'] if model == 'rcus' else
+              ['15 clean split IDs, OOF gold and MAE/CCC',
                '15 base and readout checkpoint identities and finite tensors',
                'validated teacher target/cache source'])
     doc = {'model': model, 'budget': 500, 'PASS': True, 'n_units': 15,
@@ -359,7 +370,7 @@ def execute(model):
         for s in range(3):
             for f in range(5):
                 P = BudgetProtocol(500,s,f)
-                ok = ths_student_valid(P) if model == 'ths' else rankup_valid(P) if model == 'rankup' else aan_valid(P) if model == 'aan' else shallow_valid(P,model) if model in ('sup6','uul6') else hpl_valid(P) if model == 'hpl' else student_basic(P, 'hdtd') and fused_valid(P)
+                ok = ths_student_valid(P) if model == 'ths' else rankup_valid(P) if model == 'rankup' else aan_valid(P) if model == 'aan' else shallow_valid(P,model) if model in ('sup6','uul6') else hpl_valid(P) if model == 'hpl' else rcus_valid(P) if model == 'rcus' else student_basic(P, 'hdtd') and fused_valid(P)
                 if not ok:
                     save('AUDIT_FAILED_WAIT_USER', model, runner_pid=proc.pid,
                          release_sha256=release_hash, failed_unit=f's{s}f{f}')
@@ -370,7 +381,7 @@ def execute(model):
             save('AUDIT_REPORT_FAILED_WAIT_USER', model, runner_pid=proc.pid,
                  release_sha256=release_hash, error=str(exc))
             return 3
-        next_model = {'ths': 'hdtd', 'hdtd': 'rankup', 'rankup': 'aan', 'aan':'sup6', 'sup6':'uul6', 'uul6':'hpl'}.get(model)
+        next_model = {'ths': 'hdtd', 'hdtd': 'rankup', 'rankup': 'aan', 'aan':'sup6', 'sup6':'uul6', 'uul6':'hpl', 'hpl':'rcus'}.get(model)
         next_check = preflight_valid(next_model) if next_model else (False, 'validator not implemented')
         save('COMPLETE_WAIT_USER', model, runner_pid=proc.pid,
              release_sha256=release_hash, n_units=15,

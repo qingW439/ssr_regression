@@ -480,3 +480,57 @@ def hpl_valid(P):
         return True
     except Exception:
         return False
+
+
+def rcus_valid(P):
+    """Validate clean RCUS ranking fold and both saved weights."""
+    d=P.student_dir('rcus')
+    try:
+        rep=json.loads((d/'result.json').read_text())
+        df=pd.read_parquet(d/'oof_predictions.parquet')
+        tr,ho=P.student_unit()
+        init=Path('/root/autodl-tmp/rankup_project/pretrained/roberta-base-uvr-clean')
+        init_sha=json.loads((init/'INIT_MANIFEST.json').read_text())['weight_sha256']
+        if (rep.get('budget'),rep.get('seed'),rep.get('fold'))!=(P.budget,P.seed,P.fold):
+            return False
+        if (rep.get('n_train'),rep.get('n_hold'),rep.get('n_unlabeled'))!=(len(tr),len(ho),len(P.load_u_ids())):
+            return False
+        if (rep.get('u_ids_sha256'),rep.get('init_weight_sha256'))!=(P.u_ids_sha256(),init_sha):
+            return False
+        cfg=rep['config']
+        expected={'budget':P.budget,'seed':P.seed,'fold':P.fold,'out_dir':str(d),
+                  'steps':3200,'batch_size':16,'lr':1e-5,'weight_decay':5e-4,
+                  'layer_decay':0.75,'w_u':0.1,'w_r':0.1,'alpha':0.5,'tau':0.95,
+                  'readout_steps':96,'readout_lr':5e-6,'readout_wd':0.01,'device':'cuda'}
+        if any(cfg.get(k)!=v for k,v in expected.items()):
+            return False
+        if rep.get('rank_head_params',0)<=0:
+            return False
+        if len(rep['train_log'])!=8 or [x.get('step') for x in rep['train_log']]!=list(range(400,3201,400)):
+            return False
+        if any(not 0<=x['mask_frac']<=1 for x in rep['train_log']):
+            return False
+        if len(df)!=len(ho) or list(map(str,df['id']))!=list(map(str,ho['id'])) or not df['id'].is_unique or not all(df['fold']==P.fold):
+            return False
+        y=df[[f'y_{v}' for v in DIMS]].to_numpy()
+        if not np.allclose(y,ho[[f'{v}_norm' for v in DIMS]].to_numpy(),atol=1e-6):
+            return False
+        for prefix,key in [('base','base_metrics'),('raw','metrics')]:
+            x=df[[f'{prefix}_{v}' for v in DIMS]].to_numpy()
+            if not np.isfinite(x).all():
+                return False
+            mae=float(np.mean(np.abs(x-y).mean(0)*4))
+            ccc=float(np.mean([2*((x[:,i]-x[:,i].mean())*(y[:,i]-y[:,i].mean())).mean() /
+                               (x[:,i].var()+y[:,i].var()+(x[:,i].mean()-y[:,i].mean())**2+1e-12)
+                               for i in range(3)]))
+            if abs(mae-rep[key]['mae'])>1e-6 or abs(ccc-rep[key]['ccc'])>1e-6:
+                return False
+        for name in ('base.pth','readout.pth'):
+            ck=torch.load(d/name,map_location='cpu',weights_only=False)
+            if (ck.get('budget'),ck.get('seed'),ck.get('fold'),ck.get('init_weight_sha256'),ck.get('u_ids_sha256'))!=(P.budget,P.seed,P.fold,init_sha,P.u_ids_sha256()):
+                return False
+            if not ck.get('model') or any(not torch.isfinite(v).all() for v in ck['model'].values() if torch.is_tensor(v)):
+                return False
+        return True
+    except Exception:
+        return False
