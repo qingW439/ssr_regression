@@ -21,6 +21,7 @@ sys.path.insert(0, str(REPO))
 sys.path.insert(0, str(REPO / 'src/hdtm'))
 sys.path.insert(0, str(REPO / 'tools'))
 from budget_protocol import BudgetProtocol
+from phase2_guard import point_cache_valid, hist_teacher_valid, fused_valid, target_valid, ths_student_valid, hu_archives_valid
 
 DIMS = ('V', 'A', 'D')
 SEEDS = (0, 1, 2)
@@ -45,6 +46,8 @@ def run(cmd, path, env=None):
 
 
 def status_generic(P, arm):
+    if arm == 'ths':
+        return ths_student_valid(P)
     d = P.student_dir(arm)
     rj, oof = d / 'result.json', d / 'oof_predictions.parquet'
     if not rj.is_file() or not oof.is_file():
@@ -66,57 +69,50 @@ def status_generic(P, arm):
 def point_teachers(P, logp):
     for j in range(4):
         p = NS / 'point_teachers' / f'lb{P.budget}' / f'B_s{P.seed}_f{P.fold}_j{j}.npz'
-        if p.is_file():
-            try:
-                z = np.load(p, allow_pickle=True)
-                if list(z['u_ids']) == P.load_u_ids() and len(z['u_pred']) == len(P.load_u_ids()):
-                    continue
-            except Exception:
-                pass
+        if point_cache_valid(P, j):
+            continue
+        if p.exists():
+            raise SystemExit(f'invalid existing point teacher cache, refusing overwrite: {p}')
         rc = run([PY, REPO / 'tools/train_point_teacher.py', '--budget', P.budget,
                   '--seed', P.seed, '--fold', P.fold, '--j', j, '--out', p], logp)
-        if rc:
-            raise SystemExit(f'point teacher {j} failed')
+        if rc or not point_cache_valid(P, j):
+            raise SystemExit(f'point teacher {j} failed validation')
+
 
 
 def make_target(P, kind, logp):
     out = NS / 'targets' / kind / f'B_s{P.seed}_f{P.fold}.npz'
     if out.is_file():
-        return out
+        if target_valid(P, kind):
+            return out
+        raise SystemExit(f'invalid existing target, refusing overwrite: {out}')
     rc = run([PY, REPO / 'tools/make_targets_phase2.py', '--budget', P.budget,
               '--seed', P.seed, '--fold', P.fold, '--type', kind, '--out', out], logp)
-    if rc:
-        raise SystemExit(f'target {kind} failed')
+    if rc or not target_valid(P, kind):
+        raise SystemExit(f'target {kind} failed validation')
     return out
 
 
 def ensure_fused(P, logp):
-    if status_fused(P):
+    if fused_valid(P):
         return P.fused_path()
+    if P.fused_path().exists():
+        raise SystemExit(f'invalid existing fused cache, refusing overwrite: {P.fused_path()}')
     for j in range(4):
         p = P.teacher_path(j)
         if p.is_file():
+            if not hist_teacher_valid(P, j):
+                raise SystemExit(f'invalid existing histogram teacher, refusing overwrite: {p}')
             continue
         rc = run([PY, REPO / 'src/hdtm/train_teacher_hist.py', '--budget', P.budget,
                   '--seed', P.seed, '--fold', P.fold, '--j', j, '--out', p], logp)
-        if rc:
-            raise SystemExit(f'HDT teacher {j} failed')
+        if rc or not hist_teacher_valid(P, j):
+            raise SystemExit(f'HDT teacher {j} failed validation')
     rc = run([PY, REPO / 'src/hdtm/make_fused_fold.py', '--budget', P.budget,
               '--seed', P.seed, '--fold', P.fold], logp)
-    if rc:
-        raise SystemExit('fused failed')
+    if rc or not fused_valid(P):
+        raise SystemExit('fused failed validation')
     return P.fused_path()
-
-
-def status_fused(P):
-    p = P.fused_path()
-    if not p.is_file():
-        return False
-    try:
-        z = np.load(p, allow_pickle=True)
-        return list(z['u_ids']) == P.load_u_ids() and len(z['u_value_mean']) == len(P.load_u_ids())
-    except Exception:
-        return False
 
 
 def summary(model, budget, arm):
@@ -184,6 +180,8 @@ def main():
     if not a.execute:
         print(json.dumps({'model': a.model, 'budget': a.budget}, indent=2))
         return 0
+    if a.model == 'ths' and not hu_archives_valid(a.budget):
+        raise SystemExit('H-U teacher archives incomplete or invalid; T-HS blocked')
     lock = open(A / 'locks/gpu0.lock', 'w')
     fcntl.flock(lock, fcntl.LOCK_EX)
     for s in SEEDS:
@@ -234,6 +232,8 @@ def main():
             if status_generic(P, arm):
                 log(f'SKIP_VALID {tag} {arm}', logp)
                 continue
+            if a.model == 'ths' and P.student_dir('ths').exists() and any(P.student_dir('ths').iterdir()):
+                raise SystemExit(f'invalid existing T-HS student, refusing overwrite: {P.student_dir("ths")}')
             env = dict(os.environ, SSR_ASSETS=str(P2)) if a.model in ('aan', 'hpl', 'rcus', 'sup6', 'uul6') else None
             rc = run(cmd, logp, env=env)
             if rc or not status_generic(P, arm):
