@@ -235,7 +235,9 @@ def main():
                 continue
             if a.model in ('ths', 'rankup') and P.student_dir(arm).exists() and any(P.student_dir(arm).iterdir()):
                 raise SystemExit(f'invalid existing {arm} student, refusing overwrite: {P.student_dir(arm)}')
-            env = dict(os.environ, SSR_ASSETS=str(P2)) if a.model in ('aan', 'hpl', 'rcus', 'sup6', 'uul6') else None
+            env = (dict(os.environ, SSR_ASSETS=str(P2)) if a.model in ('aan', 'hpl', 'rcus', 'sup6', 'uul6')
+                   else dict(os.environ, PYTORCH_CUDA_ALLOC_CONF='expandable_segments:True') if a.model == 'rankup'
+                   else None)
             rc = run(cmd, logp, env=env)
             if rc or not status_generic(P, arm):
                 log(f'FAIL {tag} {arm} rc={rc}', logp)

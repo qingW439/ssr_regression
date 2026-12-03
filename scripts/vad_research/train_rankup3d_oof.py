@@ -244,6 +244,8 @@ def main():
 
     tok = AutoTokenizer.from_pretrained(str(a.pretrain_path.resolve()), local_files_only=True, use_fast=True)
     model = RankUpVAD(str(a.pretrain_path.resolve()), dropout=a.dropout, offline=True).to(device)
+    if device.type == 'cuda':
+        model.encoder.gradient_checkpointing_enable()
     t_start = time.time()
 
     # ---- fixed-budget supervised P1 on the fold's own 200/400 labels
