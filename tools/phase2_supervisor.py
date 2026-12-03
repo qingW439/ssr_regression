@@ -1,166 +1,280 @@
 #!/usr/bin/env python3
-"""Wait for P-CE 500, then run phase-2 comparison models one at a time."""
-import hashlib
-import json
-import os
-import subprocess
-import sys
-import time
+"""Manual one-model Phase 2 supervisor; no automatic queue or retry."""
+import argparse, ast, fcntl, hashlib, json, os, subprocess, sys, time
 from pathlib import Path
+import numpy as np
+import pandas as pd
+import torch
 
 A = Path('/root/autodl-tmp/rankup_project')
-REPO = A / 'ssr_clean'
-PY = A / 'envs/rankup/bin/python'
+REPO = A / 'ssr_clean'  # the validated production worktree and runner
+PYTHON = A / 'envs/rankup/bin/python'
 NS = A / 'm1_clean_final'
-STOP = A / 'm1_v2_final/SUPERVISOR_STOP'
 MAINT = A / 'm1_v2_final/MAINTENANCE'
-STATE = NS / 'PHASE2_SUPERVISOR_STATE.json'
-LOG = NS / 'logs/phase2_supervisor.log'
-MODELS = ('hu', 'ths', 'hdtd', 'rankup', 'aan', 'sup6', 'uul6', 'hpl', 'rcus')
-PCE_LOG = NS / 'logs/pce_500_modelwise.log'
+STOP = A / 'm1_v2_final/SUPERVISOR_STOP'
+LOCK = A / 'locks/phase2_manual_supervisor.lock'
+STATE = NS / 'PHASE2_MANUAL_SUPERVISOR_STATE.json'
 RELEASE = NS / 'PHASE2_USER_RELEASE.json'
+GATES = NS / 'model_gates'
+PREVIOUS = {'ths': 'hu', 'hdtd': 'ths'}
+SCRIPTS = {'ths': REPO / 'src/baselines/train_m1_clean.py',
+           'hdtd': REPO / 'src/hdtm/train_hdt.py'}
+sys.path[:0] = [str(REPO), str(REPO / 'src/hdtm'), str(REPO / 'tools')]
+from budget_protocol import BudgetProtocol
+from phase2_guard import fused_valid, hu_archives_valid, point_cache_valid, target_valid, ths_student_valid
 
-
-def log(msg):
-    LOG.parent.mkdir(parents=True, exist_ok=True)
-    with open(LOG, 'a') as f:
-        f.write(f"[{time.strftime('%F %T')}] {msg}\n")
-    print(msg, flush=True)
-
-
-def save(state):
-    STATE.parent.mkdir(parents=True, exist_ok=True)
-    tmp = STATE.with_suffix('.tmp')
-    tmp.write_text(json.dumps(state, indent=2) + '\n')
-    tmp.replace(STATE)
-
-
-def model_log(m):
-    return NS / 'logs' / f'{m}_500_phase2.log'
-
-
-def model_done(m):
-    p = model_log(m)
-    return p.is_file() and 'MODEL DONE' in p.read_text(errors='replace')
-
-
-def sha_file(path):
+def sha(path):
     h = hashlib.sha256()
-    with path.open('rb') as f:
-        for block in iter(lambda: f.read(1024 * 1024), b''):
+    with Path(path).open('rb') as stream:
+        for block in iter(lambda: stream.read(1 << 20), b''):
             h.update(block)
     return h.hexdigest()
 
+def save(status, model, **extra):
+    doc = {'model': model, 'budget': 500, 'status': status,
+           'updated': time.strftime('%F %T'), **extra}
+    part = STATE.with_suffix('.json.part')
+    part.write_text(json.dumps(doc, indent=2) + '\n')
+    part.replace(STATE)
 
-def release_valid(model, index):
-    if not RELEASE.is_file():
-        return False, 'missing release record'
+def student_basic(P, arm):
+    d = P.student_dir(arm)
     try:
-        r = json.loads(RELEASE.read_text())
-        previous = MODELS[index - 1] if index else 'pce'
-        if (r.get('approved') is not True or r.get('model') != model
-                or r.get('budget') != 500 or r.get('previous_model') != previous):
-            return False, 'release identity mismatch'
-        gate = NS / 'model_gates'
-        records = (
-            (gate / f'{previous}_500_AUDIT.json', 'previous_audit_sha256', previous),
-            (gate / f'{model}_500_PREFLIGHT.json', 'next_preflight_sha256', model),
-        )
-        for path, key, expected_model in records:
-            if not path.is_file() or sha_file(path) != r.get(key):
-                return False, f'missing or changed {path.name}'
-            doc = json.loads(path.read_text())
-            if (doc.get('PASS') is not True or doc.get('model') != expected_model
-                    or doc.get('budget') != 500):
-                return False, f'invalid {path.name}'
-            if key == 'previous_audit_sha256' and doc.get('n_units') != 15:
-                return False, f'incomplete {path.name}'
+        rep = json.loads((d / 'result.json').read_text())
+        df = pd.read_parquet(d / 'oof_predictions.parquet')
+        _, hold = P.student_unit()
+        if (rep.get('arm'), rep.get('seed'), rep.get('fold')) != (arm, P.seed, P.fold):
+            return False
+        config = rep['config']
+        expected = {'budget': 500, 'steps': 3200, 'batch_size': 16, 'lr': 1e-5,
+                    'weight_decay': 5e-4, 'layer_decay': 0.75,
+                    'readout_steps': 96, 'readout_lr': 5e-6,
+                    'readout_wd': 0.01, 'device': 'cuda'}
+        if any(config.get(k) != v for k, v in expected.items()):
+            return False
+        if config.get('out_dir') != str(d):
+            return False
+        if arm == 'hu' and config.get('targets') != str(NS / 'targets/point' / f'B_s{P.seed}_f{P.fold}.npz'):
+            return False
+        if arm == 'hdtd' and config.get('fused') != str(P.fused_path()):
+            return False
+        if list(map(str, df['id'])) != list(map(str, hold['id'])):
+            return False
+        y = df[[f'y_{v}' for v in 'VAD']].to_numpy()
+        x = df[[f'raw_{v}' for v in 'VAD']].to_numpy()
+        if not np.isfinite(x).all() or not np.allclose(y, hold[[f'{v}_norm' for v in 'VAD']].to_numpy(), atol=1e-6):
+            return False
+        if abs(float(np.mean(np.abs(x-y).mean(0)*4))-rep['metrics']['mae']) > 1e-6:
+            return False
+        ccc = float(np.mean([2*((x[:,i]-x[:,i].mean())*(y[:,i]-y[:,i].mean())).mean() /
+                             (x[:,i].var()+y[:,i].var()+(x[:,i].mean()-y[:,i].mean())**2+1e-12)
+                             for i in range(3)]))
+        if abs(ccc-rep['metrics']['ccc']) > 1e-6:
+            return False
+        for name in ('base.pth','readout.pth'):
+            ck = torch.load(d / name, map_location='cpu', weights_only=False)
+            if (ck.get('arm'), ck.get('seed'), ck.get('fold')) != (arm, P.seed, P.fold):
+                return False
+            if not ck.get('model') or any(not torch.isfinite(v).all() for v in ck['model'].values() if torch.is_tensor(v)):
+                return False
+        return True
+    except Exception:
+        return False
+
+def previous_valid(model):
+    prev = PREVIOUS[model]
+    if prev == 'hu' and not hu_archives_valid(500):
+        return False, 'H-U teacher archives invalid'
+    for s in range(3):
+        for f in range(5):
+            P = BudgetProtocol(500, s, f)
+            P.validate()
+            if prev == 'hu':
+                ok = (student_basic(P, 'hu') and target_valid(P, 'point') and
+                      all(point_cache_valid(P, j) for j in range(4)))
+            else:
+                ok = ths_student_valid(P)
+            if not ok:
+                return False, f'{prev} s{s}f{f} audit failed'
+    return True, 'PASS'
+
+EXPECTED_DEFAULTS = {
+    'ths': {'--budget': 500, '--steps': 3200, '--batch-size': 16,
+            '--lr': 1e-5, '--weight-decay': 5e-4, '--layer-decay': 0.75,
+            '--lambda-u': 0.25, '--readout-steps': 96,
+            '--readout-lr': 5e-6, '--readout-wd': 0.01, '--device': 'cuda'},
+    'hdtd': {'--budget': 500, '--steps': 3200, '--batch-size': 16,
+             '--lr': 1e-5, '--weight-decay': 5e-4, '--layer-decay': 0.75,
+             '--lam': 0.25, '--readout-steps': 96,
+             '--readout-lr': 5e-6, '--readout-wd': 0.01, '--device': 'cuda'},
+}
+
+def script_defaults_valid(model):
+    source = SCRIPTS[model].read_text()
+    if "pretrained/roberta-base-uvr-clean" not in source:
+        return False
+    tree = ast.parse(source)
+    defaults = {}
+    for node in ast.walk(tree):
+        if not isinstance(node, ast.Call) or not isinstance(node.func, ast.Attribute):
+            continue
+        if node.func.attr != 'add_argument' or not node.args:
+            continue
+        try:
+            flag = ast.literal_eval(node.args[0])
+            default = next(k.value for k in node.keywords if k.arg == 'default')
+            defaults[flag] = ast.literal_eval(default)
+        except (ValueError, TypeError, StopIteration):
+            continue
+    return all(defaults.get(flag) == value for flag, value in EXPECTED_DEFAULTS[model].items())
+
+def preflight_valid(model):
+    if MAINT.exists():
+        return False, 'MAINTENANCE active'
+    if not script_defaults_valid(model):
+        return False, 'training defaults or UVR path changed'
+    dataset = A / 'data/emobank_protocol_v2_clean'
+    try:
+        frozen = json.loads((dataset / 'HASHES.json').read_text())
+        for rel, record in frozen.items():
+            p = dataset / rel
+            if p.stat().st_size != record['bytes'] or sha(p) != record['sha256']:
+                return False, f'frozen data changed: {rel}'
+        uvr = A / 'pretrained/roberta-base-uvr-clean'
+        init = json.loads((uvr / 'INIT_MANIFEST.json').read_text())
+        if sha(uvr / 'model.safetensors') != init['weight_sha256'] or init['corpus_n'] != 6000 or init['optimizer_updates'] != 94:
+            return False, 'UVR origin/weight mismatch'
+        for s in range(3):
+            for f in range(5):
+                P = BudgetProtocol(500, s, f)
+                P.validate()
+                if not fused_valid(P):
+                    return False, f'fused s{s}f{f} invalid'
+                out = P.student_dir(model)
+                if out.exists() and any(out.iterdir()):
+                    valid = ths_student_valid(P) if model == 'ths' else student_basic(P, 'hdtd')
+                    if not valid:
+                        return False, f'incomplete existing {model} s{s}f{f}'
         return True, 'PASS'
     except Exception as exc:
-        return False, f'release check error: {exc}'
+        return False, f'preflight error: {exc}'
 
+def release_valid(model):
+    prev = PREVIOUS[model]
+    try:
+        audit_path = GATES / f'{prev}_500_AUDIT.json'
+        pre_path = GATES / f'{model}_500_PREFLIGHT.json'
+        release = json.loads(RELEASE.read_text())
+        audit = json.loads(audit_path.read_text())
+        pre = json.loads(pre_path.read_text())
+        head = subprocess.check_output(['git','rev-parse','HEAD'], cwd=REPO, text=True).strip()
+        if (release.get('approved') is not True or release.get('model') != model or
+            release.get('previous_model') != prev or release.get('budget') != 500):
+            return False, 'release identity mismatch'
+        if (release.get('previous_audit_sha256') != sha(audit_path) or
+            release.get('next_preflight_sha256') != sha(pre_path)):
+            return False, 'gate record hash mismatch'
+        if (audit.get('PASS') is not True or audit.get('model') != prev or
+            audit.get('budget') != 500 or audit.get('n_units') != 15):
+            return False, 'previous audit not PASS'
+        if (pre.get('PASS') is not True or pre.get('model') != model or
+            pre.get('budget') != 500 or pre.get('git_commit') != head):
+            return False, 'preflight not PASS or code changed'
+        if pre.get('train_script_sha256') != sha(SCRIPTS[model]) or pre.get('runner_sha256') != sha(REPO / 'tools/run_phase2.py'):
+            return False, 'training code changed after preflight'
+        dataset_hash = sha(A / 'data/emobank_protocol_v2_clean/HASHES.json')
+        uvr_hash = sha(A / 'pretrained/roberta-base-uvr-clean/model.safetensors')
+        if pre.get('dataset_manifest_sha256') != dataset_hash or pre.get('uvr_weight_sha256') != uvr_hash:
+            return False, 'data or UVR changed after preflight'
+        return True, 'PASS'
+    except Exception as exc:
+        return False, f'release missing/invalid: {exc}'
 
-def start(m):
-    p = model_log(m)
-    out = open(p, 'a')
-    proc = subprocess.Popen([PY, REPO / 'tools/run_phase2.py', '--model', m,
-                             '--budget', '500', '--execute'],
-                            cwd=str(REPO), stdout=out, stderr=subprocess.STDOUT,
-                            start_new_session=True, env=dict(os.environ, SSR_ASSETS=str(A)))
-    out.close()
-    return proc.pid
+def active_runner():
+    for proc in Path('/proc').iterdir():
+        if not proc.name.isdigit():
+            continue
+        try:
+            cmd = (proc / 'cmdline').read_bytes().replace(b'\0', b' ').decode(errors='replace')
+        except Exception:
+            continue
+        direct = any(name in cmd for name in ('train_m1_clean.py','train_hdt.py','train_hist.py',
+                                               'train_point_teacher.py','train_shallow.py',
+                                               'train_aan.py','train_hpl.py','train_rcus.py',
+                                               'train_rankup3d_oof.py'))
+        runner = any(name in cmd and '--execute' in cmd for name in ('run_phase2.py','run_modelwise.py'))
+        if direct or runner:
+            return int(proc.name), cmd.strip()
+    return None, None
 
+def inspect(model):
+    pid, cmd = active_runner()
+    prev, prev_reason = previous_valid(model)
+    pre, pre_reason = preflight_valid(model)
+    release, release_reason = release_valid(model)
+    return {'model': model, 'budget': 500, 'previous_audit': prev,
+            'previous_reason': prev_reason, 'next_preflight': pre,
+            'preflight_reason': pre_reason, 'release': release,
+            'release_reason': release_reason, 'active_runner_pid': pid,
+            'active_runner_cmd': cmd, 'stop_marker': STOP.exists(),
+            'maintenance': MAINT.exists()}
+
+def execute(model):
+    LOCK.parent.mkdir(parents=True, exist_ok=True)
+    with LOCK.open('w') as lock:
+        try:
+            fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except BlockingIOError:
+            raise SystemExit('another manual supervisor is active')
+        pid, cmd = active_runner()
+        if pid is not None:
+            save('BLOCKED_RUNNING', model, active_runner_pid=pid, active_runner_cmd=cmd)
+            raise SystemExit('another Phase 2 runner is active')
+        release_hash = sha(RELEASE) if RELEASE.is_file() else None
+        if STATE.is_file():
+            old = json.loads(STATE.read_text())
+            if release_hash is not None and old.get('release_sha256') == release_hash:
+                raise SystemExit('release already consumed; new user approval required')
+        facts = inspect(model)
+        if not (facts['previous_audit'] and facts['next_preflight'] and facts['release']):
+            save('BLOCKED_GATE', model, checks=facts)
+            raise SystemExit('audit/preflight/release gate failed')
+        log = NS / 'logs' / f'{model}_500_manual_supervisor.log'
+        with log.open('a') as out:
+            proc = subprocess.Popen([str(PYTHON), str(REPO / 'tools/run_phase2.py'),
+                                     '--model', model, '--budget', '500', '--execute'],
+                                    cwd=REPO, stdout=out, stderr=subprocess.STDOUT,
+                                    env=dict(os.environ, SSR_ASSETS=str(A)))
+            save('RUNNING', model, runner_pid=proc.pid, release_sha256=release_hash,
+                 code_commit=subprocess.check_output(['git','rev-parse','HEAD'],
+                                                      cwd=REPO, text=True).strip())
+            rc = proc.wait()
+        if rc:
+            save('FAILED_WAIT_USER', model, runner_pid=proc.pid,
+                 release_sha256=release_hash, return_code=rc)
+            return rc
+        for s in range(3):
+            for f in range(5):
+                P = BudgetProtocol(500,s,f)
+                ok = ths_student_valid(P) if model == 'ths' else student_basic(P, 'hdtd')
+                if not ok:
+                    save('AUDIT_FAILED_WAIT_USER', model, runner_pid=proc.pid,
+                         release_sha256=release_hash, failed_unit=f's{s}f{f}')
+                    return 2
+        save('COMPLETE_WAIT_USER', model, runner_pid=proc.pid,
+             release_sha256=release_hash, n_units=15)
+        return 0
 
 def main():
-    state = json.loads(STATE.read_text()) if STATE.exists() else {
-        'models': list(MODELS), 'index': 0, 'restarts': 0, 'status': 'WAIT_PCE'}
-    save(state)
-    while True:
-        if STOP.exists() or MAINT.exists():
-            state['status'] = 'STOP_PRIORITY'
-            save(state)
-            log('STOP/MAINTENANCE present; phase2 supervisor exits')
-            return
-        if state['index'] >= len(MODELS):
-            state['status'] = 'PHASE2_COMPLETE'
-            save(state)
-            log('phase2 complete')
-            return
-        if not (PCE_LOG.is_file() and 'MODEL DONE' in PCE_LOG.read_text(errors='replace')):
-            state['status'] = 'WAIT_PCE'
-            state['last_check'] = time.strftime('%F %T')
-            save(state)
-            time.sleep(60)
-            continue
-        m = MODELS[state['index']]
-        if model_done(m):
-            log(f'{m} done; next')
-            state['index'] += 1
-            state['restarts'] = 0
-            save(state)
-            continue
-        valid, reason = release_valid(m, state['index'])
-        if not valid:
-            state['status'] = f'WAIT_USER_{m}'
-            save(state)
-            log(f'{m} awaits previous-model audit, next-model preflight and user release: {reason}')
-            return
-        if state['restarts'] >= 3:
-            state['status'] = f'BLOCKED_{m}'
-            save(state)
-            log(f'{m} blocked after 3 attempts; awaiting user instruction')
-            return
-        pid = start(m)
-        state['restarts'] += 1
-        state['runner_pid'] = pid
-        state['status'] = f'RUNNING_{m}'
-        save(state)
-        log(f'started {m} pid={pid} attempt={state["restarts"]}')
-        # Wait for this model's runner or its MODEL DONE marker.
-        while True:
-            if STOP.exists() or MAINT.exists():
-                state['status'] = 'STOP_PRIORITY'
-                save(state)
-                return
-            if model_done(m):
-                break
-            try:
-                cmd = Path(f'/proc/{pid}/cmdline').read_bytes().replace(b'\0', b' ').decode()
-            except Exception:
-                cmd = ''
-            if 'run_phase2.py' not in cmd:
-                break
-            time.sleep(30)
-        if model_done(m):
-            log(f'{m} completed; awaiting audit and next user release')
-            state['index'] += 1
-            state['restarts'] = 0
-            state['status'] = f'WAIT_USER_AFTER_{m}'
-            save(state)
-            return
-        else:
-            log(f'{m} runner exited without MODEL DONE; retry')
-
+    ap = argparse.ArgumentParser()
+    ap.add_argument('--model', choices=tuple(PREVIOUS), required=True)
+    ap.add_argument('--budget', type=int, choices=(500,), default=500)
+    ap.add_argument('--execute', action='store_true')
+    args = ap.parse_args()
+    if args.execute:
+        return execute(args.model)
+    print(json.dumps(inspect(args.model), indent=2))
+    return 0
 
 if __name__ == '__main__':
-    main()
+    raise SystemExit(main())
