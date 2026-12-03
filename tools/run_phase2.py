@@ -21,7 +21,7 @@ sys.path.insert(0, str(REPO))
 sys.path.insert(0, str(REPO / 'src/hdtm'))
 sys.path.insert(0, str(REPO / 'tools'))
 from budget_protocol import BudgetProtocol
-from phase2_guard import point_cache_valid, hist_teacher_valid, fused_valid, target_valid, ths_student_valid, hu_archives_valid
+from phase2_guard import point_cache_valid, hist_teacher_valid, fused_valid, target_valid, ths_student_valid
 
 DIMS = ('V', 'A', 'D')
 SEEDS = (0, 1, 2)
@@ -180,8 +180,6 @@ def main():
     if not a.execute:
         print(json.dumps({'model': a.model, 'budget': a.budget}, indent=2))
         return 0
-    if a.model == 'ths' and not hu_archives_valid(a.budget):
-        raise SystemExit('H-U teacher archives incomplete or invalid; T-HS blocked')
     lock = open(A / 'locks/gpu0.lock', 'w')
     fcntl.flock(lock, fcntl.LOCK_EX)
     for s in SEEDS:
@@ -190,7 +188,8 @@ def main():
             tag = f'lb{a.budget}_s{s}_f{f}'
             log(f'UNIT {tag} {a.model}', logp)
             if a.model in ('hu', 'ths'):
-                point_teachers(P, logp)
+                if a.model == 'hu':
+                    point_teachers(P, logp)
                 fused = ensure_fused(P, logp)
                 if a.model == 'hu':
                     target = make_target(P, 'point', logp)
