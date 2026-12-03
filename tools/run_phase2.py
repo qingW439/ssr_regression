@@ -21,7 +21,7 @@ sys.path.insert(0, str(REPO))
 sys.path.insert(0, str(REPO / 'src/hdtm'))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from budget_protocol import BudgetProtocol
-from phase2_guard import point_cache_valid, hist_teacher_valid, fused_valid, target_valid, ths_student_valid, rankup_valid, aan_valid
+from phase2_guard import point_cache_valid, hist_teacher_valid, fused_valid, target_valid, ths_student_valid, rankup_valid, aan_valid, shallow_valid
 
 DIMS = ('V', 'A', 'D')
 SEEDS = (0, 1, 2)
@@ -52,6 +52,8 @@ def status_generic(P, arm):
         return rankup_valid(P)
     if arm == 'aan':
         return aan_valid(P)
+    if arm in ('sup6','uul6'):
+        return shallow_valid(P,arm)
     d = P.student_dir(arm)
     rj, oof = d / 'result.json', d / 'oof_predictions.parquet'
     if not rj.is_file() or not oof.is_file():
@@ -221,25 +223,20 @@ def main():
                           'sup6': 'train_shallow.py', 'uul6': 'train_shallow.py'}[a.model]
                 cmd = [PY, REPO / 'src/baselines' / script, '--seed', s, '--fold', f,
                        '--out-dir', P.student_dir(arm)]
-                if a.model == 'aan':
+                if a.model in ('aan','sup6','uul6'):
                     cmd += ['--budget', a.budget]
                 if a.model in ('sup6', 'uul6'):
                     cmd += ['--arm', a.model]
                 if a.model == 'uul6':
-                    # V1 shallow UUL6 reads A/targets/B_s*_f*.npz in the shadow root.
                     point_teachers(P, logp)
                     target = make_target(P, 'point', logp)
                     cmd += ['--targets', target]
-                    shadow = P2 / 'm1_v2_assets/targets' / f'B_s{s}_f{f}.npz'
-                    shadow.parent.mkdir(parents=True, exist_ok=True)
-                    if not shadow.exists():
-                        shadow.symlink_to(target)
             if status_generic(P, arm):
                 log(f'SKIP_VALID {tag} {arm}', logp)
                 continue
-            if a.model in ('ths', 'rankup', 'aan') and P.student_dir(arm).exists() and any(P.student_dir(arm).iterdir()):
+            if a.model in ('ths', 'rankup', 'aan', 'sup6', 'uul6') and P.student_dir(arm).exists() and any(P.student_dir(arm).iterdir()):
                 raise SystemExit(f'invalid existing {arm} student, refusing overwrite: {P.student_dir(arm)}')
-            env = (dict(os.environ, SSR_ASSETS=str(P2)) if a.model in ('hpl', 'rcus', 'sup6', 'uul6')
+            env = (dict(os.environ, SSR_ASSETS=str(P2)) if a.model in ('hpl', 'rcus')
                    else dict(os.environ, PYTORCH_CUDA_ALLOC_CONF='expandable_segments:True') if a.model == 'rankup'
                    else None)
             rc = run(cmd, logp, env=env)

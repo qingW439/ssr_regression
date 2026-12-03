@@ -366,3 +366,62 @@ def aan_valid(P):
         return True
     except Exception:
         return False
+
+
+def shallow_valid(P, arm):
+    """Validate clean six-layer supervised/UUL student provenance and OOF."""
+    if arm not in ('sup6','uul6'):
+        return False
+    d=P.student_dir(arm)
+    try:
+        rep=json.loads((d/'result.json').read_text())
+        df=pd.read_parquet(d/'oof_predictions.parquet')
+        tr,ho=P.student_unit()
+        init=Path('/root/autodl-tmp/rankup_project/pretrained/roberta-base-uvr-clean')
+        init_sha=json.loads((init/'INIT_MANIFEST.json').read_text())['weight_sha256']
+        target=target_path(P,'point') if arm=='uul6' else None
+        if target is not None and not target_valid(P,'point'):
+            return False
+        target_sha=_sha256(target) if target is not None else None
+        if (rep.get('arm'),rep.get('budget'),rep.get('seed'),rep.get('fold'),rep.get('n_layers')) != (arm,P.budget,P.seed,P.fold,6):
+            return False
+        if (rep.get('n_train'),rep.get('n_hold'),rep.get('n_unlabeled')) != (len(tr),len(ho),len(P.load_u_ids())):
+            return False
+        if (rep.get('u_ids_sha256'),rep.get('init_weight_sha256'),rep.get('target_sha256')) != (P.u_ids_sha256(),init_sha,target_sha):
+            return False
+        cfg=rep['config']
+        expected={'arm':arm,'budget':P.budget,'seed':P.seed,'fold':P.fold,
+                  'out_dir':str(d),'targets':str(target) if target is not None else None,
+                  'n_layers':6,'steps':3200,'batch_size':16,'lr':1e-5,
+                  'weight_decay':5e-4,'layer_decay':0.75,'lambda_u':0.25,
+                  'readout_steps':96,'readout_lr':5e-6,'readout_wd':0.01,'device':'cuda'}
+        if any(cfg.get(k)!=v for k,v in expected.items()):
+            return False
+        if len(rep['train_log'])!=8 or [x.get('step') for x in rep['train_log']] != list(range(400,3201,400)):
+            return False
+        if len(df)!=len(ho) or list(map(str,df['id']))!=list(map(str,ho['id'])) or not df['id'].is_unique or not all(df['fold']==P.fold):
+            return False
+        y=df[[f'y_{v}' for v in DIMS]].to_numpy()
+        if not np.allclose(y,ho[[f'{v}_norm' for v in DIMS]].to_numpy(),atol=1e-6):
+            return False
+        for prefix,key in [('base','base_metrics'),('raw','metrics')]:
+            x=df[[f'{prefix}_{v}' for v in DIMS]].to_numpy()
+            if not np.isfinite(x).all():
+                return False
+            mae=float(np.mean(np.abs(x-y).mean(0)*4))
+            ccc=float(np.mean([2*((x[:,i]-x[:,i].mean())*(y[:,i]-y[:,i].mean())).mean() /
+                               (x[:,i].var()+y[:,i].var()+(x[:,i].mean()-y[:,i].mean())**2+1e-12)
+                               for i in range(3)]))
+            if abs(mae-rep[key]['mae'])>1e-6 or abs(ccc-rep[key]['ccc'])>1e-6:
+                return False
+        for name in ('base.pth','readout.pth'):
+            ck=torch.load(d/name,map_location='cpu',weights_only=False)
+            identity=(ck.get('arm'),ck.get('budget'),ck.get('seed'),ck.get('fold'),ck.get('n_layers'),
+                      ck.get('init_weight_sha256'),ck.get('u_ids_sha256'),ck.get('target_sha256'))
+            if identity!=(arm,P.budget,P.seed,P.fold,6,init_sha,P.u_ids_sha256(),target_sha):
+                return False
+            if not ck.get('model') or any(not torch.isfinite(v).all() for v in ck['model'].values() if torch.is_tensor(v)):
+                return False
+        return True
+    except Exception:
+        return False

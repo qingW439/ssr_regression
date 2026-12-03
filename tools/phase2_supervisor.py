@@ -16,15 +16,17 @@ LOCK = A / 'locks/phase2_manual_supervisor.lock'
 STATE = NS / 'PHASE2_MANUAL_SUPERVISOR_STATE.json'
 RELEASE = NS / 'PHASE2_USER_RELEASE.json'
 GATES = NS / 'model_gates'
-PREVIOUS = {'ths': 'hu', 'hdtd': 'ths', 'rankup': 'hdtd', 'aan': 'rankup'}
-ARMS = {'ths': 'ths', 'hdtd': 'hdtd', 'rankup': 'rankup3d', 'aan': 'aan'}
+PREVIOUS = {'ths': 'hu', 'hdtd': 'ths', 'rankup': 'hdtd', 'aan': 'rankup', 'sup6': 'aan', 'uul6': 'sup6'}
+ARMS = {'ths': 'ths', 'hdtd': 'hdtd', 'rankup': 'rankup3d', 'aan': 'aan', 'sup6': 'sup6', 'uul6': 'uul6'}
 SCRIPTS = {'ths': REPO / 'src/baselines/train_m1_clean.py',
            'hdtd': REPO / 'src/hdtm/train_hdt.py',
            'rankup': REPO / 'scripts/vad_research/train_rankup3d_oof.py',
-           'aan': REPO / 'src/baselines/train_aan.py'}
+           'aan': REPO / 'src/baselines/train_aan.py',
+           'sup6': REPO / 'src/baselines/train_shallow.py',
+           'uul6': REPO / 'src/baselines/train_shallow.py'}
 sys.path[:0] = [str(Path(__file__).resolve().parent), str(REPO), str(REPO / 'src/hdtm'), str(REPO / 'tools')]
 from budget_protocol import BudgetProtocol
-from phase2_guard import fused_valid, hu_archives_valid, point_cache_valid, target_valid, ths_student_valid, rankup_valid, aan_valid
+from phase2_guard import fused_valid, hu_archives_valid, point_cache_valid, target_valid, ths_student_valid, rankup_valid, aan_valid, shallow_valid
 
 def sha(path):
     h = hashlib.sha256()
@@ -99,8 +101,12 @@ def previous_valid(model):
                 ok = ths_student_valid(P)
             elif prev == 'hdtd':
                 ok = student_basic(P, 'hdtd') and fused_valid(P)
-            else:
+            elif prev == 'rankup':
                 ok = rankup_valid(P)
+            elif prev == 'aan':
+                ok = aan_valid(P)
+            else:
+                ok = shallow_valid(P,'sup6')
             if not ok:
                 return False, f'{prev} s{s}f{f} audit failed'
     return True, 'PASS'
@@ -114,6 +120,14 @@ EXPECTED_DEFAULTS = {
              '--lr': 1e-5, '--weight-decay': 5e-4, '--layer-decay': 0.75,
              '--lam': 0.25, '--readout-steps': 96,
              '--readout-lr': 5e-6, '--readout-wd': 0.01, '--device': 'cuda'},
+    'sup6': {'--n-layers':6,'--steps':3200,'--batch-size':16,'--lr':1e-5,
+             '--weight-decay':5e-4,'--layer-decay':0.75,'--lambda-u':0.25,
+             '--readout-steps':96,'--readout-lr':5e-6,'--readout-wd':0.01,
+             '--device':'cuda'},
+    'uul6': {'--n-layers':6,'--steps':3200,'--batch-size':16,'--lr':1e-5,
+             '--weight-decay':5e-4,'--layer-decay':0.75,'--lambda-u':0.25,
+             '--readout-steps':96,'--readout-lr':5e-6,'--readout-wd':0.01,
+             '--device':'cuda'},
     'aan': {'--steps':3200,'--batch-size':16,'--lr':1e-5,
             '--weight-decay':5e-4,'--layer-decay':0.75,'--aux-weight':0.1,
             '--readout-steps':96,'--readout-lr':5e-6,'--readout-wd':0.01,
@@ -140,10 +154,12 @@ def script_defaults_valid(model):
             return False
     elif "pretrained/roberta-base-uvr-clean" not in source:
         return False
-    if model == 'aan':
+    if model in ('aan','sup6','uul6'):
         runner_source = (REPO / 'tools/run_phase2.py').read_text()
         if "cmd += ['--budget', a.budget]" not in runner_source or 'BudgetProtocol(a.budget, a.seed, a.fold' not in source:
             return False
+    if model in ('sup6','uul6') and "cmd += ['--arm', a.model]" not in runner_source:
+        return False
     tree = ast.parse(source)
     defaults = {}
     for node in ast.walk(tree):
@@ -184,11 +200,13 @@ def preflight_valid(model):
             for f in range(5):
                 P = BudgetProtocol(500, s, f)
                 P.validate()
-                if model not in ('rankup','aan') and not fused_valid(P):
+                if model not in ('rankup','aan','sup6','uul6') and not fused_valid(P):
                     return False, f'fused s{s}f{f} invalid'
+                if model == 'uul6' and not target_valid(P,'point'):
+                    return False, f'point target s{s}f{f} invalid'
                 out = P.student_dir(ARMS[model])
                 if out.exists() and any(out.iterdir()):
-                    valid = ths_student_valid(P) if model == 'ths' else rankup_valid(P) if model == 'rankup' else aan_valid(P) if model == 'aan' else student_basic(P, 'hdtd')
+                    valid = ths_student_valid(P) if model == 'ths' else rankup_valid(P) if model == 'rankup' else aan_valid(P) if model == 'aan' else shallow_valid(P,model) if model in ('sup6','uul6') else student_basic(P, 'hdtd')
                     if not valid:
                         return False, f'incomplete existing {model} s{s}f{f}'
         return True, 'PASS'
@@ -278,6 +296,9 @@ def write_audit(model):
                '15 base and readout checkpoint identities and finite tensors',
                'UVR-clean origin and frozen labels'] if model == 'aan' else
               ['15 clean split IDs, OOF gold and MAE/CCC',
+               '15 six-layer base and readout weights with UVR source',
+               'point-teacher targets validated when UUL-6'] if model in ('sup6','uul6') else
+              ['15 clean split IDs, OOF gold and MAE/CCC',
                '15 base and readout checkpoint identities and finite tensors',
                'validated teacher target/cache source'])
     doc = {'model': model, 'budget': 500, 'PASS': True, 'n_units': 15,
@@ -327,7 +348,7 @@ def execute(model):
         for s in range(3):
             for f in range(5):
                 P = BudgetProtocol(500,s,f)
-                ok = ths_student_valid(P) if model == 'ths' else rankup_valid(P) if model == 'rankup' else aan_valid(P) if model == 'aan' else student_basic(P, 'hdtd') and fused_valid(P)
+                ok = ths_student_valid(P) if model == 'ths' else rankup_valid(P) if model == 'rankup' else aan_valid(P) if model == 'aan' else shallow_valid(P,model) if model in ('sup6','uul6') else student_basic(P, 'hdtd') and fused_valid(P)
                 if not ok:
                     save('AUDIT_FAILED_WAIT_USER', model, runner_pid=proc.pid,
                          release_sha256=release_hash, failed_unit=f's{s}f{f}')
@@ -338,7 +359,7 @@ def execute(model):
             save('AUDIT_REPORT_FAILED_WAIT_USER', model, runner_pid=proc.pid,
                  release_sha256=release_hash, error=str(exc))
             return 3
-        next_model = {'ths': 'hdtd', 'hdtd': 'rankup', 'rankup': 'aan'}.get(model)
+        next_model = {'ths': 'hdtd', 'hdtd': 'rankup', 'rankup': 'aan', 'aan':'sup6', 'sup6':'uul6'}.get(model)
         next_check = preflight_valid(next_model) if next_model else (False, 'validator not implemented')
         save('COMPLETE_WAIT_USER', model, runner_pid=proc.pid,
              release_sha256=release_hash, n_units=15,
