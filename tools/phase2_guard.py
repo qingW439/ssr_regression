@@ -251,3 +251,66 @@ def _sha256(path):
 def _npz_exact(a_path, b_path):
     with np.load(a_path, allow_pickle=True) as a, np.load(b_path, allow_pickle=True) as b:
         return set(a.files) == set(b.files) and all(np.array_equal(a[key], b[key]) for key in a.files)
+
+
+def rankup_valid(P):
+    """Validate one clean RankUp fold before skip or acceptance."""
+    d = P.student_dir('rankup3d')
+    try:
+        rep = json.loads((d / 'result.json').read_text())
+        df = pd.read_parquet(d / 'oof_predictions.parquet')
+        train, hold = P.student_unit()
+        init_dir = Path('/root/autodl-tmp/rankup_project/pretrained/roberta-base-uvr-clean')
+        init_sha = json.loads((init_dir / 'INIT_MANIFEST.json').read_text())['weight_sha256']
+        if (rep.get('model'), rep.get('budget'), rep.get('seed'), rep.get('fold')) != ('RankUp-3D',P.budget,P.seed,P.fold):
+            return False
+        if (rep.get('n_train'),rep.get('n_hold'),rep.get('n_unlabeled')) != (len(train),len(hold),len(P.load_u_ids())):
+            return False
+        if rep.get('u_ids_sha256') != P.u_ids_sha256() or rep.get('init_weight_sha256') != init_sha:
+            return False
+        if rep.get('holdout_evaluations_during_training') != 0:
+            return False
+        cfg = rep['config']
+        expected = {'budget':P.budget,'seed':P.seed,'fold':P.fold,'out':str(d),
+                    'pretrain_path':str(init_dir),'p1_steps':3200,'p1_lr':1e-5,
+                    'p1_batch_size':16,'steps':160,'batch_size':16,
+                    'ulb_batch_size':64,'lr':5e-6,'weight_decay':0.01,
+                    'arc_loss_ratio':0.05,'arc_ulb_ratio':1.0,'p_cutoff':0.95,
+                    'pl_calib':'local','knn_k':20,'knn_alpha':0.4,
+                    'knn_tau':0.1,'knn_c0':0.3,'filter':'gcf',
+                    'gcf_views':3,'gcf_tau':0.05,'eval_knn_alpha':0.4,
+                    'eval_knn_k':20,'eval_scale':1.2,'ema_decay':0.99,
+                    'unsup_warmup':0.4,'ulb_loss_ratio':1.0,
+                    'mask_prob':0.15,'dropout':0.1,'device':'cuda'}
+        if any(cfg.get(k) != v for k,v in expected.items()):
+            return False
+        if len(rep['history']) != 5 or any('mae' in row or 'ccc' in row for row in rep['history']):
+            return False
+        if len(df) != len(hold) or list(map(str,df['id'])) != list(map(str,hold['id'])):
+            return False
+        y = df[[f'y_{v}' for v in DIMS]].to_numpy()
+        if not np.allclose(y,hold[[f'{v}_norm' for v in DIMS]].to_numpy(),atol=1e-6):
+            return False
+        for key,metrics_key in [('raw','metrics'),('p1','p1_metrics')]:
+            x = df[[f'{key}_{v}' for v in DIMS]].to_numpy()
+            if not np.isfinite(x).all():
+                return False
+            mae = float(np.mean(np.abs(x-y).mean(0)*4))
+            ccc = float(np.mean([2*((x[:,i]-x[:,i].mean())*(y[:,i]-y[:,i].mean())).mean() /
+                                 (x[:,i].var()+y[:,i].var()+(x[:,i].mean()-y[:,i].mean())**2+1e-12)
+                                 for i in range(3)]))
+            if abs(mae-rep[metrics_key]['mae'])>1e-6 or abs(ccc-rep[metrics_key]['ccc'])>1e-6:
+                return False
+        for name,phase in [('p1.pth','p1'),('final.pth','final')]:
+            ck=torch.load(d/name,map_location='cpu',weights_only=False)
+            if (ck.get('phase'),ck.get('budget'),ck.get('seed'),ck.get('fold')) != (phase,P.budget,P.seed,P.fold):
+                return False
+            if ck.get('init_weight_sha256') != init_sha or ck.get('p1_steps') != 3200:
+                return False
+            if phase == 'final' and ck.get('steps') != 160:
+                return False
+            if not ck.get('model') or any(not torch.isfinite(v).all() for v in ck['model'].values() if torch.is_tensor(v)):
+                return False
+        return True
+    except Exception:
+        return False

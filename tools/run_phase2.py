@@ -19,9 +19,9 @@ PY = A / 'envs/rankup/bin/python'
 NS = A / 'm1_clean_final'
 sys.path.insert(0, str(REPO))
 sys.path.insert(0, str(REPO / 'src/hdtm'))
-sys.path.insert(0, str(REPO / 'tools'))
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 from budget_protocol import BudgetProtocol
-from phase2_guard import point_cache_valid, hist_teacher_valid, fused_valid, target_valid, ths_student_valid
+from phase2_guard import point_cache_valid, hist_teacher_valid, fused_valid, target_valid, ths_student_valid, rankup_valid
 
 DIMS = ('V', 'A', 'D')
 SEEDS = (0, 1, 2)
@@ -48,6 +48,8 @@ def run(cmd, path, env=None):
 def status_generic(P, arm):
     if arm == 'ths':
         return ths_student_valid(P)
+    if arm == 'rankup3d':
+        return rankup_valid(P)
     d = P.student_dir(arm)
     rj, oof = d / 'result.json', d / 'oof_predictions.parquet'
     if not rj.is_file() or not oof.is_file():
@@ -231,8 +233,8 @@ def main():
             if status_generic(P, arm):
                 log(f'SKIP_VALID {tag} {arm}', logp)
                 continue
-            if a.model == 'ths' and P.student_dir('ths').exists() and any(P.student_dir('ths').iterdir()):
-                raise SystemExit(f'invalid existing T-HS student, refusing overwrite: {P.student_dir("ths")}')
+            if a.model in ('ths', 'rankup') and P.student_dir(arm).exists() and any(P.student_dir(arm).iterdir()):
+                raise SystemExit(f'invalid existing {arm} student, refusing overwrite: {P.student_dir(arm)}')
             env = dict(os.environ, SSR_ASSETS=str(P2)) if a.model in ('aan', 'hpl', 'rcus', 'sup6', 'uul6') else None
             rc = run(cmd, logp, env=env)
             if rc or not status_generic(P, arm):

@@ -4,7 +4,7 @@
 This is a fold-isolated adaptation of `train_rankup3d.py`:
 
 * labeled train = the fold's student training labels (budget - 50/100);
-* unlabeled pool = the protocol's frozen IDs (6657, same texts/order as M1);
+* unlabeled pool = the protocol's frozen 6000 IDs (same texts/order as M1);
 * a fixed-budget supervised P1 warm start is trained on the *same* fold labels
   (no dev early stopping, no dev model selection);
 * RankUp/RDA/GCF then run for a fixed number of steps; the final checkpoint is
@@ -16,6 +16,7 @@ from the formal RankUp-3D recipe.  Only the data protocol is matched to M1.
 from __future__ import annotations
 
 import argparse
+import hashlib
 import copy
 import json
 import sys
@@ -179,7 +180,7 @@ def main():
     ap.add_argument('--seed', type=int, choices=(0, 1, 2), required=True)
     ap.add_argument('--fold', type=int, choices=(0, 1, 2, 3, 4), required=True)
     ap.add_argument('--out', type=Path, required=True)
-    ap.add_argument('--pretrain-path', type=Path, default=A / 'pretrained/roberta-base')
+    ap.add_argument('--pretrain-path', type=Path, required=True)
     ap.add_argument('--p1-steps', type=int, default=3200)
     ap.add_argument('--p1-lr', type=float, default=1e-5)
     ap.add_argument('--p1-batch-size', type=int, default=16)
@@ -214,12 +215,30 @@ def main():
     if out.exists() and any(out.iterdir()):
         raise FileExistsError(out)
     out.mkdir(parents=True, exist_ok=True)
-    device = torch.device(a.device if torch.cuda.is_available() else 'cpu')
+    if a.device == 'cuda' and not torch.cuda.is_available():
+        raise RuntimeError('CUDA requested but unavailable')
+    device = torch.device(a.device)
     set_seed(1000 * a.seed + a.fold)
 
     P = BudgetProtocol(a.budget, a.seed, a.fold)
+    P.validate()
     tr, ho = P.student_unit()
     u_ids, u_texts = P.load_unlabeled()
+    init_dir = a.pretrain_path.resolve()
+    if init_dir != (A / 'pretrained/roberta-base-uvr-clean').resolve():
+        raise ValueError(f'clean RankUp requires UVR-clean initialization: {init_dir}')
+    init_manifest = json.loads((init_dir / 'INIT_MANIFEST.json').read_text())
+    h = hashlib.sha256()
+    with (init_dir / 'model.safetensors').open('rb') as stream:
+        for block in iter(lambda: stream.read(1 << 20), b''):
+            h.update(block)
+    init_sha256 = h.hexdigest()
+    if (init_sha256 != init_manifest['weight_sha256'] or
+            init_manifest['corpus_n'] != 6000 or
+            init_manifest['corpus_ids_sha256'] != P.u_ids_sha256() or
+            init_manifest['optimizer_updates'] != 94 or
+            not all(init_manifest[k] for k in ('no_labels','no_dev','no_test'))):
+        raise ValueError('UVR-clean source or weight mismatch')
     print(f'rankup-oof budget={a.budget} s={a.seed} f={a.fold} train={len(tr)} hold={len(ho)} '
           f'unlabeled={len(u_ids)}', flush=True)
 
@@ -251,7 +270,9 @@ def main():
             if (step + 1) % 800 == 0:
                 print(json.dumps({'p1_step': step + 1, 'l1': float(loss)}), flush=True)
     p1_time = time.time() - t_start
-    p1_ho = predict(model, ho, tok, device)
+    torch.save({'model': model.state_dict(), 'phase': 'p1', 'budget': a.budget,
+                'seed': a.seed, 'fold': a.fold, 'p1_steps': a.p1_steps,
+                'init_weight_sha256': init_sha256}, out / 'p1.pth')
 
     teacher = copy.deepcopy(model).to(device)
     teacher.requires_grad_(False)
@@ -278,8 +299,6 @@ def main():
         bank = RetrievalBank(l_feat, l_y)
         if a.pl_calib == 'local':
             u_feat = encode_texts(model.encoder, u_texts, tok, device).to(device)
-        if a.eval_knn_alpha > 0:
-            ho_feat = encode_texts(model.encoder, ho['text'].tolist(), tok, device).to(device)
 
     id2row = {k: i for i, k in enumerate(u_ids)}
     pseudo_raw = None
@@ -368,12 +387,25 @@ def main():
         optim.step()
         ema_step(teacher, model, a.ema_decay)
         if step % 32 == 0 or step == a.steps:
-            m = metrics(ho[['V_norm', 'A_norm', 'D_norm']].to_numpy(np.float32), predict(model, ho, tok, device))
-            history.append({'step': step, 'mae': m['mae'], 'ccc': m['ccc']})
+            history.append({'step': step, 'train_loss': float(total.detach()),
+                            'sup_l1': float(loss.detach()),
+                            'unsup_l1': float(unsup.detach())})
             print(json.dumps(history[-1]), flush=True)
     rank_time = time.time() - t_rank
+    del teacher
 
+    torch.save({'model': model.state_dict(), 'phase': 'final', 'budget': a.budget,
+                'seed': a.seed, 'fold': a.fold, 'steps': a.steps,
+                'p1_steps': a.p1_steps, 'init_weight_sha256': init_sha256},
+               out / 'final.pth')
     final_pred = predict(model, ho, tok, device)
+    p1_model = copy.deepcopy(model)
+    p1_ck = torch.load(out / 'p1.pth', map_location='cpu', weights_only=False)
+    p1_model.load_state_dict(p1_ck['model'])
+    p1_ho = predict(p1_model, ho, tok, device)
+    if a.eval_knn_alpha > 0:
+        ho_feat = encode_texts(p1_model.encoder, ho['text'].tolist(), tok, device).to(device)
+    del p1_model, p1_ck
     if a.eval_knn_alpha > 0:
         pt = local_calibrate(torch.tensor(final_pred, device=device), ho_feat, bank,
                              k=a.eval_knn_k, tau=a.knn_tau, alpha=a.eval_knn_alpha, c0=a.knn_c0)
@@ -388,6 +420,8 @@ def main():
            'n_params': int(sum(p.numel() for p in model.parameters())),
            'cost_sec': {'p1': round(p1_time, 1), 'rankup': round(rank_time, 1)},
            'n_train': len(tr), 'n_hold': len(ho), 'n_unlabeled': len(u_ids),
+           'u_ids_sha256': P.u_ids_sha256(), 'init_weight_sha256': init_sha256,
+           'holdout_evaluations_during_training': 0,
            'config': {k: (str(v) if isinstance(v, Path) else v) for k, v in vars(a).items()}}
     (out / 'result.json').write_text(json.dumps(rep, indent=2) + '\n')
     df = pd.DataFrame({'id': ho['id'].values, 'fold': a.fold})
