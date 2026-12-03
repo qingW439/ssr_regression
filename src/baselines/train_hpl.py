@@ -12,13 +12,14 @@ Faithful to sxq11/Heteroscedastic-Pseudo-Labels (sts/main_ours.py):
     uncertainty-learner step on held-out labeled samples:
         loss_unc = MSE(fc_adapted(feat_unc), y_unc) - lambda2 * mean(u)
 
-Protocol parity with U1: same splits, same 500/400 labeled rows, same 6657
+Protocol parity with U1: same splits, same 500/400 labeled rows, same 6000
 unlabeled texts, batch 16, 3200 outer steps, same 96-step supervised readout.
 The only differences are the HPL objective and the strong-view forward pass.
 No unlabeled label is ever used.
 """
 import argparse
 import copy
+import hashlib
 import json
 import os
 import sys
@@ -37,13 +38,12 @@ REPO = Path(__file__).resolve().parents[2]
 ASSETS = Path(os.environ.get('SSR_ASSETS', '/root/autodl-tmp/rankup_project'))
 ROOT = ASSETS
 sys.path.insert(0, str(REPO))
-from semilearn.datasets.nlp_datasets.emobank import GoldData, TextCollator, read_gold  # noqa: E402
+sys.path.insert(0, str(REPO / 'src/hdtm'))
+from budget_protocol import BudgetProtocol  # noqa: E402
+from semilearn.datasets.nlp_datasets.emobank import GoldData, TextCollator  # noqa: E402
 from scripts.vad_research.train_roberta_vad_supervised import set_seed  # noqa: E402
 
-DATA = ROOT / 'data/emobank_processed'
 UVR = ROOT / 'pretrained/roberta-base-uvr-clean'
-AV = ROOT / 'Semi-Supervised-Regression-avrrc/outputs'
-A = ROOT / 'm1_v2_assets'
 DIMS = ('V', 'A', 'D')
 MASK_ID = 50264  # roberta-base <mask>
 
@@ -188,8 +188,9 @@ def predict_texts(model, texts, tok, dev, bs=64):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument('--seed', type=int, required=True)
-    ap.add_argument('--fold', type=int, required=True)
+    ap.add_argument('--budget', type=int, choices=(250, 500, 1000), required=True)
+    ap.add_argument('--seed', type=int, choices=(0, 1, 2), required=True)
+    ap.add_argument('--fold', type=int, choices=(0, 1, 2, 3, 4), required=True)
     ap.add_argument('--out-dir', type=Path, required=True)
     ap.add_argument('--steps', type=int, default=3200)
     ap.add_argument('--batch-size', type=int, default=16)
@@ -211,17 +212,26 @@ def main():
     if out.exists() and any(out.iterdir()):
         raise FileExistsError(out)
     out.mkdir(parents=True, exist_ok=True)
+    if a.device == 'cuda' and not torch.cuda.is_available():
+        raise RuntimeError('CUDA requested but unavailable')
     dev = torch.device(a.device)
     set_seed(1000 * a.seed + a.fold)
 
-    lb = read_gold(DATA / f'lb500_s{a.seed}/train_lb.parquet', expected_n=500)
-    man = json.loads((AV / ('p0' if a.seed == 0 else f'p0_s{a.seed}') / 'fold_manifest.json').read_text())
-    hold = set(man['fold_ids'][str(a.fold)])
-    tr = lb[~lb['id'].isin(hold)].reset_index(drop=True)
-    ho = lb[lb['id'].isin(hold)].reset_index(drop=True)
-    u_ids = np.load(A / 'u_ids.npy', allow_pickle=True)
-    u_all = pd.read_parquet(DATA / 'lb500_s0/train_ulb.parquet').set_index('id')
-    u_texts = [u_all.at[i, 'text'] for i in u_ids]
+    protocol = BudgetProtocol(a.budget, a.seed, a.fold, root=ROOT)
+    protocol.validate()
+    tr, ho = protocol.student_unit()
+    u_ids, u_texts = protocol.load_unlabeled()
+    init_manifest = json.loads((UVR / 'INIT_MANIFEST.json').read_text())
+    h = hashlib.sha256()
+    with (UVR / 'model.safetensors').open('rb') as stream:
+        for block in iter(lambda: stream.read(1 << 20), b''):
+            h.update(block)
+    init_sha = h.hexdigest()
+    if (init_sha != init_manifest['weight_sha256'] or
+            init_manifest['corpus_ids_sha256'] != protocol.u_ids_sha256() or
+            init_manifest['corpus_n'] != 6000 or init_manifest['optimizer_updates'] != 94 or
+            not all(init_manifest[k] for k in ('no_labels','no_dev','no_test'))):
+        raise ValueError('UVR-clean source or weight mismatch')
 
     tok = AutoTokenizer.from_pretrained(str(UVR), local_files_only=True, use_fast=True)
     model = HPLModel(str(UVR), dropout=0.1, offline=True).to(dev)
@@ -319,9 +329,9 @@ def main():
             print(json.dumps(rec), flush=True)
 
     model.eval()
-    base_ho = predict_texts(model, ho['text'].tolist(), tok, dev)
     torch.save({'model': model.state_dict(), 'unc': unc.state_dict(),
-                'seed': a.seed, 'fold': a.fold}, out / 'base.pth')
+                'budget': a.budget, 'seed': a.seed, 'fold': a.fold,
+                'init_weight_sha256': init_sha, 'u_ids_sha256': protocol.u_ids_sha256()}, out / 'base.pth')
 
     ro = copy.deepcopy(model).to(dev)
     ro.train()
@@ -344,11 +354,15 @@ def main():
         opt2.step()
     ro.eval()
     ro_ho = predict_texts(ro, ho['text'].tolist(), tok, dev)
-    torch.save({'model': ro.state_dict(), 'seed': a.seed, 'fold': a.fold}, out / 'readout.pth')
+    base_ho = predict_texts(model, ho['text'].tolist(), tok, dev)
+    torch.save({'model': ro.state_dict(), 'budget': a.budget, 'seed': a.seed, 'fold': a.fold,
+                'init_weight_sha256': init_sha, 'u_ids_sha256': protocol.u_ids_sha256()}, out / 'readout.pth')
 
     Y = ho[['V_norm', 'A_norm', 'D_norm']].to_numpy(np.float32)
     rep = {'implementation': 'HPL official mechanism ported to EmoBank 3D (heteroscedastic weights + bilevel)',
-           'seed': a.seed, 'fold': a.fold,
+           'budget': a.budget, 'seed': a.seed, 'fold': a.fold,
+           'u_ids_sha256': protocol.u_ids_sha256(), 'init_weight_sha256': init_sha,
+           'n_train': len(tr), 'n_hold': len(ho), 'n_unlabeled': len(u_ids),
            'base_metrics': metrics(Y, base_ho), 'metrics': metrics(Y, ro_ho),
            'strong_tokens_masked': n_strong_masked,
            'train_log': logs,
