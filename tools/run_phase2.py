@@ -21,7 +21,7 @@ sys.path.insert(0, str(REPO))
 sys.path.insert(0, str(REPO / 'src/hdtm'))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from budget_protocol import BudgetProtocol
-from phase2_guard import point_cache_valid, hist_teacher_valid, fused_valid, target_valid, ths_student_valid, rankup_valid
+from phase2_guard import point_cache_valid, hist_teacher_valid, fused_valid, target_valid, ths_student_valid, rankup_valid, aan_valid
 
 DIMS = ('V', 'A', 'D')
 SEEDS = (0, 1, 2)
@@ -50,6 +50,8 @@ def status_generic(P, arm):
         return ths_student_valid(P)
     if arm == 'rankup3d':
         return rankup_valid(P)
+    if arm == 'aan':
+        return aan_valid(P)
     d = P.student_dir(arm)
     rj, oof = d / 'result.json', d / 'oof_predictions.parquet'
     if not rj.is_file() or not oof.is_file():
@@ -219,6 +221,8 @@ def main():
                           'sup6': 'train_shallow.py', 'uul6': 'train_shallow.py'}[a.model]
                 cmd = [PY, REPO / 'src/baselines' / script, '--seed', s, '--fold', f,
                        '--out-dir', P.student_dir(arm)]
+                if a.model == 'aan':
+                    cmd += ['--budget', a.budget]
                 if a.model in ('sup6', 'uul6'):
                     cmd += ['--arm', a.model]
                 if a.model == 'uul6':
@@ -233,9 +237,9 @@ def main():
             if status_generic(P, arm):
                 log(f'SKIP_VALID {tag} {arm}', logp)
                 continue
-            if a.model in ('ths', 'rankup') and P.student_dir(arm).exists() and any(P.student_dir(arm).iterdir()):
+            if a.model in ('ths', 'rankup', 'aan') and P.student_dir(arm).exists() and any(P.student_dir(arm).iterdir()):
                 raise SystemExit(f'invalid existing {arm} student, refusing overwrite: {P.student_dir(arm)}')
-            env = (dict(os.environ, SSR_ASSETS=str(P2)) if a.model in ('aan', 'hpl', 'rcus', 'sup6', 'uul6')
+            env = (dict(os.environ, SSR_ASSETS=str(P2)) if a.model in ('hpl', 'rcus', 'sup6', 'uul6')
                    else dict(os.environ, PYTORCH_CUDA_ALLOC_CONF='expandable_segments:True') if a.model == 'rankup'
                    else None)
             rc = run(cmd, logp, env=env)

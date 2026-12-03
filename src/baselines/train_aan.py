@@ -27,12 +27,12 @@ REPO = Path(__file__).resolve().parents[2]
 ASSETS = Path(os.environ.get('SSR_ASSETS', '/root/autodl-tmp/rankup_project'))
 ROOT = ASSETS
 sys.path.insert(0, str(REPO))
-from semilearn.datasets.nlp_datasets.emobank import GoldData, TextCollator, read_gold  # noqa: E402
+sys.path.insert(0, str(REPO / 'src/hdtm'))
+from budget_protocol import BudgetProtocol  # noqa: E402
+from semilearn.datasets.nlp_datasets.emobank import GoldData, TextCollator  # noqa: E402
 from scripts.vad_research.train_roberta_vad_supervised import set_seed  # noqa: E402
 
-DATA = ROOT / 'data/emobank_processed'
 UVR = ROOT / 'pretrained/roberta-base-uvr-clean'
-AV = ROOT / 'Semi-Supervised-Regression-avrrc/outputs'
 DIMS = ('V', 'A', 'D')
 
 
@@ -126,8 +126,9 @@ def predict(model, loader, dev):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument('--seed', type=int, required=True)
-    ap.add_argument('--fold', type=int, required=True)
+    ap.add_argument('--budget', type=int, choices=(250, 500, 1000), required=True)
+    ap.add_argument('--seed', type=int, choices=(0, 1, 2), required=True)
+    ap.add_argument('--fold', type=int, choices=(0, 1, 2, 3, 4), required=True)
     ap.add_argument('--out-dir', type=Path, required=True)
     ap.add_argument('--steps', type=int, default=3200)
     ap.add_argument('--batch-size', type=int, default=16)
@@ -145,14 +146,25 @@ def main():
     if out.exists() and any(out.iterdir()):
         raise FileExistsError(out)
     out.mkdir(parents=True, exist_ok=True)
-    dev = torch.device(a.device if torch.cuda.is_available() else 'cpu')
+    if a.device == 'cuda' and not torch.cuda.is_available():
+        raise RuntimeError('CUDA requested but unavailable')
+    dev = torch.device(a.device)
     set_seed(1000 * a.seed + a.fold)
 
-    lb = read_gold(DATA / f'lb500_s{a.seed}/train_lb.parquet', expected_n=500)
-    man = json.loads((AV / ('p0' if a.seed == 0 else f'p0_s{a.seed}') / 'fold_manifest.json').read_text())
-    hold = set(man['fold_ids'][str(a.fold)])
-    tr = lb[~lb['id'].isin(hold)].reset_index(drop=True)
-    ho = lb[lb['id'].isin(hold)].reset_index(drop=True)
+    protocol = BudgetProtocol(a.budget, a.seed, a.fold, root=ROOT)
+    protocol.validate()
+    tr, ho = protocol.student_unit()
+    init_manifest = json.loads((UVR / 'INIT_MANIFEST.json').read_text())
+    h = hashlib.sha256()
+    with (UVR / 'model.safetensors').open('rb') as stream:
+        for block in iter(lambda: stream.read(1 << 20), b''):
+            h.update(block)
+    init_sha = h.hexdigest()
+    if (init_sha != init_manifest['weight_sha256'] or
+            init_manifest['corpus_ids_sha256'] != protocol.u_ids_sha256() or
+            init_manifest['corpus_n'] != 6000 or init_manifest['optimizer_updates'] != 94 or
+            not all(init_manifest[k] for k in ('no_labels','no_dev','no_test'))):
+        raise ValueError('UVR-clean source or weight mismatch')
 
     tok = AutoTokenizer.from_pretrained(str(UVR), local_files_only=True, use_fast=True)
     model = AANModel(str(UVR)).to(dev)
@@ -185,8 +197,7 @@ def main():
             print(json.dumps(logs[-1]), flush=True)
 
     eval_dl = DataLoader(GoldData(ho), batch_size=64, shuffle=False, collate_fn=TextCollator(tok, 128))
-    Y, base_ho, _ = predict(model, eval_dl, dev)
-    torch.save({'model': model.state_dict(), 'seed': a.seed, 'fold': a.fold,
+    torch.save({'model': model.state_dict(), 'budget': a.budget, 'seed': a.seed, 'fold': a.fold, 'init_weight_sha256': init_sha,
                 'impl': 'AAN-style reimplementation'}, out / 'base.pth')
 
     ro = copy.deepcopy(model).to(dev)
@@ -209,12 +220,15 @@ def main():
         torch.nn.utils.clip_grad_norm_(ro.parameters(), 1.0)
         opt2.step()
     Y2, ro_ho, ids = predict(ro, eval_dl, dev)
-    torch.save({'model': ro.state_dict(), 'seed': a.seed, 'fold': a.fold}, out / 'readout.pth')
+    Y, base_ho, _ = predict(model, eval_dl, dev)
+    torch.save({'model': ro.state_dict(), 'budget': a.budget, 'seed': a.seed, 'fold': a.fold, 'init_weight_sha256': init_sha}, out / 'readout.pth')
 
     rep = {'implementation': 'AAN-style reimplementation',
            'source': 'Zhu et al., ACL 2019, Adversarial Attention Network',
            'note': 'private/shared attention + private adversarial discriminator (gradient reversal); no official authors code available; not a bit-exact reproduction',
-           'seed': a.seed, 'fold': a.fold,
+           'budget': a.budget, 'seed': a.seed, 'fold': a.fold,
+           'u_ids_sha256': protocol.u_ids_sha256(), 'init_weight_sha256': init_sha,
+           'n_train': len(tr), 'n_hold': len(ho),
            'base_metrics': metrics(Y, base_ho), 'metrics': metrics(Y2, ro_ho),
            'aux_weight': a.aux_weight, 'steps': a.steps, 'train_log': logs,
            'config': {k: (str(v) if isinstance(v, Path) else v) for k, v in vars(a).items()}}
