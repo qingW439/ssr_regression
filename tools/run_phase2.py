@@ -209,6 +209,8 @@ def main():
             from sup6_250_gate import release_valid
         elif (a.model, a.budget) == ('uul6', 250):
             from uul6_250_gate import release_valid
+        elif (a.model, a.budget) == ('hpl', 250):
+            from hpl_250_gate import release_valid
         else:
             raise SystemExit('unsupported non-500 model/budget')
         valid, reason = release_valid()
