@@ -571,3 +571,43 @@ def rcus_valid(P):
         return True
     except Exception:
         return False
+
+def hdtd_student_valid(P):
+    """Validate direct histogram distillation including upstream cache and held-out labels."""
+    from clean_status import check_run
+    d = P.student_dir('hdtd')
+    if not fused_valid(P) or check_run(P, 'hdtd'):
+        return False
+    try:
+        rep = json.loads((d / 'result.json').read_text())
+        cfg = rep['config']
+        expected = {'budget': P.budget, 'arm': 'hdtd', 'seed': P.seed, 'fold': P.fold,
+                    'fused': str(P.fused_path()), 'out_dir': str(d),
+                    'lam': 0.25, 'steps': 3200, 'batch_size': 16, 'lr': 1e-5,
+                    'weight_decay': 5e-4, 'layer_decay': 0.75,
+                    'readout_steps': 96, 'readout_lr': 5e-6, 'readout_wd': 0.01,
+                    'encoder_init': None, 'device': 'cuda'}
+        if rep.get('arm') != 'hdtd' or rep.get('lam') != 0.25:
+            return False
+        if any(cfg.get(k) != v for k, v in expected.items()):
+            return False
+        if [x.get('step') for x in rep.get('train_log', [])] != list(range(400, 3201, 400)):
+            return False
+        _, hold = P.student_unit()
+        oof = pd.read_parquet(d / 'oof_predictions.parquet')
+        if list(map(str, oof['id'])) != list(map(str, hold['id'])):
+            return False
+        for dim in DIMS:
+            if not np.allclose(oof[f'y_{dim}'], hold[f'{dim}_norm'], atol=1e-6):
+                return False
+        for name in ('base.pth', 'readout.pth'):
+            ck = torch.load(d / name, map_location='cpu', weights_only=False)
+            if (ck.get('arm'), ck.get('seed'), ck.get('fold')) != ('hdtd', P.seed, P.fold):
+                return False
+            if not isinstance(ck.get('model'), dict) or not ck['model']:
+                return False
+            if any(torch.is_tensor(v) and not torch.isfinite(v).all() for v in ck['model'].values()):
+                return False
+        return True
+    except Exception:
+        return False

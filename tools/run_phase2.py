@@ -21,7 +21,7 @@ sys.path.insert(0, str(REPO))
 sys.path.insert(0, str(REPO / 'src/hdtm'))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from budget_protocol import BudgetProtocol
-from phase2_guard import point_cache_valid, hist_teacher_valid, fused_valid, target_valid, target_path, hu_student_valid, ths_student_valid, rankup_valid, aan_valid, shallow_valid, hpl_valid, rcus_valid
+from phase2_guard import point_cache_valid, hist_teacher_valid, fused_valid, target_valid, target_path, hu_student_valid, ths_student_valid, hdtd_student_valid, rankup_valid, aan_valid, shallow_valid, hpl_valid, rcus_valid
 
 DIMS = ('V', 'A', 'D')
 SEEDS = (0, 1, 2)
@@ -50,6 +50,8 @@ def status_generic(P, arm):
         return hu_student_valid(P)
     if arm == 'ths':
         return ths_student_valid(P)
+    if arm == 'hdtd':
+        return hdtd_student_valid(P)
     if arm == 'rankup3d':
         return rankup_valid(P)
     if arm == 'aan':
@@ -197,6 +199,8 @@ def main():
             from hu_250_gate import release_valid
         elif (a.model, a.budget) == ('ths', 250):
             from ths_250_gate import release_valid
+        elif (a.model, a.budget) == ('hdtd', 250):
+            from hdtd_250_gate import release_valid
         else:
             raise SystemExit('unsupported non-500 model/budget')
         valid, reason = release_valid()
@@ -250,7 +254,7 @@ def main():
             if status_generic(P, arm):
                 log(f'SKIP_VALID {tag} {arm}', logp)
                 continue
-            if a.model in ('hu', 'ths', 'rankup', 'aan', 'sup6', 'uul6', 'hpl', 'rcus') and P.student_dir(arm).exists() and any(P.student_dir(arm).iterdir()):
+            if a.model in ('hu', 'ths', 'hdtd', 'rankup', 'aan', 'sup6', 'uul6', 'hpl', 'rcus') and P.student_dir(arm).exists() and any(P.student_dir(arm).iterdir()):
                 raise SystemExit(f'invalid existing {arm} student, refusing overwrite: {P.student_dir(arm)}')
             env = (dict(os.environ, PYTORCH_CUDA_ALLOC_CONF='expandable_segments:True')
                    if a.model == 'rankup' else None)
