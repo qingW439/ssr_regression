@@ -193,12 +193,15 @@ def main():
         print(json.dumps({'model': a.model, 'budget': a.budget}, indent=2))
         return 0
     if a.budget != 500:
-        if (a.model, a.budget) != ('hu', 250):
+        if (a.model, a.budget) == ('hu', 250):
+            from hu_250_gate import release_valid
+        elif (a.model, a.budget) == ('ths', 250):
+            from ths_250_gate import release_valid
+        else:
             raise SystemExit('unsupported non-500 model/budget')
-        from hu_250_gate import release_valid
         valid, reason = release_valid()
         if not valid:
-            raise SystemExit(f'H-U 250 release rejected: {reason}')
+            raise SystemExit(f'{a.model} {a.budget} release rejected: {reason}')
     lock = open(A / 'locks/gpu0.lock', 'w')
     fcntl.flock(lock, fcntl.LOCK_EX)
     for s in SEEDS:
