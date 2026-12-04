@@ -15,7 +15,7 @@ import time
 from pathlib import Path
 
 A = Path('/root/autodl-tmp/rankup_project')
-REPO = A / 'ssr_clean'
+REPO = Path(__file__).resolve().parents[1]
 PY = A / 'envs/rankup/bin/python'
 CLEAN = A / 'data/emobank_protocol_v2_clean'
 NS = A / 'm1_clean_final'
@@ -23,6 +23,7 @@ LOG = NS / 'logs/clean_core.log'
 sys.path.insert(0, str(REPO))
 sys.path.insert(0, str(REPO / 'src/hdtm'))
 from budget_protocol import BudgetProtocol  # noqa: E402
+from clean_budget_gate import release_valid  # noqa: E402
 
 BUDGETS = (500,)
 SEEDS = (0, 1, 2)
@@ -94,11 +95,17 @@ def main():
     a = ap.parse_args()
     if not a.execute:
         n = sum(1 for b in a.budgets for _ in SEEDS for _ in FOLDS)
+        stages = int('hs' in a.models) + (5 if 'hdtm' in a.models or 'pce' in a.models else 0) + int('hdtm' in a.models) + 2 * int('pce' in a.models)
         print(json.dumps({'budgets': a.budgets, 'models': a.models, 'units': n,
-                          'stages_per_unit': 4 + 1 + 1 + 1, 'dry_run': True}, indent=2))
+                          'stages_per_unit': stages, 'dry_run': True}, indent=2))
         return 0
-    if (A / 'm1_v2_final/SUPERVISOR_STOP').exists() or (A / 'm1_v2_final/MAINTENANCE').exists():
-        raise SystemExit('MAINTENANCE/STOP present; explicit clean release required')
+    if (A / 'm1_v2_final/MAINTENANCE').exists():
+        raise SystemExit('MAINTENANCE present')
+    if len(a.budgets) != 1 or len(a.models) != 1:
+        raise SystemExit('one budget and one model per audited run required')
+    allowed, reason = release_valid(a.models[0], a.budgets[0])
+    if not allowed:
+        raise SystemExit(f'clean release rejected: {reason}')
     if not __import__('torch').cuda.is_available():
         raise SystemExit('CUDA unavailable')
     lock = open(A / 'locks/gpu0.lock', 'w')
@@ -115,32 +122,43 @@ def main():
                 # H-S
                 if 'hs' in a.models:
                     if not status(P, 'run', 'hs'):
+                        out = P.student_dir('hs')
+                        if out.exists() and any(out.iterdir()):
+                            raise SystemExit(f'incomplete existing H-S output requires isolation: {out}')
                         rc = run([PY, REPO / 'src/baselines/train_hist.py', '--budget', b, '--arm', 'hs',
                                   '--seed', s, '--fold', f, '--out-dir', P.student_dir('hs')], unitlog)
                         if rc or not status(P, 'run', 'hs'):
                             (failures / f'{tag}_hs.txt').write_text(f'rc={rc}\n')
                             raise SystemExit(f'failed hs {tag}')
                     write_meta(P, 'H-S', {'steps': 3200, 'batch_size': 16, 'readout_steps': 96})
-                # HDT teachers + fused
-                for j in range(4):
-                    if status(P, 'teacher', j=j):
-                        continue
-                    out = P.teacher_path(j)
-                    out.parent.mkdir(parents=True, exist_ok=True)
-                    rc = run([PY, REPO / 'src/hdtm/train_teacher_hist.py', '--budget', b,
-                              '--seed', s, '--fold', f, '--j', j, '--out', out], unitlog)
-                    if rc or not status(P, 'teacher', j=j):
-                        (failures / f'{tag}_teacher{j}.txt').write_text(f'rc={rc}\n')
-                        raise SystemExit(f'failed teacher{j} {tag}')
-                if not status(P, 'fused'):
-                    rc = run([PY, REPO / 'src/hdtm/make_fused_fold.py', '--budget', b,
-                              '--seed', s, '--fold', f], unitlog)
-                    if rc or not status(P, 'fused'):
-                        (failures / f'{tag}_fused.txt').write_text(f'rc={rc}\n')
-                        raise SystemExit(f'failed fused {tag}')
+                if 'hdtm' in a.models or 'pce' in a.models:
+                    # HDT teachers + fused
+                    for j in range(4):
+                        if status(P, 'teacher', j=j):
+                            continue
+                        out = P.teacher_path(j)
+                        if out.exists():
+                            raise SystemExit(f'incomplete existing teacher requires isolation: {out}')
+                        out.parent.mkdir(parents=True, exist_ok=True)
+                        rc = run([PY, REPO / 'src/hdtm/train_teacher_hist.py', '--budget', b,
+                                  '--seed', s, '--fold', f, '--j', j, '--out', out], unitlog)
+                        if rc or not status(P, 'teacher', j=j):
+                            (failures / f'{tag}_teacher{j}.txt').write_text(f'rc={rc}\n')
+                            raise SystemExit(f'failed teacher{j} {tag}')
+                    if not status(P, 'fused'):
+                        if P.fused_path().exists():
+                            raise SystemExit(f'incomplete existing fused cache requires isolation: {P.fused_path()}')
+                        rc = run([PY, REPO / 'src/hdtm/make_fused_fold.py', '--budget', b,
+                                  '--seed', s, '--fold', f], unitlog)
+                        if rc or not status(P, 'fused'):
+                            (failures / f'{tag}_fused.txt').write_text(f'rc={rc}\n')
+                            raise SystemExit(f'failed fused {tag}')
                 # HDT-M
                 if 'hdtm' in a.models:
                     if not status(P, 'run', 'hdtm'):
+                        out = P.student_dir('hdtm')
+                        if out.exists() and any(out.iterdir()):
+                            raise SystemExit(f'incomplete existing HDT-M output requires isolation: {out}')
                         rc = run([PY, REPO / 'src/hdtm/train_hdt.py', '--budget', b, '--arm', 'hdtm',
                                   '--seed', s, '--fold', f, '--fused', P.fused_path(),
                                   '--out-dir', P.student_dir('hdtm')], unitlog)
@@ -151,6 +169,8 @@ def main():
                 # P-CE
                 if 'pce' in a.models:
                     if not status(P, 'pce'):
+                        if P.pretrain_path('pce').exists():
+                            raise SystemExit(f'incomplete existing P-CE pretrain requires isolation: {P.pretrain_path("pce")}')
                         rc = run([PY, REPO / 'src/hdtm/pretrain_vad_repr.py', '--budget', b,
                                   '--mode', 'pce', '--seed', s, '--fold', f,
                                   '--out', P.pretrain_path('pce')], unitlog)
@@ -158,6 +178,9 @@ def main():
                             (failures / f'{tag}_pce_pretrain.txt').write_text(f'rc={rc}\n')
                             raise SystemExit(f'failed pce pretrain {tag}')
                     if not status(P, 'run', 'pce'):
+                        out = P.student_dir('pce')
+                        if out.exists() and any(out.iterdir()):
+                            raise SystemExit(f'incomplete existing P-CE output requires isolation: {out}')
                         rc = run([PY, REPO / 'src/hdtm/train_hdt.py', '--budget', b, '--arm', 'hdtm',
                                   '--seed', s, '--fold', f, '--fused', P.fused_path(),
                                   '--encoder-init', P.pretrain_path('pce'),
