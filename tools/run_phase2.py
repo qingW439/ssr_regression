@@ -13,7 +13,7 @@ import numpy as np
 import pandas as pd
 
 A = Path('/root/autodl-tmp/rankup_project')
-REPO = A / 'ssr_clean'
+REPO = Path(__file__).resolve().parents[1]
 P2 = A / 'rankup_project_phase2'
 PY = A / 'envs/rankup/bin/python'
 NS = A / 'm1_clean_final'
@@ -21,7 +21,7 @@ sys.path.insert(0, str(REPO))
 sys.path.insert(0, str(REPO / 'src/hdtm'))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from budget_protocol import BudgetProtocol
-from phase2_guard import point_cache_valid, hist_teacher_valid, fused_valid, target_valid, ths_student_valid, rankup_valid, aan_valid, shallow_valid, hpl_valid, rcus_valid
+from phase2_guard import point_cache_valid, hist_teacher_valid, fused_valid, target_valid, target_path, hu_student_valid, ths_student_valid, rankup_valid, aan_valid, shallow_valid, hpl_valid, rcus_valid
 
 DIMS = ('V', 'A', 'D')
 SEEDS = (0, 1, 2)
@@ -46,6 +46,8 @@ def run(cmd, path, env=None):
 
 
 def status_generic(P, arm):
+    if arm == 'hu' and P.budget == 250:
+        return hu_student_valid(P)
     if arm == 'ths':
         return ths_student_valid(P)
     if arm == 'rankup3d':
@@ -91,7 +93,7 @@ def point_teachers(P, logp):
 
 
 def make_target(P, kind, logp):
-    out = NS / 'targets' / kind / f'B_s{P.seed}_f{P.fold}.npz'
+    out = target_path(P, kind)
     if out.is_file():
         if target_valid(P, kind):
             return out
@@ -190,6 +192,13 @@ def main():
     if not a.execute:
         print(json.dumps({'model': a.model, 'budget': a.budget}, indent=2))
         return 0
+    if a.budget != 500:
+        if (a.model, a.budget) != ('hu', 250):
+            raise SystemExit('unsupported non-500 model/budget')
+        from hu_250_gate import release_valid
+        valid, reason = release_valid()
+        if not valid:
+            raise SystemExit(f'H-U 250 release rejected: {reason}')
     lock = open(A / 'locks/gpu0.lock', 'w')
     fcntl.flock(lock, fcntl.LOCK_EX)
     for s in SEEDS:
@@ -238,7 +247,7 @@ def main():
             if status_generic(P, arm):
                 log(f'SKIP_VALID {tag} {arm}', logp)
                 continue
-            if a.model in ('ths', 'rankup', 'aan', 'sup6', 'uul6', 'hpl', 'rcus') and P.student_dir(arm).exists() and any(P.student_dir(arm).iterdir()):
+            if a.model in ('hu', 'ths', 'rankup', 'aan', 'sup6', 'uul6', 'hpl', 'rcus') and P.student_dir(arm).exists() and any(P.student_dir(arm).iterdir()):
                 raise SystemExit(f'invalid existing {arm} student, refusing overwrite: {P.student_dir(arm)}')
             env = (dict(os.environ, PYTORCH_CUDA_ALLOC_CONF='expandable_segments:True')
                    if a.model == 'rankup' else None)

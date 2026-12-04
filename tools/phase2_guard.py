@@ -16,7 +16,10 @@ def point_cache_path(P, j):
 
 
 def target_path(P, kind):
-    return ROOT / 'targets' / kind / f'B_s{P.seed}_f{P.fold}.npz'
+    folder = ROOT / 'targets' / kind
+    if P.budget != 500:
+        folder = folder / f'lb{P.budget}'
+    return folder / f'B_s{P.seed}_f{P.fold}.npz'
 
 
 def point_cache_valid(P, j):
@@ -147,6 +150,40 @@ def target_valid(P, kind):
         else:
             return False
         return np.array_equal(raw, np.clip(source, 0, 1))
+    except Exception:
+        return False
+
+
+def hu_student_valid(P):
+    """Validate the budget-separated point-target H-U student."""
+    from clean_status import check_run
+    d = P.student_dir('hu')
+    if not target_valid(P, 'point') or not fused_valid(P):
+        return False
+    if any(not point_cache_valid(P, j) for j in range(4)):
+        return False
+    if check_run(P, 'hu'):
+        return False
+    try:
+        rep = json.loads((d / 'result.json').read_text())
+        cfg = rep['config']
+        if (rep.get('arm'), rep.get('seed'), rep.get('fold')) != ('hu', P.seed, P.fold):
+            return False
+        if cfg.get('targets') != str(target_path(P, 'point')) or cfg.get('out_dir') != str(d):
+            return False
+        if rep.get('lambda_u') != 0.25 or rep.get('objective') != 'ce':
+            return False
+        if [x.get('step') for x in rep.get('train_log', [])] != list(range(400, 3201, 400)):
+            return False
+        for name in ('base.pth', 'readout.pth'):
+            ck = torch.load(d / name, map_location='cpu', weights_only=False)
+            if (ck.get('arm'), ck.get('seed'), ck.get('fold')) != ('hu', P.seed, P.fold):
+                return False
+            if not isinstance(ck.get('model'), dict) or not ck['model']:
+                return False
+            if any(torch.is_tensor(v) and not torch.isfinite(v).all() for v in ck['model'].values()):
+                return False
+        return True
     except Exception:
         return False
 
