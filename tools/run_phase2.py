@@ -203,6 +203,8 @@ def main():
             from hdtd_250_gate import release_valid
         elif (a.model, a.budget) == ('rankup', 250):
             from rankup_250_gate import release_valid
+        elif (a.model, a.budget) == ('aan', 250):
+            from aan_250_gate import release_valid
         else:
             raise SystemExit('unsupported non-500 model/budget')
         valid, reason = release_valid()
