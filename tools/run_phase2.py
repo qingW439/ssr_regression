@@ -205,6 +205,8 @@ def main():
             from rankup_250_gate import release_valid
         elif (a.model, a.budget) == ('aan', 250):
             from aan_250_gate import release_valid
+        elif (a.model, a.budget) == ('sup6', 250):
+            from sup6_250_gate import release_valid
         else:
             raise SystemExit('unsupported non-500 model/budget')
         valid, reason = release_valid()
