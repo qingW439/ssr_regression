@@ -66,6 +66,11 @@ def release_valid(model, budget):
             'dataset_manifest_sha256': A / 'data/emobank_protocol_v2_clean/HASHES.json',
             'uvr_weight_sha256': A / 'pretrained/roberta-base-uvr-clean/model.safetensors',
         }
+        if model in ('hdtm', 'pce'):
+            files['teacher_script_sha256'] = REPO / 'src/hdtm/train_teacher_hist.py'
+            files['fusion_script_sha256'] = REPO / 'src/hdtm/make_fused_fold.py'
+        if model == 'pce':
+            files['pretrain_script_sha256'] = REPO / 'src/hdtm/pretrain_vad_repr.py'
         for field, path in files.items():
             if pre.get(field) != sha(path):
                 return False, f'{field} changed after preflight'
