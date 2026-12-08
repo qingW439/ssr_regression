@@ -435,8 +435,7 @@ def audit_unit(P, m):
         mm = json.loads(meta.read_text())
         if mm.get('model') != m['name']:
             issues.append('unit meta model mismatch')
-        if mm.get('git_commit') != subprocess.check_output(
-                ['git', '-C', str(REPO), 'rev-parse', 'HEAD'], text=True).strip():
+        if not code_compatible(mm.get('git_commit')):
             issues.append('unit meta code commit mismatch')
     return {'seed': P.seed, 'fold': P.fold, 'metrics': {**macro, 'per_dim': per},
             'result_sha256': sha(d / 'result.json'),
@@ -556,6 +555,23 @@ def write_release(m, pf, pf_path):
     return path
 
 
+def code_compatible(commit, head=None):
+    """Accept commits whose model/training code matches HEAD (queue-only changes ignored)."""
+    if not commit:
+        return False
+    if head is None:
+        head = subprocess.check_output(['git', '-C', str(REPO), 'rev-parse', 'HEAD'], text=True).strip()
+    if commit == head:
+        return True
+    try:
+        rc = subprocess.run(['git', '-C', str(REPO), 'diff', '--quiet', commit, head, '--',
+                             'src/', 'tools/run_phase2.py', 'tools/phase2_guard.py',
+                             'tools/train_point_teacher.py'], capture_output=True).returncode
+        return rc == 0
+    except Exception:
+        return False
+
+
 def gate_check(m):
     prev_key, prev_budget, prev_path = prev_model(m)
     pf_path = GATES / f'{m["key"]}_{BUDGET}_PREFLIGHT.json'
@@ -566,7 +582,7 @@ def gate_check(m):
     head = subprocess.check_output(['git', '-C', str(REPO), 'rev-parse', 'HEAD'], text=True).strip()
     if not pf.get('PASS') or pf.get('model') != m['key'] or pf.get('budget') != BUDGET:
         return False, 'preflight not PASS'
-    if pf.get('git_commit') != head:
+    if not code_compatible(pf.get('git_commit'), head):
         return False, 'code commit changed since preflight'
     if not rel.get('approved') or rel.get('model') != m['key'] or rel.get('budget') != BUDGET \
             or rel.get('previous_model') != prev_key or rel.get('previous_budget') != prev_budget:
