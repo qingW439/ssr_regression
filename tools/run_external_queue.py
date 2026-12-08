@@ -10,6 +10,8 @@ import time
 from pathlib import Path
 
 import pandas as pd
+sys.path.insert(0, str(Path('/root/autodl-tmp/rankup_project/ssr_clean/src/hdtm')))
+from budget_protocol import BudgetProtocol
 
 A = Path('/root/autodl-tmp/rankup_project')
 REPO = A / 'ssr_clean'
@@ -59,13 +61,34 @@ def valid_unit(model, b, s, f):
     if not (d / 'result.json').is_file() or not (d / 'oof_predictions.parquet').is_file():
         return False
     try:
-        df = pd.read_parquet(d / 'oof_predictions.parquet')
-        if len(df) == 0 or df[['p_V', 'p_A', 'p_D']].isna().any().any():
-            return False
         rep = json.loads((d / 'result.json').read_text())
-        m = rep['metrics']['macro']
-        if any(v != v for v in m.values()):
+        if int(rep.get('budget', -1)) != b or int(rep.get('seed', -1)) != s or int(rep.get('fold', -1)) != f:
             return False
+        if int(rep.get('steps', -1)) != 3200:
+            return False
+        df = pd.read_parquet(d / 'oof_predictions.parquet')
+        hold = set(map(str, BudgetProtocol(b, s, f).outer_hold_ids()))
+        if len(df) != len(hold) or set(df['id'].astype(str)) != hold:
+            return False
+        if df[['p_V', 'p_A', 'p_D']].isna().any().any():
+            return False
+        import numpy as _np
+        from scipy.stats import spearmanr
+        Y = df[['y_V', 'y_A', 'y_D']].to_numpy(float); P = df[['p_V', 'p_A', 'p_D']].to_numpy(float)
+        mm = {}
+        for k in ('mae', 'ccc', 'pearson', 'srcc', 'r2'):
+            vals = []
+            for i in range(3):
+                y, p = Y[:, i], P[:, i]
+                if k == 'mae': vals.append(_np.abs(p - y).mean() * 4)
+                elif k == 'ccc': vals.append(2 * ((p - p.mean()) * (y - y.mean())).mean() / (p.var() + y.var() + (p.mean() - y.mean()) ** 2 + 1e-12))
+                elif k == 'pearson': vals.append(_np.corrcoef(p, y)[0, 1])
+                elif k == 'srcc': vals.append(spearmanr(p, y).statistic)
+                else: vals.append(1 - ((y - p) ** 2).sum() / ((y - y.mean()) ** 2).sum())
+            mm[k] = float(_np.mean(vals))
+        for k, v in mm.items():
+            if abs(v - float(rep['metrics']['macro'][k])) > 1e-5:
+                return False
         if model == 'aan':
             return all((d / f'pair_{i}{j}.pt').is_file() for i, j in ((0, 1), (0, 2), (1, 2)))
         return (d / 'model.pt').is_file()

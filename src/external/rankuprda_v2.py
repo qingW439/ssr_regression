@@ -2,6 +2,7 @@
 """RankUp+RDA with official RegressionBert, pairwise ARC and per-dimension RDAHook."""
 import argparse
 import json
+import random
 import os
 import sys
 from pathlib import Path
@@ -18,6 +19,7 @@ REPO = A / 'ssr_clean'
 sys.path.insert(0, str(REPO)); sys.path.insert(0, str(REPO / 'src')); sys.path.insert(0, str(REPO / 'src/hdtm')); sys.path.insert(0, str(REPO / 'src/external'))
 from budget_protocol import BudgetProtocol  # noqa: E402
 from bert_vad import BERT, OfficialBertVAD  # noqa: E402
+from rda_hook import RDAHook  # noqa: E402
 DIMS = ('V', 'A', 'D')
 
 
@@ -94,6 +96,9 @@ def main():
     ap.add_argument('--smoke', action='store_true')
     a = ap.parse_args()
     dev = torch.device(a.device if torch.cuda.is_available() else 'cpu')
+    seed = 1000 * a.seed + a.fold
+    random.seed(seed); np.random.seed(seed); torch.manual_seed(seed)
+    if torch.cuda.is_available(): torch.cuda.manual_seed_all(seed)
     tok = AutoTokenizer.from_pretrained(str(BERT), local_files_only=True, use_fast=True)
     P = BudgetProtocol(a.budget, a.seed, a.fold)
     tr, ho = P.student_unit(); _, u_texts = P.load_unlabeled()
@@ -108,21 +113,10 @@ def main():
     def tokb(texts): return tok(list(texts), padding=True, truncation=True, max_length=128, return_tensors='pt')
     steps = 3 if a.smoke else a.steps
     steps_per_epoch = max(1, (len(tr) + a.batch_size - 1) // a.batch_size)
-    pseudo_raw = torch.ones(len(u_texts), 3)
-    pseudo_ref = torch.ones(len(u_texts), 3)
-    sorted_lb = torch.sort(torch.tensor(tr[['V_norm', 'A_norm', 'D_norm']].to_numpy(np.float32)), dim=0).values
-    def align():
-        n = len(pseudo_raw)
-        cdf_p = np.linspace(0, 1, n); cdf_t = np.linspace(0, 1, len(sorted_lb))
-        for d in range(3):
-            vals = np.interp(cdf_p, cdf_t, sorted_lb[:, d].numpy())
-            order = torch.argsort(pseudo_raw[:, d])
-            pseudo_ref[order, d] = torch.tensor(vals, dtype=torch.float32)
+    ytrain = tr[['V_norm', 'A_norm', 'D_norm']].to_numpy(np.float32)
+    hooks = [RDAHook(len(u_texts), ytrain[:, d], a.rda_iter) for d in range(3)]
     model.train()
-    epoch = 0
     for step in range(steps):
-        if step > 0 and step % steps_per_epoch == 0:
-            epoch += 1
         try: tb, y = next(lit)
         except StopIteration: lit = iter(dl); tb, y = next(lit)
         y = y.to(dev); b = {k: v.to(dev) for k, v in tokb(tb).items()}
@@ -145,12 +139,8 @@ def main():
         ps = arc_s.unsqueeze(0) - arc_s.unsqueeze(1)
         loss_u = F.cross_entropy(ps.reshape(-1, 2), pseudo.reshape(-1), reduction='none').view_as(mask)
         lu = (loss_u * mask.to(loss_u.dtype)).mean()
-        with torch.no_grad():
-            pseudo_raw[idx] = pred_w.detach().cpu().float()
-        if (step + 1) % a.rda_iter == 0:
-            align()
-        use_ref = epoch > 0 and (step + 1) >= a.rda_iter
-        tgt = pseudo_ref[idx].to(dev) if use_ref else pred_w.detach()
+        epoch = step // steps_per_epoch
+        tgt = torch.stack([hooks[d].refine_pseudo_labels(idx, pred_w[:, d], step, epoch) for d in range(3)], 1).to(dev)
         reg_u = F.mse_loss(pred_w, tgt)
         warm = min(step / max(1, a.warmup), 1.0)
         loss = l1 + a.arc_ratio * (lsup + a.arc_ulb * lu) + a.ulb_ratio * warm * reg_u

@@ -71,19 +71,51 @@ model = H.HPL(emb)
 uncs = [H.Unc() for _ in range(3)]
 head = model.head
 opt = torch.optim.Adam(head.parameters(), lr=1e-3)
-feat = torch.randn(4, 2048)
-ym = torch.randn(4, 3)
+feat_l = torch.randn(4, 2048); feat_w = torch.randn(4, 2048); feat_s = torch.randn(4, 2048); feat_meta = torch.randn(4, 2048)
+y_l = torch.randn(4, 3); y_m = torch.randn(4, 3)
 import higher
 with higher.innerloop_ctx(head, opt, copy_initial_weights=False) as (fh, dif):
-    pm = fh(feat)
-    us = [uncs[d](torch.cat([(pm[:, d:d+1] - ym[:, d:d+1]).detach(), pm[:, d:d+1].detach()], -1)).clamp(-10, 10) for d in range(3)]
+    pl = fh(feat_l); loss_l = F.mse_loss(pl, y_l)
+    with torch.no_grad(): pw = fh(feat_w)
+    ps = fh(feat_s)
+    us = [uncs[d](torch.cat([(ps[:, d:d+1] - pw[:, d:d+1]).detach(), ps[:, d:d+1].detach()], -1)).clamp(-10, 10) for d in range(3)]
     u = torch.cat(us, -1)
-    loss = F.mse_loss(pm, ym) - u.mean()
-    opt.zero_grad(set_to_none=True); [u.zero_grad(set_to_none=True) for u in uncs]
-    loss.backward()
+    loss_u = (torch.exp(-u) / 2 * (ps - pw).square()).mean()
+    dif.step(loss_l + loss_u)
+    pm = fh(feat_meta)  # no no_grad, no detach
+    um = torch.cat([uncs[d](torch.cat([(pm[:, d:d+1] - y_m[:, d:d+1]).detach(), pm[:, d:d+1].detach()], -1)).clamp(-10, 10) for d in range(3)], -1)
+    loss_m = F.mse_loss(pm, y_m)  # lambda2 = 0
+    [u.zero_grad(set_to_none=True) for u in uncs]
+    loss_m.backward()
     g = sum(p.grad.abs().sum().item() for u in uncs for p in u.parameters() if p.grad is not None)
-check('hpl meta gradient to uncertainty learner', g > 0)
-
+check('hpl meta MSE gradient to uncertainty learner', g > 0)
+# negative control: detached meta prediction must produce zero uncertainty gradient
+with higher.innerloop_ctx(head, opt, copy_initial_weights=False) as (fh, dif):
+    pl = fh(feat_l); loss_l = F.mse_loss(pl, y_l)
+    with torch.no_grad(): pw = fh(feat_w)
+    ps = fh(feat_s)
+    us = [uncs[d](torch.cat([(ps[:, d:d+1] - pw[:, d:d+1]).detach(), ps[:, d:d+1].detach()], -1)).clamp(-10, 10) for d in range(3)]
+    u = torch.cat(us, -1)
+    loss_u = (torch.exp(-u) / 2 * (ps - pw).square()).mean()
+    dif.step(loss_l + loss_u)
+    pm = fh(feat_meta).detach()
+    um = torch.cat([uncs[d](torch.cat([(pm[:, d:d+1] - y_m[:, d:d+1]).detach(), pm[:, d:d+1].detach()], -1)).clamp(-10, 10) for d in range(3)], -1)
+    loss_m = F.mse_loss(pm, y_m)
+    [u.zero_grad(set_to_none=True) for u in uncs]
+    g2 = sum(p.grad.abs().sum().item() for u in uncs for p in u.parameters() if p.grad is not None)
+check('hpl negative control no meta graph', (not loss_m.requires_grad) and g2 == 0)
+# 4b) Official RDAHook distribution alignment, one instance per dimension.
+from rda_hook import RDAHook
+import numpy as np
+y_d = torch.randn(9)
+h = RDAHook(12, y_d.numpy(), num_refine_iter=1024)
+h.pseudo_raw[:] = torch.randn(12)
+h.apply_dist_align()
+cdf_p = np.linspace(0, 1, 12); cdf_t = np.linspace(0, 1, 9)
+expected = np.interp(cdf_p, cdf_t, np.sort(y_d.numpy()))
+manual = torch.empty(12)
+manual[torch.argsort(h.pseudo_raw)] = torch.tensor(expected, dtype=torch.float32)
+check('rda official hook alignment', torch.allclose(h.pseudo_refine, manual, atol=1e-6))
 # 5) AAN separate regressors both receive gradient.
 emb2 = AAN.Embedding(); pair_model = AAN.PairAAN(emb2.weight)
 ids, m = emb2.encode(['i am happy', 'this is sad'] * 4)

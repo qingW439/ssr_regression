@@ -10,6 +10,7 @@ containing that dimension.
 """
 import argparse
 import json
+import random
 import os
 import pickle
 import re
@@ -208,6 +209,9 @@ def main():
     ap.add_argument('--smoke', action='store_true')
     a = ap.parse_args()
     dev = torch.device(a.device if torch.cuda.is_available() else 'cpu')
+    seed = 1000 * a.seed + a.fold
+    random.seed(seed); np.random.seed(seed); torch.manual_seed(seed)
+    if torch.cuda.is_available(): torch.cuda.manual_seed_all(seed)
     OUT_ROOT.mkdir(parents=True, exist_ok=True)
     emb = Embedding()
     P = BudgetProtocol(a.budget, a.seed, a.fold)

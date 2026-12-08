@@ -6,6 +6,7 @@ independent labeled / unlabeled / meta iterators, and per-fold GloVe subsets.
 """
 import argparse
 import json
+import random
 import os
 import pickle
 import re
@@ -131,6 +132,9 @@ def main():
     ap.add_argument('--smoke', action='store_true')
     a = ap.parse_args()
     dev = torch.device(a.device if torch.cuda.is_available() else 'cpu')
+    seed = 1000 * a.seed + a.fold
+    random.seed(seed); np.random.seed(seed); torch.manual_seed(seed)
+    if torch.cuda.is_available(): torch.cuda.manual_seed_all(seed)
     emb = Emb(a.glove_path)
     P = BudgetProtocol(a.budget, a.seed, a.fold)
     tr, ho = P.student_unit(); _, u_texts = P.load_unlabeled()
@@ -157,11 +161,14 @@ def main():
         try: ids, m, y = next(lit)
         except StopIteration: lit = iter(main_dl); ids, m, y = next(lit)
         ids, m, y = ids.to(dev), m.to(dev), y.to(dev)
-        sids = ids.clone(); sm = m
-        r = torch.rand(sids.shape, device=dev)
-        sids[(sm.bool()) & (r < a.mask_p)] = 0
-        feat_l = model.encode(ids, m); feat_s = model.encode(sids, sm)
-        with torch.no_grad(): feat_w = feat_l
+        feat_l = model.encode(ids, m)
+        try: ub = next(uit)
+        except StopIteration: uit = iter(udl); ub = next(uit)
+        uids, um = tok_u(ub)
+        usids = uids.clone(); usm = um
+        r = torch.rand(usids.shape, device=dev)
+        usids[(usm.bool()) & (r < a.mask_p)] = 0
+        feat_w = model.encode(uids, um); feat_s = model.encode(usids, usm)
         try: mids, mm, my = next(mit)
         except StopIteration: mit = iter(meta_dl); mids, mm, my = next(mit)
         mids, mm, my = mids.to(dev), mm.to(dev), my.to(dev)

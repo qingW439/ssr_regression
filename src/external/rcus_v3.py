@@ -2,6 +2,7 @@
 """SSR-RCUS with the official rcus.py manifold-mixup ARC mechanism, 3-D VAD."""
 import argparse
 import json
+import random
 import os
 import sys
 from pathlib import Path
@@ -101,6 +102,9 @@ def main():
     ap.add_argument('--smoke', action='store_true')
     a = ap.parse_args()
     dev = torch.device(a.device if torch.cuda.is_available() else 'cpu')
+    seed = 1000 * a.seed + a.fold
+    random.seed(seed); np.random.seed(seed); torch.manual_seed(seed)
+    if torch.cuda.is_available(): torch.cuda.manual_seed_all(seed)
     tok = AutoTokenizer.from_pretrained(str(BERT), local_files_only=True, use_fast=True)
     P = BudgetProtocol(a.budget, a.seed, a.fold)
     tr, ho = P.student_unit(); _, u_texts = P.load_unlabeled()
