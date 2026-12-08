@@ -247,7 +247,7 @@ def main():
     df = pd.DataFrame({'id': ho['id'].astype(str), 'y_V': ho['V_norm'], 'y_A': ho['A_norm'], 'y_D': ho['D_norm'],
                        'p_V': out[:, 0], 'p_A': out[:, 1], 'p_D': out[:, 2]})
     mac, per = metrics(df)
-    od = OUT_ROOT / f'aan_s{a.seed}_f{a.fold}'
+    od = OUT_ROOT / f'aan_b{a.budget}_s{a.seed}_f{a.fold}'
     od.mkdir(parents=True, exist_ok=True)
     df.to_parquet(od / 'oof_predictions.parquet', index=False)
     for (i, j), sd in states.items():

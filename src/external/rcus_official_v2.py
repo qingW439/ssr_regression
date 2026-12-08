@@ -189,7 +189,7 @@ def main():
     df = pd.DataFrame({'id': ho['id'].astype(str), 'y_V': ho['V_norm'], 'y_A': ho['A_norm'], 'y_D': ho['D_norm'],
                        'p_V': pred[:, 0], 'p_A': pred[:, 1], 'p_D': pred[:, 2]})
     mac, per = metrics(df)
-    od = Path(__import__('os').environ.get('EXT_OUT_ROOT', A / 'm1_clean_final/external')) / 'rcus' / f'rcus_s{a.seed}_f{a.fold}'
+    od = Path(__import__('os').environ.get('EXT_OUT_ROOT', A / 'm1_clean_final/external')) / 'rcus' / f'rcus_b{a.budget}_s{a.seed}_f{a.fold}'
     od.mkdir(parents=True, exist_ok=True)
     df.to_parquet(od / 'oof_predictions.parquet', index=False)
     torch.save({'model': model.state_dict(), 'budget': a.budget, 'seed': a.seed, 'fold': a.fold}, od / 'model.pt')

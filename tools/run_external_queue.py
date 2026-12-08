@@ -51,7 +51,7 @@ def free_gib():
 
 
 def unit_dir(model, b, s, f):
-    return FORMAL / model / f'{model}_s{s}_f{f}'
+    return FORMAL / model / f'{model}_b{b}_s{s}_f{f}'
 
 
 def valid_unit(model, b, s, f):
