@@ -11,6 +11,7 @@ import time
 from pathlib import Path
 
 import pandas as pd
+sys.path.insert(0, str(Path('/root/autodl-tmp/rankup_project/ssr_clean')))
 sys.path.insert(0, str(Path('/root/autodl-tmp/rankup_project/ssr_clean/src/hdtm')))
 from budget_protocol import BudgetProtocol
 
