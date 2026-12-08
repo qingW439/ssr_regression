@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Serial formal queue for the six faithful external models (250/500/1000)."""
 import argparse
+import hashlib
 import json
 import os
 import shutil
@@ -64,17 +65,27 @@ def valid_unit(model, b, s, f):
         rep = json.loads((d / 'result.json').read_text())
         if int(rep.get('budget', -1)) != b or int(rep.get('seed', -1)) != s or int(rep.get('fold', -1)) != f:
             return False
-        if int(rep.get('steps', -1)) != 3200:
+        st = rep.get('steps')
+        if isinstance(st, dict):
+            if any(int(v) != 3200 for v in st.values()) or len(st) != 3:
+                return False
+        elif int(st) != 3200:
             return False
         df = pd.read_parquet(d / 'oof_predictions.parquet')
-        hold = set(map(str, BudgetProtocol(b, s, f).outer_hold_ids()))
+        ho = BudgetProtocol(b, s, f).student_unit()[1].copy()
+        ho['id'] = ho['id'].astype(str)
+        hold = set(ho['id'])
         if len(df) != len(hold) or set(df['id'].astype(str)) != hold:
             return False
-        if df[['p_V', 'p_A', 'p_D']].isna().any().any():
-            return False
         import numpy as _np
+        gold = ho.set_index('id').loc[df['id'].astype(str)]
+        for c in ('V_norm', 'A_norm', 'D_norm'):
+            if not _np.allclose(gold[c].to_numpy(float), df['y_' + c[0]].to_numpy(float), atol=1e-6):
+                return False
         from scipy.stats import spearmanr
         Y = df[['y_V', 'y_A', 'y_D']].to_numpy(float); P = df[['p_V', 'p_A', 'p_D']].to_numpy(float)
+        if not (_np.isfinite(Y).all() and _np.isfinite(P).all()):
+            return False
         mm = {}
         for k in ('mae', 'ccc', 'pearson', 'srcc', 'r2'):
             vals = []
@@ -86,8 +97,11 @@ def valid_unit(model, b, s, f):
                 elif k == 'srcc': vals.append(spearmanr(p, y).statistic)
                 else: vals.append(1 - ((y - p) ** 2).sum() / ((y - y.mean()) ** 2).sum())
             mm[k] = float(_np.mean(vals))
+        if not _np.isfinite(_np.array(list(mm.values()))).all():
+            return False
         for k, v in mm.items():
-            if abs(v - float(rep['metrics']['macro'][k])) > 1e-5:
+            rv = float(rep['metrics']['macro'][k])
+            if not _np.isfinite(rv) or abs(v - rv) > 1e-5:
                 return False
         if model == 'aan':
             return all((d / f'pair_{i}{j}.pt').is_file() for i, j in ((0, 1), (0, 2), (1, 2)))
@@ -151,7 +165,16 @@ def main():
     state = load(STATE, {'completed': [], 'status': 'RUNNING'})
     state['status'] = 'RUNNING'; state['order'] = order; state['updated'] = time.strftime('%F %T')
     save(STATE, state)
-    print(f'START free={free_gib():.2f}GiB order={order}', flush=True)
+    head = subprocess.check_output(['git', '-C', str(REPO), 'rev-parse', 'HEAD'], text=True).strip()
+    sha = {}
+    for k, _, pth, _ in MODELS:
+        h = hashlib.sha256(Path(REPO / pth).read_bytes()).hexdigest()
+        sha[k] = h
+    state['code_commit'] = head
+    state['script_sha256'] = sha
+    save(STATE, state)
+    save(NS / 'reports/external_run_manifest.json', {'code_commit': head, 'scripts': sha, 'budgets': a.budgets, 'order': order})
+    print(f'START free={free_gib():.2f}GiB order={order} commit={head}', flush=True)
     for model in order:
         for b in a.budgets:
             if free_gib() < a.min_free_gib:
