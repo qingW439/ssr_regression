@@ -26,10 +26,10 @@ FOLDS = range(5)
 MODELS = [
     ('roberta_vad', 'RoBERTa-VAD', 'src/external/roberta_vad.py', []),
     ('aan', 'AAN', 'src/external/aan_pairwise.py', ['--device', 'cuda', '--steps', '3200']),
-    ('rankup', 'RankUp', 'src/external/rankup_official.py', []),
-    ('rankup_rda', 'RankUp+RDA', 'src/external/rankuprda_official.py', []),
-    ('hpl', 'HPL', 'src/external/hpl_single.py', ['--embedding', 'glove_npz', '--device', 'cuda']),
-    ('rcus', 'SSR-RCUS', 'src/external/rcus_official_v2.py', []),
+    ('rankup', 'RankUp', 'src/external/rankup_v2.py', []),
+    ('rankup_rda', 'RankUp+RDA', 'src/external/rankuprda_v2.py', []),
+    ('hpl', 'HPL', 'src/external/hpl_v2.py', ['--device', 'cuda']),
+    ('rcus', 'SSR-RCUS', 'src/external/rcus_v3.py', []),
 ]
 
 

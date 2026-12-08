@@ -89,7 +89,7 @@ class Attention(nn.Module):
         h = h.squeeze(-1)
         h = h.masked_fill(mask <= 0, -1e9)
         a = torch.softmax(h, dim=1)
-        return (a.unsqueeze(-1) * x).sum(1, keepdim=True)
+        return a.unsqueeze(-1) * x
 
 
 class FeatureExtraction(nn.Module):
@@ -123,10 +123,9 @@ class PairAAN(nn.Module):
 
     def forward(self, ids, mask):
         x = self.embed(ids)
-        m1 = (mask.sum(1, keepdim=True) > 0).float()
-        f1 = self.features(self.attn1(x, mask), m1)
-        f2 = self.features(self.attn2(x, mask), m1)
-        fs = self.features(self.attn_s(x, mask), m1)
+        f1 = self.features(self.attn1(x, mask), mask)
+        f2 = self.features(self.attn2(x, mask), mask)
+        fs = self.features(self.attn_s(x, mask), mask)
         v1 = self.reg1(torch.cat([f1, fs], dim=-1))
         v2 = self.reg2(torch.cat([f2, fs], dim=-1))
         p1 = self.disc(f1)
@@ -159,6 +158,8 @@ def train_pair(model, dl, epochs, lr_attn, lr_feat, lr_reg, lr_disc, clip, devic
     opt_f = torch.optim.Adam(model.features.parameters(), lr=lr_feat)
     opt_r = torch.optim.RMSprop(list(model.reg1.parameters()) + list(model.reg2.parameters()), lr=lr_reg)
     opt_d = torch.optim.RMSprop(model.disc.parameters(), lr=lr_disc)
+    opt_a_adv = torch.optim.Adam(list(model.attn1.parameters()) + list(model.attn2.parameters()) +
+                                 list(model.attn_s.parameters()), lr=lr_attn)
     n = 0
     for _ in range(epochs):
         for ids, mask, y in dl:
@@ -175,13 +176,13 @@ def train_pair(model, dl, epochs, lr_attn, lr_feat, lr_reg, lr_disc, clip, devic
             wl.backward()
             torch.nn.utils.clip_grad_norm_(model.disc.parameters(), 1.0)
             opt_d.step()
-            opt_a.zero_grad()
+            opt_a_adv.zero_grad()
             _, _, r1, r2 = model(ids, mask)
             al = (r1 - r2).mean()
             al.backward()
             torch.nn.utils.clip_grad_norm_(list(model.attn1.parameters()) + list(model.attn2.parameters()) +
                                            list(model.attn_s.parameters()), 1.0)
-            opt_a.step()
+            opt_a_adv.step()
             n += 1
             if steps and n >= steps:
                 return n
