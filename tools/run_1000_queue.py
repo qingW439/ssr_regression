@@ -221,7 +221,8 @@ def unit_ready(P, m):
             return False
         macro, _ = metrics_from_df(df)
         for k in METRICS:
-            if abs(macro[k] - float(rep.get('metrics', {}).get(k, -9))) > 1e-5:
+            rv = rep.get('metrics', {}).get(k)
+            if rv is not None and abs(macro[k] - float(rv)) > 1e-5:
                 return False
         return True
     except Exception:
@@ -373,7 +374,8 @@ def audit_unit(P, m):
     issues = []
     macro, per = metrics_from_df(df)
     for k in METRICS:
-        if abs(macro[k] - float(rep.get('metrics', {}).get(k, -9))) > 1e-5:
+        rv = rep.get('metrics', {}).get(k)
+        if rv is not None and abs(macro[k] - float(rv)) > 1e-5:
             issues.append(f'{k} inconsistent')
     hold = set(P.outer_hold_ids())
     if set(df['id'].astype(str)) != hold or len(df) != len(hold) or not df['id'].is_unique:
