@@ -37,7 +37,6 @@ class UDS(Dataset):
 def pair_targets(y):
     t = (1.0 + torch.sign(y.unsqueeze(0) - y.unsqueeze(1))) / 2.0
     eye = torch.eye(len(y), dtype=torch.bool, device=y.device)[:, :, None]
-    t = torch.where(eye, torch.zeros_like(t), t)
     return torch.stack([t, 1 - t], dim=-1), ~eye.expand_as(t)
 
 
