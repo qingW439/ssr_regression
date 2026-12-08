@@ -116,6 +116,9 @@ class PairAAN(nn.Module):
         self.features = FeatureExtraction()
         self.reg1 = nn.Sequential(nn.Linear(1200, 1), nn.ReLU(True))
         self.reg2 = nn.Sequential(nn.Linear(1200, 1), nn.ReLU(True))
+        # Official notebook uses ReLU; initialize output bias positive to avoid dead ReLU.
+        self.reg1[0].bias.data.fill_(0.5)
+        self.reg2[0].bias.data.fill_(0.5)
         self.disc = nn.Sequential(nn.Linear(600, 1), nn.Tanh())
 
     def forward(self, ids, mask):

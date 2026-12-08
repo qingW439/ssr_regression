@@ -28,7 +28,7 @@ MODELS = [
     ('aan', 'AAN', 'src/external/aan_pairwise.py', ['--device', 'cuda', '--steps', '3200']),
     ('rankup', 'RankUp', 'src/external/rankup_official.py', []),
     ('rankup_rda', 'RankUp+RDA', 'src/external/rankuprda_official.py', []),
-    ('hpl', 'HPL', 'src/external/hpl_single.py', ['--embedding', 'glove_npz', '--glove-path', str(SUBSET), '--device', 'cuda']),
+    ('hpl', 'HPL', 'src/external/hpl_single.py', ['--embedding', 'glove_npz', '--device', 'cuda']),
     ('rcus', 'SSR-RCUS', 'src/external/rcus_official_v2.py', []),
 ]
 
@@ -87,6 +87,8 @@ def run_unit(model, b, s, f):
     env = dict(os.environ, EXT_OUT_ROOT=str(FORMAL), PYTHONUNBUFFERED='1')
     spec = next(m for m in MODELS if m[0] == model)
     cmd = [str(PY), str(REPO / spec[2]), '--budget', str(b), '--seed', str(s), '--fold', str(f)] + spec[3]
+    if model == 'hpl':
+        cmd += ['--glove-path', str(A / f'pretrained/glove_folds/b{b}_s{s}_f{f}.npz')]
     with open(log, 'a') as lf:
         lf.write(f'[{time.strftime("%F %T")}] $ {" ".join(cmd)}\n')
         lf.flush()
