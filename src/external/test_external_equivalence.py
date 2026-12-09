@@ -116,7 +116,12 @@ expected = np.interp(cdf_p, cdf_t, np.sort(y_d.numpy()))
 manual = torch.empty(12)
 manual[torch.argsort(h.pseudo_raw)] = torch.tensor(expected, dtype=torch.float32)
 check('rda official hook alignment', torch.allclose(h.pseudo_refine, manual, atol=1e-6))
-# 5) AAN separate regressors both receive gradient.
+# 4c) Empty-after-cleaning input must not produce the -1e9 max-pool sentinel.
+emb3 = torch.randn(20, 300)
+m3 = H.HPL(emb3)
+ids3 = torch.zeros(2, 128, dtype=torch.long); mask3 = torch.zeros(2, 128)
+f3 = m3.encode(ids3, mask3); p3 = m3.head(f3)
+check('hpl empty input finite', torch.isfinite(p3).all() and p3.abs().max().item() < 1e3)# 5) AAN separate regressors both receive gradient.
 emb2 = AAN.Embedding(); pair_model = AAN.PairAAN(emb2.weight)
 ids, m = emb2.encode(['i am happy', 'this is sad'] * 4)
 yy = torch.rand(8, 2)

@@ -93,6 +93,9 @@ class HPL(nn.Module):
         mm = m.unsqueeze(-1)
         h = self.drop(h)
         mx = h.masked_fill(mm <= 0, -1e9).max(1).values
+        # Empty-after-cleaning text: use the zero feature, never the -1e9 sentinel.
+        valid = m.sum(1, keepdim=True) > 0
+        mx = torch.where(valid, mx, torch.zeros_like(mx))
         return mx
 
 
