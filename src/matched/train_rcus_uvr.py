@@ -86,6 +86,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--seed', type=int, required=True)
     ap.add_argument('--fold', type=int, required=True)
+    ap.add_argument('--budget', type=int, default=500, choices=(250, 500, 1000))
     ap.add_argument('--steps', type=int, default=3200)
     ap.add_argument('--batch-size', type=int, default=8)
     ap.add_argument('--lr', type=float, default=1e-5)
@@ -104,7 +105,7 @@ def main():
     dev = torch.device(a.device if torch.cuda.is_available() else 'cpu')
     set_seed(1000 * a.seed + a.fold)
     tok = AutoTokenizer.from_pretrained(str(UVR), local_files_only=True, use_fast=True)
-    P = BudgetProtocol(500, a.seed, a.fold)
+    P = BudgetProtocol(a.budget, a.seed, a.fold)
     tr, ho = P.student_unit()
     _, u_texts = P.load_unlabeled()
     tr = tr.reset_index(drop=True)
@@ -167,7 +168,7 @@ def main():
 
     # base OOF
     base_ho = predict_arc(model, ho['text'].tolist(), tok, dev)
-    out = OUT_ROOT / 'rcus_uvr' / f'rcus_uvr_b500_s{a.seed}_f{a.fold}'
+    out = A / 'matched' / 'formal' / f'lb{a.budget}' / 'rcus_uvr' / f'rcus_uvr_b{a.budget}_s{a.seed}_f{a.fold}'
     out.mkdir(parents=True, exist_ok=True)
     torch.save({'model': model.state_dict(), 'steps': a.steps}, out / 'base.pth')
 
@@ -209,7 +210,7 @@ def main():
     bm, bp = metrics(Y, base_ho)
     rm, rp = metrics(Y, ro_ho)
     rep = {
-        'model': 'SSR-RCUS-UVR', 'budget': 500, 'seed': a.seed, 'fold': a.fold,
+        'model': 'SSR-RCUS-UVR', 'budget': a.budget, 'seed': a.seed, 'fold': a.fold,
         'encoder': str(UVR), 'steps': a.steps, 'batch_size': a.batch_size,
         'lr': a.lr, 'wd': a.wd, 'layer_decay': a.layer_decay,
         'arc_lb': a.arc_lb, 'arc_ulb': a.arc_ulb, 'alpha': a.alpha, 'cutoff': a.cutoff,

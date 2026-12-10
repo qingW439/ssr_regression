@@ -72,6 +72,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--seed', type=int, required=True)
     ap.add_argument('--fold', type=int, required=True)
+    ap.add_argument('--budget', type=int, default=500, choices=(250, 500, 1000))
     ap.add_argument('--steps', type=int, default=3200)
     ap.add_argument('--batch-size', type=int, default=16)
     ap.add_argument('--lr', type=float, default=1e-5)
@@ -89,7 +90,7 @@ def main():
     dev = torch.device(a.device if torch.cuda.is_available() else 'cpu')
     set_seed(1000 * a.seed + a.fold)
     tok = AutoTokenizer.from_pretrained(str(UVR), local_files_only=True, use_fast=True)
-    P = BudgetProtocol(500, a.seed, a.fold)
+    P = BudgetProtocol(a.budget, a.seed, a.fold)
     tr, ho = P.student_unit()
     _, u_texts = P.load_unlabeled()
 
@@ -151,7 +152,7 @@ def main():
 
     # main-training (EMA teacher) OOF
     base_ho = predict(teacher, ho['text'].tolist(), tok, dev)
-    out = OUT_ROOT / 'mean_teacher' / f'mean_teacher_b500_s{a.seed}_f{a.fold}'
+    out = A / 'matched' / 'formal' / f'lb{a.budget}' / 'mean_teacher' / f'mean_teacher_b{a.budget}_s{a.seed}_f{a.fold}'
     out.mkdir(parents=True, exist_ok=True)
     torch.save({'model': model.state_dict(), 'steps': a.steps, 'ema_decay': a.ema_decay}, out / 'base.pth')
     torch.save({'model': teacher.state_dict(), 'steps': a.steps, 'ema_decay': a.ema_decay}, out / 'teacher.pth')
@@ -191,7 +192,7 @@ def main():
     df.to_parquet(out / 'oof_predictions.parquet', index=False)
 
     rep = {
-        'model': 'Mean Teacher', 'budget': 500, 'seed': a.seed, 'fold': a.fold,
+        'model': 'Mean Teacher', 'budget': a.budget, 'seed': a.seed, 'fold': a.fold,
         'encoder': str(UVR), 'steps': a.steps, 'batch_size': a.batch_size,
         'lr': a.lr, 'wd': a.weight_decay, 'layer_decay': a.layer_decay,
         'ema_decay': a.ema_decay, 'cons_weight': a.cons_weight, 'warmup': a.warmup,
