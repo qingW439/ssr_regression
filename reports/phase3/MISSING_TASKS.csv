@@ -1,0 +1,226 @@
+﻿phase,model,budget,seed,fold,entry,command,out_dir,status
+5,supervised_mlp,250,0,0,src/baselines/train_m1_clean.py,$PY src/baselines/train_m1_clean.py --arm off --budget 250 --seed 0 --fold 0 --targets /dev/null --out-dir matched/formal/lb250/supervised_mlp/supervised_mlp_b250_s0_f0,matched/formal/lb250/supervised_mlp/supervised_mlp_b250_s0_f0,MISSING_GPU_BLOCKED
+5,supervised_mlp,250,0,1,src/baselines/train_m1_clean.py,$PY src/baselines/train_m1_clean.py --arm off --budget 250 --seed 0 --fold 1 --targets /dev/null --out-dir matched/formal/lb250/supervised_mlp/supervised_mlp_b250_s0_f1,matched/formal/lb250/supervised_mlp/supervised_mlp_b250_s0_f1,MISSING_GPU_BLOCKED
+5,supervised_mlp,250,0,2,src/baselines/train_m1_clean.py,$PY src/baselines/train_m1_clean.py --arm off --budget 250 --seed 0 --fold 2 --targets /dev/null --out-dir matched/formal/lb250/supervised_mlp/supervised_mlp_b250_s0_f2,matched/formal/lb250/supervised_mlp/supervised_mlp_b250_s0_f2,MISSING_GPU_BLOCKED
+5,supervised_mlp,250,0,3,src/baselines/train_m1_clean.py,$PY src/baselines/train_m1_clean.py --arm off --budget 250 --seed 0 --fold 3 --targets /dev/null --out-dir matched/formal/lb250/supervised_mlp/supervised_mlp_b250_s0_f3,matched/formal/lb250/supervised_mlp/supervised_mlp_b250_s0_f3,MISSING_GPU_BLOCKED
+5,supervised_mlp,250,0,4,src/baselines/train_m1_clean.py,$PY src/baselines/train_m1_clean.py --arm off --budget 250 --seed 0 --fold 4 --targets /dev/null --out-dir matched/formal/lb250/supervised_mlp/supervised_mlp_b250_s0_f4,matched/formal/lb250/supervised_mlp/supervised_mlp_b250_s0_f4,MISSING_GPU_BLOCKED
+5,supervised_mlp,250,1,0,src/baselines/train_m1_clean.py,$PY src/baselines/train_m1_clean.py --arm off --budget 250 --seed 1 --fold 0 --targets /dev/null --out-dir matched/formal/lb250/supervised_mlp/supervised_mlp_b250_s1_f0,matched/formal/lb250/supervised_mlp/supervised_mlp_b250_s1_f0,MISSING_GPU_BLOCKED
+5,supervised_mlp,250,1,1,src/baselines/train_m1_clean.py,$PY src/baselines/train_m1_clean.py --arm off --budget 250 --seed 1 --fold 1 --targets /dev/null --out-dir matched/formal/lb250/supervised_mlp/supervised_mlp_b250_s1_f1,matched/formal/lb250/supervised_mlp/supervised_mlp_b250_s1_f1,MISSING_GPU_BLOCKED
+5,supervised_mlp,250,1,2,src/baselines/train_m1_clean.py,$PY src/baselines/train_m1_clean.py --arm off --budget 250 --seed 1 --fold 2 --targets /dev/null --out-dir matched/formal/lb250/supervised_mlp/supervised_mlp_b250_s1_f2,matched/formal/lb250/supervised_mlp/supervised_mlp_b250_s1_f2,MISSING_GPU_BLOCKED
+5,supervised_mlp,250,1,3,src/baselines/train_m1_clean.py,$PY src/baselines/train_m1_clean.py --arm off --budget 250 --seed 1 --fold 3 --targets /dev/null --out-dir matched/formal/lb250/supervised_mlp/supervised_mlp_b250_s1_f3,matched/formal/lb250/supervised_mlp/supervised_mlp_b250_s1_f3,MISSING_GPU_BLOCKED
+5,supervised_mlp,250,1,4,src/baselines/train_m1_clean.py,$PY src/baselines/train_m1_clean.py --arm off --budget 250 --seed 1 --fold 4 --targets /dev/null --out-dir matched/formal/lb250/supervised_mlp/supervised_mlp_b250_s1_f4,matched/formal/lb250/supervised_mlp/supervised_mlp_b250_s1_f4,MISSING_GPU_BLOCKED
+5,supervised_mlp,250,2,0,src/baselines/train_m1_clean.py,$PY src/baselines/train_m1_clean.py --arm off --budget 250 --seed 2 --fold 0 --targets /dev/null --out-dir matched/formal/lb250/supervised_mlp/supervised_mlp_b250_s2_f0,matched/formal/lb250/supervised_mlp/supervised_mlp_b250_s2_f0,MISSING_GPU_BLOCKED
+5,supervised_mlp,250,2,1,src/baselines/train_m1_clean.py,$PY src/baselines/train_m1_clean.py --arm off --budget 250 --seed 2 --fold 1 --targets /dev/null --out-dir matched/formal/lb250/supervised_mlp/supervised_mlp_b250_s2_f1,matched/formal/lb250/supervised_mlp/supervised_mlp_b250_s2_f1,MISSING_GPU_BLOCKED
+5,supervised_mlp,250,2,2,src/baselines/train_m1_clean.py,$PY src/baselines/train_m1_clean.py --arm off --budget 250 --seed 2 --fold 2 --targets /dev/null --out-dir matched/formal/lb250/supervised_mlp/supervised_mlp_b250_s2_f2,matched/formal/lb250/supervised_mlp/supervised_mlp_b250_s2_f2,MISSING_GPU_BLOCKED
+5,supervised_mlp,250,2,3,src/baselines/train_m1_clean.py,$PY src/baselines/train_m1_clean.py --arm off --budget 250 --seed 2 --fold 3 --targets /dev/null --out-dir matched/formal/lb250/supervised_mlp/supervised_mlp_b250_s2_f3,matched/formal/lb250/supervised_mlp/supervised_mlp_b250_s2_f3,MISSING_GPU_BLOCKED
+5,supervised_mlp,250,2,4,src/baselines/train_m1_clean.py,$PY src/baselines/train_m1_clean.py --arm off --budget 250 --seed 2 --fold 4 --targets /dev/null --out-dir matched/formal/lb250/supervised_mlp/supervised_mlp_b250_s2_f4,matched/formal/lb250/supervised_mlp/supervised_mlp_b250_s2_f4,MISSING_GPU_BLOCKED
+5,supervised_mlp,1000,0,0,src/baselines/train_m1_clean.py,$PY src/baselines/train_m1_clean.py --arm off --budget 1000 --seed 0 --fold 0 --targets /dev/null --out-dir matched/formal/lb1000/supervised_mlp/supervised_mlp_b1000_s0_f0,matched/formal/lb1000/supervised_mlp/supervised_mlp_b1000_s0_f0,MISSING_GPU_BLOCKED
+5,supervised_mlp,1000,0,1,src/baselines/train_m1_clean.py,$PY src/baselines/train_m1_clean.py --arm off --budget 1000 --seed 0 --fold 1 --targets /dev/null --out-dir matched/formal/lb1000/supervised_mlp/supervised_mlp_b1000_s0_f1,matched/formal/lb1000/supervised_mlp/supervised_mlp_b1000_s0_f1,MISSING_GPU_BLOCKED
+5,supervised_mlp,1000,0,2,src/baselines/train_m1_clean.py,$PY src/baselines/train_m1_clean.py --arm off --budget 1000 --seed 0 --fold 2 --targets /dev/null --out-dir matched/formal/lb1000/supervised_mlp/supervised_mlp_b1000_s0_f2,matched/formal/lb1000/supervised_mlp/supervised_mlp_b1000_s0_f2,MISSING_GPU_BLOCKED
+5,supervised_mlp,1000,0,3,src/baselines/train_m1_clean.py,$PY src/baselines/train_m1_clean.py --arm off --budget 1000 --seed 0 --fold 3 --targets /dev/null --out-dir matched/formal/lb1000/supervised_mlp/supervised_mlp_b1000_s0_f3,matched/formal/lb1000/supervised_mlp/supervised_mlp_b1000_s0_f3,MISSING_GPU_BLOCKED
+5,supervised_mlp,1000,0,4,src/baselines/train_m1_clean.py,$PY src/baselines/train_m1_clean.py --arm off --budget 1000 --seed 0 --fold 4 --targets /dev/null --out-dir matched/formal/lb1000/supervised_mlp/supervised_mlp_b1000_s0_f4,matched/formal/lb1000/supervised_mlp/supervised_mlp_b1000_s0_f4,MISSING_GPU_BLOCKED
+5,supervised_mlp,1000,1,0,src/baselines/train_m1_clean.py,$PY src/baselines/train_m1_clean.py --arm off --budget 1000 --seed 1 --fold 0 --targets /dev/null --out-dir matched/formal/lb1000/supervised_mlp/supervised_mlp_b1000_s1_f0,matched/formal/lb1000/supervised_mlp/supervised_mlp_b1000_s1_f0,MISSING_GPU_BLOCKED
+5,supervised_mlp,1000,1,1,src/baselines/train_m1_clean.py,$PY src/baselines/train_m1_clean.py --arm off --budget 1000 --seed 1 --fold 1 --targets /dev/null --out-dir matched/formal/lb1000/supervised_mlp/supervised_mlp_b1000_s1_f1,matched/formal/lb1000/supervised_mlp/supervised_mlp_b1000_s1_f1,MISSING_GPU_BLOCKED
+5,supervised_mlp,1000,1,2,src/baselines/train_m1_clean.py,$PY src/baselines/train_m1_clean.py --arm off --budget 1000 --seed 1 --fold 2 --targets /dev/null --out-dir matched/formal/lb1000/supervised_mlp/supervised_mlp_b1000_s1_f2,matched/formal/lb1000/supervised_mlp/supervised_mlp_b1000_s1_f2,MISSING_GPU_BLOCKED
+5,supervised_mlp,1000,1,3,src/baselines/train_m1_clean.py,$PY src/baselines/train_m1_clean.py --arm off --budget 1000 --seed 1 --fold 3 --targets /dev/null --out-dir matched/formal/lb1000/supervised_mlp/supervised_mlp_b1000_s1_f3,matched/formal/lb1000/supervised_mlp/supervised_mlp_b1000_s1_f3,MISSING_GPU_BLOCKED
+5,supervised_mlp,1000,1,4,src/baselines/train_m1_clean.py,$PY src/baselines/train_m1_clean.py --arm off --budget 1000 --seed 1 --fold 4 --targets /dev/null --out-dir matched/formal/lb1000/supervised_mlp/supervised_mlp_b1000_s1_f4,matched/formal/lb1000/supervised_mlp/supervised_mlp_b1000_s1_f4,MISSING_GPU_BLOCKED
+5,supervised_mlp,1000,2,0,src/baselines/train_m1_clean.py,$PY src/baselines/train_m1_clean.py --arm off --budget 1000 --seed 2 --fold 0 --targets /dev/null --out-dir matched/formal/lb1000/supervised_mlp/supervised_mlp_b1000_s2_f0,matched/formal/lb1000/supervised_mlp/supervised_mlp_b1000_s2_f0,MISSING_GPU_BLOCKED
+5,supervised_mlp,1000,2,1,src/baselines/train_m1_clean.py,$PY src/baselines/train_m1_clean.py --arm off --budget 1000 --seed 2 --fold 1 --targets /dev/null --out-dir matched/formal/lb1000/supervised_mlp/supervised_mlp_b1000_s2_f1,matched/formal/lb1000/supervised_mlp/supervised_mlp_b1000_s2_f1,MISSING_GPU_BLOCKED
+5,supervised_mlp,1000,2,2,src/baselines/train_m1_clean.py,$PY src/baselines/train_m1_clean.py --arm off --budget 1000 --seed 2 --fold 2 --targets /dev/null --out-dir matched/formal/lb1000/supervised_mlp/supervised_mlp_b1000_s2_f2,matched/formal/lb1000/supervised_mlp/supervised_mlp_b1000_s2_f2,MISSING_GPU_BLOCKED
+5,supervised_mlp,1000,2,3,src/baselines/train_m1_clean.py,$PY src/baselines/train_m1_clean.py --arm off --budget 1000 --seed 2 --fold 3 --targets /dev/null --out-dir matched/formal/lb1000/supervised_mlp/supervised_mlp_b1000_s2_f3,matched/formal/lb1000/supervised_mlp/supervised_mlp_b1000_s2_f3,MISSING_GPU_BLOCKED
+5,supervised_mlp,1000,2,4,src/baselines/train_m1_clean.py,$PY src/baselines/train_m1_clean.py --arm off --budget 1000 --seed 2 --fold 4 --targets /dev/null --out-dir matched/formal/lb1000/supervised_mlp/supervised_mlp_b1000_s2_f4,matched/formal/lb1000/supervised_mlp/supervised_mlp_b1000_s2_f4,MISSING_GPU_BLOCKED
+5,mean_teacher,250,0,0,src/matched/train_mean_teacher.py,$PY src/matched/train_mean_teacher.py --budget 250 --seed 0 --fold 0,matched/formal/lb250/mean_teacher/mean_teacher_b250_s0_f0,MISSING_GPU_BLOCKED
+5,mean_teacher,250,0,1,src/matched/train_mean_teacher.py,$PY src/matched/train_mean_teacher.py --budget 250 --seed 0 --fold 1,matched/formal/lb250/mean_teacher/mean_teacher_b250_s0_f1,MISSING_GPU_BLOCKED
+5,mean_teacher,250,0,2,src/matched/train_mean_teacher.py,$PY src/matched/train_mean_teacher.py --budget 250 --seed 0 --fold 2,matched/formal/lb250/mean_teacher/mean_teacher_b250_s0_f2,MISSING_GPU_BLOCKED
+5,mean_teacher,250,0,3,src/matched/train_mean_teacher.py,$PY src/matched/train_mean_teacher.py --budget 250 --seed 0 --fold 3,matched/formal/lb250/mean_teacher/mean_teacher_b250_s0_f3,MISSING_GPU_BLOCKED
+5,mean_teacher,250,0,4,src/matched/train_mean_teacher.py,$PY src/matched/train_mean_teacher.py --budget 250 --seed 0 --fold 4,matched/formal/lb250/mean_teacher/mean_teacher_b250_s0_f4,MISSING_GPU_BLOCKED
+5,mean_teacher,250,1,0,src/matched/train_mean_teacher.py,$PY src/matched/train_mean_teacher.py --budget 250 --seed 1 --fold 0,matched/formal/lb250/mean_teacher/mean_teacher_b250_s1_f0,MISSING_GPU_BLOCKED
+5,mean_teacher,250,1,1,src/matched/train_mean_teacher.py,$PY src/matched/train_mean_teacher.py --budget 250 --seed 1 --fold 1,matched/formal/lb250/mean_teacher/mean_teacher_b250_s1_f1,MISSING_GPU_BLOCKED
+5,mean_teacher,250,1,2,src/matched/train_mean_teacher.py,$PY src/matched/train_mean_teacher.py --budget 250 --seed 1 --fold 2,matched/formal/lb250/mean_teacher/mean_teacher_b250_s1_f2,MISSING_GPU_BLOCKED
+5,mean_teacher,250,1,3,src/matched/train_mean_teacher.py,$PY src/matched/train_mean_teacher.py --budget 250 --seed 1 --fold 3,matched/formal/lb250/mean_teacher/mean_teacher_b250_s1_f3,MISSING_GPU_BLOCKED
+5,mean_teacher,250,1,4,src/matched/train_mean_teacher.py,$PY src/matched/train_mean_teacher.py --budget 250 --seed 1 --fold 4,matched/formal/lb250/mean_teacher/mean_teacher_b250_s1_f4,MISSING_GPU_BLOCKED
+5,mean_teacher,250,2,0,src/matched/train_mean_teacher.py,$PY src/matched/train_mean_teacher.py --budget 250 --seed 2 --fold 0,matched/formal/lb250/mean_teacher/mean_teacher_b250_s2_f0,MISSING_GPU_BLOCKED
+5,mean_teacher,250,2,1,src/matched/train_mean_teacher.py,$PY src/matched/train_mean_teacher.py --budget 250 --seed 2 --fold 1,matched/formal/lb250/mean_teacher/mean_teacher_b250_s2_f1,MISSING_GPU_BLOCKED
+5,mean_teacher,250,2,2,src/matched/train_mean_teacher.py,$PY src/matched/train_mean_teacher.py --budget 250 --seed 2 --fold 2,matched/formal/lb250/mean_teacher/mean_teacher_b250_s2_f2,MISSING_GPU_BLOCKED
+5,mean_teacher,250,2,3,src/matched/train_mean_teacher.py,$PY src/matched/train_mean_teacher.py --budget 250 --seed 2 --fold 3,matched/formal/lb250/mean_teacher/mean_teacher_b250_s2_f3,MISSING_GPU_BLOCKED
+5,mean_teacher,250,2,4,src/matched/train_mean_teacher.py,$PY src/matched/train_mean_teacher.py --budget 250 --seed 2 --fold 4,matched/formal/lb250/mean_teacher/mean_teacher_b250_s2_f4,MISSING_GPU_BLOCKED
+5,mean_teacher,1000,0,0,src/matched/train_mean_teacher.py,$PY src/matched/train_mean_teacher.py --budget 1000 --seed 0 --fold 0,matched/formal/lb1000/mean_teacher/mean_teacher_b1000_s0_f0,MISSING_GPU_BLOCKED
+5,mean_teacher,1000,0,1,src/matched/train_mean_teacher.py,$PY src/matched/train_mean_teacher.py --budget 1000 --seed 0 --fold 1,matched/formal/lb1000/mean_teacher/mean_teacher_b1000_s0_f1,MISSING_GPU_BLOCKED
+5,mean_teacher,1000,0,2,src/matched/train_mean_teacher.py,$PY src/matched/train_mean_teacher.py --budget 1000 --seed 0 --fold 2,matched/formal/lb1000/mean_teacher/mean_teacher_b1000_s0_f2,MISSING_GPU_BLOCKED
+5,mean_teacher,1000,0,3,src/matched/train_mean_teacher.py,$PY src/matched/train_mean_teacher.py --budget 1000 --seed 0 --fold 3,matched/formal/lb1000/mean_teacher/mean_teacher_b1000_s0_f3,MISSING_GPU_BLOCKED
+5,mean_teacher,1000,0,4,src/matched/train_mean_teacher.py,$PY src/matched/train_mean_teacher.py --budget 1000 --seed 0 --fold 4,matched/formal/lb1000/mean_teacher/mean_teacher_b1000_s0_f4,MISSING_GPU_BLOCKED
+5,mean_teacher,1000,1,0,src/matched/train_mean_teacher.py,$PY src/matched/train_mean_teacher.py --budget 1000 --seed 1 --fold 0,matched/formal/lb1000/mean_teacher/mean_teacher_b1000_s1_f0,MISSING_GPU_BLOCKED
+5,mean_teacher,1000,1,1,src/matched/train_mean_teacher.py,$PY src/matched/train_mean_teacher.py --budget 1000 --seed 1 --fold 1,matched/formal/lb1000/mean_teacher/mean_teacher_b1000_s1_f1,MISSING_GPU_BLOCKED
+5,mean_teacher,1000,1,2,src/matched/train_mean_teacher.py,$PY src/matched/train_mean_teacher.py --budget 1000 --seed 1 --fold 2,matched/formal/lb1000/mean_teacher/mean_teacher_b1000_s1_f2,MISSING_GPU_BLOCKED
+5,mean_teacher,1000,1,3,src/matched/train_mean_teacher.py,$PY src/matched/train_mean_teacher.py --budget 1000 --seed 1 --fold 3,matched/formal/lb1000/mean_teacher/mean_teacher_b1000_s1_f3,MISSING_GPU_BLOCKED
+5,mean_teacher,1000,1,4,src/matched/train_mean_teacher.py,$PY src/matched/train_mean_teacher.py --budget 1000 --seed 1 --fold 4,matched/formal/lb1000/mean_teacher/mean_teacher_b1000_s1_f4,MISSING_GPU_BLOCKED
+5,mean_teacher,1000,2,0,src/matched/train_mean_teacher.py,$PY src/matched/train_mean_teacher.py --budget 1000 --seed 2 --fold 0,matched/formal/lb1000/mean_teacher/mean_teacher_b1000_s2_f0,MISSING_GPU_BLOCKED
+5,mean_teacher,1000,2,1,src/matched/train_mean_teacher.py,$PY src/matched/train_mean_teacher.py --budget 1000 --seed 2 --fold 1,matched/formal/lb1000/mean_teacher/mean_teacher_b1000_s2_f1,MISSING_GPU_BLOCKED
+5,mean_teacher,1000,2,2,src/matched/train_mean_teacher.py,$PY src/matched/train_mean_teacher.py --budget 1000 --seed 2 --fold 2,matched/formal/lb1000/mean_teacher/mean_teacher_b1000_s2_f2,MISSING_GPU_BLOCKED
+5,mean_teacher,1000,2,3,src/matched/train_mean_teacher.py,$PY src/matched/train_mean_teacher.py --budget 1000 --seed 2 --fold 3,matched/formal/lb1000/mean_teacher/mean_teacher_b1000_s2_f3,MISSING_GPU_BLOCKED
+5,mean_teacher,1000,2,4,src/matched/train_mean_teacher.py,$PY src/matched/train_mean_teacher.py --budget 1000 --seed 2 --fold 4,matched/formal/lb1000/mean_teacher/mean_teacher_b1000_s2_f4,MISSING_GPU_BLOCKED
+5,rankup_rda_uvr,250,0,0,src/matched/train_rankuprda_uvr.py,$PY src/matched/train_rankuprda_uvr.py --budget 250 --seed 0 --fold 0,matched/formal/lb250/rankup_rda_uvr/rankup_rda_uvr_b250_s0_f0,MISSING_GPU_BLOCKED
+5,rankup_rda_uvr,250,0,1,src/matched/train_rankuprda_uvr.py,$PY src/matched/train_rankuprda_uvr.py --budget 250 --seed 0 --fold 1,matched/formal/lb250/rankup_rda_uvr/rankup_rda_uvr_b250_s0_f1,MISSING_GPU_BLOCKED
+5,rankup_rda_uvr,250,0,2,src/matched/train_rankuprda_uvr.py,$PY src/matched/train_rankuprda_uvr.py --budget 250 --seed 0 --fold 2,matched/formal/lb250/rankup_rda_uvr/rankup_rda_uvr_b250_s0_f2,MISSING_GPU_BLOCKED
+5,rankup_rda_uvr,250,0,3,src/matched/train_rankuprda_uvr.py,$PY src/matched/train_rankuprda_uvr.py --budget 250 --seed 0 --fold 3,matched/formal/lb250/rankup_rda_uvr/rankup_rda_uvr_b250_s0_f3,MISSING_GPU_BLOCKED
+5,rankup_rda_uvr,250,0,4,src/matched/train_rankuprda_uvr.py,$PY src/matched/train_rankuprda_uvr.py --budget 250 --seed 0 --fold 4,matched/formal/lb250/rankup_rda_uvr/rankup_rda_uvr_b250_s0_f4,MISSING_GPU_BLOCKED
+5,rankup_rda_uvr,250,1,0,src/matched/train_rankuprda_uvr.py,$PY src/matched/train_rankuprda_uvr.py --budget 250 --seed 1 --fold 0,matched/formal/lb250/rankup_rda_uvr/rankup_rda_uvr_b250_s1_f0,MISSING_GPU_BLOCKED
+5,rankup_rda_uvr,250,1,1,src/matched/train_rankuprda_uvr.py,$PY src/matched/train_rankuprda_uvr.py --budget 250 --seed 1 --fold 1,matched/formal/lb250/rankup_rda_uvr/rankup_rda_uvr_b250_s1_f1,MISSING_GPU_BLOCKED
+5,rankup_rda_uvr,250,1,2,src/matched/train_rankuprda_uvr.py,$PY src/matched/train_rankuprda_uvr.py --budget 250 --seed 1 --fold 2,matched/formal/lb250/rankup_rda_uvr/rankup_rda_uvr_b250_s1_f2,MISSING_GPU_BLOCKED
+5,rankup_rda_uvr,250,1,3,src/matched/train_rankuprda_uvr.py,$PY src/matched/train_rankuprda_uvr.py --budget 250 --seed 1 --fold 3,matched/formal/lb250/rankup_rda_uvr/rankup_rda_uvr_b250_s1_f3,MISSING_GPU_BLOCKED
+5,rankup_rda_uvr,250,1,4,src/matched/train_rankuprda_uvr.py,$PY src/matched/train_rankuprda_uvr.py --budget 250 --seed 1 --fold 4,matched/formal/lb250/rankup_rda_uvr/rankup_rda_uvr_b250_s1_f4,MISSING_GPU_BLOCKED
+5,rankup_rda_uvr,250,2,0,src/matched/train_rankuprda_uvr.py,$PY src/matched/train_rankuprda_uvr.py --budget 250 --seed 2 --fold 0,matched/formal/lb250/rankup_rda_uvr/rankup_rda_uvr_b250_s2_f0,MISSING_GPU_BLOCKED
+5,rankup_rda_uvr,250,2,1,src/matched/train_rankuprda_uvr.py,$PY src/matched/train_rankuprda_uvr.py --budget 250 --seed 2 --fold 1,matched/formal/lb250/rankup_rda_uvr/rankup_rda_uvr_b250_s2_f1,MISSING_GPU_BLOCKED
+5,rankup_rda_uvr,250,2,2,src/matched/train_rankuprda_uvr.py,$PY src/matched/train_rankuprda_uvr.py --budget 250 --seed 2 --fold 2,matched/formal/lb250/rankup_rda_uvr/rankup_rda_uvr_b250_s2_f2,MISSING_GPU_BLOCKED
+5,rankup_rda_uvr,250,2,3,src/matched/train_rankuprda_uvr.py,$PY src/matched/train_rankuprda_uvr.py --budget 250 --seed 2 --fold 3,matched/formal/lb250/rankup_rda_uvr/rankup_rda_uvr_b250_s2_f3,MISSING_GPU_BLOCKED
+5,rankup_rda_uvr,250,2,4,src/matched/train_rankuprda_uvr.py,$PY src/matched/train_rankuprda_uvr.py --budget 250 --seed 2 --fold 4,matched/formal/lb250/rankup_rda_uvr/rankup_rda_uvr_b250_s2_f4,MISSING_GPU_BLOCKED
+5,rankup_rda_uvr,1000,0,0,src/matched/train_rankuprda_uvr.py,$PY src/matched/train_rankuprda_uvr.py --budget 1000 --seed 0 --fold 0,matched/formal/lb1000/rankup_rda_uvr/rankup_rda_uvr_b1000_s0_f0,MISSING_GPU_BLOCKED
+5,rankup_rda_uvr,1000,0,1,src/matched/train_rankuprda_uvr.py,$PY src/matched/train_rankuprda_uvr.py --budget 1000 --seed 0 --fold 1,matched/formal/lb1000/rankup_rda_uvr/rankup_rda_uvr_b1000_s0_f1,MISSING_GPU_BLOCKED
+5,rankup_rda_uvr,1000,0,2,src/matched/train_rankuprda_uvr.py,$PY src/matched/train_rankuprda_uvr.py --budget 1000 --seed 0 --fold 2,matched/formal/lb1000/rankup_rda_uvr/rankup_rda_uvr_b1000_s0_f2,MISSING_GPU_BLOCKED
+5,rankup_rda_uvr,1000,0,3,src/matched/train_rankuprda_uvr.py,$PY src/matched/train_rankuprda_uvr.py --budget 1000 --seed 0 --fold 3,matched/formal/lb1000/rankup_rda_uvr/rankup_rda_uvr_b1000_s0_f3,MISSING_GPU_BLOCKED
+5,rankup_rda_uvr,1000,0,4,src/matched/train_rankuprda_uvr.py,$PY src/matched/train_rankuprda_uvr.py --budget 1000 --seed 0 --fold 4,matched/formal/lb1000/rankup_rda_uvr/rankup_rda_uvr_b1000_s0_f4,MISSING_GPU_BLOCKED
+5,rankup_rda_uvr,1000,1,0,src/matched/train_rankuprda_uvr.py,$PY src/matched/train_rankuprda_uvr.py --budget 1000 --seed 1 --fold 0,matched/formal/lb1000/rankup_rda_uvr/rankup_rda_uvr_b1000_s1_f0,MISSING_GPU_BLOCKED
+5,rankup_rda_uvr,1000,1,1,src/matched/train_rankuprda_uvr.py,$PY src/matched/train_rankuprda_uvr.py --budget 1000 --seed 1 --fold 1,matched/formal/lb1000/rankup_rda_uvr/rankup_rda_uvr_b1000_s1_f1,MISSING_GPU_BLOCKED
+5,rankup_rda_uvr,1000,1,2,src/matched/train_rankuprda_uvr.py,$PY src/matched/train_rankuprda_uvr.py --budget 1000 --seed 1 --fold 2,matched/formal/lb1000/rankup_rda_uvr/rankup_rda_uvr_b1000_s1_f2,MISSING_GPU_BLOCKED
+5,rankup_rda_uvr,1000,1,3,src/matched/train_rankuprda_uvr.py,$PY src/matched/train_rankuprda_uvr.py --budget 1000 --seed 1 --fold 3,matched/formal/lb1000/rankup_rda_uvr/rankup_rda_uvr_b1000_s1_f3,MISSING_GPU_BLOCKED
+5,rankup_rda_uvr,1000,1,4,src/matched/train_rankuprda_uvr.py,$PY src/matched/train_rankuprda_uvr.py --budget 1000 --seed 1 --fold 4,matched/formal/lb1000/rankup_rda_uvr/rankup_rda_uvr_b1000_s1_f4,MISSING_GPU_BLOCKED
+5,rankup_rda_uvr,1000,2,0,src/matched/train_rankuprda_uvr.py,$PY src/matched/train_rankuprda_uvr.py --budget 1000 --seed 2 --fold 0,matched/formal/lb1000/rankup_rda_uvr/rankup_rda_uvr_b1000_s2_f0,MISSING_GPU_BLOCKED
+5,rankup_rda_uvr,1000,2,1,src/matched/train_rankuprda_uvr.py,$PY src/matched/train_rankuprda_uvr.py --budget 1000 --seed 2 --fold 1,matched/formal/lb1000/rankup_rda_uvr/rankup_rda_uvr_b1000_s2_f1,MISSING_GPU_BLOCKED
+5,rankup_rda_uvr,1000,2,2,src/matched/train_rankuprda_uvr.py,$PY src/matched/train_rankuprda_uvr.py --budget 1000 --seed 2 --fold 2,matched/formal/lb1000/rankup_rda_uvr/rankup_rda_uvr_b1000_s2_f2,MISSING_GPU_BLOCKED
+5,rankup_rda_uvr,1000,2,3,src/matched/train_rankuprda_uvr.py,$PY src/matched/train_rankuprda_uvr.py --budget 1000 --seed 2 --fold 3,matched/formal/lb1000/rankup_rda_uvr/rankup_rda_uvr_b1000_s2_f3,MISSING_GPU_BLOCKED
+5,rankup_rda_uvr,1000,2,4,src/matched/train_rankuprda_uvr.py,$PY src/matched/train_rankuprda_uvr.py --budget 1000 --seed 2 --fold 4,matched/formal/lb1000/rankup_rda_uvr/rankup_rda_uvr_b1000_s2_f4,MISSING_GPU_BLOCKED
+5,rcus_uvr,250,0,0,src/matched/train_rcus_uvr.py,$PY src/matched/train_rcus_uvr.py --budget 250 --seed 0 --fold 0,matched/formal/lb250/rcus_uvr/rcus_uvr_b250_s0_f0,MISSING_GPU_BLOCKED
+5,rcus_uvr,250,0,1,src/matched/train_rcus_uvr.py,$PY src/matched/train_rcus_uvr.py --budget 250 --seed 0 --fold 1,matched/formal/lb250/rcus_uvr/rcus_uvr_b250_s0_f1,MISSING_GPU_BLOCKED
+5,rcus_uvr,250,0,2,src/matched/train_rcus_uvr.py,$PY src/matched/train_rcus_uvr.py --budget 250 --seed 0 --fold 2,matched/formal/lb250/rcus_uvr/rcus_uvr_b250_s0_f2,MISSING_GPU_BLOCKED
+5,rcus_uvr,250,0,3,src/matched/train_rcus_uvr.py,$PY src/matched/train_rcus_uvr.py --budget 250 --seed 0 --fold 3,matched/formal/lb250/rcus_uvr/rcus_uvr_b250_s0_f3,MISSING_GPU_BLOCKED
+5,rcus_uvr,250,0,4,src/matched/train_rcus_uvr.py,$PY src/matched/train_rcus_uvr.py --budget 250 --seed 0 --fold 4,matched/formal/lb250/rcus_uvr/rcus_uvr_b250_s0_f4,MISSING_GPU_BLOCKED
+5,rcus_uvr,250,1,0,src/matched/train_rcus_uvr.py,$PY src/matched/train_rcus_uvr.py --budget 250 --seed 1 --fold 0,matched/formal/lb250/rcus_uvr/rcus_uvr_b250_s1_f0,MISSING_GPU_BLOCKED
+5,rcus_uvr,250,1,1,src/matched/train_rcus_uvr.py,$PY src/matched/train_rcus_uvr.py --budget 250 --seed 1 --fold 1,matched/formal/lb250/rcus_uvr/rcus_uvr_b250_s1_f1,MISSING_GPU_BLOCKED
+5,rcus_uvr,250,1,2,src/matched/train_rcus_uvr.py,$PY src/matched/train_rcus_uvr.py --budget 250 --seed 1 --fold 2,matched/formal/lb250/rcus_uvr/rcus_uvr_b250_s1_f2,MISSING_GPU_BLOCKED
+5,rcus_uvr,250,1,3,src/matched/train_rcus_uvr.py,$PY src/matched/train_rcus_uvr.py --budget 250 --seed 1 --fold 3,matched/formal/lb250/rcus_uvr/rcus_uvr_b250_s1_f3,MISSING_GPU_BLOCKED
+5,rcus_uvr,250,1,4,src/matched/train_rcus_uvr.py,$PY src/matched/train_rcus_uvr.py --budget 250 --seed 1 --fold 4,matched/formal/lb250/rcus_uvr/rcus_uvr_b250_s1_f4,MISSING_GPU_BLOCKED
+5,rcus_uvr,250,2,0,src/matched/train_rcus_uvr.py,$PY src/matched/train_rcus_uvr.py --budget 250 --seed 2 --fold 0,matched/formal/lb250/rcus_uvr/rcus_uvr_b250_s2_f0,MISSING_GPU_BLOCKED
+5,rcus_uvr,250,2,1,src/matched/train_rcus_uvr.py,$PY src/matched/train_rcus_uvr.py --budget 250 --seed 2 --fold 1,matched/formal/lb250/rcus_uvr/rcus_uvr_b250_s2_f1,MISSING_GPU_BLOCKED
+5,rcus_uvr,250,2,2,src/matched/train_rcus_uvr.py,$PY src/matched/train_rcus_uvr.py --budget 250 --seed 2 --fold 2,matched/formal/lb250/rcus_uvr/rcus_uvr_b250_s2_f2,MISSING_GPU_BLOCKED
+5,rcus_uvr,250,2,3,src/matched/train_rcus_uvr.py,$PY src/matched/train_rcus_uvr.py --budget 250 --seed 2 --fold 3,matched/formal/lb250/rcus_uvr/rcus_uvr_b250_s2_f3,MISSING_GPU_BLOCKED
+5,rcus_uvr,250,2,4,src/matched/train_rcus_uvr.py,$PY src/matched/train_rcus_uvr.py --budget 250 --seed 2 --fold 4,matched/formal/lb250/rcus_uvr/rcus_uvr_b250_s2_f4,MISSING_GPU_BLOCKED
+5,rcus_uvr,1000,0,0,src/matched/train_rcus_uvr.py,$PY src/matched/train_rcus_uvr.py --budget 1000 --seed 0 --fold 0,matched/formal/lb1000/rcus_uvr/rcus_uvr_b1000_s0_f0,MISSING_GPU_BLOCKED
+5,rcus_uvr,1000,0,1,src/matched/train_rcus_uvr.py,$PY src/matched/train_rcus_uvr.py --budget 1000 --seed 0 --fold 1,matched/formal/lb1000/rcus_uvr/rcus_uvr_b1000_s0_f1,MISSING_GPU_BLOCKED
+5,rcus_uvr,1000,0,2,src/matched/train_rcus_uvr.py,$PY src/matched/train_rcus_uvr.py --budget 1000 --seed 0 --fold 2,matched/formal/lb1000/rcus_uvr/rcus_uvr_b1000_s0_f2,MISSING_GPU_BLOCKED
+5,rcus_uvr,1000,0,3,src/matched/train_rcus_uvr.py,$PY src/matched/train_rcus_uvr.py --budget 1000 --seed 0 --fold 3,matched/formal/lb1000/rcus_uvr/rcus_uvr_b1000_s0_f3,MISSING_GPU_BLOCKED
+5,rcus_uvr,1000,0,4,src/matched/train_rcus_uvr.py,$PY src/matched/train_rcus_uvr.py --budget 1000 --seed 0 --fold 4,matched/formal/lb1000/rcus_uvr/rcus_uvr_b1000_s0_f4,MISSING_GPU_BLOCKED
+5,rcus_uvr,1000,1,0,src/matched/train_rcus_uvr.py,$PY src/matched/train_rcus_uvr.py --budget 1000 --seed 1 --fold 0,matched/formal/lb1000/rcus_uvr/rcus_uvr_b1000_s1_f0,MISSING_GPU_BLOCKED
+5,rcus_uvr,1000,1,1,src/matched/train_rcus_uvr.py,$PY src/matched/train_rcus_uvr.py --budget 1000 --seed 1 --fold 1,matched/formal/lb1000/rcus_uvr/rcus_uvr_b1000_s1_f1,MISSING_GPU_BLOCKED
+5,rcus_uvr,1000,1,2,src/matched/train_rcus_uvr.py,$PY src/matched/train_rcus_uvr.py --budget 1000 --seed 1 --fold 2,matched/formal/lb1000/rcus_uvr/rcus_uvr_b1000_s1_f2,MISSING_GPU_BLOCKED
+5,rcus_uvr,1000,1,3,src/matched/train_rcus_uvr.py,$PY src/matched/train_rcus_uvr.py --budget 1000 --seed 1 --fold 3,matched/formal/lb1000/rcus_uvr/rcus_uvr_b1000_s1_f3,MISSING_GPU_BLOCKED
+5,rcus_uvr,1000,1,4,src/matched/train_rcus_uvr.py,$PY src/matched/train_rcus_uvr.py --budget 1000 --seed 1 --fold 4,matched/formal/lb1000/rcus_uvr/rcus_uvr_b1000_s1_f4,MISSING_GPU_BLOCKED
+5,rcus_uvr,1000,2,0,src/matched/train_rcus_uvr.py,$PY src/matched/train_rcus_uvr.py --budget 1000 --seed 2 --fold 0,matched/formal/lb1000/rcus_uvr/rcus_uvr_b1000_s2_f0,MISSING_GPU_BLOCKED
+5,rcus_uvr,1000,2,1,src/matched/train_rcus_uvr.py,$PY src/matched/train_rcus_uvr.py --budget 1000 --seed 2 --fold 1,matched/formal/lb1000/rcus_uvr/rcus_uvr_b1000_s2_f1,MISSING_GPU_BLOCKED
+5,rcus_uvr,1000,2,2,src/matched/train_rcus_uvr.py,$PY src/matched/train_rcus_uvr.py --budget 1000 --seed 2 --fold 2,matched/formal/lb1000/rcus_uvr/rcus_uvr_b1000_s2_f2,MISSING_GPU_BLOCKED
+5,rcus_uvr,1000,2,3,src/matched/train_rcus_uvr.py,$PY src/matched/train_rcus_uvr.py --budget 1000 --seed 2 --fold 3,matched/formal/lb1000/rcus_uvr/rcus_uvr_b1000_s2_f3,MISSING_GPU_BLOCKED
+5,rcus_uvr,1000,2,4,src/matched/train_rcus_uvr.py,$PY src/matched/train_rcus_uvr.py --budget 1000 --seed 2 --fold 4,matched/formal/lb1000/rcus_uvr/rcus_uvr_b1000_s2_f4,MISSING_GPU_BLOCKED
+6,hpl_uvr,1000,0,0,src/baselines/train_hpl.py,$PY src/baselines/train_hpl.py --budget 1000 --seed 0 --fold 0 --out-dir m1_clean_final/formal/lb1000/init-uvr_clean/target-gauss/students/hpl_s0_f0,m1_clean_final/formal/lb1000/init-uvr_clean/target-gauss/students/hpl_s0_f0,MISSING_GPU_BLOCKED
+6,hpl_uvr,1000,0,1,src/baselines/train_hpl.py,$PY src/baselines/train_hpl.py --budget 1000 --seed 0 --fold 1 --out-dir m1_clean_final/formal/lb1000/init-uvr_clean/target-gauss/students/hpl_s0_f1,m1_clean_final/formal/lb1000/init-uvr_clean/target-gauss/students/hpl_s0_f1,MISSING_GPU_BLOCKED
+6,hpl_uvr,1000,0,2,src/baselines/train_hpl.py,$PY src/baselines/train_hpl.py --budget 1000 --seed 0 --fold 2 --out-dir m1_clean_final/formal/lb1000/init-uvr_clean/target-gauss/students/hpl_s0_f2,m1_clean_final/formal/lb1000/init-uvr_clean/target-gauss/students/hpl_s0_f2,MISSING_GPU_BLOCKED
+6,hpl_uvr,1000,0,3,src/baselines/train_hpl.py,$PY src/baselines/train_hpl.py --budget 1000 --seed 0 --fold 3 --out-dir m1_clean_final/formal/lb1000/init-uvr_clean/target-gauss/students/hpl_s0_f3,m1_clean_final/formal/lb1000/init-uvr_clean/target-gauss/students/hpl_s0_f3,MISSING_GPU_BLOCKED
+6,hpl_uvr,1000,0,4,src/baselines/train_hpl.py,$PY src/baselines/train_hpl.py --budget 1000 --seed 0 --fold 4 --out-dir m1_clean_final/formal/lb1000/init-uvr_clean/target-gauss/students/hpl_s0_f4,m1_clean_final/formal/lb1000/init-uvr_clean/target-gauss/students/hpl_s0_f4,MISSING_GPU_BLOCKED
+6,hpl_uvr,1000,1,0,src/baselines/train_hpl.py,$PY src/baselines/train_hpl.py --budget 1000 --seed 1 --fold 0 --out-dir m1_clean_final/formal/lb1000/init-uvr_clean/target-gauss/students/hpl_s1_f0,m1_clean_final/formal/lb1000/init-uvr_clean/target-gauss/students/hpl_s1_f0,MISSING_GPU_BLOCKED
+6,hpl_uvr,1000,1,1,src/baselines/train_hpl.py,$PY src/baselines/train_hpl.py --budget 1000 --seed 1 --fold 1 --out-dir m1_clean_final/formal/lb1000/init-uvr_clean/target-gauss/students/hpl_s1_f1,m1_clean_final/formal/lb1000/init-uvr_clean/target-gauss/students/hpl_s1_f1,MISSING_GPU_BLOCKED
+6,hpl_uvr,1000,1,2,src/baselines/train_hpl.py,$PY src/baselines/train_hpl.py --budget 1000 --seed 1 --fold 2 --out-dir m1_clean_final/formal/lb1000/init-uvr_clean/target-gauss/students/hpl_s1_f2,m1_clean_final/formal/lb1000/init-uvr_clean/target-gauss/students/hpl_s1_f2,MISSING_GPU_BLOCKED
+6,hpl_uvr,1000,1,3,src/baselines/train_hpl.py,$PY src/baselines/train_hpl.py --budget 1000 --seed 1 --fold 3 --out-dir m1_clean_final/formal/lb1000/init-uvr_clean/target-gauss/students/hpl_s1_f3,m1_clean_final/formal/lb1000/init-uvr_clean/target-gauss/students/hpl_s1_f3,MISSING_GPU_BLOCKED
+6,hpl_uvr,1000,1,4,src/baselines/train_hpl.py,$PY src/baselines/train_hpl.py --budget 1000 --seed 1 --fold 4 --out-dir m1_clean_final/formal/lb1000/init-uvr_clean/target-gauss/students/hpl_s1_f4,m1_clean_final/formal/lb1000/init-uvr_clean/target-gauss/students/hpl_s1_f4,MISSING_GPU_BLOCKED
+6,hpl_uvr,1000,2,0,src/baselines/train_hpl.py,$PY src/baselines/train_hpl.py --budget 1000 --seed 2 --fold 0 --out-dir m1_clean_final/formal/lb1000/init-uvr_clean/target-gauss/students/hpl_s2_f0,m1_clean_final/formal/lb1000/init-uvr_clean/target-gauss/students/hpl_s2_f0,MISSING_GPU_BLOCKED
+6,hpl_uvr,1000,2,1,src/baselines/train_hpl.py,$PY src/baselines/train_hpl.py --budget 1000 --seed 2 --fold 1 --out-dir m1_clean_final/formal/lb1000/init-uvr_clean/target-gauss/students/hpl_s2_f1,m1_clean_final/formal/lb1000/init-uvr_clean/target-gauss/students/hpl_s2_f1,MISSING_GPU_BLOCKED
+6,hpl_uvr,1000,2,2,src/baselines/train_hpl.py,$PY src/baselines/train_hpl.py --budget 1000 --seed 2 --fold 2 --out-dir m1_clean_final/formal/lb1000/init-uvr_clean/target-gauss/students/hpl_s2_f2,m1_clean_final/formal/lb1000/init-uvr_clean/target-gauss/students/hpl_s2_f2,MISSING_GPU_BLOCKED
+6,hpl_uvr,1000,2,3,src/baselines/train_hpl.py,$PY src/baselines/train_hpl.py --budget 1000 --seed 2 --fold 3 --out-dir m1_clean_final/formal/lb1000/init-uvr_clean/target-gauss/students/hpl_s2_f3,m1_clean_final/formal/lb1000/init-uvr_clean/target-gauss/students/hpl_s2_f3,MISSING_GPU_BLOCKED
+6,hpl_uvr,1000,2,4,src/baselines/train_hpl.py,$PY src/baselines/train_hpl.py --budget 1000 --seed 2 --fold 4 --out-dir m1_clean_final/formal/lb1000/init-uvr_clean/target-gauss/students/hpl_s2_f4,m1_clean_final/formal/lb1000/init-uvr_clean/target-gauss/students/hpl_s2_f4,MISSING_GPU_BLOCKED
+7,srv_slstm,250,0,0,(none),(no implementation),(n/a),BLOCKED_NO_CODE
+7,srv_slstm,250,0,1,(none),(no implementation),(n/a),BLOCKED_NO_CODE
+7,srv_slstm,250,0,2,(none),(no implementation),(n/a),BLOCKED_NO_CODE
+7,srv_slstm,250,0,3,(none),(no implementation),(n/a),BLOCKED_NO_CODE
+7,srv_slstm,250,0,4,(none),(no implementation),(n/a),BLOCKED_NO_CODE
+7,srv_slstm,250,1,0,(none),(no implementation),(n/a),BLOCKED_NO_CODE
+7,srv_slstm,250,1,1,(none),(no implementation),(n/a),BLOCKED_NO_CODE
+7,srv_slstm,250,1,2,(none),(no implementation),(n/a),BLOCKED_NO_CODE
+7,srv_slstm,250,1,3,(none),(no implementation),(n/a),BLOCKED_NO_CODE
+7,srv_slstm,250,1,4,(none),(no implementation),(n/a),BLOCKED_NO_CODE
+7,srv_slstm,250,2,0,(none),(no implementation),(n/a),BLOCKED_NO_CODE
+7,srv_slstm,250,2,1,(none),(no implementation),(n/a),BLOCKED_NO_CODE
+7,srv_slstm,250,2,2,(none),(no implementation),(n/a),BLOCKED_NO_CODE
+7,srv_slstm,250,2,3,(none),(no implementation),(n/a),BLOCKED_NO_CODE
+7,srv_slstm,250,2,4,(none),(no implementation),(n/a),BLOCKED_NO_CODE
+7,srv_slstm,500,0,0,(none),(no implementation),(n/a),BLOCKED_NO_CODE
+7,srv_slstm,500,0,1,(none),(no implementation),(n/a),BLOCKED_NO_CODE
+7,srv_slstm,500,0,2,(none),(no implementation),(n/a),BLOCKED_NO_CODE
+7,srv_slstm,500,0,3,(none),(no implementation),(n/a),BLOCKED_NO_CODE
+7,srv_slstm,500,0,4,(none),(no implementation),(n/a),BLOCKED_NO_CODE
+7,srv_slstm,500,1,0,(none),(no implementation),(n/a),BLOCKED_NO_CODE
+7,srv_slstm,500,1,1,(none),(no implementation),(n/a),BLOCKED_NO_CODE
+7,srv_slstm,500,1,2,(none),(no implementation),(n/a),BLOCKED_NO_CODE
+7,srv_slstm,500,1,3,(none),(no implementation),(n/a),BLOCKED_NO_CODE
+7,srv_slstm,500,1,4,(none),(no implementation),(n/a),BLOCKED_NO_CODE
+7,srv_slstm,500,2,0,(none),(no implementation),(n/a),BLOCKED_NO_CODE
+7,srv_slstm,500,2,1,(none),(no implementation),(n/a),BLOCKED_NO_CODE
+7,srv_slstm,500,2,2,(none),(no implementation),(n/a),BLOCKED_NO_CODE
+7,srv_slstm,500,2,3,(none),(no implementation),(n/a),BLOCKED_NO_CODE
+7,srv_slstm,500,2,4,(none),(no implementation),(n/a),BLOCKED_NO_CODE
+7,srv_slstm,1000,0,0,(none),(no implementation),(n/a),BLOCKED_NO_CODE
+7,srv_slstm,1000,0,1,(none),(no implementation),(n/a),BLOCKED_NO_CODE
+7,srv_slstm,1000,0,2,(none),(no implementation),(n/a),BLOCKED_NO_CODE
+7,srv_slstm,1000,0,3,(none),(no implementation),(n/a),BLOCKED_NO_CODE
+7,srv_slstm,1000,0,4,(none),(no implementation),(n/a),BLOCKED_NO_CODE
+7,srv_slstm,1000,1,0,(none),(no implementation),(n/a),BLOCKED_NO_CODE
+7,srv_slstm,1000,1,1,(none),(no implementation),(n/a),BLOCKED_NO_CODE
+7,srv_slstm,1000,1,2,(none),(no implementation),(n/a),BLOCKED_NO_CODE
+7,srv_slstm,1000,1,3,(none),(no implementation),(n/a),BLOCKED_NO_CODE
+7,srv_slstm,1000,1,4,(none),(no implementation),(n/a),BLOCKED_NO_CODE
+7,srv_slstm,1000,2,0,(none),(no implementation),(n/a),BLOCKED_NO_CODE
+7,srv_slstm,1000,2,1,(none),(no implementation),(n/a),BLOCKED_NO_CODE
+7,srv_slstm,1000,2,2,(none),(no implementation),(n/a),BLOCKED_NO_CODE
+7,srv_slstm,1000,2,3,(none),(no implementation),(n/a),BLOCKED_NO_CODE
+7,srv_slstm,1000,2,4,(none),(no implementation),(n/a),BLOCKED_NO_CODE
+7,gaussian_match,250,0,0,(none),(no implementation),(n/a),BLOCKED_NO_CODE
+7,gaussian_match,250,0,1,(none),(no implementation),(n/a),BLOCKED_NO_CODE
+7,gaussian_match,250,0,2,(none),(no implementation),(n/a),BLOCKED_NO_CODE
+7,gaussian_match,250,0,3,(none),(no implementation),(n/a),BLOCKED_NO_CODE
+7,gaussian_match,250,0,4,(none),(no implementation),(n/a),BLOCKED_NO_CODE
+7,gaussian_match,250,1,0,(none),(no implementation),(n/a),BLOCKED_NO_CODE
+7,gaussian_match,250,1,1,(none),(no implementation),(n/a),BLOCKED_NO_CODE
+7,gaussian_match,250,1,2,(none),(no implementation),(n/a),BLOCKED_NO_CODE
+7,gaussian_match,250,1,3,(none),(no implementation),(n/a),BLOCKED_NO_CODE
+7,gaussian_match,250,1,4,(none),(no implementation),(n/a),BLOCKED_NO_CODE
+7,gaussian_match,250,2,0,(none),(no implementation),(n/a),BLOCKED_NO_CODE
+7,gaussian_match,250,2,1,(none),(no implementation),(n/a),BLOCKED_NO_CODE
+7,gaussian_match,250,2,2,(none),(no implementation),(n/a),BLOCKED_NO_CODE
+7,gaussian_match,250,2,3,(none),(no implementation),(n/a),BLOCKED_NO_CODE
+7,gaussian_match,250,2,4,(none),(no implementation),(n/a),BLOCKED_NO_CODE
+7,gaussian_match,500,0,0,(none),(no implementation),(n/a),BLOCKED_NO_CODE
+7,gaussian_match,500,0,1,(none),(no implementation),(n/a),BLOCKED_NO_CODE
+7,gaussian_match,500,0,2,(none),(no implementation),(n/a),BLOCKED_NO_CODE
+7,gaussian_match,500,0,3,(none),(no implementation),(n/a),BLOCKED_NO_CODE
+7,gaussian_match,500,0,4,(none),(no implementation),(n/a),BLOCKED_NO_CODE
+7,gaussian_match,500,1,0,(none),(no implementation),(n/a),BLOCKED_NO_CODE
+7,gaussian_match,500,1,1,(none),(no implementation),(n/a),BLOCKED_NO_CODE
+7,gaussian_match,500,1,2,(none),(no implementation),(n/a),BLOCKED_NO_CODE
+7,gaussian_match,500,1,3,(none),(no implementation),(n/a),BLOCKED_NO_CODE
+7,gaussian_match,500,1,4,(none),(no implementation),(n/a),BLOCKED_NO_CODE
+7,gaussian_match,500,2,0,(none),(no implementation),(n/a),BLOCKED_NO_CODE
+7,gaussian_match,500,2,1,(none),(no implementation),(n/a),BLOCKED_NO_CODE
+7,gaussian_match,500,2,2,(none),(no implementation),(n/a),BLOCKED_NO_CODE
+7,gaussian_match,500,2,3,(none),(no implementation),(n/a),BLOCKED_NO_CODE
+7,gaussian_match,500,2,4,(none),(no implementation),(n/a),BLOCKED_NO_CODE
+7,gaussian_match,1000,0,0,(none),(no implementation),(n/a),BLOCKED_NO_CODE
+7,gaussian_match,1000,0,1,(none),(no implementation),(n/a),BLOCKED_NO_CODE
+7,gaussian_match,1000,0,2,(none),(no implementation),(n/a),BLOCKED_NO_CODE
+7,gaussian_match,1000,0,3,(none),(no implementation),(n/a),BLOCKED_NO_CODE
+7,gaussian_match,1000,0,4,(none),(no implementation),(n/a),BLOCKED_NO_CODE
+7,gaussian_match,1000,1,0,(none),(no implementation),(n/a),BLOCKED_NO_CODE
+7,gaussian_match,1000,1,1,(none),(no implementation),(n/a),BLOCKED_NO_CODE
+7,gaussian_match,1000,1,2,(none),(no implementation),(n/a),BLOCKED_NO_CODE
+7,gaussian_match,1000,1,3,(none),(no implementation),(n/a),BLOCKED_NO_CODE
+7,gaussian_match,1000,1,4,(none),(no implementation),(n/a),BLOCKED_NO_CODE
+7,gaussian_match,1000,2,0,(none),(no implementation),(n/a),BLOCKED_NO_CODE
+7,gaussian_match,1000,2,1,(none),(no implementation),(n/a),BLOCKED_NO_CODE
+7,gaussian_match,1000,2,2,(none),(no implementation),(n/a),BLOCKED_NO_CODE
+7,gaussian_match,1000,2,3,(none),(no implementation),(n/a),BLOCKED_NO_CODE
+7,gaussian_match,1000,2,4,(none),(no implementation),(n/a),BLOCKED_NO_CODE
