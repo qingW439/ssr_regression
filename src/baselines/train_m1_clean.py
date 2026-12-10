@@ -87,6 +87,7 @@ def main():
     ap.add_argument('--seed', type=int, required=True)
     ap.add_argument('--fold', type=int, required=True)
     ap.add_argument('--budget', type=int, default=500, choices=(250, 500, 1000))
+    ap.add_argument('--save-base', type=int, default=1)
     ap.add_argument('--targets', type=Path, required=True)
     ap.add_argument('--out-dir', type=Path, required=True)
     ap.add_argument('--steps', type=int, default=3200)
@@ -159,8 +160,9 @@ def main():
 
     model.eval()
     base_ho = predict_texts(model, ho['text'].tolist(), tok, dev)
-    torch.save({'model': model.state_dict(), 'steps': a.steps, 'arm': a.arm,
-                'seed': a.seed, 'fold': a.fold, 'lambda_u': a.lambda_u}, out/'base.pth')
+    if getattr(a, 'save_base', 1):
+        torch.save({'model': model.state_dict(), 'steps': a.steps, 'arm': a.arm,
+                    'seed': a.seed, 'fold': a.fold, 'lambda_u': a.lambda_u}, out/'base.pth')
 
     # frozen 96-step supervised readout on the 400 labeled rows
     ro = copy.deepcopy(model).to(dev)

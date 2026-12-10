@@ -73,6 +73,7 @@ def main():
     ap.add_argument('--seed', type=int, required=True)
     ap.add_argument('--fold', type=int, required=True)
     ap.add_argument('--budget', type=int, default=500, choices=(250, 500, 1000))
+    ap.add_argument('--save-base', type=int, default=1)
     ap.add_argument('--steps', type=int, default=3200)
     ap.add_argument('--batch-size', type=int, default=16)
     ap.add_argument('--lr', type=float, default=1e-5)
@@ -154,8 +155,9 @@ def main():
     base_ho = predict(teacher, ho['text'].tolist(), tok, dev)
     out = A / 'matched' / 'formal' / f'lb{a.budget}' / 'mean_teacher' / f'mean_teacher_b{a.budget}_s{a.seed}_f{a.fold}'
     out.mkdir(parents=True, exist_ok=True)
-    torch.save({'model': model.state_dict(), 'steps': a.steps, 'ema_decay': a.ema_decay}, out / 'base.pth')
-    torch.save({'model': teacher.state_dict(), 'steps': a.steps, 'ema_decay': a.ema_decay}, out / 'teacher.pth')
+    if a.save_base:
+        torch.save({'model': model.state_dict(), 'steps': a.steps, 'ema_decay': a.ema_decay}, out / 'base.pth')
+        torch.save({'model': teacher.state_dict(), 'steps': a.steps, 'ema_decay': a.ema_decay}, out / 'teacher.pth')
 
     # common 96-step L1 readout on the EMA teacher weights
     ro = copy.deepcopy(teacher).to(dev)

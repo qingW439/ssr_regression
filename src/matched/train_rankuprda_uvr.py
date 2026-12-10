@@ -80,6 +80,7 @@ def main():
     ap.add_argument('--seed', type=int, required=True)
     ap.add_argument('--fold', type=int, required=True)
     ap.add_argument('--budget', type=int, default=500, choices=(250, 500, 1000))
+    ap.add_argument('--save-base', type=int, default=1)
     ap.add_argument('--steps', type=int, default=3200)
     ap.add_argument('--batch-size', type=int, default=16)
     ap.add_argument('--lr', type=float, default=1e-5)
@@ -170,7 +171,8 @@ def main():
     base_ho = predict_arc(model, ho['text'].tolist(), tok, dev)
     out = A / 'matched' / 'formal' / f'lb{a.budget}' / 'rankup_rda_uvr' / f'rankup_rda_uvr_b{a.budget}_s{a.seed}_f{a.fold}'
     out.mkdir(parents=True, exist_ok=True)
-    torch.save({'model': model.state_dict(), 'steps': a.steps}, out / 'base.pth')
+    if a.save_base:
+        torch.save({'model': model.state_dict(), 'steps': a.steps}, out / 'base.pth')
 
     # common 96-step L1 readout (full params, regression head)
     ro = type(model)()  # fresh RobertaVADArc
