@@ -1,0 +1,6002 @@
+[
+  {
+    "model": "hs",
+    "family": "internal",
+    "budget": 250,
+    "seed": 0,
+    "fold": 0,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "hs",
+    "family": "internal",
+    "budget": 250,
+    "seed": 0,
+    "fold": 1,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "hs",
+    "family": "internal",
+    "budget": 250,
+    "seed": 0,
+    "fold": 2,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "hs",
+    "family": "internal",
+    "budget": 250,
+    "seed": 0,
+    "fold": 3,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "hs",
+    "family": "internal",
+    "budget": 250,
+    "seed": 0,
+    "fold": 4,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "hs",
+    "family": "internal",
+    "budget": 250,
+    "seed": 1,
+    "fold": 0,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "hs",
+    "family": "internal",
+    "budget": 250,
+    "seed": 1,
+    "fold": 1,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "hs",
+    "family": "internal",
+    "budget": 250,
+    "seed": 1,
+    "fold": 2,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "hs",
+    "family": "internal",
+    "budget": 250,
+    "seed": 1,
+    "fold": 3,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "hs",
+    "family": "internal",
+    "budget": 250,
+    "seed": 1,
+    "fold": 4,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "hs",
+    "family": "internal",
+    "budget": 250,
+    "seed": 2,
+    "fold": 0,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "hs",
+    "family": "internal",
+    "budget": 250,
+    "seed": 2,
+    "fold": 1,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "hs",
+    "family": "internal",
+    "budget": 250,
+    "seed": 2,
+    "fold": 2,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "hs",
+    "family": "internal",
+    "budget": 250,
+    "seed": 2,
+    "fold": 3,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "hs",
+    "family": "internal",
+    "budget": 250,
+    "seed": 2,
+    "fold": 4,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "hs",
+    "family": "internal",
+    "budget": 500,
+    "seed": 0,
+    "fold": 0,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "hs",
+    "family": "internal",
+    "budget": 500,
+    "seed": 0,
+    "fold": 1,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "hs",
+    "family": "internal",
+    "budget": 500,
+    "seed": 0,
+    "fold": 2,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "hs",
+    "family": "internal",
+    "budget": 500,
+    "seed": 0,
+    "fold": 3,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "hs",
+    "family": "internal",
+    "budget": 500,
+    "seed": 0,
+    "fold": 4,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "hs",
+    "family": "internal",
+    "budget": 500,
+    "seed": 1,
+    "fold": 0,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "hs",
+    "family": "internal",
+    "budget": 500,
+    "seed": 1,
+    "fold": 1,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "hs",
+    "family": "internal",
+    "budget": 500,
+    "seed": 1,
+    "fold": 2,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "hs",
+    "family": "internal",
+    "budget": 500,
+    "seed": 1,
+    "fold": 3,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "hs",
+    "family": "internal",
+    "budget": 500,
+    "seed": 1,
+    "fold": 4,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "hs",
+    "family": "internal",
+    "budget": 500,
+    "seed": 2,
+    "fold": 0,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "hs",
+    "family": "internal",
+    "budget": 500,
+    "seed": 2,
+    "fold": 1,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "hs",
+    "family": "internal",
+    "budget": 500,
+    "seed": 2,
+    "fold": 2,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "hs",
+    "family": "internal",
+    "budget": 500,
+    "seed": 2,
+    "fold": 3,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "hs",
+    "family": "internal",
+    "budget": 500,
+    "seed": 2,
+    "fold": 4,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "hs",
+    "family": "internal",
+    "budget": 1000,
+    "seed": 0,
+    "fold": 0,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "hs",
+    "family": "internal",
+    "budget": 1000,
+    "seed": 0,
+    "fold": 1,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "hs",
+    "family": "internal",
+    "budget": 1000,
+    "seed": 0,
+    "fold": 2,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "hs",
+    "family": "internal",
+    "budget": 1000,
+    "seed": 0,
+    "fold": 3,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "hs",
+    "family": "internal",
+    "budget": 1000,
+    "seed": 0,
+    "fold": 4,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "hs",
+    "family": "internal",
+    "budget": 1000,
+    "seed": 1,
+    "fold": 0,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "hs",
+    "family": "internal",
+    "budget": 1000,
+    "seed": 1,
+    "fold": 1,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "hs",
+    "family": "internal",
+    "budget": 1000,
+    "seed": 1,
+    "fold": 2,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "hs",
+    "family": "internal",
+    "budget": 1000,
+    "seed": 1,
+    "fold": 3,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "hs",
+    "family": "internal",
+    "budget": 1000,
+    "seed": 1,
+    "fold": 4,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "hs",
+    "family": "internal",
+    "budget": 1000,
+    "seed": 2,
+    "fold": 0,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "hs",
+    "family": "internal",
+    "budget": 1000,
+    "seed": 2,
+    "fold": 1,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "hs",
+    "family": "internal",
+    "budget": 1000,
+    "seed": 2,
+    "fold": 2,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "hs",
+    "family": "internal",
+    "budget": 1000,
+    "seed": 2,
+    "fold": 3,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "hs",
+    "family": "internal",
+    "budget": 1000,
+    "seed": 2,
+    "fold": 4,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "hdtm",
+    "family": "internal",
+    "budget": 250,
+    "seed": 0,
+    "fold": 0,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "hdtm",
+    "family": "internal",
+    "budget": 250,
+    "seed": 0,
+    "fold": 1,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "hdtm",
+    "family": "internal",
+    "budget": 250,
+    "seed": 0,
+    "fold": 2,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "hdtm",
+    "family": "internal",
+    "budget": 250,
+    "seed": 0,
+    "fold": 3,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "hdtm",
+    "family": "internal",
+    "budget": 250,
+    "seed": 0,
+    "fold": 4,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "hdtm",
+    "family": "internal",
+    "budget": 250,
+    "seed": 1,
+    "fold": 0,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "hdtm",
+    "family": "internal",
+    "budget": 250,
+    "seed": 1,
+    "fold": 1,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "hdtm",
+    "family": "internal",
+    "budget": 250,
+    "seed": 1,
+    "fold": 2,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "hdtm",
+    "family": "internal",
+    "budget": 250,
+    "seed": 1,
+    "fold": 3,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "hdtm",
+    "family": "internal",
+    "budget": 250,
+    "seed": 1,
+    "fold": 4,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "hdtm",
+    "family": "internal",
+    "budget": 250,
+    "seed": 2,
+    "fold": 0,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "hdtm",
+    "family": "internal",
+    "budget": 250,
+    "seed": 2,
+    "fold": 1,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "hdtm",
+    "family": "internal",
+    "budget": 250,
+    "seed": 2,
+    "fold": 2,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "hdtm",
+    "family": "internal",
+    "budget": 250,
+    "seed": 2,
+    "fold": 3,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "hdtm",
+    "family": "internal",
+    "budget": 250,
+    "seed": 2,
+    "fold": 4,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "hdtm",
+    "family": "internal",
+    "budget": 500,
+    "seed": 0,
+    "fold": 0,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "hdtm",
+    "family": "internal",
+    "budget": 500,
+    "seed": 0,
+    "fold": 1,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "hdtm",
+    "family": "internal",
+    "budget": 500,
+    "seed": 0,
+    "fold": 2,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "hdtm",
+    "family": "internal",
+    "budget": 500,
+    "seed": 0,
+    "fold": 3,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "hdtm",
+    "family": "internal",
+    "budget": 500,
+    "seed": 0,
+    "fold": 4,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "hdtm",
+    "family": "internal",
+    "budget": 500,
+    "seed": 1,
+    "fold": 0,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "hdtm",
+    "family": "internal",
+    "budget": 500,
+    "seed": 1,
+    "fold": 1,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "hdtm",
+    "family": "internal",
+    "budget": 500,
+    "seed": 1,
+    "fold": 2,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "hdtm",
+    "family": "internal",
+    "budget": 500,
+    "seed": 1,
+    "fold": 3,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "hdtm",
+    "family": "internal",
+    "budget": 500,
+    "seed": 1,
+    "fold": 4,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "hdtm",
+    "family": "internal",
+    "budget": 500,
+    "seed": 2,
+    "fold": 0,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "hdtm",
+    "family": "internal",
+    "budget": 500,
+    "seed": 2,
+    "fold": 1,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "hdtm",
+    "family": "internal",
+    "budget": 500,
+    "seed": 2,
+    "fold": 2,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "hdtm",
+    "family": "internal",
+    "budget": 500,
+    "seed": 2,
+    "fold": 3,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "hdtm",
+    "family": "internal",
+    "budget": 500,
+    "seed": 2,
+    "fold": 4,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "hdtm",
+    "family": "internal",
+    "budget": 1000,
+    "seed": 0,
+    "fold": 0,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "hdtm",
+    "family": "internal",
+    "budget": 1000,
+    "seed": 0,
+    "fold": 1,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "hdtm",
+    "family": "internal",
+    "budget": 1000,
+    "seed": 0,
+    "fold": 2,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "hdtm",
+    "family": "internal",
+    "budget": 1000,
+    "seed": 0,
+    "fold": 3,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "hdtm",
+    "family": "internal",
+    "budget": 1000,
+    "seed": 0,
+    "fold": 4,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "hdtm",
+    "family": "internal",
+    "budget": 1000,
+    "seed": 1,
+    "fold": 0,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "hdtm",
+    "family": "internal",
+    "budget": 1000,
+    "seed": 1,
+    "fold": 1,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "hdtm",
+    "family": "internal",
+    "budget": 1000,
+    "seed": 1,
+    "fold": 2,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "hdtm",
+    "family": "internal",
+    "budget": 1000,
+    "seed": 1,
+    "fold": 3,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "hdtm",
+    "family": "internal",
+    "budget": 1000,
+    "seed": 1,
+    "fold": 4,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "hdtm",
+    "family": "internal",
+    "budget": 1000,
+    "seed": 2,
+    "fold": 0,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "hdtm",
+    "family": "internal",
+    "budget": 1000,
+    "seed": 2,
+    "fold": 1,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "hdtm",
+    "family": "internal",
+    "budget": 1000,
+    "seed": 2,
+    "fold": 2,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "hdtm",
+    "family": "internal",
+    "budget": 1000,
+    "seed": 2,
+    "fold": 3,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "hdtm",
+    "family": "internal",
+    "budget": 1000,
+    "seed": 2,
+    "fold": 4,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "pce",
+    "family": "internal",
+    "budget": 250,
+    "seed": 0,
+    "fold": 0,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "pce",
+    "family": "internal",
+    "budget": 250,
+    "seed": 0,
+    "fold": 1,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "pce",
+    "family": "internal",
+    "budget": 250,
+    "seed": 0,
+    "fold": 2,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "pce",
+    "family": "internal",
+    "budget": 250,
+    "seed": 0,
+    "fold": 3,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "pce",
+    "family": "internal",
+    "budget": 250,
+    "seed": 0,
+    "fold": 4,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "pce",
+    "family": "internal",
+    "budget": 250,
+    "seed": 1,
+    "fold": 0,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "pce",
+    "family": "internal",
+    "budget": 250,
+    "seed": 1,
+    "fold": 1,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "pce",
+    "family": "internal",
+    "budget": 250,
+    "seed": 1,
+    "fold": 2,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "pce",
+    "family": "internal",
+    "budget": 250,
+    "seed": 1,
+    "fold": 3,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "pce",
+    "family": "internal",
+    "budget": 250,
+    "seed": 1,
+    "fold": 4,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "pce",
+    "family": "internal",
+    "budget": 250,
+    "seed": 2,
+    "fold": 0,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "pce",
+    "family": "internal",
+    "budget": 250,
+    "seed": 2,
+    "fold": 1,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "pce",
+    "family": "internal",
+    "budget": 250,
+    "seed": 2,
+    "fold": 2,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "pce",
+    "family": "internal",
+    "budget": 250,
+    "seed": 2,
+    "fold": 3,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "pce",
+    "family": "internal",
+    "budget": 250,
+    "seed": 2,
+    "fold": 4,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "pce",
+    "family": "internal",
+    "budget": 500,
+    "seed": 0,
+    "fold": 0,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "pce",
+    "family": "internal",
+    "budget": 500,
+    "seed": 0,
+    "fold": 1,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "pce",
+    "family": "internal",
+    "budget": 500,
+    "seed": 0,
+    "fold": 2,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "pce",
+    "family": "internal",
+    "budget": 500,
+    "seed": 0,
+    "fold": 3,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "pce",
+    "family": "internal",
+    "budget": 500,
+    "seed": 0,
+    "fold": 4,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "pce",
+    "family": "internal",
+    "budget": 500,
+    "seed": 1,
+    "fold": 0,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "pce",
+    "family": "internal",
+    "budget": 500,
+    "seed": 1,
+    "fold": 1,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "pce",
+    "family": "internal",
+    "budget": 500,
+    "seed": 1,
+    "fold": 2,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "pce",
+    "family": "internal",
+    "budget": 500,
+    "seed": 1,
+    "fold": 3,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "pce",
+    "family": "internal",
+    "budget": 500,
+    "seed": 1,
+    "fold": 4,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "pce",
+    "family": "internal",
+    "budget": 500,
+    "seed": 2,
+    "fold": 0,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "pce",
+    "family": "internal",
+    "budget": 500,
+    "seed": 2,
+    "fold": 1,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "pce",
+    "family": "internal",
+    "budget": 500,
+    "seed": 2,
+    "fold": 2,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "pce",
+    "family": "internal",
+    "budget": 500,
+    "seed": 2,
+    "fold": 3,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "pce",
+    "family": "internal",
+    "budget": 500,
+    "seed": 2,
+    "fold": 4,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "pce",
+    "family": "internal",
+    "budget": 1000,
+    "seed": 0,
+    "fold": 0,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "pce",
+    "family": "internal",
+    "budget": 1000,
+    "seed": 0,
+    "fold": 1,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "pce",
+    "family": "internal",
+    "budget": 1000,
+    "seed": 0,
+    "fold": 2,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "pce",
+    "family": "internal",
+    "budget": 1000,
+    "seed": 0,
+    "fold": 3,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "pce",
+    "family": "internal",
+    "budget": 1000,
+    "seed": 0,
+    "fold": 4,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "pce",
+    "family": "internal",
+    "budget": 1000,
+    "seed": 1,
+    "fold": 0,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "pce",
+    "family": "internal",
+    "budget": 1000,
+    "seed": 1,
+    "fold": 1,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "pce",
+    "family": "internal",
+    "budget": 1000,
+    "seed": 1,
+    "fold": 2,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "pce",
+    "family": "internal",
+    "budget": 1000,
+    "seed": 1,
+    "fold": 3,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "pce",
+    "family": "internal",
+    "budget": 1000,
+    "seed": 1,
+    "fold": 4,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "pce",
+    "family": "internal",
+    "budget": 1000,
+    "seed": 2,
+    "fold": 0,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "pce",
+    "family": "internal",
+    "budget": 1000,
+    "seed": 2,
+    "fold": 1,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "pce",
+    "family": "internal",
+    "budget": 1000,
+    "seed": 2,
+    "fold": 2,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "pce",
+    "family": "internal",
+    "budget": 1000,
+    "seed": 2,
+    "fold": 3,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "pce",
+    "family": "internal",
+    "budget": 1000,
+    "seed": 2,
+    "fold": 4,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "hu",
+    "family": "internal",
+    "budget": 250,
+    "seed": 0,
+    "fold": 0,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "hu",
+    "family": "internal",
+    "budget": 250,
+    "seed": 0,
+    "fold": 1,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "hu",
+    "family": "internal",
+    "budget": 250,
+    "seed": 0,
+    "fold": 2,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "hu",
+    "family": "internal",
+    "budget": 250,
+    "seed": 0,
+    "fold": 3,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "hu",
+    "family": "internal",
+    "budget": 250,
+    "seed": 0,
+    "fold": 4,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "hu",
+    "family": "internal",
+    "budget": 250,
+    "seed": 1,
+    "fold": 0,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "hu",
+    "family": "internal",
+    "budget": 250,
+    "seed": 1,
+    "fold": 1,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "hu",
+    "family": "internal",
+    "budget": 250,
+    "seed": 1,
+    "fold": 2,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "hu",
+    "family": "internal",
+    "budget": 250,
+    "seed": 1,
+    "fold": 3,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "hu",
+    "family": "internal",
+    "budget": 250,
+    "seed": 1,
+    "fold": 4,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "hu",
+    "family": "internal",
+    "budget": 250,
+    "seed": 2,
+    "fold": 0,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "hu",
+    "family": "internal",
+    "budget": 250,
+    "seed": 2,
+    "fold": 1,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "hu",
+    "family": "internal",
+    "budget": 250,
+    "seed": 2,
+    "fold": 2,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "hu",
+    "family": "internal",
+    "budget": 250,
+    "seed": 2,
+    "fold": 3,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "hu",
+    "family": "internal",
+    "budget": 250,
+    "seed": 2,
+    "fold": 4,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "hu",
+    "family": "internal",
+    "budget": 500,
+    "seed": 0,
+    "fold": 0,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "hu",
+    "family": "internal",
+    "budget": 500,
+    "seed": 0,
+    "fold": 1,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "hu",
+    "family": "internal",
+    "budget": 500,
+    "seed": 0,
+    "fold": 2,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "hu",
+    "family": "internal",
+    "budget": 500,
+    "seed": 0,
+    "fold": 3,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "hu",
+    "family": "internal",
+    "budget": 500,
+    "seed": 0,
+    "fold": 4,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "hu",
+    "family": "internal",
+    "budget": 500,
+    "seed": 1,
+    "fold": 0,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "hu",
+    "family": "internal",
+    "budget": 500,
+    "seed": 1,
+    "fold": 1,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "hu",
+    "family": "internal",
+    "budget": 500,
+    "seed": 1,
+    "fold": 2,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "hu",
+    "family": "internal",
+    "budget": 500,
+    "seed": 1,
+    "fold": 3,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "hu",
+    "family": "internal",
+    "budget": 500,
+    "seed": 1,
+    "fold": 4,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "hu",
+    "family": "internal",
+    "budget": 500,
+    "seed": 2,
+    "fold": 0,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "hu",
+    "family": "internal",
+    "budget": 500,
+    "seed": 2,
+    "fold": 1,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "hu",
+    "family": "internal",
+    "budget": 500,
+    "seed": 2,
+    "fold": 2,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "hu",
+    "family": "internal",
+    "budget": 500,
+    "seed": 2,
+    "fold": 3,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "hu",
+    "family": "internal",
+    "budget": 500,
+    "seed": 2,
+    "fold": 4,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "hu",
+    "family": "internal",
+    "budget": 1000,
+    "seed": 0,
+    "fold": 0,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "hu",
+    "family": "internal",
+    "budget": 1000,
+    "seed": 0,
+    "fold": 1,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "hu",
+    "family": "internal",
+    "budget": 1000,
+    "seed": 0,
+    "fold": 2,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "hu",
+    "family": "internal",
+    "budget": 1000,
+    "seed": 0,
+    "fold": 3,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "hu",
+    "family": "internal",
+    "budget": 1000,
+    "seed": 0,
+    "fold": 4,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "hu",
+    "family": "internal",
+    "budget": 1000,
+    "seed": 1,
+    "fold": 0,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "hu",
+    "family": "internal",
+    "budget": 1000,
+    "seed": 1,
+    "fold": 1,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "hu",
+    "family": "internal",
+    "budget": 1000,
+    "seed": 1,
+    "fold": 2,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "hu",
+    "family": "internal",
+    "budget": 1000,
+    "seed": 1,
+    "fold": 3,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "hu",
+    "family": "internal",
+    "budget": 1000,
+    "seed": 1,
+    "fold": 4,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "hu",
+    "family": "internal",
+    "budget": 1000,
+    "seed": 2,
+    "fold": 0,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "hu",
+    "family": "internal",
+    "budget": 1000,
+    "seed": 2,
+    "fold": 1,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "hu",
+    "family": "internal",
+    "budget": 1000,
+    "seed": 2,
+    "fold": 2,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "hu",
+    "family": "internal",
+    "budget": 1000,
+    "seed": 2,
+    "fold": 3,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "hu",
+    "family": "internal",
+    "budget": 1000,
+    "seed": 2,
+    "fold": 4,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "ths",
+    "family": "internal",
+    "budget": 250,
+    "seed": 0,
+    "fold": 0,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "ths",
+    "family": "internal",
+    "budget": 250,
+    "seed": 0,
+    "fold": 1,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "ths",
+    "family": "internal",
+    "budget": 250,
+    "seed": 0,
+    "fold": 2,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "ths",
+    "family": "internal",
+    "budget": 250,
+    "seed": 0,
+    "fold": 3,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "ths",
+    "family": "internal",
+    "budget": 250,
+    "seed": 0,
+    "fold": 4,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "ths",
+    "family": "internal",
+    "budget": 250,
+    "seed": 1,
+    "fold": 0,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "ths",
+    "family": "internal",
+    "budget": 250,
+    "seed": 1,
+    "fold": 1,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "ths",
+    "family": "internal",
+    "budget": 250,
+    "seed": 1,
+    "fold": 2,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "ths",
+    "family": "internal",
+    "budget": 250,
+    "seed": 1,
+    "fold": 3,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "ths",
+    "family": "internal",
+    "budget": 250,
+    "seed": 1,
+    "fold": 4,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "ths",
+    "family": "internal",
+    "budget": 250,
+    "seed": 2,
+    "fold": 0,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "ths",
+    "family": "internal",
+    "budget": 250,
+    "seed": 2,
+    "fold": 1,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "ths",
+    "family": "internal",
+    "budget": 250,
+    "seed": 2,
+    "fold": 2,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "ths",
+    "family": "internal",
+    "budget": 250,
+    "seed": 2,
+    "fold": 3,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "ths",
+    "family": "internal",
+    "budget": 250,
+    "seed": 2,
+    "fold": 4,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "ths",
+    "family": "internal",
+    "budget": 500,
+    "seed": 0,
+    "fold": 0,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "ths",
+    "family": "internal",
+    "budget": 500,
+    "seed": 0,
+    "fold": 1,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "ths",
+    "family": "internal",
+    "budget": 500,
+    "seed": 0,
+    "fold": 2,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "ths",
+    "family": "internal",
+    "budget": 500,
+    "seed": 0,
+    "fold": 3,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "ths",
+    "family": "internal",
+    "budget": 500,
+    "seed": 0,
+    "fold": 4,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "ths",
+    "family": "internal",
+    "budget": 500,
+    "seed": 1,
+    "fold": 0,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "ths",
+    "family": "internal",
+    "budget": 500,
+    "seed": 1,
+    "fold": 1,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "ths",
+    "family": "internal",
+    "budget": 500,
+    "seed": 1,
+    "fold": 2,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "ths",
+    "family": "internal",
+    "budget": 500,
+    "seed": 1,
+    "fold": 3,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "ths",
+    "family": "internal",
+    "budget": 500,
+    "seed": 1,
+    "fold": 4,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "ths",
+    "family": "internal",
+    "budget": 500,
+    "seed": 2,
+    "fold": 0,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "ths",
+    "family": "internal",
+    "budget": 500,
+    "seed": 2,
+    "fold": 1,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "ths",
+    "family": "internal",
+    "budget": 500,
+    "seed": 2,
+    "fold": 2,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "ths",
+    "family": "internal",
+    "budget": 500,
+    "seed": 2,
+    "fold": 3,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "ths",
+    "family": "internal",
+    "budget": 500,
+    "seed": 2,
+    "fold": 4,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "ths",
+    "family": "internal",
+    "budget": 1000,
+    "seed": 0,
+    "fold": 0,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "ths",
+    "family": "internal",
+    "budget": 1000,
+    "seed": 0,
+    "fold": 1,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "ths",
+    "family": "internal",
+    "budget": 1000,
+    "seed": 0,
+    "fold": 2,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "ths",
+    "family": "internal",
+    "budget": 1000,
+    "seed": 0,
+    "fold": 3,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "ths",
+    "family": "internal",
+    "budget": 1000,
+    "seed": 0,
+    "fold": 4,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "ths",
+    "family": "internal",
+    "budget": 1000,
+    "seed": 1,
+    "fold": 0,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "ths",
+    "family": "internal",
+    "budget": 1000,
+    "seed": 1,
+    "fold": 1,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "ths",
+    "family": "internal",
+    "budget": 1000,
+    "seed": 1,
+    "fold": 2,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "ths",
+    "family": "internal",
+    "budget": 1000,
+    "seed": 1,
+    "fold": 3,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "ths",
+    "family": "internal",
+    "budget": 1000,
+    "seed": 1,
+    "fold": 4,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "ths",
+    "family": "internal",
+    "budget": 1000,
+    "seed": 2,
+    "fold": 0,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "ths",
+    "family": "internal",
+    "budget": 1000,
+    "seed": 2,
+    "fold": 1,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "ths",
+    "family": "internal",
+    "budget": 1000,
+    "seed": 2,
+    "fold": 2,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "ths",
+    "family": "internal",
+    "budget": 1000,
+    "seed": 2,
+    "fold": 3,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "ths",
+    "family": "internal",
+    "budget": 1000,
+    "seed": 2,
+    "fold": 4,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "hdtd",
+    "family": "internal",
+    "budget": 250,
+    "seed": 0,
+    "fold": 0,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "hdtd",
+    "family": "internal",
+    "budget": 250,
+    "seed": 0,
+    "fold": 1,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "hdtd",
+    "family": "internal",
+    "budget": 250,
+    "seed": 0,
+    "fold": 2,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "hdtd",
+    "family": "internal",
+    "budget": 250,
+    "seed": 0,
+    "fold": 3,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "hdtd",
+    "family": "internal",
+    "budget": 250,
+    "seed": 0,
+    "fold": 4,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "hdtd",
+    "family": "internal",
+    "budget": 250,
+    "seed": 1,
+    "fold": 0,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "hdtd",
+    "family": "internal",
+    "budget": 250,
+    "seed": 1,
+    "fold": 1,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "hdtd",
+    "family": "internal",
+    "budget": 250,
+    "seed": 1,
+    "fold": 2,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "hdtd",
+    "family": "internal",
+    "budget": 250,
+    "seed": 1,
+    "fold": 3,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "hdtd",
+    "family": "internal",
+    "budget": 250,
+    "seed": 1,
+    "fold": 4,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "hdtd",
+    "family": "internal",
+    "budget": 250,
+    "seed": 2,
+    "fold": 0,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "hdtd",
+    "family": "internal",
+    "budget": 250,
+    "seed": 2,
+    "fold": 1,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "hdtd",
+    "family": "internal",
+    "budget": 250,
+    "seed": 2,
+    "fold": 2,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "hdtd",
+    "family": "internal",
+    "budget": 250,
+    "seed": 2,
+    "fold": 3,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "hdtd",
+    "family": "internal",
+    "budget": 250,
+    "seed": 2,
+    "fold": 4,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "hdtd",
+    "family": "internal",
+    "budget": 500,
+    "seed": 0,
+    "fold": 0,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "hdtd",
+    "family": "internal",
+    "budget": 500,
+    "seed": 0,
+    "fold": 1,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "hdtd",
+    "family": "internal",
+    "budget": 500,
+    "seed": 0,
+    "fold": 2,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "hdtd",
+    "family": "internal",
+    "budget": 500,
+    "seed": 0,
+    "fold": 3,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "hdtd",
+    "family": "internal",
+    "budget": 500,
+    "seed": 0,
+    "fold": 4,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "hdtd",
+    "family": "internal",
+    "budget": 500,
+    "seed": 1,
+    "fold": 0,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "hdtd",
+    "family": "internal",
+    "budget": 500,
+    "seed": 1,
+    "fold": 1,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "hdtd",
+    "family": "internal",
+    "budget": 500,
+    "seed": 1,
+    "fold": 2,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "hdtd",
+    "family": "internal",
+    "budget": 500,
+    "seed": 1,
+    "fold": 3,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "hdtd",
+    "family": "internal",
+    "budget": 500,
+    "seed": 1,
+    "fold": 4,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "hdtd",
+    "family": "internal",
+    "budget": 500,
+    "seed": 2,
+    "fold": 0,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "hdtd",
+    "family": "internal",
+    "budget": 500,
+    "seed": 2,
+    "fold": 1,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "hdtd",
+    "family": "internal",
+    "budget": 500,
+    "seed": 2,
+    "fold": 2,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "hdtd",
+    "family": "internal",
+    "budget": 500,
+    "seed": 2,
+    "fold": 3,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "hdtd",
+    "family": "internal",
+    "budget": 500,
+    "seed": 2,
+    "fold": 4,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "hdtd",
+    "family": "internal",
+    "budget": 1000,
+    "seed": 0,
+    "fold": 0,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "hdtd",
+    "family": "internal",
+    "budget": 1000,
+    "seed": 0,
+    "fold": 1,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "hdtd",
+    "family": "internal",
+    "budget": 1000,
+    "seed": 0,
+    "fold": 2,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "hdtd",
+    "family": "internal",
+    "budget": 1000,
+    "seed": 0,
+    "fold": 3,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "hdtd",
+    "family": "internal",
+    "budget": 1000,
+    "seed": 0,
+    "fold": 4,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "hdtd",
+    "family": "internal",
+    "budget": 1000,
+    "seed": 1,
+    "fold": 0,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "hdtd",
+    "family": "internal",
+    "budget": 1000,
+    "seed": 1,
+    "fold": 1,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "hdtd",
+    "family": "internal",
+    "budget": 1000,
+    "seed": 1,
+    "fold": 2,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "hdtd",
+    "family": "internal",
+    "budget": 1000,
+    "seed": 1,
+    "fold": 3,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "hdtd",
+    "family": "internal",
+    "budget": 1000,
+    "seed": 1,
+    "fold": 4,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "hdtd",
+    "family": "internal",
+    "budget": 1000,
+    "seed": 2,
+    "fold": 0,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "hdtd",
+    "family": "internal",
+    "budget": 1000,
+    "seed": 2,
+    "fold": 1,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "hdtd",
+    "family": "internal",
+    "budget": 1000,
+    "seed": 2,
+    "fold": 2,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "hdtd",
+    "family": "internal",
+    "budget": 1000,
+    "seed": 2,
+    "fold": 3,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "hdtd",
+    "family": "internal",
+    "budget": 1000,
+    "seed": 2,
+    "fold": 4,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "roberta_vad",
+    "family": "external",
+    "budget": 250,
+    "seed": 0,
+    "fold": 0,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "roberta_vad",
+    "family": "external",
+    "budget": 250,
+    "seed": 0,
+    "fold": 1,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "roberta_vad",
+    "family": "external",
+    "budget": 250,
+    "seed": 0,
+    "fold": 2,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "roberta_vad",
+    "family": "external",
+    "budget": 250,
+    "seed": 0,
+    "fold": 3,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "roberta_vad",
+    "family": "external",
+    "budget": 250,
+    "seed": 0,
+    "fold": 4,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "roberta_vad",
+    "family": "external",
+    "budget": 250,
+    "seed": 1,
+    "fold": 0,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "roberta_vad",
+    "family": "external",
+    "budget": 250,
+    "seed": 1,
+    "fold": 1,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "roberta_vad",
+    "family": "external",
+    "budget": 250,
+    "seed": 1,
+    "fold": 2,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "roberta_vad",
+    "family": "external",
+    "budget": 250,
+    "seed": 1,
+    "fold": 3,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "roberta_vad",
+    "family": "external",
+    "budget": 250,
+    "seed": 1,
+    "fold": 4,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "roberta_vad",
+    "family": "external",
+    "budget": 250,
+    "seed": 2,
+    "fold": 0,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "roberta_vad",
+    "family": "external",
+    "budget": 250,
+    "seed": 2,
+    "fold": 1,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "roberta_vad",
+    "family": "external",
+    "budget": 250,
+    "seed": 2,
+    "fold": 2,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "roberta_vad",
+    "family": "external",
+    "budget": 250,
+    "seed": 2,
+    "fold": 3,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "roberta_vad",
+    "family": "external",
+    "budget": 250,
+    "seed": 2,
+    "fold": 4,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "roberta_vad",
+    "family": "external",
+    "budget": 500,
+    "seed": 0,
+    "fold": 0,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "roberta_vad",
+    "family": "external",
+    "budget": 500,
+    "seed": 0,
+    "fold": 1,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "roberta_vad",
+    "family": "external",
+    "budget": 500,
+    "seed": 0,
+    "fold": 2,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "roberta_vad",
+    "family": "external",
+    "budget": 500,
+    "seed": 0,
+    "fold": 3,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "roberta_vad",
+    "family": "external",
+    "budget": 500,
+    "seed": 0,
+    "fold": 4,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "roberta_vad",
+    "family": "external",
+    "budget": 500,
+    "seed": 1,
+    "fold": 0,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "roberta_vad",
+    "family": "external",
+    "budget": 500,
+    "seed": 1,
+    "fold": 1,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "roberta_vad",
+    "family": "external",
+    "budget": 500,
+    "seed": 1,
+    "fold": 2,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "roberta_vad",
+    "family": "external",
+    "budget": 500,
+    "seed": 1,
+    "fold": 3,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "roberta_vad",
+    "family": "external",
+    "budget": 500,
+    "seed": 1,
+    "fold": 4,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "roberta_vad",
+    "family": "external",
+    "budget": 500,
+    "seed": 2,
+    "fold": 0,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "roberta_vad",
+    "family": "external",
+    "budget": 500,
+    "seed": 2,
+    "fold": 1,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "roberta_vad",
+    "family": "external",
+    "budget": 500,
+    "seed": 2,
+    "fold": 2,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "roberta_vad",
+    "family": "external",
+    "budget": 500,
+    "seed": 2,
+    "fold": 3,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "roberta_vad",
+    "family": "external",
+    "budget": 500,
+    "seed": 2,
+    "fold": 4,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "roberta_vad",
+    "family": "external",
+    "budget": 1000,
+    "seed": 0,
+    "fold": 0,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "roberta_vad",
+    "family": "external",
+    "budget": 1000,
+    "seed": 0,
+    "fold": 1,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "roberta_vad",
+    "family": "external",
+    "budget": 1000,
+    "seed": 0,
+    "fold": 2,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "roberta_vad",
+    "family": "external",
+    "budget": 1000,
+    "seed": 0,
+    "fold": 3,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "roberta_vad",
+    "family": "external",
+    "budget": 1000,
+    "seed": 0,
+    "fold": 4,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "roberta_vad",
+    "family": "external",
+    "budget": 1000,
+    "seed": 1,
+    "fold": 0,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "roberta_vad",
+    "family": "external",
+    "budget": 1000,
+    "seed": 1,
+    "fold": 1,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "roberta_vad",
+    "family": "external",
+    "budget": 1000,
+    "seed": 1,
+    "fold": 2,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "roberta_vad",
+    "family": "external",
+    "budget": 1000,
+    "seed": 1,
+    "fold": 3,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "roberta_vad",
+    "family": "external",
+    "budget": 1000,
+    "seed": 1,
+    "fold": 4,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "roberta_vad",
+    "family": "external",
+    "budget": 1000,
+    "seed": 2,
+    "fold": 0,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "roberta_vad",
+    "family": "external",
+    "budget": 1000,
+    "seed": 2,
+    "fold": 1,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "roberta_vad",
+    "family": "external",
+    "budget": 1000,
+    "seed": 2,
+    "fold": 2,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "roberta_vad",
+    "family": "external",
+    "budget": 1000,
+    "seed": 2,
+    "fold": 3,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "roberta_vad",
+    "family": "external",
+    "budget": 1000,
+    "seed": 2,
+    "fold": 4,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "aan",
+    "family": "external",
+    "budget": 250,
+    "seed": 0,
+    "fold": 0,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "aan",
+    "family": "external",
+    "budget": 250,
+    "seed": 0,
+    "fold": 1,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "aan",
+    "family": "external",
+    "budget": 250,
+    "seed": 0,
+    "fold": 2,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "aan",
+    "family": "external",
+    "budget": 250,
+    "seed": 0,
+    "fold": 3,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "aan",
+    "family": "external",
+    "budget": 250,
+    "seed": 0,
+    "fold": 4,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "aan",
+    "family": "external",
+    "budget": 250,
+    "seed": 1,
+    "fold": 0,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "aan",
+    "family": "external",
+    "budget": 250,
+    "seed": 1,
+    "fold": 1,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "aan",
+    "family": "external",
+    "budget": 250,
+    "seed": 1,
+    "fold": 2,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "aan",
+    "family": "external",
+    "budget": 250,
+    "seed": 1,
+    "fold": 3,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "aan",
+    "family": "external",
+    "budget": 250,
+    "seed": 1,
+    "fold": 4,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "aan",
+    "family": "external",
+    "budget": 250,
+    "seed": 2,
+    "fold": 0,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "aan",
+    "family": "external",
+    "budget": 250,
+    "seed": 2,
+    "fold": 1,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "aan",
+    "family": "external",
+    "budget": 250,
+    "seed": 2,
+    "fold": 2,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "aan",
+    "family": "external",
+    "budget": 250,
+    "seed": 2,
+    "fold": 3,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "aan",
+    "family": "external",
+    "budget": 250,
+    "seed": 2,
+    "fold": 4,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "aan",
+    "family": "external",
+    "budget": 500,
+    "seed": 0,
+    "fold": 0,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "aan",
+    "family": "external",
+    "budget": 500,
+    "seed": 0,
+    "fold": 1,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "aan",
+    "family": "external",
+    "budget": 500,
+    "seed": 0,
+    "fold": 2,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "aan",
+    "family": "external",
+    "budget": 500,
+    "seed": 0,
+    "fold": 3,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "aan",
+    "family": "external",
+    "budget": 500,
+    "seed": 0,
+    "fold": 4,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "aan",
+    "family": "external",
+    "budget": 500,
+    "seed": 1,
+    "fold": 0,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "aan",
+    "family": "external",
+    "budget": 500,
+    "seed": 1,
+    "fold": 1,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "aan",
+    "family": "external",
+    "budget": 500,
+    "seed": 1,
+    "fold": 2,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "aan",
+    "family": "external",
+    "budget": 500,
+    "seed": 1,
+    "fold": 3,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "aan",
+    "family": "external",
+    "budget": 500,
+    "seed": 1,
+    "fold": 4,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "aan",
+    "family": "external",
+    "budget": 500,
+    "seed": 2,
+    "fold": 0,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "aan",
+    "family": "external",
+    "budget": 500,
+    "seed": 2,
+    "fold": 1,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "aan",
+    "family": "external",
+    "budget": 500,
+    "seed": 2,
+    "fold": 2,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "aan",
+    "family": "external",
+    "budget": 500,
+    "seed": 2,
+    "fold": 3,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "aan",
+    "family": "external",
+    "budget": 500,
+    "seed": 2,
+    "fold": 4,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "aan",
+    "family": "external",
+    "budget": 1000,
+    "seed": 0,
+    "fold": 0,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "aan",
+    "family": "external",
+    "budget": 1000,
+    "seed": 0,
+    "fold": 1,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "aan",
+    "family": "external",
+    "budget": 1000,
+    "seed": 0,
+    "fold": 2,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "aan",
+    "family": "external",
+    "budget": 1000,
+    "seed": 0,
+    "fold": 3,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "aan",
+    "family": "external",
+    "budget": 1000,
+    "seed": 0,
+    "fold": 4,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "aan",
+    "family": "external",
+    "budget": 1000,
+    "seed": 1,
+    "fold": 0,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "aan",
+    "family": "external",
+    "budget": 1000,
+    "seed": 1,
+    "fold": 1,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "aan",
+    "family": "external",
+    "budget": 1000,
+    "seed": 1,
+    "fold": 2,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "aan",
+    "family": "external",
+    "budget": 1000,
+    "seed": 1,
+    "fold": 3,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "aan",
+    "family": "external",
+    "budget": 1000,
+    "seed": 1,
+    "fold": 4,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "aan",
+    "family": "external",
+    "budget": 1000,
+    "seed": 2,
+    "fold": 0,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "aan",
+    "family": "external",
+    "budget": 1000,
+    "seed": 2,
+    "fold": 1,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "aan",
+    "family": "external",
+    "budget": 1000,
+    "seed": 2,
+    "fold": 2,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "aan",
+    "family": "external",
+    "budget": 1000,
+    "seed": 2,
+    "fold": 3,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "aan",
+    "family": "external",
+    "budget": 1000,
+    "seed": 2,
+    "fold": 4,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "rankup",
+    "family": "external",
+    "budget": 250,
+    "seed": 0,
+    "fold": 0,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "rankup",
+    "family": "external",
+    "budget": 250,
+    "seed": 0,
+    "fold": 1,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "rankup",
+    "family": "external",
+    "budget": 250,
+    "seed": 0,
+    "fold": 2,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "rankup",
+    "family": "external",
+    "budget": 250,
+    "seed": 0,
+    "fold": 3,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "rankup",
+    "family": "external",
+    "budget": 250,
+    "seed": 0,
+    "fold": 4,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "rankup",
+    "family": "external",
+    "budget": 250,
+    "seed": 1,
+    "fold": 0,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "rankup",
+    "family": "external",
+    "budget": 250,
+    "seed": 1,
+    "fold": 1,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "rankup",
+    "family": "external",
+    "budget": 250,
+    "seed": 1,
+    "fold": 2,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "rankup",
+    "family": "external",
+    "budget": 250,
+    "seed": 1,
+    "fold": 3,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "rankup",
+    "family": "external",
+    "budget": 250,
+    "seed": 1,
+    "fold": 4,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "rankup",
+    "family": "external",
+    "budget": 250,
+    "seed": 2,
+    "fold": 0,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "rankup",
+    "family": "external",
+    "budget": 250,
+    "seed": 2,
+    "fold": 1,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "rankup",
+    "family": "external",
+    "budget": 250,
+    "seed": 2,
+    "fold": 2,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "rankup",
+    "family": "external",
+    "budget": 250,
+    "seed": 2,
+    "fold": 3,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "rankup",
+    "family": "external",
+    "budget": 250,
+    "seed": 2,
+    "fold": 4,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "rankup",
+    "family": "external",
+    "budget": 500,
+    "seed": 0,
+    "fold": 0,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "rankup",
+    "family": "external",
+    "budget": 500,
+    "seed": 0,
+    "fold": 1,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "rankup",
+    "family": "external",
+    "budget": 500,
+    "seed": 0,
+    "fold": 2,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "rankup",
+    "family": "external",
+    "budget": 500,
+    "seed": 0,
+    "fold": 3,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "rankup",
+    "family": "external",
+    "budget": 500,
+    "seed": 0,
+    "fold": 4,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "rankup",
+    "family": "external",
+    "budget": 500,
+    "seed": 1,
+    "fold": 0,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "rankup",
+    "family": "external",
+    "budget": 500,
+    "seed": 1,
+    "fold": 1,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "rankup",
+    "family": "external",
+    "budget": 500,
+    "seed": 1,
+    "fold": 2,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "rankup",
+    "family": "external",
+    "budget": 500,
+    "seed": 1,
+    "fold": 3,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "rankup",
+    "family": "external",
+    "budget": 500,
+    "seed": 1,
+    "fold": 4,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "rankup",
+    "family": "external",
+    "budget": 500,
+    "seed": 2,
+    "fold": 0,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "rankup",
+    "family": "external",
+    "budget": 500,
+    "seed": 2,
+    "fold": 1,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "rankup",
+    "family": "external",
+    "budget": 500,
+    "seed": 2,
+    "fold": 2,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "rankup",
+    "family": "external",
+    "budget": 500,
+    "seed": 2,
+    "fold": 3,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "rankup",
+    "family": "external",
+    "budget": 500,
+    "seed": 2,
+    "fold": 4,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "rankup",
+    "family": "external",
+    "budget": 1000,
+    "seed": 0,
+    "fold": 0,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "rankup",
+    "family": "external",
+    "budget": 1000,
+    "seed": 0,
+    "fold": 1,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "rankup",
+    "family": "external",
+    "budget": 1000,
+    "seed": 0,
+    "fold": 2,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "rankup",
+    "family": "external",
+    "budget": 1000,
+    "seed": 0,
+    "fold": 3,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "rankup",
+    "family": "external",
+    "budget": 1000,
+    "seed": 0,
+    "fold": 4,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "rankup",
+    "family": "external",
+    "budget": 1000,
+    "seed": 1,
+    "fold": 0,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "rankup",
+    "family": "external",
+    "budget": 1000,
+    "seed": 1,
+    "fold": 1,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "rankup",
+    "family": "external",
+    "budget": 1000,
+    "seed": 1,
+    "fold": 2,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "rankup",
+    "family": "external",
+    "budget": 1000,
+    "seed": 1,
+    "fold": 3,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "rankup",
+    "family": "external",
+    "budget": 1000,
+    "seed": 1,
+    "fold": 4,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "rankup",
+    "family": "external",
+    "budget": 1000,
+    "seed": 2,
+    "fold": 0,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "rankup",
+    "family": "external",
+    "budget": 1000,
+    "seed": 2,
+    "fold": 1,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "rankup",
+    "family": "external",
+    "budget": 1000,
+    "seed": 2,
+    "fold": 2,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "rankup",
+    "family": "external",
+    "budget": 1000,
+    "seed": 2,
+    "fold": 3,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "rankup",
+    "family": "external",
+    "budget": 1000,
+    "seed": 2,
+    "fold": 4,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "rankup_rda",
+    "family": "external",
+    "budget": 250,
+    "seed": 0,
+    "fold": 0,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "rankup_rda",
+    "family": "external",
+    "budget": 250,
+    "seed": 0,
+    "fold": 1,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "rankup_rda",
+    "family": "external",
+    "budget": 250,
+    "seed": 0,
+    "fold": 2,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "rankup_rda",
+    "family": "external",
+    "budget": 250,
+    "seed": 0,
+    "fold": 3,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "rankup_rda",
+    "family": "external",
+    "budget": 250,
+    "seed": 0,
+    "fold": 4,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "rankup_rda",
+    "family": "external",
+    "budget": 250,
+    "seed": 1,
+    "fold": 0,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "rankup_rda",
+    "family": "external",
+    "budget": 250,
+    "seed": 1,
+    "fold": 1,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "rankup_rda",
+    "family": "external",
+    "budget": 250,
+    "seed": 1,
+    "fold": 2,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "rankup_rda",
+    "family": "external",
+    "budget": 250,
+    "seed": 1,
+    "fold": 3,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "rankup_rda",
+    "family": "external",
+    "budget": 250,
+    "seed": 1,
+    "fold": 4,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "rankup_rda",
+    "family": "external",
+    "budget": 250,
+    "seed": 2,
+    "fold": 0,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "rankup_rda",
+    "family": "external",
+    "budget": 250,
+    "seed": 2,
+    "fold": 1,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "rankup_rda",
+    "family": "external",
+    "budget": 250,
+    "seed": 2,
+    "fold": 2,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "rankup_rda",
+    "family": "external",
+    "budget": 250,
+    "seed": 2,
+    "fold": 3,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "rankup_rda",
+    "family": "external",
+    "budget": 250,
+    "seed": 2,
+    "fold": 4,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "rankup_rda",
+    "family": "external",
+    "budget": 500,
+    "seed": 0,
+    "fold": 0,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "rankup_rda",
+    "family": "external",
+    "budget": 500,
+    "seed": 0,
+    "fold": 1,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "rankup_rda",
+    "family": "external",
+    "budget": 500,
+    "seed": 0,
+    "fold": 2,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "rankup_rda",
+    "family": "external",
+    "budget": 500,
+    "seed": 0,
+    "fold": 3,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "rankup_rda",
+    "family": "external",
+    "budget": 500,
+    "seed": 0,
+    "fold": 4,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "rankup_rda",
+    "family": "external",
+    "budget": 500,
+    "seed": 1,
+    "fold": 0,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "rankup_rda",
+    "family": "external",
+    "budget": 500,
+    "seed": 1,
+    "fold": 1,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "rankup_rda",
+    "family": "external",
+    "budget": 500,
+    "seed": 1,
+    "fold": 2,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "rankup_rda",
+    "family": "external",
+    "budget": 500,
+    "seed": 1,
+    "fold": 3,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "rankup_rda",
+    "family": "external",
+    "budget": 500,
+    "seed": 1,
+    "fold": 4,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "rankup_rda",
+    "family": "external",
+    "budget": 500,
+    "seed": 2,
+    "fold": 0,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "rankup_rda",
+    "family": "external",
+    "budget": 500,
+    "seed": 2,
+    "fold": 1,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "rankup_rda",
+    "family": "external",
+    "budget": 500,
+    "seed": 2,
+    "fold": 2,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "rankup_rda",
+    "family": "external",
+    "budget": 500,
+    "seed": 2,
+    "fold": 3,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "rankup_rda",
+    "family": "external",
+    "budget": 500,
+    "seed": 2,
+    "fold": 4,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "rankup_rda",
+    "family": "external",
+    "budget": 1000,
+    "seed": 0,
+    "fold": 0,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "rankup_rda",
+    "family": "external",
+    "budget": 1000,
+    "seed": 0,
+    "fold": 1,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "rankup_rda",
+    "family": "external",
+    "budget": 1000,
+    "seed": 0,
+    "fold": 2,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "rankup_rda",
+    "family": "external",
+    "budget": 1000,
+    "seed": 0,
+    "fold": 3,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "rankup_rda",
+    "family": "external",
+    "budget": 1000,
+    "seed": 0,
+    "fold": 4,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "rankup_rda",
+    "family": "external",
+    "budget": 1000,
+    "seed": 1,
+    "fold": 0,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "rankup_rda",
+    "family": "external",
+    "budget": 1000,
+    "seed": 1,
+    "fold": 1,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "rankup_rda",
+    "family": "external",
+    "budget": 1000,
+    "seed": 1,
+    "fold": 2,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "rankup_rda",
+    "family": "external",
+    "budget": 1000,
+    "seed": 1,
+    "fold": 3,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "rankup_rda",
+    "family": "external",
+    "budget": 1000,
+    "seed": 1,
+    "fold": 4,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "rankup_rda",
+    "family": "external",
+    "budget": 1000,
+    "seed": 2,
+    "fold": 0,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "rankup_rda",
+    "family": "external",
+    "budget": 1000,
+    "seed": 2,
+    "fold": 1,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "rankup_rda",
+    "family": "external",
+    "budget": 1000,
+    "seed": 2,
+    "fold": 2,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "rankup_rda",
+    "family": "external",
+    "budget": 1000,
+    "seed": 2,
+    "fold": 3,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "rankup_rda",
+    "family": "external",
+    "budget": 1000,
+    "seed": 2,
+    "fold": 4,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "hpl",
+    "family": "external",
+    "budget": 250,
+    "seed": 0,
+    "fold": 0,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "hpl",
+    "family": "external",
+    "budget": 250,
+    "seed": 0,
+    "fold": 1,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "hpl",
+    "family": "external",
+    "budget": 250,
+    "seed": 0,
+    "fold": 2,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "hpl",
+    "family": "external",
+    "budget": 250,
+    "seed": 0,
+    "fold": 3,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "hpl",
+    "family": "external",
+    "budget": 250,
+    "seed": 0,
+    "fold": 4,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "hpl",
+    "family": "external",
+    "budget": 250,
+    "seed": 1,
+    "fold": 0,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "hpl",
+    "family": "external",
+    "budget": 250,
+    "seed": 1,
+    "fold": 1,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "hpl",
+    "family": "external",
+    "budget": 250,
+    "seed": 1,
+    "fold": 2,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "hpl",
+    "family": "external",
+    "budget": 250,
+    "seed": 1,
+    "fold": 3,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "hpl",
+    "family": "external",
+    "budget": 250,
+    "seed": 1,
+    "fold": 4,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "hpl",
+    "family": "external",
+    "budget": 250,
+    "seed": 2,
+    "fold": 0,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "hpl",
+    "family": "external",
+    "budget": 250,
+    "seed": 2,
+    "fold": 1,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "hpl",
+    "family": "external",
+    "budget": 250,
+    "seed": 2,
+    "fold": 2,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "hpl",
+    "family": "external",
+    "budget": 250,
+    "seed": 2,
+    "fold": 3,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "hpl",
+    "family": "external",
+    "budget": 250,
+    "seed": 2,
+    "fold": 4,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "hpl",
+    "family": "external",
+    "budget": 500,
+    "seed": 0,
+    "fold": 0,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "hpl",
+    "family": "external",
+    "budget": 500,
+    "seed": 0,
+    "fold": 1,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "hpl",
+    "family": "external",
+    "budget": 500,
+    "seed": 0,
+    "fold": 2,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "hpl",
+    "family": "external",
+    "budget": 500,
+    "seed": 0,
+    "fold": 3,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "hpl",
+    "family": "external",
+    "budget": 500,
+    "seed": 0,
+    "fold": 4,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "hpl",
+    "family": "external",
+    "budget": 500,
+    "seed": 1,
+    "fold": 0,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "hpl",
+    "family": "external",
+    "budget": 500,
+    "seed": 1,
+    "fold": 1,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "hpl",
+    "family": "external",
+    "budget": 500,
+    "seed": 1,
+    "fold": 2,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "hpl",
+    "family": "external",
+    "budget": 500,
+    "seed": 1,
+    "fold": 3,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "hpl",
+    "family": "external",
+    "budget": 500,
+    "seed": 1,
+    "fold": 4,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "hpl",
+    "family": "external",
+    "budget": 500,
+    "seed": 2,
+    "fold": 0,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "hpl",
+    "family": "external",
+    "budget": 500,
+    "seed": 2,
+    "fold": 1,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "hpl",
+    "family": "external",
+    "budget": 500,
+    "seed": 2,
+    "fold": 2,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "hpl",
+    "family": "external",
+    "budget": 500,
+    "seed": 2,
+    "fold": 3,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "hpl",
+    "family": "external",
+    "budget": 500,
+    "seed": 2,
+    "fold": 4,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "hpl",
+    "family": "external",
+    "budget": 1000,
+    "seed": 0,
+    "fold": 0,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "hpl",
+    "family": "external",
+    "budget": 1000,
+    "seed": 0,
+    "fold": 1,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "hpl",
+    "family": "external",
+    "budget": 1000,
+    "seed": 0,
+    "fold": 2,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "hpl",
+    "family": "external",
+    "budget": 1000,
+    "seed": 0,
+    "fold": 3,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "hpl",
+    "family": "external",
+    "budget": 1000,
+    "seed": 0,
+    "fold": 4,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "hpl",
+    "family": "external",
+    "budget": 1000,
+    "seed": 1,
+    "fold": 0,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "hpl",
+    "family": "external",
+    "budget": 1000,
+    "seed": 1,
+    "fold": 1,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "hpl",
+    "family": "external",
+    "budget": 1000,
+    "seed": 1,
+    "fold": 2,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "hpl",
+    "family": "external",
+    "budget": 1000,
+    "seed": 1,
+    "fold": 3,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "hpl",
+    "family": "external",
+    "budget": 1000,
+    "seed": 1,
+    "fold": 4,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "hpl",
+    "family": "external",
+    "budget": 1000,
+    "seed": 2,
+    "fold": 0,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "hpl",
+    "family": "external",
+    "budget": 1000,
+    "seed": 2,
+    "fold": 1,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "hpl",
+    "family": "external",
+    "budget": 1000,
+    "seed": 2,
+    "fold": 2,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "hpl",
+    "family": "external",
+    "budget": 1000,
+    "seed": 2,
+    "fold": 3,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "hpl",
+    "family": "external",
+    "budget": 1000,
+    "seed": 2,
+    "fold": 4,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "rcus",
+    "family": "external",
+    "budget": 250,
+    "seed": 0,
+    "fold": 0,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "rcus",
+    "family": "external",
+    "budget": 250,
+    "seed": 0,
+    "fold": 1,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "rcus",
+    "family": "external",
+    "budget": 250,
+    "seed": 0,
+    "fold": 2,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "rcus",
+    "family": "external",
+    "budget": 250,
+    "seed": 0,
+    "fold": 3,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "rcus",
+    "family": "external",
+    "budget": 250,
+    "seed": 0,
+    "fold": 4,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "rcus",
+    "family": "external",
+    "budget": 250,
+    "seed": 1,
+    "fold": 0,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "rcus",
+    "family": "external",
+    "budget": 250,
+    "seed": 1,
+    "fold": 1,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "rcus",
+    "family": "external",
+    "budget": 250,
+    "seed": 1,
+    "fold": 2,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "rcus",
+    "family": "external",
+    "budget": 250,
+    "seed": 1,
+    "fold": 3,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "rcus",
+    "family": "external",
+    "budget": 250,
+    "seed": 1,
+    "fold": 4,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "rcus",
+    "family": "external",
+    "budget": 250,
+    "seed": 2,
+    "fold": 0,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "rcus",
+    "family": "external",
+    "budget": 250,
+    "seed": 2,
+    "fold": 1,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "rcus",
+    "family": "external",
+    "budget": 250,
+    "seed": 2,
+    "fold": 2,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "rcus",
+    "family": "external",
+    "budget": 250,
+    "seed": 2,
+    "fold": 3,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "rcus",
+    "family": "external",
+    "budget": 250,
+    "seed": 2,
+    "fold": 4,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "rcus",
+    "family": "external",
+    "budget": 500,
+    "seed": 0,
+    "fold": 0,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "rcus",
+    "family": "external",
+    "budget": 500,
+    "seed": 0,
+    "fold": 1,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "rcus",
+    "family": "external",
+    "budget": 500,
+    "seed": 0,
+    "fold": 2,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "rcus",
+    "family": "external",
+    "budget": 500,
+    "seed": 0,
+    "fold": 3,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "rcus",
+    "family": "external",
+    "budget": 500,
+    "seed": 0,
+    "fold": 4,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "rcus",
+    "family": "external",
+    "budget": 500,
+    "seed": 1,
+    "fold": 0,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "rcus",
+    "family": "external",
+    "budget": 500,
+    "seed": 1,
+    "fold": 1,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "rcus",
+    "family": "external",
+    "budget": 500,
+    "seed": 1,
+    "fold": 2,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "rcus",
+    "family": "external",
+    "budget": 500,
+    "seed": 1,
+    "fold": 3,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "rcus",
+    "family": "external",
+    "budget": 500,
+    "seed": 1,
+    "fold": 4,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "rcus",
+    "family": "external",
+    "budget": 500,
+    "seed": 2,
+    "fold": 0,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "rcus",
+    "family": "external",
+    "budget": 500,
+    "seed": 2,
+    "fold": 1,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "rcus",
+    "family": "external",
+    "budget": 500,
+    "seed": 2,
+    "fold": 2,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "rcus",
+    "family": "external",
+    "budget": 500,
+    "seed": 2,
+    "fold": 3,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "rcus",
+    "family": "external",
+    "budget": 500,
+    "seed": 2,
+    "fold": 4,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "rcus",
+    "family": "external",
+    "budget": 1000,
+    "seed": 0,
+    "fold": 0,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "rcus",
+    "family": "external",
+    "budget": 1000,
+    "seed": 0,
+    "fold": 1,
+    "exists": false,
+    "accepted": false,
+    "reason": "missing"
+  },
+  {
+    "model": "rcus",
+    "family": "external",
+    "budget": 1000,
+    "seed": 0,
+    "fold": 2,
+    "exists": false,
+    "accepted": false,
+    "reason": "missing"
+  },
+  {
+    "model": "rcus",
+    "family": "external",
+    "budget": 1000,
+    "seed": 0,
+    "fold": 3,
+    "exists": false,
+    "accepted": false,
+    "reason": "missing"
+  },
+  {
+    "model": "rcus",
+    "family": "external",
+    "budget": 1000,
+    "seed": 0,
+    "fold": 4,
+    "exists": false,
+    "accepted": false,
+    "reason": "missing"
+  },
+  {
+    "model": "rcus",
+    "family": "external",
+    "budget": 1000,
+    "seed": 1,
+    "fold": 0,
+    "exists": false,
+    "accepted": false,
+    "reason": "missing"
+  },
+  {
+    "model": "rcus",
+    "family": "external",
+    "budget": 1000,
+    "seed": 1,
+    "fold": 1,
+    "exists": false,
+    "accepted": false,
+    "reason": "missing"
+  },
+  {
+    "model": "rcus",
+    "family": "external",
+    "budget": 1000,
+    "seed": 1,
+    "fold": 2,
+    "exists": false,
+    "accepted": false,
+    "reason": "missing"
+  },
+  {
+    "model": "rcus",
+    "family": "external",
+    "budget": 1000,
+    "seed": 1,
+    "fold": 3,
+    "exists": false,
+    "accepted": false,
+    "reason": "missing"
+  },
+  {
+    "model": "rcus",
+    "family": "external",
+    "budget": 1000,
+    "seed": 1,
+    "fold": 4,
+    "exists": false,
+    "accepted": false,
+    "reason": "missing"
+  },
+  {
+    "model": "rcus",
+    "family": "external",
+    "budget": 1000,
+    "seed": 2,
+    "fold": 0,
+    "exists": false,
+    "accepted": false,
+    "reason": "missing"
+  },
+  {
+    "model": "rcus",
+    "family": "external",
+    "budget": 1000,
+    "seed": 2,
+    "fold": 1,
+    "exists": false,
+    "accepted": false,
+    "reason": "missing"
+  },
+  {
+    "model": "rcus",
+    "family": "external",
+    "budget": 1000,
+    "seed": 2,
+    "fold": 2,
+    "exists": false,
+    "accepted": false,
+    "reason": "missing"
+  },
+  {
+    "model": "rcus",
+    "family": "external",
+    "budget": 1000,
+    "seed": 2,
+    "fold": 3,
+    "exists": false,
+    "accepted": false,
+    "reason": "missing"
+  },
+  {
+    "model": "rcus",
+    "family": "external",
+    "budget": 1000,
+    "seed": 2,
+    "fold": 4,
+    "exists": false,
+    "accepted": false,
+    "reason": "missing"
+  },
+  {
+    "model": "supervised_mlp",
+    "family": "matched",
+    "budget": 500,
+    "seed": 0,
+    "fold": 0,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "supervised_mlp",
+    "family": "matched",
+    "budget": 500,
+    "seed": 0,
+    "fold": 1,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "supervised_mlp",
+    "family": "matched",
+    "budget": 500,
+    "seed": 0,
+    "fold": 2,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "supervised_mlp",
+    "family": "matched",
+    "budget": 500,
+    "seed": 0,
+    "fold": 3,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "supervised_mlp",
+    "family": "matched",
+    "budget": 500,
+    "seed": 0,
+    "fold": 4,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "supervised_mlp",
+    "family": "matched",
+    "budget": 500,
+    "seed": 1,
+    "fold": 0,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "supervised_mlp",
+    "family": "matched",
+    "budget": 500,
+    "seed": 1,
+    "fold": 1,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "supervised_mlp",
+    "family": "matched",
+    "budget": 500,
+    "seed": 1,
+    "fold": 2,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "supervised_mlp",
+    "family": "matched",
+    "budget": 500,
+    "seed": 1,
+    "fold": 3,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "supervised_mlp",
+    "family": "matched",
+    "budget": 500,
+    "seed": 1,
+    "fold": 4,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "supervised_mlp",
+    "family": "matched",
+    "budget": 500,
+    "seed": 2,
+    "fold": 0,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "supervised_mlp",
+    "family": "matched",
+    "budget": 500,
+    "seed": 2,
+    "fold": 1,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "supervised_mlp",
+    "family": "matched",
+    "budget": 500,
+    "seed": 2,
+    "fold": 2,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "supervised_mlp",
+    "family": "matched",
+    "budget": 500,
+    "seed": 2,
+    "fold": 3,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "supervised_mlp",
+    "family": "matched",
+    "budget": 500,
+    "seed": 2,
+    "fold": 4,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "mean_teacher",
+    "family": "matched",
+    "budget": 500,
+    "seed": 0,
+    "fold": 0,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "mean_teacher",
+    "family": "matched",
+    "budget": 500,
+    "seed": 0,
+    "fold": 1,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "mean_teacher",
+    "family": "matched",
+    "budget": 500,
+    "seed": 0,
+    "fold": 2,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "mean_teacher",
+    "family": "matched",
+    "budget": 500,
+    "seed": 0,
+    "fold": 3,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "mean_teacher",
+    "family": "matched",
+    "budget": 500,
+    "seed": 0,
+    "fold": 4,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "mean_teacher",
+    "family": "matched",
+    "budget": 500,
+    "seed": 1,
+    "fold": 0,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "mean_teacher",
+    "family": "matched",
+    "budget": 500,
+    "seed": 1,
+    "fold": 1,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "mean_teacher",
+    "family": "matched",
+    "budget": 500,
+    "seed": 1,
+    "fold": 2,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "mean_teacher",
+    "family": "matched",
+    "budget": 500,
+    "seed": 1,
+    "fold": 3,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "mean_teacher",
+    "family": "matched",
+    "budget": 500,
+    "seed": 1,
+    "fold": 4,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "mean_teacher",
+    "family": "matched",
+    "budget": 500,
+    "seed": 2,
+    "fold": 0,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "mean_teacher",
+    "family": "matched",
+    "budget": 500,
+    "seed": 2,
+    "fold": 1,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "mean_teacher",
+    "family": "matched",
+    "budget": 500,
+    "seed": 2,
+    "fold": 2,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "mean_teacher",
+    "family": "matched",
+    "budget": 500,
+    "seed": 2,
+    "fold": 3,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "mean_teacher",
+    "family": "matched",
+    "budget": 500,
+    "seed": 2,
+    "fold": 4,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "rankup_rda_uvr",
+    "family": "matched",
+    "budget": 500,
+    "seed": 0,
+    "fold": 0,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "rankup_rda_uvr",
+    "family": "matched",
+    "budget": 500,
+    "seed": 0,
+    "fold": 1,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "rankup_rda_uvr",
+    "family": "matched",
+    "budget": 500,
+    "seed": 0,
+    "fold": 2,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "rankup_rda_uvr",
+    "family": "matched",
+    "budget": 500,
+    "seed": 0,
+    "fold": 3,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "rankup_rda_uvr",
+    "family": "matched",
+    "budget": 500,
+    "seed": 0,
+    "fold": 4,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "rankup_rda_uvr",
+    "family": "matched",
+    "budget": 500,
+    "seed": 1,
+    "fold": 0,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "rankup_rda_uvr",
+    "family": "matched",
+    "budget": 500,
+    "seed": 1,
+    "fold": 1,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "rankup_rda_uvr",
+    "family": "matched",
+    "budget": 500,
+    "seed": 1,
+    "fold": 2,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "rankup_rda_uvr",
+    "family": "matched",
+    "budget": 500,
+    "seed": 1,
+    "fold": 3,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "rankup_rda_uvr",
+    "family": "matched",
+    "budget": 500,
+    "seed": 1,
+    "fold": 4,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "rankup_rda_uvr",
+    "family": "matched",
+    "budget": 500,
+    "seed": 2,
+    "fold": 0,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "rankup_rda_uvr",
+    "family": "matched",
+    "budget": 500,
+    "seed": 2,
+    "fold": 1,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "rankup_rda_uvr",
+    "family": "matched",
+    "budget": 500,
+    "seed": 2,
+    "fold": 2,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "rankup_rda_uvr",
+    "family": "matched",
+    "budget": 500,
+    "seed": 2,
+    "fold": 3,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "rankup_rda_uvr",
+    "family": "matched",
+    "budget": 500,
+    "seed": 2,
+    "fold": 4,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "rcus_uvr",
+    "family": "matched",
+    "budget": 500,
+    "seed": 0,
+    "fold": 0,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "rcus_uvr",
+    "family": "matched",
+    "budget": 500,
+    "seed": 0,
+    "fold": 1,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "rcus_uvr",
+    "family": "matched",
+    "budget": 500,
+    "seed": 0,
+    "fold": 2,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "rcus_uvr",
+    "family": "matched",
+    "budget": 500,
+    "seed": 0,
+    "fold": 3,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "rcus_uvr",
+    "family": "matched",
+    "budget": 500,
+    "seed": 0,
+    "fold": 4,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "rcus_uvr",
+    "family": "matched",
+    "budget": 500,
+    "seed": 1,
+    "fold": 0,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "rcus_uvr",
+    "family": "matched",
+    "budget": 500,
+    "seed": 1,
+    "fold": 1,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "rcus_uvr",
+    "family": "matched",
+    "budget": 500,
+    "seed": 1,
+    "fold": 2,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "rcus_uvr",
+    "family": "matched",
+    "budget": 500,
+    "seed": 1,
+    "fold": 3,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "rcus_uvr",
+    "family": "matched",
+    "budget": 500,
+    "seed": 1,
+    "fold": 4,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "rcus_uvr",
+    "family": "matched",
+    "budget": 500,
+    "seed": 2,
+    "fold": 0,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "rcus_uvr",
+    "family": "matched",
+    "budget": 500,
+    "seed": 2,
+    "fold": 1,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "rcus_uvr",
+    "family": "matched",
+    "budget": 500,
+    "seed": 2,
+    "fold": 2,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "rcus_uvr",
+    "family": "matched",
+    "budget": 500,
+    "seed": 2,
+    "fold": 3,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  },
+  {
+    "model": "rcus_uvr",
+    "family": "matched",
+    "budget": 500,
+    "seed": 2,
+    "fold": 4,
+    "exists": true,
+    "accepted": true,
+    "reason": "ok"
+  }
+]
