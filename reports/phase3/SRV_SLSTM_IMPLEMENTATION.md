@@ -40,6 +40,13 @@
 - [x] 短程 CPU 训练（2 步）
 - [x] OOF/result.json/权重保存接口
 
+## 3.5 针对性核查（2026-12-10 20:56，已修正并通过）
+
+1. **sup_w 数学关系**：原式 `0.5*(1/labeled_ratio)*mean_all(mask*|p−y|)`。由于 `mean_all(mask*|p−y|) = labeled_ratio * MAE_labeled`（labeled_ratio 抵消），等价监督项为 **`0.5*MAE_labeled`**。本实现掩码 MAE 按 labeled 归一化，故 **`sup_w=0.5`**（此前 `0.5/labeled_ratio` 重复计入了稀释因子，已修正）。
+2. **情绪条件机制**：`hcat = concat(vctx, outer)` → `z_mean/z_logvar`，故无标签重构 CE 的梯度确实回传到 emotion head。梯度测试：`head.weight.grad_norm = 1.7e-4`（非零），`z_mean = 1.9e-3`，`dec_out = 0.177`。
+3. **词表泄漏修正**：改为**每折仅用 `tr` + 无标签池**构建词表（min_count=2），不再使用含外层留出的并集；GloVe 向量按词从并集矩阵索引（向量本身不含标签）。base.pth 由 22MB 降至 16MB，印证词表变小。
+4. **数值尺度**：2 步烟测 base 1.72/readout 1.23 属随机初始化量级；正式 3200 步 OOF 目标 ~0.15–0.25（1–5×4 尺度），GPU 准入时核验。
+
 ## 4. 状态
 
 **IMPLEMENTED / CPU_ADMISSION_PASSED**。待主队列 135 单元完成后：

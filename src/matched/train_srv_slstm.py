@@ -135,14 +135,28 @@ def main():
     dev = torch.device(a.device if torch.cuda.is_available() else 'cpu')
     set_seed(1000 * a.seed + a.fold)
     z = np.load(VOCAB_NPZ, allow_pickle=True)
-    vocab_list = [str(w) for w in z['vocab']]
-    vocab = {w: i for i, w in enumerate(vocab_list)}
-    emb = z['emb'].astype(np.float32)
+    union_vocab = {str(w): i for i, w in enumerate(z['vocab'])}
+    union_emb = z['emb'].astype(np.float32)
 
     P = BudgetProtocol(a.budget, a.seed, a.fold)
     tr, ho = P.student_unit()
     _, u_texts = P.load_unlabeled()
     tr = tr.reset_index(drop=True); ho = ho.reset_index(drop=True)
+    from collections import Counter
+    cnt = Counter()
+    for t in tr['text'].tolist() + u_texts:
+        for w in t.lower().split():
+            cnt[w] += 1
+    vocab = {'PADDING': 0, 'UNK': 1}
+    for w, c in cnt.most_common():
+        if c >= 2 and w not in vocab:
+            vocab[w] = len(vocab)
+    emb = np.zeros((len(vocab), 300), np.float32)
+    rng = np.random.default_rng(2026)
+    for w, i in vocab.items():
+        if i < 2:
+            continue
+        emb[i] = union_emb[union_vocab[w]] if w in union_vocab else rng.uniform(-0.1, 0.1, 300).astype(np.float32)
     pos2id = build_pos2id(tr['text'].tolist() + u_texts)
     tr_ids, tr_pos, tr_lens = encode(tr['text'].tolist(), pos2id, vocab)
     ho_ids, ho_pos, ho_lens = encode(ho['text'].tolist(), pos2id, vocab)
@@ -162,7 +176,9 @@ def main():
 
     model = SRV(emb, len(pos2id), hidden=a.hidden, latent=a.latent_dim, dropout=a.dropout).to(dev)
     labeled_ratio = len(tr) / 3200.0
-    sup_w = 0.5 / max(1e-6, labeled_ratio)
+    # original: 0.5*(1/labeled_ratio)*mean_over_all(mask*|p-y|); our masked MAE is
+    # normalized over labeled only, so the equivalent coefficient is 0.5 (documented).
+    sup_w = 0.5
     opt = torch.optim.RMSprop(model.parameters(), lr=a.lr)
 
     g = torch.Generator().manual_seed(31_000 + 100 * a.seed + a.fold)
