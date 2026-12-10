@@ -84,7 +84,8 @@ def load_unit(key, fam, b, s, f):
     hold = set(BudgetProtocol(b, s, f).outer_hold_ids())
     if set(df['id']) != hold:
         return None, 'gold_mismatch'
-    return df[need].copy(), 'ok'
+    base_cols = [f'base_{d}' for d in DIMS]
+    return df[need + [c for c in base_cols if c in df.columns]].copy(), 'ok'
 
 
 def seed_metrics(key, fam, b, s, which='final'):
@@ -93,13 +94,13 @@ def seed_metrics(key, fam, b, s, which='final'):
         df, why = load_unit(key, fam, b, s, f)
         if df is None:
             return None, why
-        if which == 'base':
-            if not all(c in df.columns for c in ('base_V', 'base_A', 'base_D')):
-                return None, 'no_base'
-            df = df.rename(columns={'base_V': 'p_V', 'base_A': 'p_A', 'base_D': 'p_D'})
+        if which == 'base' and not all(f'base_{d}' in df.columns for d in DIMS):
+            return None, 'no_base'
         frames.append(df)
-    m = metrics(pd.concat(frames, ignore_index=True)[['y_V', 'y_A', 'y_D']].to_numpy(float),
-                pd.concat(frames, ignore_index=True)[['p_V', 'p_A', 'p_D']].to_numpy(float))
+    combined = pd.concat(frames, ignore_index=True)
+    prefix = 'base' if which == 'base' else 'p'
+    m = metrics(combined[[f'y_{d}' for d in DIMS]].to_numpy(float),
+                combined[[f'{prefix}_{d}' for d in DIMS]].to_numpy(float))
     return m, 'ok'
 
 
@@ -118,7 +119,9 @@ def summarize(which='final'):
                 macros.append(m[0]); perdims.append(m[1])
             if not ok:
                 continue
-            rec = {'model': key, 'name': name, 'family': fam, 'budget': b, 'which': which, 'n_seeds': 3}
+            rec = {'model': key, 'name': name, 'family': fam, 'budget': b, 'which': which, 'n_seeds': 3,
+                   'n_readout_weights': sum((unit_dir(key, fam, b, seed, fold) / 'readout.pth').is_file()
+                                            for seed in SEEDS for fold in FOLDS)}
             for k in ('mae', 'ccc', 'pearson', 'srcc', 'r2'):
                 vals = [m[k] for m in macros]
                 rec[f'{k}_mean'] = float(np.mean(vals)); rec[f'{k}_sd'] = float(np.std(vals, ddof=1))
@@ -130,14 +133,26 @@ def summarize(which='final'):
     return rows, gaps
 
 
-def main():
-    OUT = A / 'matched' / 'reports'
+def main(out_dir=None):
+    OUT = Path(out_dir) if out_dir is not None else A / 'matched' / 'reports'
     OUT.mkdir(parents=True, exist_ok=True)
     rows, gaps = summarize('final')
     rb, gaps_b = summarize('base')
     df = pd.DataFrame(rows)
     df.to_csv(OUT / 'main_comparison.csv', index=False, encoding='utf-8-sig')
-    pd.DataFrame(rb).to_csv(OUT / 'main_comparison_base.csv', index=False, encoding='utf-8-sig')
+    df[df.budget.isin((250, 500))].to_csv(OUT / 'main_comparison_250_500.csv', index=False, encoding='utf-8-sig')
+    base_df = pd.DataFrame(rb)
+    base_df.to_csv(OUT / 'main_comparison_base.csv', index=False, encoding='utf-8-sig')
+    base_df[base_df.budget.isin((250, 500))].to_csv(OUT / 'main_comparison_base_250_500.csv', index=False, encoding='utf-8-sig')
+    if not df.empty and not base_df.empty:
+        keys = ['model', 'budget']
+        value_cols = [c for c in df if c.endswith('_mean')]
+        paired = df[keys + value_cols].merge(base_df[keys + value_cols], on=keys, suffixes=('_readout', '_base'))
+        delta = paired[keys].copy()
+        for c in value_cols:
+            delta[c] = paired[f'{c}_readout'] - paired[f'{c}_base']
+        delta.to_csv(OUT / 'main_comparison_delta.csv', index=False, encoding='utf-8-sig')
+        delta[delta.budget.isin((250, 500))].to_csv(OUT / 'main_comparison_delta_250_500.csv', index=False, encoding='utf-8-sig')
     pd.DataFrame(gaps).to_csv(OUT / 'main_comparison_gaps.csv', index=False, encoding='utf-8-sig')
     print('rows', len(df), 'gaps', len(gaps))
     if len(df):
