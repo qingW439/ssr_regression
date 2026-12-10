@@ -36,8 +36,15 @@
 - λ_u=15 依据原论文；若三维归一化尺度差异导致量级失衡，将按标签尺度做**等比缩放并记录**，不依据 OOF 调参。
 - Readout：96 步 L1（与统一协议一致）。
 
-## SRV-SLSTM — PAPER_VERIFIED / FULLTEXT_BLOCKED
+## SRV-SLSTM — SOURCE_FOUND / IMPLEMENTABLE_WITH_SUBSTITUTIONS
 
 - 论文：Semi-supervised dimensional sentiment analysis with variational autoencoder，Wu et al., Knowledge-Based Systems 2019, 165:30–39，DOI 10.1016/j.knosys.2018.11.018。
-- 第三方证据：EMNLP 2021《Dimensional Emotion Detection from Categorical Emotion》§3.2/Table 1 将其列为 EmoBank 半监督 VAD 对比模型。
-- **状态固定为 PAPER_VERIFIED / FULLTEXT_BLOCKED**：Elsevier 全文付费墙，无 preprint/代码；停止重复搜索，不开发猜测性实现，不阻塞主实验。
+- **作者源码已找到**：https://github.com/wuch15/SRV-DSA（`emobank.ipynb` 已全文读取）。
+- 实际结构（notebook 证据）：
+  - 词向量 300d（GoogleNews word2vec）+ POS `Embedding(47,50)` → concat(350)；
+  - **2 层 BiLSTM(100)** → Dropout → **Dense(3)**（V/A/D）；
+  - VAE 分支：`LSTM(100)` → concat `[h, outer]` → `z_mean`/`z_log_sigma` → 重参数化 → LSTM 解码器 → 重构输入；
+  - 损失：掩码 MAE（仅标注）+ 重构 CE + KL；权重 `[0.5*(1/labeled_ratio), 1.0]`。
+- 完整性问题：notebook 缺 `batch_size/latent_dim/epsilon_std/xx/x_train3` 及自定义层 `RecurrentSequential/LSTMDecoderCell` → **不能直接运行**；仓库许可证未知（克隆 TLS 失败）。
+- 服务器资产：**GloVe 840B 300d 全文可用**（`third_party/glove/`，替代 GoogleNews word2vec）；**无 POS tagger**（nltk/spacy 未装，需安装或去 POS）。
+- 结论：**IMPLEMENTABLE_WITH_DOCUMENTED_SUBSTITUTIONS / ADAPTATION_PENDING**；按任务先完成 CPU 准入分析，不启动 45 个正式单元。
