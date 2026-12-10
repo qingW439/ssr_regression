@@ -154,6 +154,7 @@ def main(out_dir=None):
         delta.to_csv(OUT / 'main_comparison_delta.csv', index=False, encoding='utf-8-sig')
         delta[delta.budget.isin((250, 500))].to_csv(OUT / 'main_comparison_delta_250_500.csv', index=False, encoding='utf-8-sig')
     pd.DataFrame(gaps).to_csv(OUT / 'main_comparison_gaps.csv', index=False, encoding='utf-8-sig')
+    pd.DataFrame(gaps_b).to_csv(OUT / 'main_comparison_base_gaps.csv', index=False, encoding='utf-8-sig')
     print('rows', len(df), 'gaps', len(gaps))
     if len(df):
         print(df[['name', 'budget', 'mae_mean', 'mae_sd', 'ccc_mean', 'srcc_mean', 'r2_mean']].to_string(index=False))
