@@ -1,0 +1,589 @@
+GaussianMatch: Semi-Supervised Regression with Pseudo-Label Filtering via
+Multi-View Gaussian Consistency
+Supplementary Material
+A. Theoretical Proofs Related to Gaussian
+Consistency Filter (GCF)
+A.1. Proof of ρ =
+√
+−2 ln τ
+We derive the equivalence between the Gaussian similarity
+threshold and the standard deviation-based filtering crite-
+rion.
+Given a set of K predictions {y(k) j }K k=1 for an unlabeled
+sample x(u) j , we define:
+µj = 1 K
+K∑
+k=1
+y(k) j (1)
+σj =
+vuu√ 1
+K
+K∑
+k=1
+(y(k) j − µj)2 (2)
+The Gaussian similarity score for each view is:
+Sj(k) = exp
+(
+−
+(y(k) j − µj)2
+2σ2 j
+)
+(3)
+To retain a pseudo-label, the minimum similarity across
+all views must exceed a threshold τ:
+min
+1≤k≤K
+Sj(k) ≥ τ (4)
+Substituting the expression for Sj(k), we get:
+exp
+(
+−
+(y(k) j − µj)2
+2σ2 j
+)
+≥ τ (5)
+−
+(y(k) j − µj)2
+2σ2 j ≥ ln τ (6)
+(y(k) j − µj)2 ≤ −2σ2 j ln τ (7)
+|y(k) j − µj| ≤ σj √ −2 ln τ (8)
+Define:
+ρ =
+√
+−2 ln τ (9)
+Then the filtering criterion becomes:
+|y(k) j − µj| ≤ ρσj, ∀k ∈ 1, . . . , K (10)
+Thus, retaining a pseudo-label based on Gaussian simi-
+larity τ is equivalent to requiring all predictions to lie within
+ρ standard deviations of their mean.
+A.2. Theoretical Justification for Gaussian Consis-
+tency Scoring
+To address the lack of formal guarantees behind the Gaus-
+sian consistency score, we present the following theoretical
+result linking prediction consistency and pseudo-label reli-
+ability.
+Theorem 1 (Consistency-Confidence Duality). Let f :
+X → ∆C be a model mapping an input to the probability
+simplex over C classes. Given k weakly augmented views
+{˜xi}k i=1 of a sample x, let pi = f(˜xi) be their correspond-
+ing predictions. Define:
+• Prediction mean: µp = 1 k ∑k i=1 pi
+• Consistency variance: σ2 p = 1 k ∑k i=1 ∥pi − µp∥2
+• Gaussian similarity: sij = exp
+(
+− ∥pi−pj∥2 2σ2 )
+Then, for any ϵ > 0, the pseudo-label reliability is
+bounded by:
+P (∥µp − y∗∥1 ≤ ϵ) ≥ 1 − σ2 p kϵ2 − δ(σ) (11)
+where y∗ is the true label and δ(σ) → 0 as σ → ∞.
+Proof. 1. Model robustness implies low variance: As-
+sume model f is ϵ-robust at input x, i.e., ∃µ ∈ RC such that
+∥f(˜xi) − µ∥ ≤ ϵ for all i. Then, by the triangle inequality:
+σ2 p = 1 k
+k∑
+i=1
+∥pi − µp∥2 ≤ ϵ2 (12)
+2. Variance controls pseudo-label error: Applying
+Chebyshev’s inequality:
+P (∥µp − E[µp]∥ ≥ η) ≤ σ2 p kη2 (13)
+If the model is calibrated such that ∥E[µp]− y∗∥ ≤ γ, then:
+P (∥µp − y∗∥ ≥ η + γ) ≤ σ2 p kη2 (14)
+3. Gaussian similarity reflects variance: By Jensen’s
+inequality:
+E[sij] = E
+[
+exp
+(
+− ∥pi−pj∥2 2σ2 )] ≤ exp ( − 1 2σ2 (E[∥pi − pj∥])2 )
+(15)
+When σ2 p > θ, the expected pairwise deviation E[∥pi −
+pj∥] ≥
+√
+2θ, implying E[sij] → 0.
+Corollary 1 (Formal Guarantee for Pseudo-Label Filter-
+ing). Let the mean similarity score be:
+¯s = 2 k(k − 1) ∑ i<j sij (16)
+Then, setting a similarity threshold τ yields:
+P(∥µp − y∗∥ ≥ ϵ) ≤ 1 τkϵ2 + C(σ, k) (17)
+where
+C(σ, k) = e−O(kσ2) | {z }
+Gaussian tail
++∥E[µp] − y∗∥| {z }
+Bias term
+(18)
+and C(σ, k) → 0 as k → ∞ or σ → 0.
+Interpretation:
+• Low variance σ2 p (i.e., high similarity ¯s) implies that the
+pseudo-label mean µp is concentrated near the true label
+y∗.
+• High variance (low ¯s) indicates unreliable predictions and
+higher pseudo-label error.
+• Parameters: σ tunes sensitivity to prediction variance; τ
+sets the filtering threshold to control reliability.
+B. Pseudocode for Gaussian Consistency Fil-
+tering
+To enhance pseudo-label quality in semi-supervised regres-
+sion, we introduce the Gaussian Consistency Filter (GCF),
+a principled and adaptive mechanism that evaluates the re-
+liability of unlabeled predictions based on statistical agree-
+ment across multiple augmented views. As illustrated in
+Algorithm 1, GCF computes the mean and variance of
+predictions obtained from weak augmentations, applies a
+Bayesian smoothing strategy to stabilize early stage esti-
+mation, and evaluates similarity scores via a Gaussian ker-
+nel. A pseudo label is retained only if all similarity scores
+exceed a confidence threshold, effectively filtering out in-
+consistent or noisy samples. This procedure encourages the
+model to focus on high-confidence regions in the data dis-
+tribution and plays a crucial role in mitigating error propa-
+gation during training.
+C. More Dataset Details
+UTKFace [8] is a large-scale facial dataset that, while ini-
+tially designed for age, gender, and ethnicity estimation,
+has proven valuable for semi-supervised regression tasks.
+It comprises 23,708 images spanning a broad range of ages,
+ethnicities, and facial orientations, making it an ideal bench-
+mark for evaluating regression models under diverse de-
+mographic conditions. The inherent variations in lighting,
+pose, and background introduce realistic challenges that
+Algorithm 1 Gaussian Consistency Filter with Adaptive
+Smoothing
+Require:
+• Unlabeled sample: uj
+• Weak augmentation function: α(·)
+• Current iteration: t
+• Total iterations: ttotal
+• Bayesian parameters: α0 ≥ 1, βmin > 0
+Ensure: • Pseudo-label mask: ˜M(uj) ∈ {0, 1} • Consensus prediction: µj
+1. Generate Augmented Views and Predictions:
+1: for k = 1 to K do
+2: ˜u(k) j ← α(uj) // Generate weakly-augmented
+sample
+3: q(k) j ← Model(˜u(k) j ) // Model prediction
+4: end for
+2. Compute Statistical Measures:
+5: µj ← 1 K ∑K k=1 q(k) j // Compute mean prediction
+6: σj ←
+√
+1
+K
+∑K
+k=1(q(k) j − µj)2 // Raw standard
+deviation
+3. Adaptive Variance Smoothing:
+7: if t ≤ tw then
+8: βt ← ¯βw // Warmup phase: initial mean
+9: else
+10: γ(t) ← t−tw ttotal−tw // Decay coefficient
+11: βt ← max
+( ¯βw(1 − γ(t)), βmin ) // Dynamically
+adjust baseline variance
+12: end if
+13: ˆσj ←
+√
+βt+ 1 2 ∑K k=1(q(k) j −µj)2
+α0+ K 2 −1 // Bayesian - smoothed
+std dev
+4. Similarity Evaluation:
+14: for k = 1 to K do
+15: Sj(k) ← exp
+(
+−
+(q(k) j −µj)2
+2ˆσ2 j
+)
+// Gaussian
+similarity score
+16: end for
+5. Pseudo-Label Mask:
+17: if min1≤k≤K Sj(k) ≥ τ then
+18: ˜M(uj) ← 1 // Retain valid pseudo-label
+19: else
+20: ˜M(uj) ← 0 // Filter noisy sample
+21: end if
+22: return ˜M(uj), µj // Return mask and reliable
+pseudo-label
+closely simulate real-world scenarios, while the rich and
+detailed annotations facilitate the investigation of continu-
+ous attributes. Overall, UTKFace provides a robust founda-
+tion for developing and testing semi-supervised regression
+methodologies in multimedia analysis.
+VIPL [4], the data set contains 107 subjects, and each
+𝑅!
+𝑅"
+𝑅#
+𝑌!
+𝑈!
+𝑉!
+𝑌"
+𝑈"
+𝑉"
+𝑌#
+𝑈#
+𝑉#
+Facevideo
+Alignedfacialskin
+areainYUVspace
+FaceROIblocks Per-block
+sequentialsignal
+Sequentialsignal
+OfallROIblocks
+Spatial-temporal
+mapT YU
+V
+c
+n
+T
+T
+T
+Figure 1. An overview of the process: We first align faces across frames using detected landmarks [6] and convert the aligned images
+to YUV color space. Next, the facial region is divided into n ROI blocks, and the average color for each channel is computed in each
+block. The averages for the same block from different frames are concatenated (e.g., Y1, U1, V1, Y2, U2, V2, . . . , Yn, Un, Vn) and arranged
+as rows to form a T × n × c spatial-temporal map.
+object takes videos of 9 scenarios, including v1 (stable
+scenario), v2 (motion scenario), v3 (talking scenario), v4
+(dark scenario), v5 (bright scenario), v6 (long distance sce-
+nario), v7 (exercise scenario), v8 (phone stable scenario),
+v9 (phone motion scenario). Nine scenarios were collected
+with four different acquisition devices, named as source1-4.
+Notably, this paper does not study the NIR data sources, and
+only sources1-3 are used. Besides, in this paper, we do not
+use the uncalibrated BVP signal of the dataset for the time
+being and only use the HR value labels. Additionally, we
+segment the videos into clips of 256 frames using a sliding
+window with a step size of 50 frames. In the training set,
+we generated 268,162 clips, while 66,398 clips were pro-
+duced for the test set. During training, following [3, 5], we
+convert these clips into STMaps as the model’s input, and
+the detailed process for generating spatial-temporal maps
+(STMaps) is shown in Figure 1. Each STMap captures tem-
+poral variations in color and motion across facial regions,
+effectively summarizing physiological dynamics. These
+maps are structured as image-like representations that pre-
+serve both spatial and temporal information. As a result,
+they are directly compatible with standard ResNet back-
+bones without requiring any architectural modifications.
+Yelp Review [7], The Yelp Review dataset is widely used
+for sentiment and opinion mining, where the task is to pre-
+dict user ratings based on textual reviews. Each review
+is associated with a rating from 0 to 4, corresponding to
+increasing levels of satisfaction. In our experiments, we
+adopt the preprocessed version of the dataset provided by
+the USB benchmark, which includes 250,000 samples for
+training, 25,000 for validation, and 10,000 for testing. For
+our setting, only the training and validation splits are used
+for model development and evaluation, respectively.
+D. More Implementation Details.
+To ensure a fair and consistent comparison across all base-
+line methods, we adopt unified training protocols, includ-
+ing optimizer choices, learning rate schedules, and batch
+sizes, unless otherwise specified. For all experiments, we
+use the Mean Absolute Error (MAE) as the loss function
+and perform evaluations at fixed intervals to maintain sta-
+bility across different input modalities. Hyperparameters
+such as weight decay, learning rate, and layer decay are
+tuned individually to accommodate the characteristics of
+each modality while keeping the overall training strategy
+aligned. All experiments are conducted on a machine run-
+ning Ubuntu 22.04.5 LTS with dual AMD EPYC 7T83 64-
+core processors (256 threads), 503 GB of RAM, and an
+NVIDIA GeForce RTX 4090 GPU with 24 GB memory.
+GaussianMatch employs a variance smoothing param-
+eter β, which is gradually introduced through a warmup
+phase of 3,000 iterations to stabilize the early stages of
+training. The unsupervised loss is weighted by λu = 15,
+which balances the contributions from labeled and unla-
+beled branches. Additionally, we incorporate the MixUp
+augmentation strategy from MixMatch to enhance data di-
+versity, which is a critical factor in semi-supervised learn-
+ing. Unlike the original approach, we extend MixUp to
+include not only weakly augmented labeled and unlabeled
+data but also strongly augmented unlabeled samples. This
+enables the model to capture invariant representations while
+promoting robustness through consistency training.
+For modality-specific regression tasks, we adopt Wide
+ResNet-28-2 for facial image-based inputs, RhythmNet for
+heart rate estimation from face videos, and BERT-Small for
+textual data. These architectures are selected based on their
+strong performance in prior work and their suitability for
+each data type. As summarized in Table 1, each model is
+configured with modality-aware hyperparameters such as
+Table 1. Training configuration details for Wide ResNet-28-2, RhythmNet [5], and BERT-Small.
+Configuration Wide ResNet-28-2 RhythmNet Bert-Small
+Training Iterations 262,144 102,400 102,400
+Evaluation Iterations 1,024 1,024 1,024
+Training Batch Size 32 4 8
+Optimizer SGD Adam AdamW
+Momentum 0.9 - -
+Criterion MAE MAE MAE
+Weight Decay 1e-03 1e-04 5e-04
+Layer Decay 1.0 0.75 0.75
+Learning Rate 1e-02 1e-03 1e-05
+EMA Weight 0.999 - -
+Pretrained False False True
+Sampler Random Random Random
+Grids Size - 5x5 -
+Image Resize 40x40 25x300 -
+Temporal Length - 300 -
+Max Length - - 512
+input resolution, maximum sequence length, and training
+iterations. Pretrained weights are used for BERT-Small,
+while vision and video models are trained from scratch to
+better evaluate their semi-supervised learning capabilities.
+E. Compared with Uncertainty-Based SSR
+SimRegMatch [2] improves pseudo-label quality in semi-
+supervised regression by combining uncertainty-based fil-
+tering with similarity-based calibration. To provide a mean-
+ingful comparison, we evaluate SimRegMatch under the
+same UTKFace setting with 250 labeled samples. As shown
+in Table 2, our method outperforms SimRegMatch on all
+metrics, demonstrating its effectiveness and strong perfor-
+mance in semi-supervised regression.
+Table 2. Comparison with SimRegMatch on UTKFace (250 la-
+bels)
+Method MAE↓ R2↑ SRCC↑
+Supervised 9.42 0.540 0.712
+RankUp 7.06 0.751 0.835
+SimRegMatch 7.84 0.702 0.809
+GaussianMatch (Ours) 6.38 0.794 0.862
+F. Additional Visualizations
+F.1. Feature Space Analysis via t-SNE
+Figure 2 presents a t-SNE visualization of feature em-
+beddings learned by eight different methods on the UTK-
+Face dataset: FullySupervised, Supervised, CLSS, Mean
+Teacher, Pi-Model, MixMatch, RankUp, and Gaussian-
+Match. The FullySupervised model, trained with complete
+label supervision, demonstrates an ideal embedding struc-
+ture, where feature clusters exhibit smooth transitions be-
+tween semantically adjacent age groups (e.g., between the
+0–25 and 25–50 year ranges). This structure reflects high-
+quality semantic representations.
+In contrast, the Supervised baseline, trained with only
+limited labeled data, produces fragmented clusters and ir-
+regular transitions, indicating poor generalization and in-
+sufficient feature discrimination. Similarly, CLSS, Mean
+Teacher, Π-Model, and MixMatch exhibit fragmented and
+entangled feature spaces, leading to degraded performance.
+RankUp achieves moderate improvement, with compact
+clusters observed primarily in densely labeled age ranges
+(e.g., 25–50 years). However, it struggles significantly in
+label-sparse regions such as very young (0–5 years) and
+very old (75–100 years) groups. This is evident from the
+irregular and disconnected clusters, such as scattered points
+near coordinates (-50, 25) representing the 0–5 year group.
+These artifacts suggest that RankUp is sensitive to under-
+represented samples and lacks robustness in extrapolating
+to rare age values.
+In comparison, GaussianMatch exhibits a more coherent
+and continuous embedding structure across the entire age
+spectrum. Even in the extreme age ranges (e.g., 0–5 years
+near (-10, 15) and 75–100 years around (30,-20)), the fea-
+ture clusters remain compact and well-aligned. This robust-
+ness stems from the proposed Gaussian Consistency Filter,
+which actively filters out pseudo-labels with high predic-
+tive variance. By retaining only reliable, consensus-driven
+pseudo-labels, GaussianMatch avoids noise accumulation
+and learns high-quality features. Notably, its learned em-
+bedding is structurally closer to that of the FullySupervised
+model, reflecting improved generalization and pseudo-label
+fidelity even in highly underrepresented regions.
+F.2. Training Dynamics and Representation
+To visualize the noise suppression mechanism, we tracked
+1,000 samples with high initial errors during the training
+process, as illustrated in Figure 3. Relaxed early filtering
+helps the model bootstrap representation learning, while
+progressively stricter filtering effectively blocks gradients
+from noisy samples as training proceeds. Ultimately, the
+masking rate converges to ∼14% rather than zero. This
+maintains a safety barrier for ambiguous cases and empir-
+ically confirms that our method functions as an effective
+noise suppression mechanism.
+G. More Ablation Study
+We analyze parameter sensitivity in Table 3 by varying one
+parameter at a time and reporting MAE on UTKFace with
+250 labeled samples. The low variance of MAE for β0
+(0.027) and α0 (0.007) shows the model is insensitive to
+them, reflecting the stability of our Bayesian smoothing.
+In contrast, τ has a higher variance (0.131). Excessively
+low τ values (0.60 or 0.70) weaken filtering, letting noisy
+pseudo-labels through and harming performance. This sup-
+ports choosing τ between 0.90 and 0.95 for strong consis-
+tency and better pseudo-labels.
+Table 3. Ablation study on the sensitivity of key hyperparameters:
+τ (confidence threshold), β0 (EMA smoothing strength), and α0
+(smoothing sharpness). Default settings are in bold.
+Parameter Setting MAE↓ R2↑ SRCC↑
+τ
+0.95 (default) 6.38±0.06 0.794±0.005 0.862±0.007
+0.90 6.58±0.06 0.777±0.007 0.850±0.007
+0.80 6.97±0.07 0.753±0.008 0.841±0.009
+0.70 7.03±0.10 0.730±0.010 0.833±0.012
+0.60 7.36±0.12 0.738±0.013 0.832±0.013
+β0
+1e-2 6.54±0.08 0.784±0.009 0.851±0.010
+2e-2 (default) 6.38±0.06 0.794±0.005 0.862±0.007
+5e-2 6.68±0.07 0.776±0.006 0.847±0.006
+1e-1 6.68±0.09 0.779±0.010 0.845±0.010
+5e-1 6.81±0.06 0.765±0.006 0.840±0.007
+α0
+1 6.45±0.06 0.780±0.006 0.860±0.006
+2 (default) 6.38±0.06 0.794±0.005 0.862±0.007
+3 6.49±0.05 0.790±0.005 0.857±0.005
+5 6.50±0.07 0.778±0.006 0.851±0.006
+10 6.60±0.07 0.781±0.008 0.852±0.008
+We provide a runtime analysis in Table 4, showing that
+even with K = 8, which gives the best MAE (6.38), the
+per-batch cost is only 121 ms. Smaller K values further
+reduce cost with minimal performance drop, demonstrating
+our method’s efficiency and controllable resource usage.
+K Train(ms) PL(ms) Bayes(ms) Mean/Std(ms) MAE↓
+2 65 7 ∼0 ∼0 6.74 ± 0.04
+4 92 13 ∼0 ∼0 6.48 ± 0.07
+8 121 25 ∼0 ∼0 6.38 ± 0.06
+16 168 52 ∼0 ∼0 6.52 ± 0.06
+Table 4. Effect of K on runtime and MAE. Train denotes the
+total training time, Bayes refers to Bayesian smoothing, and PL
+represents pseudo-label generation and statistical computations
+(mean/std). These components contribute minimally to the overall
+runtime.
+To validate our choice of Gaussian modeling over other
+consistency measures, we evaluated several alternative fil-
+tering strategies. We compared GaussianMatch against
+three alternative criteria: Variance Thresholding, Quantile
+Filtering, and Median Aggregation. As shown in Table 5,
+Gaussian modeling yields a clear empirical gain. Gaussian-
+Match achieves the lowest MAE (6.38) on UTKFace with
+250 labels, outperforming Variance Thresholding (7.11),
+Quantile Filtering (6.92), and Median Aggregation (6.96).
+This confirms that modeling prediction consistency as a nor-
+mal distribution provides a flexible and continuous evalua-
+tion, making it more suitable for regression tasks than other
+methods.
+Table 5. Comparison with alternative filtering strategies.
+Method Var. Thresh. Quantile Filter Median Agg. GaussianMatch (Ours)
+MAE (UTKFace 250 labels) 7.11 6.92 6.96 6.38
+Label(Age)
+FullySupervised(MAE=4.85) Supervised(MAE=9.42) MixMatch(MAE=7.95) RankUp(MAE=7.06)
+Label(Age)
+Pi-Model(MAE=9.45) CLSS(MAE=9.10) MeanTeacher(MAE=8.85) GaussianMatch(MAE=6.38)
+Figure 2. t-SNE visualization of feature spaces across methods.
+Figure 3. The noise suppression process for high-error samples.
+H. Notation and Symbols
+In this section, we summarize and clarify the notations and
+symbols (Table 6) used throughout the paper. This pro-
+vides readers with a convenient reference to understand the
+mathematical expressions and terminologies employed in
+the methodology and experimental descriptions.
+H.1. How GaussianMatch Differs from UCVME
+and RankUp?
+We summarize the key differences among UCVME,
+RankUp, and our method GaussianMatch in Table 7.
+UCVME adopts a dropout-based uncertainty estimation
+mechanism but does not explicitly filter pseudo-labels, re-
+sulting in unstable predictions. RankUp focuses on ranking
+consistency but lacks mechanisms to control or filter the la-
+bel values, leading to potential noise accumulation. In con-
+trast, GaussianMatch introduces a Gaussian-based label fil-
+tering mechanism that explicitly uses multi-view prediction
+agreement to improve pseudo-label reliability. This enables
+the method to suppress noise and maintain high-quality su-
+pervision in the regression setting.
+H.2. Why not test classical SSC methods?
+We did not include classical SSC methods such as
+FreeMatch, FlatMatch [1], SoftMatch, and others in
+our comparison because they fundamentally rely on
+probability-based thresholding over discrete class predic-
+tions. These methods are inherently designed for classifi-
+cation tasks and their core mechanisms break down when
+the classification head is replaced with a regression output,
+making them unsuitable for SSR. In contrast, MixMatch
+does not depend on class probabilities and can be adapted
+to SSR with minimal modifications while preserving its un-
+derlying framework. Therefore, we include MixMatch as a
+baseline but exclude the more recent SSC methods to ensure
+a fair and meaningful comparison.
+Table 6. Notation Summary
+Symbol Meaning
+DL Labeled dataset with input features and continuous regression targets
+DU Unlabeled dataset with input features only
+xi, uj ∈ Rd Input feature vectors of dimension d
+yi ∈ R Continuous regression target
+fθ : Rd → R Regression model parameterized by θ
+|X|, |U| Batch size of labeled and unlabeled data
+X ′,U′ Mixed labeled and unlabeled batches from MixUp
+R(DU; θ) Unsupervised regularization term on unlabeled data
+λ Weight for regularization term
+K Number of weakly augmented views per unlabeled sample
+˜u(k) j The k-th weakly augmented sample
+q(k) j = fθ(˜u(k) j ) Model prediction for the k-th augmented view
+µj Consensus value (mean prediction) across augmentations
+σj Standard deviation of predictions
+ˆσj Smoothed standard deviation to avoid over-strict filtering
+ρ Confidence interval multiplier derived from threshold τ
+Sj(k) Gaussian similarity score measuring agreement with consensus
+˜M(uj) Pseudo-label mask indicating reliable samples
+β0, α0 Bayesian smoothing parameters controlling variance regularization
+βt Adaptive smoothing parameter decayed during training
+α(·), A(·) weakly and strongly augmentation
+H(·,·) cross-entropy loss
+¯q mean prediction from K weak augmentations as pseudo-labels for regression
+p, q sharpened pseudo-label distributions for labeled and unlabeled data
+λu Weight for unsupervised consistency loss
+Table 7. Comparison of recent semi-supervised regression (SSR) methods
+Method Core Idea Confidence
+Handling
+Consistency Strategy Pseudo-label Quality
+UCVME Dropout-based
+uncertainty estimation
+Implicit, via variance Variational inference Unstable due to lack of
+filtering
+RankUp Pairwise ranking
+supervision
+Explicit, ranking
+classifier
+Ranking consistency Uncontrolled label values,
+may propagate noise
+GaussianMatch Gaussian-based label
+filtering
+Explicit, Gaussian
+similarity
+Multi-view Gaussian
+consistency
+High-quality labels with
+noise suppression via
+consistency filtering
+References
+[1] Zhuo Huang, Li Shen, Jun Yu, Bo Han, and Tongliang
+Liu. Flatmatch: Bridging labeled data and unlabeled data
+with cross-sharpness for semi-supervised learning. Advances
+in neural information processing systems, 36:18474–18494,
+2023.
+[2] Yongwon Jo, Hyungu Kahng, and Seoung Bum Kim. Deep
+semi-supervised regression via pseudo-label filtering and cal-
+ibration. Applied Soft Computing, 161:111670, 2024.
+[3] Hao Lu, Zitong Yu, Xuesong Niu, and Ying-Cong Chen. Neu-
+ron structure modeling for generalizable remote physiological
+measurement. In Proceedings of the IEEE/CVF conference on
+computer vision and pattern recognition, pages 18589–18599,
+2023.
+[4] Xuesong Niu, Hu Han, Shiguang Shan, and Xilin Chen. Vipl-
+hr: A multi-modal database for pulse estimation from less-
+constrained face video. In Computer Vision–ACCV 2018:
+14th Asian Conference on Computer Vision, Perth, Australia,
+December 2–6, 2018, Revised Selected Papers, Part V 14,
+pages 562–576. Springer, 2019.
+[5] Xuesong Niu, Shiguang Shan, Hu Han, and Xilin Chen.
+Rhythmnet: End-to-end heart rate estimation from face via
+spatial-temporal representation. IEEE Transactions on Image
+Processing, 29:2409–2423, 2019.
+[6] SeetaFace. Seetaface: A high-performance face recognition
+engine, 2014. Available: http://www.seetaface.org.
+[7] Yidong Wang, Hao Chen, Yue Fan, Wang Sun, Ran Tao,
+Wenxin Hou, Renjie Wang, Linyi Yang, Zhi Zhou, Lan-Zhe
+Guo, et al. Usb: A unified semi-supervised learning bench-
+mark for classification. Advances in Neural Information Pro-
+cessing Systems, 35:3938–3961, 2022.
+[8] Zhifei Zhang, Yang Song, and Hairong Qi. Age progres-
+sion/regression by conditional adversarial autoencoder. In
+Proceedings of the IEEE conference on computer vision and
+pattern recognition, pages 5810–5818, 2017.
