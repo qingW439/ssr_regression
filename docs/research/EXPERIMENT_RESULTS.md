@@ -2,7 +2,7 @@
 # 正式实验结果
 
 ## 1. 口径
-主表严格八模型白名单；每个 seed 合并 5 折 OOF，再对 3 seeds 取 mean±sd。当前 540 个预期单元中 538 个有效，主对比 22/24 组合可完整重算；两个缺失单元（supervised_mlp/rcus_uvr 的 250 s0/f0）不以 14/15 汇总冒充 15/15，原始 24 行完整结果单独保留在 `historical_main_24.csv`。
+主表严格八模型白名单；每个 seed 合并 5 折 OOF，再对 3 seeds 取 mean±sd。当前 540/540 个预期单元有效，主对比 24/24 组合可完整重算；两个缺失单元已于 2026-12-11 以 RECOVERED_BY_RETRAINING 恢复，3-seed 汇总与历史值一致（差 0.0），原始 24 行完整结果单独保留在 `historical_main_24.csv`。
 
 ## 2. 主对比
 | 模型 | 250 MAE | 500 MAE | 1000 MAE | 250 CCC | 500 CCC | 1000 CCC |
@@ -17,11 +17,11 @@
 | HDT-M | 0.172207 | 0.168127 | 0.170125 | 0.394035 | 0.476704 | 0.501079 |
 
 说明：
-- 250 的 Supervised-MLP 与 SSR-RCUS-UVR 当前只有 14/15，表中 250 数值来自原始 15/15 历史表，资产状态见 `experiment_ledger.csv`。
-- 当前 `main_comparison.csv` 只有 22 行；历史 24 行在 `historical_main_24.csv`；九模型（含 SRV）历史表在 `historical_main_27.csv`。
+- 250 的 Supervised-MLP 与 SSR-RCUS-UVR 已恢复；单折 MAE 分别为 0.190833/0.218359，按 seed 合并后的 3-seed 汇总为 0.174793/0.194983，与历史表一致（差 0.0）。
+- 当前 `main_comparison.csv` 有 24 行；历史 24 行在 `historical_main_24.csv`；九模型（含 SRV）历史表在 `historical_main_27.csv`。
 
 ## 3. 分维度
-V/A/D 原精度结果在 `dimension_results.csv`（102 行，含当前可算单元）。500 预算分维度示例：
+V/A/D 原精度结果在 `dimension_results.csv`（108 行，含当前全部单元）。500 预算分维度示例：
 | 模型 | V MAE | A MAE | D MAE |
 |---|---:|---:|---:|
 | HDT-M | 0.168634 | 0.178980 | 0.156767 |

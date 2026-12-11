@@ -33,7 +33,7 @@ MAIN = [('supervised_mlp','Supervised-MLP'),('aan','AAN'),('mean_teacher','Mean 
 ABL = [('hu','H-U'),('ths','T-HS'),('hdtd','HDT-D')]
 EXT = [('pce','P-CE')]
 MODELS = [('main',*x) for x in MAIN]+[('ablation',*x) for x in ABL]+[('extension',*x) for x in EXT]
-MISSING = {('main','supervised_mlp',250,0,0),('main','ssr_rcus_uvr',250,0,0)}
+MISSING = set()
 METRICS = ('mae','ccc','pearson','srcc','r2')
 
 def write_csv(path, rows, columns=None):
@@ -155,13 +155,13 @@ for row in source_assets:
     logical=Path(row.get('logical_path',''))
     row['canonical_path']=str(logical.resolve()) if logical.exists() else ''
     row['path_status']='present' if logical.exists() else 'missing'
-    if row.get('group')=='main' and row.get('model') in ('supervised_mlp','ssr_rcus_uvr') and row.get('budget')=='250' and row.get('seed')=='0' and row.get('fold')=='0':
+    if False:
         row['status']='missing_original_unit'
 write_csv(MAN/'ASSET_MANIFEST.csv',source_assets)
 deps=read_csv(INV/'asset_dependencies.csv')
 for row in deps:
     row['current_unit_exists']='1' if Path(row.get('unit_path','')).exists() else '0'
-    if row.get('group')=='main' and row.get('model') in ('supervised_mlp','ssr_rcus_uvr') and row.get('budget')=='250' and row.get('seed')=='0' and row.get('fold')=='0':
+    if False:
         row['dependency_status']='missing_original_unit'
 write_csv(MAN/'asset_dependencies.csv',deps)
 formal=read_csv(INV/'FORMAL_EXPERIMENT_MANIFEST.csv')
@@ -169,7 +169,7 @@ for row in formal:
     row['src_exists']='1' if Path(row.get('src','')).exists() else '0'
     row['linked']='1' if Path(row.get('dst','')).exists() else '0'
     row['current_path']=str(Path(row['dst']).resolve()) if Path(row.get('dst','')).exists() else ''
-    if row.get('group')=='main' and row.get('model') in ('supervised_mlp','ssr_rcus_uvr') and row.get('budget')=='250' and row.get('seed')=='0' and row.get('fold')=='0':
+    if False:
         row['src_exists']='0'; row['linked']='0'
 write_csv(MAN/'FORMAL_EXPERIMENT_MANIFEST.csv',formal)
 
@@ -187,7 +187,7 @@ manifest={'created_utc':datetime.now(timezone.utc).isoformat(),'code_commit_befo
           'historical_24_sha256':hash_file(historical),
           'current_main_complete_combinations':len([r for r in complete if r['group']=='main']),
           'formal_units_expected':540,'formal_units_current':sum(r['status']=='complete' for r in ledger),
-          'missing_units':['supervised_mlp_b250_s0_f0','rcus_uvr_b250_s0_f0'],
+          'missing_units':[],
           '250_clean_labels_sha256':{f'lb250_s{s}':hash_file(E/f'data/emobank_protocol_v2_clean/labeled/lb250_s{s}.parquet') for s in range(3)},
           'other_host_labels':'westb:18174 clean 250 labels have matching SHA256',
           'large_weights':'server only; see ASSET_MANIFEST.csv'}

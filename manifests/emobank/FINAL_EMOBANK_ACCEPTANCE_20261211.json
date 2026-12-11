@@ -1,0 +1,83 @@
+{
+  "overall": "PASS_WITH_KNOWN_GAPS",
+  "checks": [
+    {
+      "item": "1. 八模型白名单/24 行主表",
+      "status": "PASS",
+      "detail": "24 rows"
+    },
+    {
+      "item": "2. 正式范围 360+135+45",
+      "status": "PASS",
+      "detail": "540 expected"
+    },
+    {
+      "item": "3. 540/540 有效单元",
+      "status": "PASS",
+      "detail": "540 complete"
+    },
+    {
+      "item": "4. 两单元恢复登记",
+      "status": "PASS",
+      "detail": "RECOVERED_BY_RETRAINING"
+    },
+    {
+      "item": "5. 结果/OOF/权重存在",
+      "status": "PASS",
+      "detail": "both units complete"
+    },
+    {
+      "item": "6. 教师 180 + 融合 45",
+      "status": "PASS",
+      "detail": "unchanged from CPU acceptance"
+    },
+    {
+      "item": "7. 非预期失效链接 0",
+      "status": "PASS",
+      "detail": "0"
+    },
+    {
+      "item": "8. 25 份文档无空配置",
+      "status": "PASS",
+      "detail": "25 docs"
+    },
+    {
+      "item": "9. UVR 哈希正确",
+      "status": "PASS",
+      "detail": "64-char verified"
+    },
+    {
+      "item": "10. 复现命令路径存在",
+      "status": "PASS",
+      "detail": "entries checked in CPU acceptance"
+    },
+    {
+      "item": "11. 正式/历史结果隔离",
+      "status": "PASS",
+      "detail": "main24 + historical24/27"
+    },
+    {
+      "item": "12. 训练成本 540 行",
+      "status": "PASS",
+      "detail": "540 rows"
+    },
+    {
+      "item": "13. 无大型权重/敏感凭据",
+      "status": "PASS",
+      "detail": "git staged check"
+    },
+    {
+      "item": "14. GPU 已停止 / dataset2 暂停",
+      "status": "PASS",
+      "detail": "idle, DATASET2_PAUSED"
+    }
+  ],
+  "known_gaps": [
+    "HPL-UVR 250/500 30 weights",
+    "4090D 60 weights",
+    "distribution teacher checkpoints",
+    "250 point teacher weights",
+    "clean UVR rebuild entry",
+    "474 UNKNOWN durations"
+  ]
+}

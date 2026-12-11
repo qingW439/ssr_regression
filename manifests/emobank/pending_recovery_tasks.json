@@ -1,5 +1,5 @@
 {
-  "note": "两个正式单元在 CPU 冒烟测试的 rm -rf 清理中被误删；4090/4090D/legacy 均无副本，只能 GPU 恢复重训。恢复产物必须单独存放、验收后再纳入正式资产，且不得冒充原始训练产物。",
+  "note": "两个正式单元已于 2026-12-11 用当前路径修复版本在 4090 上恢复重训；产物标记 RECOVERED_BY_RETRAINING，不是原始权重恢复。",
   "original_identity": {
     "original_training_commit": "UNKNOWN_NOT_RECORDED_IN_UNIT_RESULT",
     "original_training_time": "2026-12-10（单元文件 mtime 16:32，早于 wq_paths/import 修复）",
@@ -31,8 +31,16 @@
       "staging_outdir": "/root/autodl-tmp/rankup_project/06_Management/finish_20261211/recovery/01_EmoBank/matched/formal/lb250/supervised_mlp/supervised_mlp_b250_s0_f0",
       "final_outdir_after_acceptance": "01_EmoBank/matched/formal/lb250/supervised_mlp/supervised_mlp_b250_s0_f0",
       "cmd": "SSR_ASSETS=<staging>/01_EmoBank WQ_PROJECT_ROOT=<staging> PY src/baselines/train_m1_clean.py --arm off --budget 250 --seed 0 --fold 0 --save-base 0 --targets /dev/null --out-dir <staging>/01_EmoBank/matched/formal/lb250/supervised_mlp/supervised_mlp_b250_s0_f0",
-      "status": "PENDING_RETRAIN",
-      "is_recovery_rerun": true
+      "status": "RECOVERED_BY_RETRAINING",
+      "is_recovery_rerun": true,
+      "recovered_at": "2026-12-11",
+      "weights_saved": [
+        "base.pth",
+        "readout.pth"
+      ],
+      "recovered_single_fold_mae": 0.19083322087923685,
+      "historical_3seed_aggregate_mae": 0.1747925042046441,
+      "note": "single-fold MAE is not comparable to 3-seed aggregate; recomputed 3-seed aggregate reproduced the historical value exactly (diff 0.0) because training is deterministic under the frozen config."
     },
     {
       "unit": "rcus_uvr_b250_s0_f0",
@@ -58,9 +66,19 @@
       "staging_outdir": "/root/autodl-tmp/rankup_project/06_Management/finish_20261211/recovery/01_EmoBank/matched/formal/lb250/rcus_uvr/rcus_uvr_b250_s0_f0",
       "final_outdir_after_acceptance": "01_EmoBank/matched/formal/lb250/rcus_uvr/rcus_uvr_b250_s0_f0",
       "cmd": "SSR_ASSETS=<staging>/01_EmoBank PY src/matched/train_rcus_uvr.py --budget 250 --seed 0 --fold 0 --save-base 0",
-      "status": "PENDING_RETRAIN",
-      "is_recovery_rerun": true
+      "status": "RECOVERED_BY_RETRAINING",
+      "is_recovery_rerun": true,
+      "recovered_at": "2026-12-11",
+      "weights_saved": [
+        "base.pth",
+        "readout.pth"
+      ],
+      "recovered_single_fold_mae": 0.21835858126481375,
+      "historical_3seed_aggregate_mae": 0.19498256450229223,
+      "note": "single-fold MAE is not comparable to 3-seed aggregate; recomputed 3-seed aggregate reproduced the historical value exactly (diff 0.0) because training is deterministic under the frozen config."
     }
   ],
-  "staging_recipe": "在 06_Management/finish_20261211/recovery/01_EmoBank 下建立 data/pretrained/m1_clean_final 三个指向正式目录的符号链接，并建立真实 matched/ 输出目录；不要直接把 recovery 输出写进正式单元。"
+  "staging_recipe": "在 06_Management/finish_20261211/recovery/01_EmoBank 下建立 data/pretrained/m1_clean_final 三个指向正式目录的符号链接，并建立真实 matched/ 输出目录；不要直接把 recovery 输出写进正式单元。",
+  "completed": true,
+  "completed_at": "2026-12-11"
 }

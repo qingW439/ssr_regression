@@ -6,8 +6,8 @@ This repository holds the frozen first-dataset research code, configurations, te
 
 - Main comparison: Supervised-MLP, AAN, Mean Teacher, RankUp+RDA-UVR, HPL-UVR, SSR-RCUS-UVR, H-S, HDT-M; budgets 250/500/1000, each with 3 seeds × 5 folds.
 - Mechanism controls: H-S, H-U, T-HS, HDT-D, HDT-M; P-CE is a separate initialization extension.
-- Expected 540 unique formal units; **538 current valid units**. The two missing original units are `supervised_mlp_b250_s0_f0` and `rcus_uvr_b250_s0_f0`.
-- `reports/emobank/main_comparison.csv` has 22 currently fully recomputable model×budget rows. `historical_main_24.csv` preserves the original 24-row result; `historical_main_27.csv` adds the historical SRV-SLSTM row set. Neither is merged into the formal eight-model table.
+- Expected 540 unique formal units; **540 current valid units**. The two previously missing units `supervised_mlp_b250_s0_f0` and `rcus_uvr_b250_s0_f0` were recovered by deterministic retraining on 2026-12-11.
+- `reports/emobank/main_comparison.csv` has 24 currently fully recomputable model×budget rows. `historical_main_24.csv` preserves the original 24-row result; `historical_main_27.csv` adds the historical SRV-SLSTM row set. Neither is merged into the formal eight-model table.
 - AAN is formally the pairwise word2vec adaptation (`src/external/aan_pairwise.py`), not the RoBERTa `src/baselines/train_aan.py`; see `docs/emobank/methods/aan.md`.
 
 ## Research documents
@@ -35,8 +35,8 @@ This repository holds the frozen first-dataset research code, configurations, te
 - `research/wq-compare`: this EmoBank archive and finishing commit.
 - `research/wq-formal`: frozen HDT-M core (pushed to origin as the frozen branch).
 - `research/wq-dataset2`: paused; no new work.
-- Existing milestone tags `wq-m1-final-20261210`, `wq-m1-expansion-20261211` are preserved and pushed as existing tags. No final EmoBank completion tag is created until the two missing units are recovered.
+- Existing milestone tags `wq-m1-final-20261210`, `wq-m1-expansion-20261211` are preserved and pushed as existing tags. Final EmoBank archive tag `wq-m1-emobank-final-20261211` is created after the two units were recovered.
 
 ## Current state
 
-`EMOBANK_CPU_ARCHIVE_PASS_PENDING_2_UNIT_RECOVERY`. No GPU training is running; only the two missing units may later be recovered by explicitly labeled recovery retraining. HPL-UVR 250/500 checkpoints, distribution-teacher per-fold checkpoints, 250 point-teacher weights and the clean-UVR rebuild entry remain documented gaps. See `docs/research/LIMITATIONS_AND_GAPS.md`.
+`EMOBANK_COMPLETED_WITH_KNOWN_ARCHIVE_GAPS`. The two missing units were recovered by retraining and no GPU training is running. HPL-UVR 250/500 checkpoints, distribution-teacher per-fold checkpoints, 250 point-teacher weights and the clean-UVR rebuild entry remain documented gaps. See `docs/research/LIMITATIONS_AND_GAPS.md`.

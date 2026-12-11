@@ -1,13 +1,19 @@
 {
-  "stage": "EMOBANK_CPU_ARCHIVE_PASS_PENDING_2_UNIT_RECOVERY",
+  "stage": "EMOBANK_COMPLETED_WITH_KNOWN_ARCHIVE_GAPS",
   "gpu": "NO_GPU_TRAINING",
   "dataset2": "DATASET2_PAUSED",
   "physical": "PHYSICAL_REORGANIZATION_PASS",
   "archive_repo_branch": "research/wq-compare",
-  "missing_original_units": [
+  "missing_original_units": [],
+  "recovered_units": [
     "supervised_mlp_b250_s0_f0",
     "rcus_uvr_b250_s0_f0"
   ],
+  "recovery_status": "RECOVERED_BY_RETRAINING",
+  "formal_units": 540,
+  "main_comparison_rows": 24,
+  "weights_with_files": 450,
+  "weight_files": 842,
   "link_repair": {
     "broken_before": 109,
     "repointed": 105,
@@ -23,7 +29,7 @@
   },
   "training_cost": {
     "known_durations": 66,
-    "unknown_durations": 472,
-    "missing_units": 2
+    "unknown_durations": 474,
+    "missing_units": 0
   }
 }

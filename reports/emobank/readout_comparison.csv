@@ -1,4 +1,6 @@
 model,budget,which,mae_mean,ccc_mean,n_seeds,source_status
+supervised_mlp,250,final,0.1747925042046441,0.37190485040476334,3,current_oof_recomputed
+supervised_mlp,250,base,0.20207299942440457,0.23636031814037484,3,current_base_metrics
 supervised_mlp,500,final,0.17563728398746914,0.428564167678432,3,current_oof_recomputed
 supervised_mlp,500,base,0.21208164360788131,0.26978366158746026,3,current_base_metrics
 supervised_mlp,1000,final,0.17343789245022667,0.4743841202070282,3,current_oof_recomputed
@@ -27,6 +29,8 @@ hpl_uvr,500,final,0.16923526926835378,0.4582545571490692,3,current_oof_recompute
 hpl_uvr,500,base,0.20736659342712827,0.28432190523280343,3,current_base_metrics
 hpl_uvr,1000,final,0.16565699083937538,0.5016320856190472,3,current_oof_recomputed
 hpl_uvr,1000,base,0.21261078615983328,0.28899314357484224,3,current_base_metrics
+ssr_rcus_uvr,250,final,0.19498256450229223,0.4285124705979668,3,current_oof_recomputed
+ssr_rcus_uvr,250,base,0.2422276314629449,0.28397841360840786,3,current_base_metrics
 ssr_rcus_uvr,500,final,0.19718488126330905,0.4550662643834357,3,current_oof_recomputed
 ssr_rcus_uvr,500,base,0.24763293623924254,0.2790119204084352,3,current_base_metrics
 ssr_rcus_uvr,1000,final,0.191251440624396,0.48207309531442766,3,current_oof_recomputed

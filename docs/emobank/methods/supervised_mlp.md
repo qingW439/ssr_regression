@@ -47,12 +47,12 @@ $PY src/baselines/train_m1_clean.py --arm off --budget 500 --seed 0 --fold 0 \
 依赖 clean_v1 标签与 `01_EmoBank/pretrained/roberta-base-uvr-clean`；不使用教师、无标签池或融合目标。
 
 ## 9. 权重格式与输出
-每单元 `readout.pth`（部分历史单元另有 `base.pth`）；同时保存 `result.json` 与 `oof_predictions.parquet`。250 的 s0/f0 原始单元已丢失，只剩历史 3-seed 汇总。
+每单元 `readout.pth`；250 恢复单元同时保存 `base.pth`；同时保存 `result.json` 与 `oof_predictions.parquet`。
 
 ## 10. 三预算及分维度结果
 | 预算 | MAE mean ± sd | CCC mean ± sd | 当前资产 |
 |---:|---:|---:|---|
-| 250 | 0.174793 ± 0.003301 | 0.371905 ± 0.030092 | 14/15 当前；15/15 历史 |
+| 250 | 0.174793 ± 0.003301 | 0.371905 ± 0.030092 | 15/15（250 为恢复重训） |
 | 500 | 0.175637 ± 0.009520 | 0.428564 ± 0.052990 | 15/15 |
 | 1000 | 0.173438 ± 0.002891 | 0.474384 ± 0.019793 | 15/15 |
 
@@ -69,7 +69,7 @@ $PY src/baselines/train_m1_clean.py --arm off --budget 500 --seed 0 --fold 0 \
 这是本地基线，不涉及官方实现差异；其价值是给出同一 UVR/同一数据协议下的监督上界参照。
 
 ## 12. 复现限制
-250 的 s0/f0 缺失导致当前只有 14/15；当前主表不含该 250 预算，历史 15/15 值保留在 `historical_main_24.csv`。
+250 的 s0/f0 已以 RECOVERED_BY_RETRAINING 恢复；单折 MAE 0.190833，3-seed 汇总 0.174793 与历史一致。
 
 ## 13. 备注
 本模型没有独立论文来源，论文写作中应描述为“本项目监督基线”，不能写成外部方法。

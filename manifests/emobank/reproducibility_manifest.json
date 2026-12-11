@@ -1,17 +1,14 @@
 {
-  "created_utc": "2026-12-11T11:09:16.604968+00:00",
+  "created_utc": "2026-12-11T12:30:51.029287+00:00",
   "code_commit_before_archive": "66356161652df2115e7d7b3e63255ac89f171f95",
   "host": "westc:24569",
   "repo": "/root/autodl-tmp/rankup_project/01_EmoBank/code/ssr_compare",
   "dataset_root": "/root/autodl-tmp/rankup_project/01_EmoBank",
   "historical_24_sha256": "02b7026681bc27e994844b89ea521010b32336070b1417de13b5f8763d9ba85e",
-  "current_main_complete_combinations": 22,
+  "current_main_complete_combinations": 24,
   "formal_units_expected": 540,
-  "formal_units_current": 538,
-  "missing_units": [
-    "supervised_mlp_b250_s0_f0",
-    "rcus_uvr_b250_s0_f0"
-  ],
+  "formal_units_current": 540,
+  "missing_units": [],
   "250_clean_labels_sha256": {
     "lb250_s0": "55b3f3e3914b0696aec232b592d7da623eb406f00d9bf09699c891b931031bae",
     "lb250_s1": "36a8c5392b069d2e3cd16ef8529ce295bfb424ef5e55da7d18f56e05f882acad",
@@ -20,7 +17,21 @@
   "other_host_labels": "westb:18174 clean 250 labels have matching SHA256",
   "large_weights": "server only; see ASSET_MANIFEST.csv",
   "finishing_date": "2026-12-11",
-  "pre_finishing_commit": "4e7fa4cd9ebf92c5d4b54335fe6f6afb5da3c516",
+  "pre_recovery_commit": "c084f435d863a78777f37eef1f459bde05f3808e",
+  "recovered_units": [
+    "supervised_mlp_b250_s0_f0",
+    "rcus_uvr_b250_s0_f0"
+  ],
+  "recovery_status": "RECOVERED_BY_RETRAINING",
+  "recovered_single_fold_mae": {
+    "supervised_mlp_b250_s0_f0": 0.19083322087923685,
+    "rcus_uvr_b250_s0_f0": 0.21835858126481375
+  },
+  "historical_3seed_aggregate_mae": {
+    "supervised_mlp_b250_s0_f0": 0.1747925042046441,
+    "rcus_uvr_b250_s0_f0": 0.19498256450229223
+  },
+  "aggregate_difference": 0.0,
   "docs_total": 25,
   "link_repair": {
     "broken_before": 109,
@@ -35,6 +46,5 @@
     "freed_bytes": 23402885120,
     "formal_assets_affected": 0
   },
-  "readout_note": "current readout only; AAN Base N/A; historical 250 rows in historical_readout_250.csv",
-  "training_cost_note": "66 durations from queue logs; 472 UNKNOWN; 2 missing units"
+  "training_cost_note": "66 durations from queue logs; 474 UNKNOWN; no missing units"
 }

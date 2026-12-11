@@ -1,8 +1,8 @@
 <!-- MANUAL_DOC: 本文件为人工技术说明，生成器不得覆盖 -->
 # 归档缺口与适用边界
 
-## 1. 两个误删正式单元
-`supervised_mlp_b250_s0_f0`、`rcus_uvr_b250_s0_f0` 的 result/OOF/权重均未找回；4090、4090D、legacy/recovery 均无副本，旧命名 `rcus_s0_f0`/`sup6_s0_f0` 的指标与历史值不符，不能冒充。当前 250 两模型 14/15；历史 15/15 汇总保留。恢复只能 GPU 重训，且必须标记为恢复产物。
+## 1. 两个已恢复单元
+`supervised_mlp_b250_s0_f0`、`rcus_uvr_b250_s0_f0` 已于 2026-12-11 在独立 staging 中用当前路径修复版本恢复重训，产物标记 `RECOVERED_BY_RETRAINING`，不是原始权重恢复。单折 MAE 分别为 0.190833/0.218359；按 seed 合并后的 3-seed 汇总为 0.174793/0.194983，与历史值完全一致（差 0.0）。历史 24 行表保留，不覆盖。
 
 ## 2. 权重缺口
 - HPL-UVR 250/500 共 30 个本机 checkpoint 缺失（OOF/result 在）；
@@ -13,7 +13,7 @@
 ## 3. 复现缺口
 - clean UVR 从原始 RoBERTa 重建的入口未找到；现有权重可验证、可复用，但不能声称“从零重建完全一致”。
 - `training_cost.csv` 只有 66 个单元有 queue log 耗时；472 个只有 steps/batch/lr；教师/UVR/Readout 耗时未记录，不能填造。
-- 训练代码经过路径/import 修复（wq_paths），未在本轮用 GPU 重新验证端到端训练；恢复两单元时应在独立目录验证后再纳入正式资产。
+- 训练代码经过路径/import 修复（wq_paths）；两个恢复单元已在独立 staging 中做端到端 GPU 验证后才纳入正式资产，其他单元未重新 GPU 验证。
 
 ## 4. 指标口径
 - AAN 无独立 Base，`readout_comparison.csv` 中为 N/A；
@@ -22,11 +22,11 @@
 - 没有正式统计检验，不使用显著性表述。
 
 ## 5. 路径与历史
-- 105 个旧链接已重指；1 个自指环境链接、1 个 lcrankup 断链退役；2 个缺失单元链接移除并登记期望路径；当前非预期失效链接 0。
+- 105 个旧链接已重指；1 个自指环境链接、1 个 lcrankup 断链退役；两个缺失单元链接已在恢复后重建；当前非预期失效链接 0。
 - 4090D 资产未迁移；第二数据集未训练；`02_MixedEmotions/candidates/inews` 是早于本轮任务的外部候选克隆，未参与任何 EmoBank 结果。
 
 ## 6. 方法边界
 HDT-M 在 250/500 最低、1000 非最低；H-U/T-HS/P-CE 在部分预算更好；AAN 采用 pairwise word2vec 而非 RoBERTa+UVR。任何“全面最优”“官方结果”“显著提升”的表述都不被当前证据支持。
 
 ## 7. 当前状态
-`EMOBANK_CPU_ARCHIVE_PASS_PENDING_2_UNIT_RECOVERY`；两个单元恢复并验收后才可标记 540/540，才可创建最终 EmoBank 完成 Tag。
+`EMOBANK_COMPLETED_WITH_KNOWN_ARCHIVE_GAPS`；540/540，最终 Tag `wq-m1-emobank-final-20261211` 已创建。

@@ -134,7 +134,7 @@ $PY tools/archive_emobank.py
 - 缺口：`archive_gaps.csv`
 
 ## 11. 当前无法完整复现的环节
-1. 两个误删单元（只能 GPU 恢复重训，且产物需单独标记）；
+1. 两个误删单元已于 2026-12-11 以 RECOVERED_BY_RETRAINING 恢复；单折指标与历史 3-seed 汇总不可直接比较，汇总差 0.0；
 2. HPL 250/500 的 30 个本机权重缺失（OOF/result 在）；
 3. 分布教师逐折 checkpoint 未定位（180 预测 + 45 融合在）；
 4. 250 点教师权重缺口；
