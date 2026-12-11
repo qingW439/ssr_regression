@@ -11,9 +11,9 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-A = Path('/root/autodl-tmp/rankup_project')
+A = Path('/root/autodl-tmp/rankup_project/01_EmoBank')
 NS = A / 'm1_clean_final'
-REPO = A / 'ssr_compare'
+REPO = A / 'code' / 'ssr_compare'
 sys.path.insert(0, str(REPO))
 sys.path.insert(0, str(REPO / 'src/hdtm'))
 from budget_protocol import BudgetProtocol

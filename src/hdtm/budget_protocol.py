@@ -58,7 +58,7 @@ class BudgetProtocol:
         self.seed = int(seed)
         self.fold = int(fold)
         self.init_kind = init
-        self.root = Path(root or os.environ.get('SSR_ASSETS', '/root/autodl-tmp/rankup_project'))
+        self.root = Path(root or os.environ.get('SSR_ASSETS', '/root/autodl-tmp/rankup_project/01_EmoBank'))
         self.clean = self.root / 'data/emobank_protocol_v2_clean'
         self.unit = (self.root / 'm1_clean_final/formal' / f'lb{self.budget}'
                      / f'init-{self.init_kind}' / 'target-gauss')

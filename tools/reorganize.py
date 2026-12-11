@@ -58,6 +58,8 @@ def build():
     return rows
 
 def main():
+    if (MG/'inventory'/'REORGANIZATION_ACCEPTANCE.json').exists():
+        raise RuntimeError('Archive finalized; do not overwrite manifests. Use reorg_finalize_4090.py.')
     dirs = [EB/'data', EB/'pretrained', EB/'teachers', EB/'results', EB/'manifests', EB/'logs',
             EB/'experiments'/'main', EB/'experiments'/'ablation', EB/'experiments'/'extension',
             ROOT/'02_MixedEmotions'/'data',
@@ -78,14 +80,11 @@ def main():
     link(SH/'repositories'/'third_party', ROOT/'third_party')
     link(SH/'environments'/'envs', ROOT/'envs')
     # teachers / results / logs
-    link(EB/'teachers'/'distribution', CLEAN/'formal'/'lb250'/'init-uvr_clean'/'target-gauss')
-    link(EB/'teachers'/'point', CLEAN/'formal'/'lb500')
-    link(EB/'teachers'/'fused_targets', CLEAN/'formal'/'lb500')
-    link(EB/'results', MATCHED/'reports')
-    link(EB/'logs', MATCHED/'logs_250_1000')
+    link(EB/'results'/'prior_reports', MATCHED/'reports')
+    link(EB/'logs'/'matched_250_1000', MATCHED/'logs_250_1000')
     # history
     link(HI/'old_protocol'/'legacy_runs', ROOT/'legacy_runs')
-    link(HI/'external_original', CLEAN/'external'/'formal')
+    link(HI/'external_original'/'formal', CLEAN/'external'/'formal')
     link(HI/'unresolved'/'m1_cache_gate', ROOT/'m1_cache_gate')
     # README
     (ROOT/'02_MixedEmotions'/'README.md').write_text(
