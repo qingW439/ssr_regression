@@ -85,7 +85,8 @@ def load_unit(key, fam, b, s, f):
     hold = set(BudgetProtocol(b, s, f).outer_hold_ids())
     if set(df['id']) != hold:
         return None, 'gold_mismatch'
-    return df[need].copy(), 'ok'
+    keep = need + [c for c in ('base_V', 'base_A', 'base_D') if c in df.columns]
+    return df[keep].copy(), 'ok'
 
 
 def seed_metrics(key, fam, b, s, which='final'):
