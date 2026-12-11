@@ -1,0 +1,9 @@
+asset,model,budget,seed,fold,issue,host,action
+formal_unit,supervised_mlp,250,0,0,missing_original_unit,westc:24569,original recovery or restricted later retraining
+formal_unit,ssr_rcus_uvr,250,0,0,missing_original_unit,westc:24569,original recovery or restricted later retraining
+HPL-UVR weights,hpl_uvr,250/500,,,30 local checkpoints absent,westc:24569,record only
+distribution teacher checkpoints,,,,,fold weights not located; 180 predictions and 45 fused outputs retained,westc:24569,record only
+point teacher weights,,250,,,not located,westc:24569,record only
+250 ablation/extension weights,,250,,,60 units remain on westb:18174,westb:18174,do not move
+AAN Base,aan,,,,no independent Base metrics,westc:24569,record only
+training cost,,,,,parameter counts and GPU duration not recorded in the available result config; training_cost.csv preserves observed steps/batch and leaves cost fields empty,westc:24569,record only

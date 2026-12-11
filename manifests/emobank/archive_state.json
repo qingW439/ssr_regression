@@ -1,0 +1,11 @@
+{
+  "stage": "EMOBANK_ARCHIVED_PENDING_2_UNIT_RECOVERY",
+  "gpu": "NO_GPU_TRAINING",
+  "dataset2": "DATASET2_PAUSED",
+  "physical": "PHYSICAL_REORGANIZATION_PASS",
+  "archive_repo_branch": "research/wq-compare",
+  "missing_original_units": [
+    "supervised_mlp_b250_s0_f0",
+    "rcus_uvr_b250_s0_f0"
+  ]
+}

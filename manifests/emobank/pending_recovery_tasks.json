@@ -1,0 +1,30 @@
+{
+  "note": "两个正式单元在 CPU 冒烟测试的 rm -rf 清理中被误删；4090/4090D 均无副本，无法恢复原始资产。以下为待恢复训练任务（GPU 恢复后执行，属恢复重训，非新增实验）。",
+  "code_version": "research/wq-compare @ 9df83a5 (含 wq_paths 路径修复；训练代码 train_m1_clean.py / train_rcus_uvr.py 与初训一致)",
+  "units": [
+    {
+      "unit": "supervised_mlp_b250_s0_f0",
+      "model": "Supervised-MLP",
+      "budget": 250, "seed": 0, "fold": 0,
+      "save_base": 0,
+      "outdir": "01_EmoBank/matched/formal/lb250/supervised_mlp/supervised_mlp_b250_s0_f0",
+      "cmd": "train_m1_clean.py --arm off --budget 250 --seed 0 --fold 0 --save-base 0 --targets /dev/null --device cuda --out-dir <outdir>",
+      "status": "PENDING_RETRAIN",
+      "is_recovery_rerun": true
+    },
+    {
+      "unit": "rcus_uvr_b250_s0_f0",
+      "model": "SSR-RCUS-UVR",
+      "budget": 250, "seed": 0, "fold": 0,
+      "save_base": 0,
+      "outdir": "01_EmoBank/matched/formal/lb250/rcus_uvr/rcus_uvr_b250_s0_f0",
+      "cmd": "train_rcus_uvr.py --budget 250 --seed 0 --fold 0 --save-base 0 --device cuda",
+      "status": "PENDING_RETRAIN",
+      "is_recovery_rerun": true
+    }
+  ],
+  "preserved_metrics": {
+    "Supervised-MLP_250": "0.174793 ± 0.003301 (from main_comparison_250_500.csv)",
+    "SSR-RCUS-UVR_250": "0.194983 ± 0.005276 (from main_comparison_250_500.csv)"
+  }
+}

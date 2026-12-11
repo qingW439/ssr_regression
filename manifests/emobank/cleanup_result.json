@@ -1,0 +1,6 @@
+{
+  "deleted_files": 0,
+  "freed_bytes": 0,
+  "formal_assets_affected": 0,
+  "reason": "No candidate passed current-path, protection, dependency and symlink gates; review-only candidate list contains pre-relocation paths."
+}

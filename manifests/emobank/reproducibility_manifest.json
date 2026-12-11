@@ -1,0 +1,22 @@
+{
+  "created_utc": "2026-12-11T11:09:16.604968+00:00",
+  "code_commit_before_archive": "66356161652df2115e7d7b3e63255ac89f171f95",
+  "host": "westc:24569",
+  "repo": "/root/autodl-tmp/rankup_project/01_EmoBank/code/ssr_compare",
+  "dataset_root": "/root/autodl-tmp/rankup_project/01_EmoBank",
+  "historical_24_sha256": "02b7026681bc27e994844b89ea521010b32336070b1417de13b5f8763d9ba85e",
+  "current_main_complete_combinations": 22,
+  "formal_units_expected": 540,
+  "formal_units_current": 538,
+  "missing_units": [
+    "supervised_mlp_b250_s0_f0",
+    "rcus_uvr_b250_s0_f0"
+  ],
+  "250_clean_labels_sha256": {
+    "lb250_s0": "55b3f3e3914b0696aec232b592d7da623eb406f00d9bf09699c891b931031bae",
+    "lb250_s1": "36a8c5392b069d2e3cd16ef8529ce295bfb424ef5e55da7d18f56e05f882acad",
+    "lb250_s2": "ce725aa4f07d0d72ae0fb4d859c3195445d13ef03efa1a7f2d3f02d335b65d55"
+  },
+  "other_host_labels": "westb:18174 clean 250 labels have matching SHA256",
+  "large_weights": "server only; see ASSET_MANIFEST.csv"
+}
