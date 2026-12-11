@@ -1,6 +1,14 @@
 {
-  "deleted_files": 0,
-  "freed_bytes": 0,
+  "plan_rows": 48,
+  "deleted_files": 8,
+  "deleted_bytes": 4006927708,
+  "deduped_files": 40,
+  "deduped_bytes": 20041513700,
+  "skipped_files": 0,
+  "free_before_bytes": 13241782272,
+  "free_after_bytes": 36644667392,
+  "freed_bytes": 23402885120,
   "formal_assets_affected": 0,
-  "reason": "No candidate passed current-path, protection, dependency and symlink gates; review-only candidate list contains pre-relocation paths."
+  "note": "hardlink dedup preserves paths/content; only duplicate inodes removed. deleted items are smoke/failed-run only.",
+  "dedup_method": "hardlink to formal archive; path/content preserved"
 }

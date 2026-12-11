@@ -1,0 +1,4 @@
+scope,items,duration,note
+UVR initialization,1,UNKNOWN,"one shared clean UVR, 94 updates; no wall-clock recorded in INIT_MANIFEST"
+distribution teachers,180,UNKNOWN,"4 teachers x 3 budgets x 3 seeds x 5 folds; predictions kept, per-fold checkpoints absent"
+fused targets,45,"CPU fusion, not GPU training",45 fused targets; cost not attributed to student rows

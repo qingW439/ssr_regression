@@ -1,55 +1,75 @@
+<!-- MANUAL_DOC: 本文件为人工技术说明，生成器不得覆盖 -->
 # Supervised-MLP
 
-## 来源与适配
+## 1. 方法来源
+本地有监督基线；不对应独立外部论文。实现入口 `src/baselines/train_m1_clean.py`（`--arm off`），骨干 `RobertaVADRegressor` 位于 `scripts/vad_research/train_roberta_vad_supervised.py:129`。
 
-本地有监督 MLP 回归基线；不对应独立外部论文。
+## 2. 原始方法核心机制
+本基线只使用有标签数据做三维连续回归，用来回答“不做任何半监督/教师机制时，UVR 初始化的 RoBERTa 能到什么水平”。
 
-当前报告是本仓库 EmoBank 连续 V/A/D 回归实验，不能视为外部论文官方结果。实际训练入口为 `src/baselines/train_m1_clean.py`，编码器和输出头以该源文件为准；共用路径配置在 `src/wq_paths.py`。原论文信息尚未核验的条目保留为归档缺口，不补写猜测。
+## 3. 当前三维 VAD 适配
+RoBERTa-base 经 clean UVR 初始化，attention-mask 均值池化后接 dropout 和两层回归头，输出三维 [0,1] 连续值；没有无标签损失、教师或伪目标。
 
-## 当前网络与损失
+## 4. 实际网络结构
+RoBERTa encoder（UVR-clean）→ mask-aware mean pooling → dropout 0.1 → Linear(h,h) → GELU → Linear(h,3)。Readout 复制同一模型，在训练标签上再做 96 步 L1 微调。
 
-RoBERTa 编码器加三维回归头；有标签 L1，Readout 也为 L1。正式 off arm 不使用无标签损失。
+## 5. 实际损失函数及权重
+主阶段 L1：`L = mean |f(x)-y|`；Readout 仍为 L1。没有无标签项。
 
-## 实际冻结配置
+## 6. 冻结训练配置
+| 项目 | 值 |
+|---|---|
+| arm | off |
+| 主阶段步数 | 3200 |
+| batch size | 16 |
+| 学习率 | 1e-5 |
+| weight decay | 5e-4 |
+| layer decay | 0.75 |
+| Readout | 96 步，lr 5e-6，wd 0.01 |
+| targets | `/dev/null`（off arm 不读取） |
 
-以下配置取自现存单元 `/root/autodl-tmp/rankup_project/01_EmoBank/experiments/main/supervised_mlp/lb250/seed0/fold1/result.json` 的 `result.json`，属于实际运行记录，而非代码默认值；其他预算和折的差异应查 `reports/emobank/experiment_ledger.csv` 指向的逐单元结果。
-
-```json
-{
-  "arm": "off",
-  "seed": 0,
-  "fold": 1,
-  "budget": 250,
-  "save_base": 0,
-  "targets": "/dev/null",
-  "steps": 3200,
-  "batch_size": 16,
-  "lr": 1e-05,
-  "weight_decay": 0.0005,
-  "layer_decay": 0.75,
-  "lambda_u": 0.25,
-  "readout_steps": 96,
-  "readout_lr": 5e-06,
-  "readout_wd": 0.01
-}
+## 7. 训练入口与实际命令
+```bash
+export PROJECT=/root/autodl-tmp/rankup_project
+export SSR_ASSETS="$PROJECT/01_EmoBank"
+export WQ_PROJECT_ROOT="$PROJECT"
+export WQ_DATASET=emobank
+export PY="$PROJECT/04_Shared/environments/envs/rankup/bin/python"
+cd "$SSR_ASSETS/code/ssr_compare"
 ```
 
-入口参数检查：`python src/baselines/train_m1_clean.py --help`。正式运行需使用对应预算、seed、fold 的冻结数据和目标，输出目录应位于 `01_EmoBank/experiments` 映射的原始工作目录；不要覆盖已保存单元。
+```bash
+$PY src/baselines/train_m1_clean.py --arm off --budget 500 --seed 0 --fold 0 \
+  --save-base 0 --targets /dev/null --out-dir "$SSR_ASSETS/matched/formal/lb500/supervised_mlp/supervised_mlp_b500_s0_f0"
+```
 
-## 权重与输出
+## 8. 数据、初始化与教师依赖
+依赖 clean_v1 标签与 `01_EmoBank/pretrained/roberta-base-uvr-clean`；不使用教师、无标签池或融合目标。
 
-逐单元 `result.json`、`oof_predictions.parquet` 及权重位于 `01_EmoBank/experiments/main/supervised_mlp/lb{budget}/seed{seed}/fold{fold}`。精确文件与哈希见 `manifests/emobank/ASSET_MANIFEST.csv`；当前完整性以 `reports/emobank/experiment_ledger.csv` 为准。
+## 9. 权重格式与输出
+每单元 `readout.pth`（部分历史单元另有 `base.pth`）；同时保存 `result.json` 与 `oof_predictions.parquet`。250 的 s0/f0 原始单元已丢失，只剩历史 3-seed 汇总。
 
-## 三预算正式历史结果
-
-| 标签预算 | MAE mean ± sd | CCC mean ± sd | 当前资产 |
+## 10. 三预算及分维度结果
+| 预算 | MAE mean ± sd | CCC mean ± sd | 当前资产 |
 |---:|---:|---:|---|
-| 250 | 0.174793 ± 0.003301 | 0.371905 ± 0.030092 | 历史结果；当前 14/15 |
-| 500 | 0.175637 ± 0.009520 | 0.428564 ± 0.052990 | 15/15 当前可重算 |
-| 1000 | 0.173438 ± 0.002891 | 0.474384 ± 0.019793 | 15/15 当前可重算 |
+| 250 | 0.174793 ± 0.003301 | 0.371905 ± 0.030092 | 14/15 当前；15/15 历史 |
+| 500 | 0.175637 ± 0.009520 | 0.428564 ± 0.052990 | 15/15 |
+| 1000 | 0.173438 ± 0.002891 | 0.474384 ± 0.019793 | 15/15 |
 
-五指标及 V/A/D 原精度结果见 `reports/emobank/historical_main_24.csv`；当前可重算组合见 `main_comparison.csv`。不对缺失折插值。
+500 预算分维度：
+| 维度 | MAE (500) | CCC (500) | Pearson (500) | SRCC (500) |
+|---|---:|---:|---:|---:|
+| V | 0.181061 | 0.660607 | 0.713273 | 0.710130 |
+| A | 0.183885 | 0.399206 | 0.446800 | 0.384900 |
+| D | 0.161966 | 0.225880 | 0.267275 | 0.220601 |
 
-## 复现限制
+500 预算：Base MAE 0.212082 → Readout MAE 0.175637。
 
-250 标签 seed0/fold0 原始结果、OOF 和权重已丢失，保留历史汇总；如需完整重算，只允许标记为恢复重训。
+## 11. 与官方实现 / 原始方法的差异
+这是本地基线，不涉及官方实现差异；其价值是给出同一 UVR/同一数据协议下的监督上界参照。
+
+## 12. 复现限制
+250 的 s0/f0 缺失导致当前只有 14/15；当前主表不含该 250 预算，历史 15/15 值保留在 `historical_main_24.csv`。
+
+## 13. 备注
+本模型没有独立论文来源，论文写作中应描述为“本项目监督基线”，不能写成外部方法。

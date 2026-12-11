@@ -1,0 +1,5 @@
+model,budget,which,mae_mean,ccc_mean,source_status
+supervised_mlp,250,final,0.1747925042046441,0.37190485040476334,historical_24
+ssr_rcus_uvr,250,final,0.19498256450229223,0.4285124705979668,historical_24
+supervised_mlp,250,base,0.20207299942440457,0.23636031814037484,historical_base
+ssr_rcus_uvr,250,base,0.2422276314629449,0.28397841360840786,historical_base

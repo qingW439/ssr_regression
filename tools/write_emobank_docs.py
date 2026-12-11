@@ -18,12 +18,18 @@ hist_mech=rows('historical_mechanism_15.csv')
 ext=rows('historical_extension_3.csv')
 current=rows('main_comparison.csv')
 ledger=rows('experiment_ledger.csv')
-def write(path,text): path.write_text(text.strip()+'\n',encoding='utf-8')
+def write(path,text):
+ if path.exists() and '<!-- MANUAL_DOC:' in path.read_text(encoding='utf-8'):
+  print('skip manual doc',path); return
+ path.write_text(text.strip()+'\n',encoding='utf-8')
 def cfg(group,key):
  for r in ledger:
   if r['group']==group and r['model']==key and r['status']=='complete':
    x=json.loads(Path(r['result_path']).read_text())
-   return x.get('config',{}),r
+   c=x.get('config')
+   if not isinstance(c,dict):
+    c={k:x[k] for k in ('steps','batch_size','lr','weight_decay','wd','layer_decay','lambda_u','lam','readout_steps','readout_lr','readout_wd','ema_decay','cons_weight','warmup') if k in x}
+   return c,r
  return {},{}
 def score(table,key):
  out=['| 标签预算 | MAE mean ± sd | CCC mean ± sd | 当前资产 |','|---:|---:|---:|---|']
@@ -36,7 +42,7 @@ def score(table,key):
 
 source={
  'supervised_mlp':('src/baselines/train_m1_clean.py','--arm off','本地有监督 MLP 回归基线；不对应独立外部论文。'),
- 'aan':('src/baselines/train_aan.py','','私有/共享注意力与梯度反转判别器的三维 RoBERTa+UVR 重实现。原论文：Zhu et al., ACL 2019, https://aclanthology.org/P19-1045/；参考公开 notebook：https://github.com/sriyash421/Adversarial-Attention。该 notebook 不完整，本实现不是作者官方代码。'),
+ 'aan':('src/external/aan_pairwise.py','','正式 45 个 AAN 单元为 pairwise word2vec 适配（非 RoBERTa）；src/baselines/train_aan.py 是未用于正式结果的 RoBERTa 重实现。私有/共享注意力与梯度反转判别器的三维 RoBERTa+UVR 重实现。原论文：Zhu et al., ACL 2019, https://aclanthology.org/P19-1045/；参考公开 notebook：https://github.com/sriyash421/Adversarial-Attention。该 notebook 不完整，本实现不是作者官方代码。'),
  'mean_teacher':('src/matched/train_mean_teacher.py','','EMA 教师及一致性损失的 RoBERTa 三维回归适配。原方法：Tarvainen & Valpola, NeurIPS 2017, https://arxiv.org/abs/1703.01780'),
  'rankup_rda_uvr':('src/matched/train_rankuprda_uvr.py','','辅助排序分类与回归分布对齐的适配。原论文：Huang et al., NeurIPS 2024, https://proceedings.nips.cc/paper_files/paper/2024/hash/c26a8494fe31695db965ae8b7244b7c1-Abstract-Conference.html；官方代码：https://github.com/pm25/semi-supervised-regression'),
  'hpl_uvr':('src/baselines/train_hpl.py','','异方差伪标签路线的本地适配。原论文：Sun et al., NeurIPS 2025, https://proceedings.neurips.cc/paper_files/paper/2025/hash/30a129d6b8e4229d1ed6d90a65ee1a76-Abstract-Conference.html；官方代码：https://github.com/sxq11/Heteroscedastic-Pseudo-Labels'),

@@ -5,25 +5,38 @@ This repository holds the frozen first-dataset research code, configurations, te
 ## Formal scope and current integrity
 
 - Main comparison: Supervised-MLP, AAN, Mean Teacher, RankUp+RDA-UVR, HPL-UVR, SSR-RCUS-UVR, H-S, HDT-M; budgets 250/500/1000, each with 3 seeds × 5 folds.
-- Mechanism controls: H-S, H-U, T-HS, HDT-D, HDT-M. P-CE is a separate extension.
+- Mechanism controls: H-S, H-U, T-HS, HDT-D, HDT-M; P-CE is a separate initialization extension.
 - Expected 540 unique formal units; **538 current valid units**. The two missing original units are `supervised_mlp_b250_s0_f0` and `rcus_uvr_b250_s0_f0`.
-- `reports/emobank/main_comparison.csv` has 22 currently fully recomputable model×budget rows. `historical_main_24.csv` preserves the original 24-row result without claiming all original assets still exist.
+- `reports/emobank/main_comparison.csv` has 22 currently fully recomputable model×budget rows. `historical_main_24.csv` preserves the original 24-row result; `historical_main_27.csv` adds the historical SRV-SLSTM row set. Neither is merged into the formal eight-model table.
+- AAN is formally the pairwise word2vec adaptation (`src/external/aan_pairwise.py`), not the RoBERTa `src/baselines/train_aan.py`; see `docs/emobank/methods/aan.md`.
+
+## Research documents
+
+- `docs/research/`: overview, HDT-M method, dataset protocol, UVR initialization, teacher framework, baseline methods, ablation design, experiment protocol, experiment results, reproducibility, asset inventory, limitations.
+- `docs/emobank/methods/`: one technical document per formal model.
+- `docs/emobank/ablations/`: H-U, T-HS, HDT-D, P-CE and overview.
+- `docs/history/train_uvr_v2_3f9355.py`: historical UVR-v2 training source only; not a clean-protocol rebuild recipe.
+
+## Results and manifests
+
+- Current metrics: `reports/emobank/`; unit coverage: `experiment_ledger.csv`; training cost: `training_cost.csv` and `training_cost_shared.csv`.
+- Readout: `readout_comparison.csv` (current models only, AAN Base = N/A); historical 250 rows: `historical_readout_250.csv`.
+- Asset identities, link repair, cleanup and recovery: `manifests/emobank/` and `reports/emobank/archive_gaps.csv`.
+- 2026-12-11 finishing: 105 stale symlinks repointed, 2 missing-unit links removed, 2 obsolete links retired, 0 unexpected broken links; 8 smoke/failed-run files deleted and 40 duplicate point-teacher weights hardlink-deduplicated (~21.8 GiB freed); formal assets untouched.
 
 ## Entry points
 
-- Research and method notes: `docs/research/`, `docs/emobank/methods/`, `docs/emobank/ablations/`.
-- Current and historical metrics: `reports/emobank/`; unit coverage: `experiment_ledger.csv`.
-- Asset identities and gaps: `manifests/emobank/` and `reports/emobank/archive_gaps.csv`.
-- Code: `src/`; result generation: `tools/archive_emobank.py`; path configuration: `src/wq_paths.py`.
+- Code: `src/`; path configuration: `src/wq_paths.py`; result generation: `tools/archive_emobank.py`; aggregation: `tools/compare_results.py`.
 - Environment: `requirements.txt`, `env/requirements-rankup.txt`; execution notes: `docs/research/REPRODUCIBILITY.md`.
+- Large weights, raw data, teacher caches and Python environments remain on the research server under `/root/autodl-tmp/rankup_project/01_EmoBank`. The 250-label ablation/extension weights on westb:18174 remain there. Repository manifests refer to them by path and hash; Git does not contain their bytes.
 
-Large weights, raw data, teacher caches, and Python environments remain on the research server under `/root/autodl-tmp/rankup_project/01_EmoBank`. The 250-label ablation and extension weights on westb:18174 remain there. Repository manifests refer to them by path and hash; Git does not contain their bytes.
+## Branches and tags
 
-## Branches
-
-- `research/wq-formal`: frozen HDT-M core.
-- `research/wq-compare`: this EmoBank comparison and archive.
+- `research/wq-compare`: this EmoBank archive and finishing commit.
+- `research/wq-formal`: frozen HDT-M core (pushed to origin as the frozen branch).
 - `research/wq-dataset2`: paused; no new work.
-- Historical branches and existing milestone tags remain intact.
+- Existing milestone tags `wq-m1-final-20261210`, `wq-m1-expansion-20261211` are preserved and pushed as existing tags. No final EmoBank completion tag is created until the two missing units are recovered.
 
-This archive does not launch GPU training. Only the two missing units may later be considered for explicitly labeled recovery retraining. See `docs/research/LIMITATIONS_AND_GAPS.md` for other weight and reproducibility limits.
+## Current state
+
+`EMOBANK_CPU_ARCHIVE_PASS_PENDING_2_UNIT_RECOVERY`. No GPU training is running; only the two missing units may later be recovered by explicitly labeled recovery retraining. HPL-UVR 250/500 checkpoints, distribution-teacher per-fold checkpoints, 250 point-teacher weights and the clean-UVR rebuild entry remain documented gaps. See `docs/research/LIMITATIONS_AND_GAPS.md`.

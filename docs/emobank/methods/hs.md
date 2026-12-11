@@ -1,54 +1,73 @@
+<!-- MANUAL_DOC: 本文件为人工技术说明，生成器不得覆盖 -->
 # H-S
 
-## 来源与适配
+## 1. 方法来源
+本项目内部直方图监督学生基线；入口 `src/baselines/train_hist.py --arm hs`。无外部论文。
 
-直方图监督学生基线；本项目内部机制对照。
+## 2. 原始方法核心机制
+把连续标签表示成 20 bin 的分布，用交叉熵监督，再用修正解码回连续值；用来隔离“分布表示 + 直方图头”本身的贡献。
 
-当前报告是本仓库 EmoBank 连续 V/A/D 回归实验，不能视为外部论文官方结果。实际训练入口为 `src/baselines/train_hist.py`，编码器和输出头以该源文件为准；共用路径配置在 `src/wq_paths.py`。原论文信息尚未核验的条目保留为归档缺口，不补写猜测。
+## 3. 当前三维 VAD 适配
+RoBERTa+UVR → HistHead（3×20 logits）；标签通过高斯 bin mass（σ=1/20，边界反射）构造目标分布；推理用 `decode_corrected`。
 
-## 当前网络与损失
+## 4. 实际网络结构
+`HistVAD`（`src/baselines/train_hist.py:52`）：RoBERTa → mask pooling → dropout → HistHead（h→h GELU→3×20）。
 
-UVR 初始化的 RoBERTa、3×20 直方图头；标签高斯分布交叉熵，修正解码。
+## 5. 实际损失函数及权重
+`L = CE(t(y), log_softmax(logits))`，`t` 为高斯 bin mass；无无标签项（H-S）。Readout 为 96 步 L1。
 
-## 实际冻结配置
+## 6. 冻结训练配置
+| 项目 | 值 |
+|---|---|
+| bins | 20 |
+| 主阶段步数 | 3200 |
+| batch size | 16 |
+| lr / wd / layer decay | 1e-5 / 5e-4 / 0.75 |
+| lambda_u | 0.25（H-S 未使用） |
+| Readout | 96 步，lr 5e-6，wd 0.01 |
 
-以下配置取自现存单元 `/root/autodl-tmp/rankup_project/01_EmoBank/experiments/main/hs/lb250/seed0/fold0/result.json` 的 `result.json`，属于实际运行记录，而非代码默认值；其他预算和折的差异应查 `reports/emobank/experiment_ledger.csv` 指向的逐单元结果。
-
-```json
-{
-  "budget": 250,
-  "arm": "hs",
-  "seed": 0,
-  "fold": 0,
-  "targets": null,
-  "steps": 3200,
-  "batch_size": 16,
-  "lr": 1e-05,
-  "weight_decay": 0.0005,
-  "layer_decay": 0.75,
-  "lambda_u": 0.25,
-  "readout_steps": 96,
-  "readout_lr": 5e-06,
-  "readout_wd": 0.01
-}
+## 7. 训练入口与实际命令
+```bash
+export PROJECT=/root/autodl-tmp/rankup_project
+export SSR_ASSETS="$PROJECT/01_EmoBank"
+export WQ_PROJECT_ROOT="$PROJECT"
+export WQ_DATASET=emobank
+export PY="$PROJECT/04_Shared/environments/envs/rankup/bin/python"
+cd "$SSR_ASSETS/code/ssr_compare"
 ```
 
-入口参数检查：`python src/baselines/train_hist.py --help`。正式运行需使用对应预算、seed、fold 的冻结数据和目标，输出目录应位于 `01_EmoBank/experiments` 映射的原始工作目录；不要覆盖已保存单元。
+```bash
+$PY src/baselines/train_hist.py --arm hs --budget 500 --seed 0 --fold 0 \
+  --out-dir "$SSR_ASSETS/m1_clean_final/formal/lb500/init-uvr_clean/target-gauss/students/hs_s0_f0"
+```
 
-## 权重与输出
+## 8. 数据、初始化与教师依赖
+clean_v1 标签 + UVR；H-S 不使用无标签数据或教师。
 
-逐单元 `result.json`、`oof_predictions.parquet` 及权重位于 `01_EmoBank/experiments/main/hs/lb{budget}/seed{seed}/fold{fold}`。精确文件与哈希见 `manifests/emobank/ASSET_MANIFEST.csv`；当前完整性以 `reports/emobank/experiment_ledger.csv` 为准。
+## 9. 权重格式与输出
+每单元 `base.pth` + `readout.pth`；另有 `diagnostic_median/raw` 指标保存在 result.json 中但不作为正式结果。
 
-## 三预算正式历史结果
-
-| 标签预算 | MAE mean ± sd | CCC mean ± sd | 当前资产 |
+## 10. 三预算及分维度结果
+| 预算 | MAE mean ± sd | CCC mean ± sd | 当前资产 |
 |---:|---:|---:|---|
-| 250 | 0.175297 ± 0.003501 | 0.394016 ± 0.049049 | 15/15 当前可重算 |
-| 500 | 0.171400 ± 0.006602 | 0.478308 ± 0.038040 | 15/15 当前可重算 |
-| 1000 | 0.171826 ± 0.001715 | 0.498063 ± 0.011854 | 15/15 当前可重算 |
+| 250 | 0.175297 ± 0.003501 | 0.394016 ± 0.049049 | 15/15 |
+| 500 | 0.171400 ± 0.006602 | 0.478308 ± 0.038040 | 15/15 |
+| 1000 | 0.171826 ± 0.001715 | 0.498063 ± 0.011854 | 15/15 |
 
-五指标及 V/A/D 原精度结果见 `reports/emobank/historical_main_24.csv`；当前可重算组合见 `main_comparison.csv`。不对缺失折插值。
+500 预算分维度：
+| 维度 | MAE (500) | CCC (500) | Pearson (500) | SRCC (500) |
+|---|---:|---:|---:|---:|
+| V | 0.171440 | 0.720813 | 0.744160 | 0.730738 |
+| A | 0.181757 | 0.434542 | 0.474726 | 0.400836 |
+| D | 0.161004 | 0.279570 | 0.311665 | 0.268935 |
 
-## 复现限制
+500 预算：Base MAE 0.214685 → Readout MAE 0.171400。
 
-具体权重可用性按资产清单逐单元检查。
+## 11. 与官方实现 / 原始方法的差异
+无外部官方实现；它是 HDT-M 的监督消融基线，不是论文方法。
+
+## 12. 复现限制
+不能把 H-S 当作外部基线；其 250 的 15 个单元结果完整。
+
+## 13. 备注
+无。

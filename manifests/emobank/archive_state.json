@@ -1,5 +1,5 @@
 {
-  "stage": "EMOBANK_ARCHIVED_PENDING_2_UNIT_RECOVERY",
+  "stage": "EMOBANK_CPU_ARCHIVE_PASS_PENDING_2_UNIT_RECOVERY",
   "gpu": "NO_GPU_TRAINING",
   "dataset2": "DATASET2_PAUSED",
   "physical": "PHYSICAL_REORGANIZATION_PASS",
@@ -7,5 +7,23 @@
   "missing_original_units": [
     "supervised_mlp_b250_s0_f0",
     "rcus_uvr_b250_s0_f0"
-  ]
+  ],
+  "link_repair": {
+    "broken_before": 109,
+    "repointed": 105,
+    "missing_unit_links_removed": 2,
+    "obsolete_links_retired": 2,
+    "broken_after": 0
+  },
+  "cleanup": {
+    "deleted_files": 8,
+    "deduped_files": 40,
+    "freed_bytes": 23402885120,
+    "formal_assets_affected": 0
+  },
+  "training_cost": {
+    "known_durations": 66,
+    "unknown_durations": 472,
+    "missing_units": 2
+  }
 }

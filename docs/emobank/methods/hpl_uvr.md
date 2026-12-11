@@ -1,58 +1,75 @@
+<!-- MANUAL_DOC: 本文件为人工技术说明，生成器不得覆盖 -->
 # HPL-UVR
 
-## 来源与适配
+## 1. 方法来源
+原方法：Sun et al., NeurIPS 2025, Heteroscedastic Pseudo Labels；官方代码 https://github.com/sxq11/Heteroscedastic-Pseudo-Labels。适配入口 `src/baselines/train_hpl.py`。
 
-异方差伪标签路线的本地适配。原论文：Sun et al., NeurIPS 2025, https://proceedings.neurips.cc/paper_files/paper/2025/hash/30a129d6b8e4229d1ed6d90a65ee1a76-Abstract-Conference.html；官方代码：https://github.com/sxq11/Heteroscedastic-Pseudo-Labels
+## 2. 原始方法核心机制
+用异方差不确定性学习器为无标签伪标签逐样本、逐维加权，并通过双层优化让不确定性适配当前回归头，降低错误伪标签的影响。
 
-当前报告是本仓库 EmoBank 连续 V/A/D 回归实验，不能视为外部论文官方结果。实际训练入口为 `src/baselines/train_hpl.py`，编码器和输出头以该源文件为准；共用路径配置在 `src/wq_paths.py`。原论文信息尚未核验的条目保留为归档缺口，不补写猜测。
+## 3. 当前三维 VAD 适配
+RoBERTa+UVR 回归器 + 轻量不确定性学习器；弱视图为干净文本，强视图为 15% token mask；内层用标签 MSE 与无标签异方差项更新头，外层用带标签数据与不确定性正则更新学习器。
 
-## 当前网络与损失
+## 4. 实际网络结构
+`HPLModel`（`src/baselines/train_hpl.py:80`）：RoBERTa → mask pooling → dropout → Linear-GELU-Linear(3)。`UncertaintyLearner`（:64）：6→128→3，输入为 `[error, prediction]`，Xavier 初始化。
 
-RoBERTa 回归器与不确定性学习器；内层有标签 MSE、无标签异方差一致性项，外层不确定性损失由源码的双层更新实现，Readout 用 L1。
+## 5. 实际损失函数及权重
+内层 `MSE(pred_lb,y_lb) + w_ulb * mean(exp(-u)/2 * (pred_s-pred_w)^2)`；外层 `MSE(pred_unc,y_unc) - lambda2 * mean(u)`；`w_ulb=1.0`，`lambda2=1.0`，`inner_every=5`，`mask_p=0.15`。
 
-## 实际冻结配置
+## 6. 冻结训练配置
+| 项目 | 值 |
+|---|---|
+| 主阶段步数 | 3200 |
+| batch size | 16 |
+| encoder lr / wd / layer decay | 1e-5 / 5e-4 / 0.75 |
+| fc_lr / unc_lr | 1e-4 / 1e-4 |
+| w_ulb / lambda2 | 1.0 / 1.0 |
+| mask probability | 0.15 |
+| inner_every | 5 |
+| Readout | 96 步，lr 5e-6，wd 0.01 |
 
-以下配置取自现存单元 `/root/autodl-tmp/rankup_project/01_EmoBank/experiments/main/hpl_uvr/lb250/seed0/fold0/result.json` 的 `result.json`，属于实际运行记录，而非代码默认值；其他预算和折的差异应查 `reports/emobank/experiment_ledger.csv` 指向的逐单元结果。
-
-```json
-{
-  "budget": 250,
-  "seed": 0,
-  "fold": 0,
-  "steps": 3200,
-  "batch_size": 16,
-  "lr": 1e-05,
-  "fc_lr": 0.0001,
-  "unc_lr": 0.0001,
-  "weight_decay": 0.0005,
-  "layer_decay": 0.75,
-  "w_ulb": 1.0,
-  "lambda2": 1.0,
-  "mask_p": 0.15,
-  "inner_every": 5,
-  "readout_steps": 96,
-  "readout_lr": 5e-06,
-  "readout_wd": 0.01
-}
+## 7. 训练入口与实际命令
+```bash
+export PROJECT=/root/autodl-tmp/rankup_project
+export SSR_ASSETS="$PROJECT/01_EmoBank"
+export WQ_PROJECT_ROOT="$PROJECT"
+export WQ_DATASET=emobank
+export PY="$PROJECT/04_Shared/environments/envs/rankup/bin/python"
+cd "$SSR_ASSETS/code/ssr_compare"
 ```
 
-入口参数检查：`python src/baselines/train_hpl.py --help`。正式运行需使用对应预算、seed、fold 的冻结数据和目标，输出目录应位于 `01_EmoBank/experiments` 映射的原始工作目录；不要覆盖已保存单元。
+```bash
+$PY src/baselines/train_hpl.py --budget 1000 --seed 0 --fold 0 \
+  --out-dir "$SSR_ASSETS/m1_clean_final/formal/lb1000/init-uvr_clean/target-gauss/students/hpl_s0_f0"
+```
 
-## 权重与输出
+## 8. 数据、初始化与教师依赖
+clean_v1 标签 + 6000 无标签文本 + UVR；不需要教师或融合目标。
 
-逐单元 `result.json`、`oof_predictions.parquet` 及权重位于 `01_EmoBank/experiments/main/hpl_uvr/lb{budget}/seed{seed}/fold{fold}`。精确文件与哈希见 `manifests/emobank/ASSET_MANIFEST.csv`；当前完整性以 `reports/emobank/experiment_ledger.csv` 为准。
+## 9. 权重格式与输出
+每单元 `base.pth` + `readout.pth`；250/500 的 30 个本机 checkpoint 缺失（OOF/result 在），因此这两档不能直接推理。
 
-## 三预算正式历史结果
-
-| 标签预算 | MAE mean ± sd | CCC mean ± sd | 当前资产 |
+## 10. 三预算及分维度结果
+| 预算 | MAE mean ± sd | CCC mean ± sd | 当前资产 |
 |---:|---:|---:|---|
-| 250 | 0.173358 ± 0.003488 | 0.376789 ± 0.041894 | 15/15 当前可重算 |
-| 500 | 0.169235 ± 0.006902 | 0.458255 ± 0.037974 | 15/15 当前可重算 |
-| 1000 | 0.165657 ± 0.002712 | 0.501632 ± 0.011862 | 15/15 当前可重算 |
+| 250 | 0.173358 ± 0.003488 | 0.376789 ± 0.041894 | 15/15 |
+| 500 | 0.169235 ± 0.006902 | 0.458255 ± 0.037974 | 15/15 |
+| 1000 | 0.165657 ± 0.002712 | 0.501632 ± 0.011862 | 15/15 |
 
-五指标及 V/A/D 原精度结果见 `reports/emobank/historical_main_24.csv`；当前可重算组合见 `main_comparison.csv`。不对缺失折插值。
+500 预算分维度：
+| 维度 | MAE (500) | CCC (500) | Pearson (500) | SRCC (500) |
+|---|---:|---:|---:|---:|
+| V | 0.170768 | 0.684910 | 0.741292 | 0.745170 |
+| A | 0.178616 | 0.428997 | 0.488121 | 0.416384 |
+| D | 0.158322 | 0.260856 | 0.311842 | 0.263650 |
 
-## 复现限制
+500 预算：Base MAE 0.207367 → Readout MAE 0.169235。
 
-具体权重可用性按资产清单逐单元检查。
-HPL-UVR 的 250/500 共 30 个本机 checkpoint 缺失，虽有 OOF 和结果，也不能声称可直接推理。
+## 11. 与官方实现 / 原始方法的差异
+原论文用于图像/分类式半监督；这里改为三维文本回归，骨干为 RoBERTa+UVR，强视图为 token mask，外层仍保留官方双层结构。
+
+## 12. 复现限制
+250/500 权重缺口是当前最实质的推理限制；1000 的三档结果与权重均完整。
+
+## 13. 备注
+无。

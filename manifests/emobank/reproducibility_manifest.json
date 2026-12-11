@@ -18,5 +18,23 @@
     "lb250_s2": "ce725aa4f07d0d72ae0fb4d859c3195445d13ef03efa1a7f2d3f02d335b65d55"
   },
   "other_host_labels": "westb:18174 clean 250 labels have matching SHA256",
-  "large_weights": "server only; see ASSET_MANIFEST.csv"
+  "large_weights": "server only; see ASSET_MANIFEST.csv",
+  "finishing_date": "2026-12-11",
+  "pre_finishing_commit": "4e7fa4cd9ebf92c5d4b54335fe6f6afb5da3c516",
+  "docs_total": 25,
+  "link_repair": {
+    "broken_before": 109,
+    "repointed": 105,
+    "missing_unit_links_removed": 2,
+    "obsolete_links_retired": 2,
+    "broken_after": 0
+  },
+  "cleanup": {
+    "deleted_files": 8,
+    "deduped_files": 40,
+    "freed_bytes": 23402885120,
+    "formal_assets_affected": 0
+  },
+  "readout_note": "current readout only; AAN Base N/A; historical 250 rows in historical_readout_250.csv",
+  "training_cost_note": "66 durations from queue logs; 472 UNKNOWN; 2 missing units"
 }

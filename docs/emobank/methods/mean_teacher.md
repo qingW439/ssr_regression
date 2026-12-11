@@ -1,39 +1,73 @@
+<!-- MANUAL_DOC: 本文件为人工技术说明，生成器不得覆盖 -->
 # Mean Teacher
 
-## 来源与适配
+## 1. 方法来源
+原方法：Tarvainen & Valpola, NeurIPS 2017, https://arxiv.org/abs/1703.01780。当前适配入口 `src/matched/train_mean_teacher.py`。
 
-EMA 教师及一致性损失的 RoBERTa 三维回归适配。原方法：Tarvainen & Valpola, NeurIPS 2017, https://arxiv.org/abs/1703.01780
+## 2. 原始方法核心机制
+用学生权重的指数滑动平均（EMA）作为教师，在无标签文本上对学生加扰动后的预测与教师干净预测做一致性约束，从而利用无标签数据。
 
-当前报告是本仓库 EmoBank 连续 V/A/D 回归实验，不能视为外部论文官方结果。实际训练入口为 `src/matched/train_mean_teacher.py`，编码器和输出头以该源文件为准；共用路径配置在 `src/wq_paths.py`。原论文信息尚未核验的条目保留为归档缺口，不补写猜测。
+## 3. 当前三维 VAD 适配
+学生与教师都是 UVR 初始化的 RoBERTa 三维回归器；教师不反传，只做 EMA。无标签弱视图为原文本，强视图为 15% token 随机 mask。
 
-## 当前网络与损失
+## 4. 实际网络结构
+RoBERTa encoder → mask-aware mean pooling → dropout → 回归头（h→h→3，GELU）；教师是同一模型的 EMA 副本；Readout 从教师权重复制后在训练标签上做 L1 微调。
 
-RoBERTa 三维回归学生；EMA 权重教师提供一致性目标。有标签 L1 加 warmup 后的无标签 MSE，cons_weight、ema_decay、warmup 取逐单元 config。
+## 5. 实际损失函数及权重
+`L = L1(f_s(x_l), y_l) + cons_weight * warmup(t) * MSE(f_s(x_u^strong), f_t(x_u^weak))`，其中 `cons_weight=0.1`，`warmup(t)=min(t/1280,1)`，EMA decay 0.99。
 
-## 实际冻结配置
+## 6. 冻结训练配置
+| 项目 | 值 |
+|---|---|
+| 主阶段步数 | 3200 |
+| batch size | 16 |
+| lr / wd / layer decay | 1e-5 / 5e-4 / 0.75 |
+| EMA decay | 0.99 |
+| consistency weight | 0.1 |
+| warmup | 1280 步 |
+| Readout | 96 步，lr 5e-6，wd 0.01 |
 
-以下配置取自现存单元 `/root/autodl-tmp/rankup_project/01_EmoBank/experiments/main/mean_teacher/lb250/seed0/fold0/result.json` 的 `result.json`，属于实际运行记录，而非代码默认值；其他预算和折的差异应查 `reports/emobank/experiment_ledger.csv` 指向的逐单元结果。
-
-```json
-{}
+## 7. 训练入口与实际命令
+```bash
+export PROJECT=/root/autodl-tmp/rankup_project
+export SSR_ASSETS="$PROJECT/01_EmoBank"
+export WQ_PROJECT_ROOT="$PROJECT"
+export WQ_DATASET=emobank
+export PY="$PROJECT/04_Shared/environments/envs/rankup/bin/python"
+cd "$SSR_ASSETS/code/ssr_compare"
 ```
 
-入口参数检查：`python src/matched/train_mean_teacher.py --help`。正式运行需使用对应预算、seed、fold 的冻结数据和目标，输出目录应位于 `01_EmoBank/experiments` 映射的原始工作目录；不要覆盖已保存单元。
+```bash
+$PY src/matched/train_mean_teacher.py --budget 500 --seed 0 --fold 0 --save-base 0
+```
 
-## 权重与输出
+## 8. 数据、初始化与教师依赖
+clean_v1 标签 + 6000 无标签文本 + UVR；无教师 checkpoint（教师由学生 EMA 在线产生）。
 
-逐单元 `result.json`、`oof_predictions.parquet` 及权重位于 `01_EmoBank/experiments/main/mean_teacher/lb{budget}/seed{seed}/fold{fold}`。精确文件与哈希见 `manifests/emobank/ASSET_MANIFEST.csv`；当前完整性以 `reports/emobank/experiment_ledger.csv` 为准。
+## 9. 权重格式与输出
+每单元 `base.pth`（学生）、`teacher.pth`（EMA 教师）、`readout.pth`；500 预算同时保留三份，250/1000 部分单元只保留 readout/base，具体见资产清单。
 
-## 三预算正式历史结果
-
-| 标签预算 | MAE mean ± sd | CCC mean ± sd | 当前资产 |
+## 10. 三预算及分维度结果
+| 预算 | MAE mean ± sd | CCC mean ± sd | 当前资产 |
 |---:|---:|---:|---|
-| 250 | 0.174869 ± 0.005413 | 0.375629 ± 0.043380 | 15/15 当前可重算 |
-| 500 | 0.174758 ± 0.007635 | 0.435339 ± 0.045192 | 15/15 当前可重算 |
-| 1000 | 0.172913 ± 0.003333 | 0.478878 ± 0.016862 | 15/15 当前可重算 |
+| 250 | 0.174869 ± 0.005413 | 0.375629 ± 0.043380 | 15/15 |
+| 500 | 0.174758 ± 0.007635 | 0.435339 ± 0.045192 | 15/15 |
+| 1000 | 0.172913 ± 0.003333 | 0.478878 ± 0.016862 | 15/15 |
 
-五指标及 V/A/D 原精度结果见 `reports/emobank/historical_main_24.csv`；当前可重算组合见 `main_comparison.csv`。不对缺失折插值。
+500 预算分维度：
+| 维度 | MAE (500) | CCC (500) | Pearson (500) | SRCC (500) |
+|---|---:|---:|---:|---:|
+| V | 0.181760 | 0.660251 | 0.711643 | 0.702862 |
+| A | 0.181795 | 0.417878 | 0.468601 | 0.409675 |
+| D | 0.160720 | 0.227889 | 0.271406 | 0.227749 |
 
-## 复现限制
+500 预算：Base MAE 0.212470 → Readout MAE 0.174758。
 
-具体权重可用性按资产清单逐单元检查。
+## 11. 与官方实现 / 原始方法的差异
+原论文面向分类；这里改为连续三维回归，一致性用 MSE 而非 KL，强视图用 token mask 而非图像增强。
+
+## 12. 复现限制
+EMA 教师是训练副产物，不是独立预训练教师；当前资产清单中的“教师”缺口指的是分布教师，不包括本模型的 EMA 权重。
+
+## 13. 备注
+无。
