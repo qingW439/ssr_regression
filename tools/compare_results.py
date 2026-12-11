@@ -11,12 +11,14 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-A = Path('/root/autodl-tmp/rankup_project/01_EmoBank')
-NS = A / 'm1_clean_final'
-REPO = A / 'code' / 'ssr_compare'
+REPO = Path('/root/autodl-tmp/rankup_project/01_EmoBank/code/ssr_compare')
 sys.path.insert(0, str(REPO))
+sys.path.insert(0, str(REPO / 'src'))
 sys.path.insert(0, str(REPO / 'src/hdtm'))
+import wq_paths
 from budget_protocol import BudgetProtocol
+A = wq_paths.DATASET_ROOT
+NS = A / 'm1_clean_final'
 
 DIMS = ('V', 'A', 'D')
 BUDGETS = (250, 500, 1000)
@@ -30,7 +32,6 @@ MODELS = [
     ('rankup_rda_uvr', 'RankUp+RDA-UVR', 'matched'),
     ('hpl', 'HPL-UVR', 'internal_hpl'),
     ('rcus_uvr', 'SSR-RCUS-UVR', 'matched'),
-    ('srv_slstm', 'SRV-SLSTM', 'matched'),
     ('hs', 'H-S', 'internal'),
     ('hdtm', 'HDT-M', 'internal'),
 ]
