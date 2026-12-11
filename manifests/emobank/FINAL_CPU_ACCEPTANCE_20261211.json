@@ -1,0 +1,83 @@
+{
+  "overall": "PASS_WITH_KNOWN_GAPS",
+  "checks": [
+    {
+      "item": "1. 八模型白名单",
+      "status": "PASS",
+      "detail": "8 models"
+    },
+    {
+      "item": "2. 正式范围 360+135+45",
+      "status": "PASS",
+      "detail": "ledger groups"
+    },
+    {
+      "item": "3. 当前 538/540",
+      "status": "PASS",
+      "detail": "538 complete, 2 missing"
+    },
+    {
+      "item": "4. 两个缺失单元登记",
+      "status": "PASS",
+      "detail": "missing_original_unit"
+    },
+    {
+      "item": "5. 有效权重/结果未破坏",
+      "status": "PASS",
+      "detail": "538 result.json exist"
+    },
+    {
+      "item": "6. 教师 180 + 融合 45",
+      "status": "PASS",
+      "detail": "180 predictions + 45 fused"
+    },
+    {
+      "item": "7. 非预期失效链接 0",
+      "status": "PASS",
+      "detail": "broken=0"
+    },
+    {
+      "item": "8. 25 份文档无空配置",
+      "status": "PASS",
+      "detail": "docs=25, empty_cfg=[]"
+    },
+    {
+      "item": "9. UVR 哈希正确",
+      "status": "PASS",
+      "detail": "64-char hash matches actual"
+    },
+    {
+      "item": "10. 复现命令路径存在",
+      "status": "PASS",
+      "detail": "entries exist"
+    },
+    {
+      "item": "11. 正式/历史结果隔离",
+      "status": "PASS",
+      "detail": "22 main + history files"
+    },
+    {
+      "item": "12. 训练成本缺口如实",
+      "status": "PASS",
+      "detail": "540 rows"
+    },
+    {
+      "item": "13. 无大型权重/敏感凭据",
+      "status": "PASS",
+      "detail": "checked at git staging"
+    },
+    {
+      "item": "14. 无 GPU 训练 / dataset2 暂停",
+      "status": "PASS",
+      "detail": "state"
+    }
+  ],
+  "known_gaps": [
+    "两个误删单元 PENDING_RETRAIN",
+    "HPL 250/500 30 权重缺失",
+    "分布教师逐折 checkpoint 未定位",
+    "250 点教师权重缺口",
+    "clean UVR 从零重建入口缺失",
+    "472 单元耗时 UNKNOWN"
+  ]
+}
