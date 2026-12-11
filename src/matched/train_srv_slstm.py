@@ -212,7 +212,7 @@ def main():
             out.append(o.float().cpu())
         return torch.cat(out).numpy()
 
-    hi = torch.from_numpy(ho_ids); hp = torch.from_numpy(ho_pos); hl = torch.from_numpy(ho_lens)
+    hi = torch.from_numpy(ho_ids).to(dev); hp = torch.from_numpy(ho_pos).to(dev); hl = torch.from_numpy(ho_lens).to(dev)
     base_ho = pred(hi, hp, hl)
     out = OUT_ROOT / f'lb{a.budget}' / 'srv_slstm' / f'srv_slstm_b{a.budget}_s{a.seed}_f{a.fold}'
     out.mkdir(parents=True, exist_ok=True)
