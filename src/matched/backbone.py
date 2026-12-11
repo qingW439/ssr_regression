@@ -10,6 +10,8 @@ from __future__ import annotations
 import random
 import sys
 from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import wq_paths
 
 import numpy as np
 import pandas as pd
@@ -17,8 +19,6 @@ import torch
 import torch.nn as nn
 from transformers import AutoModel
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-import wq_paths
 
 A = wq_paths.DATASET_ROOT
 REPO = A / 'code' / 'ssr_compare'
