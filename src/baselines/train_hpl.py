@@ -35,7 +35,7 @@ from torch.utils.data import DataLoader, Dataset
 from transformers import AutoModel, AutoTokenizer
 
 REPO = Path(__file__).resolve().parents[2]
-ASSETS = Path(os.environ.get('SSR_ASSETS', '/root/autodl-tmp/rankup_project'))
+ASSETS = Path(os.environ.get('SSR_ASSETS', '/root/autodl-tmp/rankup_project/01_EmoBank'))
 ROOT = ASSETS
 sys.path.insert(0, str(REPO))
 sys.path.insert(0, str(REPO / 'src/hdtm'))

@@ -27,8 +27,8 @@ import torch.nn.functional as F
 from torch.utils.data import DataLoader, Dataset
 import nltk
 
-A = Path('/root/autodl-tmp/rankup_project')
-REPO = A / 'ssr_compare'
+A = Path('/root/autodl-tmp/rankup_project/01_EmoBank')
+REPO = A / 'code' / 'ssr_compare'
 sys.path.insert(0, str(REPO)); sys.path.insert(0, str(REPO / 'src')); sys.path.insert(0, str(REPO / 'src/hdtm'))
 from budget_protocol import BudgetProtocol  # noqa: E402
 from backbone import DIMS, set_seed, metrics  # noqa: E402

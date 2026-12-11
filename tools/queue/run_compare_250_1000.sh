@@ -3,8 +3,8 @@
 set -u
 set -o pipefail
 PY=${PY:-/root/autodl-tmp/rankup_project/envs/rankup/bin/python}
-REPO=${REPO:-/root/autodl-tmp/rankup_project/ssr_compare}
-ROOT=${ROOT:-/root/autodl-tmp/rankup_project}
+REPO=${REPO:-/root/autodl-tmp/rankup_project/01_EmoBank/code/ssr_compare}
+ROOT=${ROOT:-/root/autodl-tmp/rankup_project/01_EmoBank}
 OUT=${OUT:-$ROOT/matched/formal}
 LOG=${LOG:-$ROOT/matched/logs_250_1000}
 QUARANTINE=${QUARANTINE:-$ROOT/matched/quarantine}

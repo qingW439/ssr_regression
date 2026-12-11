@@ -16,8 +16,8 @@ import torch
 import torch.nn as nn
 from transformers import AutoModel
 
-A = Path('/root/autodl-tmp/rankup_project')
-REPO = A / 'ssr_clean'
+A = Path('/root/autodl-tmp/rankup_project/01_EmoBank')
+REPO = A / 'code' / 'ssr_compare'
 UVR = A / 'pretrained/roberta-base-uvr-clean'
 DIMS = ('V', 'A', 'D')
 

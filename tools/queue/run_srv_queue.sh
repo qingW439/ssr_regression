@@ -1,8 +1,8 @@
 #!/bin/bash
 set -u
 PY=/root/autodl-tmp/rankup_project/envs/rankup/bin/python
-REPO=/root/autodl-tmp/rankup_project/ssr_compare
-ROOT=/root/autodl-tmp/rankup_project
+REPO=/root/autodl-tmp/rankup_project/01_EmoBank/code/ssr_compare
+ROOT=/root/autodl-tmp/rankup_project/01_EmoBank
 LOG=$ROOT/matched/logs_srv
 mkdir -p "$LOG"
 cd "$REPO" || exit 70
