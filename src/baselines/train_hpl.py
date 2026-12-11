@@ -23,6 +23,8 @@ import hashlib
 import json
 import os
 import sys
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import wq_paths
 from pathlib import Path
 
 import higher
@@ -35,7 +37,7 @@ from torch.utils.data import DataLoader, Dataset
 from transformers import AutoModel, AutoTokenizer
 
 REPO = Path(__file__).resolve().parents[2]
-ASSETS = Path(os.environ.get('SSR_ASSETS', '/root/autodl-tmp/rankup_project/01_EmoBank'))
+ASSETS = wq_paths.DATASET_ROOT
 ROOT = ASSETS
 sys.path.insert(0, str(REPO))
 sys.path.insert(0, str(REPO / 'src/hdtm'))
@@ -43,7 +45,7 @@ from budget_protocol import BudgetProtocol  # noqa: E402
 from semilearn.datasets.nlp_datasets.emobank import GoldData, TextCollator  # noqa: E402
 from scripts.vad_research.train_roberta_vad_supervised import set_seed  # noqa: E402
 
-UVR = ROOT / 'pretrained/roberta-base-uvr-clean'
+UVR = wq_paths.PRETRAINED_ROOT / 'roberta-base-uvr-clean'
 DIMS = ('V', 'A', 'D')
 MASK_ID = 50264  # roberta-base <mask>
 

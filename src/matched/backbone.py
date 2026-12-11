@@ -8,6 +8,7 @@ pooling + Dropout + Linear(h,h)-GELU-Linear(h,3) regression head. Ranking models
 from __future__ import annotations
 
 import random
+import sys
 from pathlib import Path
 
 import numpy as np
@@ -16,7 +17,10 @@ import torch
 import torch.nn as nn
 from transformers import AutoModel
 
-A = Path('/root/autodl-tmp/rankup_project/01_EmoBank')
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import wq_paths
+
+A = wq_paths.DATASET_ROOT
 REPO = A / 'code' / 'ssr_compare'
 UVR = A / 'pretrained/roberta-base-uvr-clean'
 DIMS = ('V', 'A', 'D')

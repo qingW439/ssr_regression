@@ -10,6 +10,8 @@ import argparse
 import copy
 import json
 import sys
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import wq_paths
 from pathlib import Path
 
 import numpy as np
@@ -19,7 +21,7 @@ import torch.nn.functional as F
 from torch.utils.data import DataLoader, Dataset
 from transformers import AutoTokenizer
 
-A = Path('/root/autodl-tmp/rankup_project/01_EmoBank')
+A = wq_paths.DATASET_ROOT
 REPO = A / 'code' / 'ssr_compare'
 sys.path.insert(0, str(REPO))
 sys.path.insert(0, str(REPO / 'src'))
@@ -31,7 +33,7 @@ from semilearn.datasets.nlp_datasets.emobank import GoldData, TextCollator  # no
 from scripts.vad_research.train_roberta_vad_supervised import RobertaVADRegressor  # noqa: E402
 from backbone import UVR, DIMS, set_seed, metrics  # noqa: E402
 
-OUT_ROOT = A / 'matched' / 'formal' / 'lb500'
+OUT_ROOT = wq_paths.OUTPUT_ROOT / 'formal' / 'lb500'
 
 
 class UDS(Dataset):

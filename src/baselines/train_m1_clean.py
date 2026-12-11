@@ -15,15 +15,15 @@ import torch.nn.functional as F
 from torch.utils.data import DataLoader, Dataset
 from transformers import AutoTokenizer
 
-ROOT = Path('/root/autodl-tmp/rankup_project/01_EmoBank')
+ROOT = wq_paths.DATASET_ROOT
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'hdtm'))
 from semilearn.datasets.nlp_datasets.emobank import GoldData, TextCollator, read_gold  # noqa: E402
 from scripts.vad_research.train_roberta_vad_supervised import RobertaVADRegressor, set_seed
 from budget_protocol import BudgetProtocol  # noqa: E402
 
-UVR = ROOT/'pretrained/roberta-base-uvr-clean'
-A = ROOT/'matched'
+UVR = wq_paths.PRETRAINED_ROOT / 'roberta-base-uvr-clean'
+A = wq_paths.OUTPUT_ROOT
 DIMS = ('V','A','D')
 
 

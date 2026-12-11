@@ -8,6 +8,8 @@ Adds the common 96-step L1 readout. Saves base.pth / readout.pth / result.json /
 import argparse
 import json
 import sys
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import wq_paths
 from pathlib import Path
 
 import numpy as np
@@ -17,7 +19,7 @@ import torch.nn.functional as F
 from torch.utils.data import DataLoader, Dataset
 from transformers import AutoTokenizer
 
-A = Path('/root/autodl-tmp/rankup_project/01_EmoBank')
+A = wq_paths.DATASET_ROOT
 REPO = A / 'code' / 'ssr_compare'
 sys.path.insert(0, str(REPO))
 sys.path.insert(0, str(REPO / 'src'))
@@ -30,7 +32,7 @@ from semilearn.datasets.nlp_datasets.emobank import GoldData, TextCollator  # no
 from rda_hook import RDAHook  # noqa: E402
 from backbone import UVR, DIMS, RobertaVADArc, layerwise_groups, metrics, set_seed, predict_arc  # noqa: E402
 
-OUT_ROOT = A / 'matched' / 'formal' / 'lb500'
+OUT_ROOT = wq_paths.OUTPUT_ROOT / 'formal' / 'lb500'
 
 
 class DS(Dataset):
