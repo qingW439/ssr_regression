@@ -8,6 +8,7 @@ layer decay 0.75, then a 96-step supervised readout; predicts holdout and the
 import argparse
 import copy
 import json
+import os
 import sys
 from pathlib import Path
 
@@ -23,8 +24,9 @@ from semilearn.datasets.nlp_datasets.emobank import GoldData, TextCollator
 from scripts.vad_research.train_roberta_vad_supervised import RobertaVADRegressor, set_seed
 from budget_protocol import BudgetProtocol
 
-A = Path('/root/autodl-tmp/rankup_project')
-UVR = A / 'pretrained/roberta-base-uvr-clean'
+A = Path(os.environ.get('WQ_PROJECT_ROOT', '/root/autodl-tmp/rankup_project'))
+E = A / '01_EmoBank'
+UVR = E / 'pretrained/roberta-base-uvr-clean'
 
 
 def param_groups(model, base_lr, decay):
