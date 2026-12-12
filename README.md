@@ -1,3 +1,5 @@
+> **Frozen reproduction branch (2026-12-12).** This branch contains the original RankUp reproduction work only: official RankUp/RankUp+RDA code and the Yelp Review 250-label reproduction records. It is **not** the first-innovation formal branch. Formal EmoBank code/results live on `research/wq-m1`; no HPL or SSR-RCUS independent reproduction is claimed here. Do not retrain on this branch.
+
 <!-- Improved compatibility of back to top link: See: https://github.com/othneildrew/Best-README-Template/pull/73 -->
 
 <a id="readme-top"></a>
