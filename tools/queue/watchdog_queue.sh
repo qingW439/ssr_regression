@@ -1,6 +1,6 @@
 #!/bin/bash
 # Restart-on-death watchdog: only acts when the queue process is gone.
-cd /root/autodl-tmp/rankup_project/ssr_compare
+cd /root/autodl-tmp/rankup_project/04_Shared/repositories/wq_m1
 LOG=/root/autodl-tmp/rankup_project/matched/logs_250_1000/queue.log
 for i in $(seq 1 3000); do
   n1=$(find /root/autodl-tmp/rankup_project/matched/formal/lb250 /root/autodl-tmp/rankup_project/matched/formal/lb1000 -name result.json 2>/dev/null | wc -l)

@@ -27,7 +27,7 @@ UVR 编码器、clean_v1 数据、3200 步主训练、96 步 Readout、优化器
 export PROJECT=/root/autodl-tmp/rankup_project
 export SSR_ASSETS="$PROJECT/01_EmoBank"
 export PY="$PROJECT/04_Shared/environments/envs/rankup/bin/python"
-cd "$SSR_ASSETS/code/ssr_compare"
+cd "$PROJECT/04_Shared/repositories/wq_m1"
 ```
 
 ```bash

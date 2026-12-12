@@ -11,7 +11,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-REPO = Path('/root/autodl-tmp/rankup_project/01_EmoBank/code/ssr_compare')
+REPO = Path('/root/autodl-tmp/rankup_project/04_Shared/repositories/wq_m1')
 sys.path.insert(0, str(REPO))
 sys.path.insert(0, str(REPO / 'src'))
 sys.path.insert(0, str(REPO / 'src/hdtm'))

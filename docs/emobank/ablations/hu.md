@@ -28,7 +28,7 @@
 export PROJECT=/root/autodl-tmp/rankup_project
 export SSR_ASSETS="$PROJECT/01_EmoBank"
 export PY="$PROJECT/04_Shared/environments/envs/rankup/bin/python"
-cd "$SSR_ASSETS/code/ssr_compare"
+cd "$PROJECT/04_Shared/repositories/wq_m1"
 ```
 
 ```bash

@@ -32,10 +32,10 @@ This repository holds the frozen first-dataset research code, configurations, te
 
 ## Branches and tags
 
-- `research/wq-compare`: this EmoBank archive and finishing commit.
-- `research/wq-formal`: frozen HDT-M core (pushed to origin as the frozen branch).
-- `research/wq-dataset2`: paused; no new work.
-- Existing milestone tags `wq-m1-final-20261210`, `wq-m1-expansion-20261211` are preserved and pushed as existing tags. Final EmoBank archive tag `wq-m1-emobank-final-20261211` is created after the two units were recovered.
+- `research/wq-m1`: **single formal first-innovation branch**; EmoBank is frozen here and dataset2 will use this same branch with separate data/config/results.
+- `archive/wq-history`: frozen history archive in the main repository worktree.
+- `rankup-reproduction`: original-method reproduction branch.
+- Existing milestone tags `wq-m1-final-20261210`, `wq-m1-expansion-20261211` are preserved and pushed as existing tags. Final EmoBank archive tag `wq-m1-emobank-final-20261211` points to the frozen EmoBank result. Formal code now lives at `04_Shared/repositories/wq_m1`; `01_EmoBank/code/ssr_compare` is a compatibility symlink.
 
 ## Current state
 

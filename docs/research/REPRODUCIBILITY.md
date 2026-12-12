@@ -11,7 +11,7 @@ export SSR_ASSETS="$PROJECT/01_EmoBank"
 export WQ_PROJECT_ROOT="$PROJECT"
 export WQ_DATASET=emobank
 export PY="$PROJECT/04_Shared/environments/envs/rankup/bin/python"
-cd "$SSR_ASSETS/code/ssr_compare"
+cd "$PROJECT/04_Shared/repositories/wq_m1"
 "$PY" -V && "$PY" -m pip check
 ```
 

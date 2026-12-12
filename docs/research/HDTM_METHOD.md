@@ -61,7 +61,7 @@ Base：主训练 3200 步后的模型，在外层留出上输出 `base_*`。Read
 export PROJECT=/root/autodl-tmp/rankup_project
 export SSR_ASSETS="$PROJECT/01_EmoBank"
 export PY="$PROJECT/04_Shared/environments/envs/rankup/bin/python"
-cd "$SSR_ASSETS/code/ssr_compare"
+cd "$PROJECT/04_Shared/repositories/wq_m1"
 $PY src/hdtm/train_hdt.py --arm hdtm --budget 500 --seed 0 --fold 0 \
   --fused "$SSR_ASSETS/m1_clean_final/formal/lb500/init-uvr_clean/target-gauss/fused/B_s0_f0.npz" \
   --out-dir "$SSR_ASSETS/m1_clean_final/formal/lb500/init-uvr_clean/target-gauss/students/hdtm_s0_f0"

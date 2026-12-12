@@ -3,7 +3,7 @@
 # Mutex lock prevents a second supervisor. State is persisted to JSON.
 set -u
 ROOT=/root/autodl-tmp/rankup_project
-REPO=$ROOT/ssr_compare
+REPO=$ROOT/04_Shared/repositories/wq_m1
 LOG=$ROOT/matched/logs_250_1000
 STATE=$LOG/harness_state.json
 LOCK=$LOG/harness.lock

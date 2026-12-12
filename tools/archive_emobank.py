@@ -14,7 +14,7 @@ import pandas as pd
 
 ROOT = Path('/root/autodl-tmp/rankup_project')
 E = ROOT / '01_EmoBank'
-REPO = E / 'code/ssr_compare'
+REPO = ROOT / '04_Shared/repositories/wq_m1'
 OUT = REPO / 'reports/emobank'
 MAN = REPO / 'manifests/emobank'
 SERVER = E / 'results'
