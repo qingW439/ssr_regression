@@ -59,12 +59,17 @@ Base：主训练 3200 步后的模型，在外层留出上输出 `base_*`。Read
 ## 13. 训练命令
 ```bash
 export PROJECT=/root/autodl-tmp/rankup_project
-export SSR_ASSETS="$PROJECT/01_EmoBank"
+export REPRO="$PROJECT/06_Management/repro_runs/20261212"
+export REPRO_OUT="$REPRO/out"
+# 先按 docs/research/REPRODUCIBILITY.md 建立 staging 链接
+export SSR_ASSETS="$REPRO/01_EmoBank"
+export WQ_PROJECT_ROOT="$REPRO"
+export WQ_DATASET=emobank
 export PY="$PROJECT/04_Shared/environments/envs/rankup/bin/python"
 cd "$PROJECT/04_Shared/repositories/wq_m1"
 $PY src/hdtm/train_hdt.py --arm hdtm --budget 500 --seed 0 --fold 0 \
-  --fused "$SSR_ASSETS/m1_clean_final/formal/lb500/init-uvr_clean/target-gauss/fused/B_s0_f0.npz" \
-  --out-dir "$SSR_ASSETS/m1_clean_final/formal/lb500/init-uvr_clean/target-gauss/students/hdtm_s0_f0"
+  --fused "$REPRO_OUT/fused/B_s0_f0.npz" \
+  --out-dir "$REPRO_OUT/students/hdtm_s0_f0"
 ```
 
 ## 14. 推理

@@ -32,12 +32,12 @@ cd "$PROJECT/04_Shared/repositories/wq_m1"
 
 ```bash
 $PY src/hdtm/pretrain_vad_repr.py --mode pce --budget 500 --seed 0 --fold 0 \
-  --fused "$SSR_ASSETS/m1_clean_final/formal/lb500/init-uvr_clean/target-gauss/fused/B_s0_f0.npz" \
-  --out "$SSR_ASSETS/m1_clean_final/formal/lb500/init-uvr_clean/target-gauss/pretrain/pce_s0_f0.pth"
+  --fused "$REPRO_OUT/fused/B_s0_f0.npz" \
+  --out "$REPRO_OUT/pretrain/pce_s0_f0.pth"
 $PY src/hdtm/train_hdt.py --arm hdtm --budget 500 --seed 0 --fold 0 \
-  --encoder-init "$SSR_ASSETS/m1_clean_final/formal/lb500/init-uvr_clean/target-gauss/pretrain/pce_s0_f0.pth" \
-  --fused "$SSR_ASSETS/m1_clean_final/formal/lb500/init-uvr_clean/target-gauss/fused/B_s0_f0.npz" \
-  --out-dir "$SSR_ASSETS/m1_clean_final/formal/lb500/init-uvr_clean/target-gauss/students/pce_s0_f0"
+  --encoder-init "$REPRO_OUT/pretrain/pce_s0_f0.pth" \
+  --fused "$REPRO_OUT/fused/B_s0_f0.npz" \
+  --out-dir "$REPRO_OUT/students/pce_s0_f0"
 ```
 
 ## 7. 三预算结果

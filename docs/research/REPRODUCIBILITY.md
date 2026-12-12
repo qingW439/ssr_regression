@@ -7,8 +7,14 @@
 - 依赖：`requirements.txt`（上游）与 `env/requirements-rankup.txt`（冻结版本）。本轮不重装/升级。
 ```bash
 export PROJECT=/root/autodl-tmp/rankup_project
-export SSR_ASSETS="$PROJECT/01_EmoBank"
-export WQ_PROJECT_ROOT="$PROJECT"
+export REPRO="$PROJECT/06_Management/repro_runs/20261212"
+export REPRO_OUT="$REPRO/out"
+mkdir -p "$REPRO/01_EmoBank/matched" "$REPRO_OUT" "$REPRO_OUT/teachers" "$REPRO_OUT/fused" "$REPRO_OUT/students" "$REPRO_OUT/point_teachers" "$REPRO_OUT/pretrain"
+ln -sfn "$PROJECT/01_EmoBank/data" "$REPRO/01_EmoBank/data"
+ln -sfn "$PROJECT/01_EmoBank/pretrained" "$REPRO/01_EmoBank/pretrained"
+ln -sfn "$PROJECT/01_EmoBank/m1_clean_final" "$REPRO/01_EmoBank/m1_clean_final"
+export SSR_ASSETS="$REPRO/01_EmoBank"
+export WQ_PROJECT_ROOT="$REPRO"
 export WQ_DATASET=emobank
 export PY="$PROJECT/04_Shared/environments/envs/rankup/bin/python"
 cd "$PROJECT/04_Shared/repositories/wq_m1"
@@ -38,7 +44,7 @@ clean UVR 只复用现有权重；clean 协议训练入口未找到，不能从�
 ```bash
 for j in 0 1 2 3; do
   $PY tools/train_point_teacher.py --budget 500 --seed 0 --fold 0 --j $j \
-    --out "$SSR_ASSETS/m1_clean_final/point_teachers/lb500/B_s0_f0_j$j.npz"
+    --out "$REPRO_OUT/point_teachers/lb500/B_s0_f0_j$j.npz"
 done
 ```
 
@@ -46,23 +52,24 @@ done
 ```bash
 for j in 0 1 2 3; do
   $PY src/hdtm/train_teacher_hist.py --budget 500 --seed 0 --fold 0 --j $j --target gauss \
-    --out "$SSR_ASSETS/m1_clean_final/formal/lb500/init-uvr_clean/target-gauss/teachers/B_s0_f0_j$j.npz"
+    --out "$REPRO_OUT/teachers/B_s0_f0_j$j.npz"
 done
 ```
 
 ## 5. 融合
 ```bash
-$PY src/hdtm/make_fused_fold.py --budget 500 --seed 0 --fold 0
-# 默认输出 .../target-gauss/fused/B_s0_f0.npz
+$PY src/hdtm/make_fused_fold.py --budget 500 --seed 0 --fold 0 \
+  --teacher-dir "$REPRO_OUT/teachers" \
+  --out "$REPRO_OUT/fused/B_s0_f0.npz"
 ```
 
 ## 6. 八模型训练
 ```bash
 # Supervised-MLP
 $PY src/baselines/train_m1_clean.py --arm off --budget 500 --seed 0 --fold 0 --save-base 0 \
-  --targets /dev/null --out-dir "$SSR_ASSETS/matched/formal/lb500/supervised_mlp/supervised_mlp_b500_s0_f0"
+  --targets /dev/null --out-dir "$REPRO/01_EmoBank/matched/formal/lb500/supervised_mlp/supervised_mlp_b500_s0_f0"
 # AAN（pairwise word2vec，正式实现）
-EXT_OUT_ROOT="$SSR_ASSETS/m1_clean_final/external/formal" $PY src/external/aan_pairwise.py \
+EXT_OUT_ROOT="$REPRO_OUT/external" $PY src/external/aan_pairwise.py \
   --budget 500 --seed 0 --fold 0 --epochs 10 --batch-size 64
 # Mean Teacher
 $PY src/matched/train_mean_teacher.py --budget 500 --seed 0 --fold 0 --save-base 0
@@ -70,33 +77,33 @@ $PY src/matched/train_mean_teacher.py --budget 500 --seed 0 --fold 0 --save-base
 $PY src/matched/train_rankuprda_uvr.py --budget 500 --seed 0 --fold 0 --save-base 0
 # HPL-UVR（输出目录必须显式给出）
 $PY src/baselines/train_hpl.py --budget 1000 --seed 0 --fold 0 \
-  --out-dir "$SSR_ASSETS/m1_clean_final/formal/lb1000/init-uvr_clean/target-gauss/students/hpl_s0_f0"
+  --out-dir "$REPRO_OUT/students/hpl_s0_f0"
 # SSR-RCUS-UVR
 $PY src/matched/train_rcus_uvr.py --budget 500 --seed 0 --fold 0 --save-base 0
 # H-S
 $PY src/baselines/train_hist.py --arm hs --budget 500 --seed 0 --fold 0 \
-  --out-dir "$SSR_ASSETS/m1_clean_final/formal/lb500/init-uvr_clean/target-gauss/students/hs_s0_f0"
+  --out-dir "$REPRO_OUT/students/hs_s0_f0"
 # HDT-M
 $PY src/hdtm/train_hdt.py --arm hdtm --budget 500 --seed 0 --fold 0 \
-  --fused "$SSR_ASSETS/m1_clean_final/formal/lb500/init-uvr_clean/target-gauss/fused/B_s0_f0.npz" \
-  --out-dir "$SSR_ASSETS/m1_clean_final/formal/lb500/init-uvr_clean/target-gauss/students/hdtm_s0_f0"
+  --fused "$REPRO_OUT/fused/B_s0_f0.npz" \
+  --out-dir "$REPRO_OUT/students/hdtm_s0_f0"
 ```
 
 ## 7. 机制变体
 ```bash
 $PY src/baselines/train_hist.py --arm hu --budget 500 --seed 0 --fold 0 \
   --targets "$SSR_ASSETS/m1_clean_final/targets/point/B_s0_f0.npz" \
-  --out-dir "$SSR_ASSETS/m1_clean_final/formal/lb500/init-uvr_clean/target-gauss/students/hu_s0_f0"
+  --out-dir "$REPRO_OUT/students/hu_s0_f0"
 $PY src/baselines/train_m1_clean.py --arm raw --budget 500 --seed 0 --fold 0 \
   --targets "$SSR_ASSETS/m1_clean_final/targets/hist/B_s0_f0.npz" \
-  --out-dir "$SSR_ASSETS/m1_clean_final/formal/lb500/init-uvr_clean/target-gauss/students/ths_s0_f0"
+  --out-dir "$REPRO_OUT/students/ths_s0_f0"
 $PY src/hdtm/train_hdt.py --arm hdtd --budget 500 --seed 0 --fold 0 \
-  --fused "$SSR_ASSETS/m1_clean_final/formal/lb500/init-uvr_clean/target-gauss/fused/B_s0_f0.npz" \
-  --out-dir "$SSR_ASSETS/m1_clean_final/formal/lb500/init-uvr_clean/target-gauss/students/hdtd_s0_f0"
+  --fused "$REPRO_OUT/fused/B_s0_f0.npz" \
+  --out-dir "$REPRO_OUT/students/hdtd_s0_f0"
 # P-CE：先 P-CE 预训练，再 HDT-M + encoder-init
 $PY src/hdtm/pretrain_vad_repr.py --mode pce --budget 500 --seed 0 --fold 0 \
-  --fused "$SSR_ASSETS/m1_clean_final/formal/lb500/init-uvr_clean/target-gauss/fused/B_s0_f0.npz" \
-  --out "$SSR_ASSETS/m1_clean_final/formal/lb500/init-uvr_clean/target-gauss/pretrain/pce_s0_f0.pth"
+  --fused "$REPRO_OUT/fused/B_s0_f0.npz" \
+  --out "$REPRO_OUT/pretrain/pce_s0_f0.pth"
 ```
 
 ## 8. 推理与权重加载
@@ -118,15 +125,15 @@ PY
 
 ## 9. OOF 评价与汇总
 ```bash
-# 主对比/机制/扩展的 seed 级汇总；会写 matched/reports
+# 只读复现核对；在 staging 环境中写 staging/matched/reports
 $PY tools/compare_results.py
-# 生成 reports/emobank 的归档表（会重写同名文件）
-$PY tools/archive_emobank.py
+# tools/archive_emobank.py 是正式归档写入器，会重写仓库 reports/emobank；
+# 复现流程不要运行它。
 ```
 正式资产在服务器 `01_EmoBank/results` 与仓库 `reports/emobank`；运行前先 `git status`，运行后核对 diff，不要把临时输出写进正式单元目录。
 
 ## 10. 汇总入口
-- 主表：`reports/emobank/main_comparison.csv`（22 行）、`historical_main_24.csv`、`historical_main_27.csv`
+- 主表：`reports/emobank/main_comparison.csv`（24 行）、`historical_main_24.csv`、`historical_main_27.csv`
 - 分维度：`dimension_results.csv`；seed：`seed_results.csv`；fold：`fold_results.csv`
 - 机制/扩展：`ablation_results.csv` / `extension_results.csv`
 - Readout：`readout_comparison.csv` + `historical_readout_250.csv`
@@ -142,4 +149,4 @@ $PY tools/archive_emobank.py
 6. 4090D 上 60 个 250 消融/扩展权重不在本机。
 
 ## 12. 隔离要求
-示例训练/推理输出一律写到 `$SCRATCH` 或 `/tmp/...`，不要写 `01_EmoBank/experiments`、`01_EmoBank/matched`、`01_EmoBank/m1_clean_final` 下的正式目录；正式聚合会重写 `reports/emobank`，运行前先确认工作树干净。
+示例训练/推理输出一律写到 `$REPRO_OUT`；`$REPRO/01_EmoBank/data`、`pretrained`、`m1_clean_final` 只作为只读符号链接。不要写 `01_EmoBank/experiments`、`01_EmoBank/matched`、`01_EmoBank/m1_clean_final` 下的正式目录。`tools/archive_emobank.py` 会重写正式 `reports/emobank`，复现时不要运行。

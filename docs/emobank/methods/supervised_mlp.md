@@ -31,8 +31,11 @@ RoBERTa encoder（UVR-clean）→ mask-aware mean pooling → dropout 0.1 → Li
 ## 7. 训练入口与实际命令
 ```bash
 export PROJECT=/root/autodl-tmp/rankup_project
-export SSR_ASSETS="$PROJECT/01_EmoBank"
-export WQ_PROJECT_ROOT="$PROJECT"
+export REPRO="$PROJECT/06_Management/repro_runs/20261212"
+export REPRO_OUT="$REPRO/out"
+# 先按 docs/research/REPRODUCIBILITY.md 建立 $REPRO/01_EmoBank staging 链接
+export SSR_ASSETS="$REPRO/01_EmoBank"
+export WQ_PROJECT_ROOT="$REPRO"
 export WQ_DATASET=emobank
 export PY="$PROJECT/04_Shared/environments/envs/rankup/bin/python"
 cd "$PROJECT/04_Shared/repositories/wq_m1"
@@ -40,7 +43,7 @@ cd "$PROJECT/04_Shared/repositories/wq_m1"
 
 ```bash
 $PY src/baselines/train_m1_clean.py --arm off --budget 500 --seed 0 --fold 0 \
-  --save-base 0 --targets /dev/null --out-dir "$SSR_ASSETS/matched/formal/lb500/supervised_mlp/supervised_mlp_b500_s0_f0"
+  --save-base 0 --targets /dev/null --out-dir "$REPRO/01_EmoBank/matched/formal/lb500/supervised_mlp/supervised_mlp_b500_s0_f0"
 ```
 
 ## 8. 数据、初始化与教师依赖

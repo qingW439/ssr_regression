@@ -29,8 +29,11 @@
 ## 7. 训练入口与实际命令
 ```bash
 export PROJECT=/root/autodl-tmp/rankup_project
-export SSR_ASSETS="$PROJECT/01_EmoBank"
-export WQ_PROJECT_ROOT="$PROJECT"
+export REPRO="$PROJECT/06_Management/repro_runs/20261212"
+export REPRO_OUT="$REPRO/out"
+# 先按 docs/research/REPRODUCIBILITY.md 建立 $REPRO/01_EmoBank staging 链接
+export SSR_ASSETS="$REPRO/01_EmoBank"
+export WQ_PROJECT_ROOT="$REPRO"
 export WQ_DATASET=emobank
 export PY="$PROJECT/04_Shared/environments/envs/rankup/bin/python"
 cd "$PROJECT/04_Shared/repositories/wq_m1"

@@ -29,8 +29,11 @@ RoBERTa+UVR → HistHead（3×20 logits）；标签通过高斯 bin mass（σ=1/
 ## 7. 训练入口与实际命令
 ```bash
 export PROJECT=/root/autodl-tmp/rankup_project
-export SSR_ASSETS="$PROJECT/01_EmoBank"
-export WQ_PROJECT_ROOT="$PROJECT"
+export REPRO="$PROJECT/06_Management/repro_runs/20261212"
+export REPRO_OUT="$REPRO/out"
+# 先按 docs/research/REPRODUCIBILITY.md 建立 $REPRO/01_EmoBank staging 链接
+export SSR_ASSETS="$REPRO/01_EmoBank"
+export WQ_PROJECT_ROOT="$REPRO"
 export WQ_DATASET=emobank
 export PY="$PROJECT/04_Shared/environments/envs/rankup/bin/python"
 cd "$PROJECT/04_Shared/repositories/wq_m1"
@@ -38,7 +41,7 @@ cd "$PROJECT/04_Shared/repositories/wq_m1"
 
 ```bash
 $PY src/baselines/train_hist.py --arm hs --budget 500 --seed 0 --fold 0 \
-  --out-dir "$SSR_ASSETS/m1_clean_final/formal/lb500/init-uvr_clean/target-gauss/students/hs_s0_f0"
+  --out-dir "$REPRO_OUT/students/hs_s0_f0"
 ```
 
 ## 8. 数据、初始化与教师依赖

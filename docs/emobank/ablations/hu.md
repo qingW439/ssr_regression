@@ -34,7 +34,7 @@ cd "$PROJECT/04_Shared/repositories/wq_m1"
 ```bash
 $PY src/baselines/train_hist.py --arm hu --budget 500 --seed 0 --fold 0 \
   --targets "$SSR_ASSETS/m1_clean_final/targets/point/B_s0_f0.npz" \
-  --out-dir "$SSR_ASSETS/m1_clean_final/formal/lb500/init-uvr_clean/target-gauss/students/hu_s0_f0"
+  --out-dir "$REPRO_OUT/students/hu_s0_f0"
 ```
 
 ## 7. 三预算结果

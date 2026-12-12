@@ -29,10 +29,20 @@
 
 ## 8. 复现命令
 ```bash
+export PROJECT=/root/autodl-tmp/rankup_project
+export REPRO="$PROJECT/06_Management/repro_runs/20261212"
+export REPRO_OUT="$REPRO/out"
+# 先按 docs/research/REPRODUCIBILITY.md 建立 staging
+export SSR_ASSETS="$REPRO/01_EmoBank"
+export WQ_PROJECT_ROOT="$REPRO"
+export WQ_DATASET=emobank
+export PY="$PROJECT/04_Shared/environments/envs/rankup/bin/python"
 # distribution teacher j
 $PY src/hdtm/train_teacher_hist.py --budget 500 --seed 0 --fold 0 --j 0 \
-  --out "$SSR_ASSETS/m1_clean_final/formal/lb500/init-uvr_clean/target-gauss/teachers/B_s0_f0_j0.npz"
+  --out "$REPRO_OUT/teachers/B_s0_f0_j0.npz"
 # fusion
-$PY src/hdtm/make_fused_fold.py --budget 500 --seed 0 --fold 0
+$PY src/hdtm/make_fused_fold.py --budget 500 --seed 0 --fold 0 \
+  --teacher-dir "$REPRO_OUT/teachers" \
+  --out "$REPRO_OUT/fused/B_s0_f0.npz"
 ```
 正式资产路径以 `BudgetProtocol.teacher_path()`/`fused_path()` 为准；不要把输出写到 `work/` 之外的正式目录以免覆盖。
