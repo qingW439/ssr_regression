@@ -26,7 +26,7 @@ from torch.utils.data import DataLoader, Dataset
 from transformers import AutoTokenizer
 
 A = Path('/root/autodl-tmp/rankup_project/01_EmoBank')
-REPO = A / 'code' / 'ssr_compare'
+REPO = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(REPO))
 sys.path.insert(0, str(REPO / 'src'))
 sys.path.insert(0, str(REPO / 'src/hdtm'))

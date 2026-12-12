@@ -21,7 +21,7 @@ from transformers import AutoModel
 
 
 A = wq_paths.DATASET_ROOT
-REPO = A / 'code' / 'ssr_compare'
+REPO = Path(__file__).resolve().parents[2]
 UVR = A / 'pretrained/roberta-base-uvr-clean'
 DIMS = ('V', 'A', 'D')
 
