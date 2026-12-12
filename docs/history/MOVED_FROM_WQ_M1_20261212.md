@@ -1,7 +1,7 @@
 <!-- MANUAL_DOC: 历史索引，生成器不得覆盖 -->
 # 从 research/wq-m1 移出的历史文件（2026-12-12）
 
-本轮从正式分支移出 **1850** 个受 Git 跟踪的历史文件/目录。它们仍完整保存在 `archive/wq-compare-20261212`、`wq-m1-emobank-final-20261211` 以及 `archive/wq-history` 中，不表示删除研究资产。
+本轮从正式分支移出 **1861** 个受 Git 跟踪的历史文件/目录。它们仍完整保存在 `archive/wq-compare-20261212`、`wq-m1-emobank-final-20261211` 以及 `archive/wq-history` 中，不表示删除研究资产。
 
 ## 分类计数
 
@@ -17,6 +17,7 @@
 | `config` | 58 |
 | `experiments` | 51 |
 | `repro_records` | 43 |
+| `tests` | 11 |
 | `tests_vad` | 10 |
 | `tests_m0` | 5 |
 | `results` | 4 |
