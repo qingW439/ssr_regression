@@ -43,3 +43,8 @@ tmp/
 *.password
 *.token
 work/
+
+# formal data-build source (not data files)
+!tools/data/
+!tools/data/*.py
+!tools/data/README.md
