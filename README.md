@@ -24,6 +24,10 @@ This repository holds the frozen first-dataset research code, configurations, te
 - Asset identities, link repair, cleanup and recovery: `manifests/emobank/` and `reports/emobank/archive_gaps.csv`.
 - 2026-12-11 finishing: 105 stale symlinks repointed, 2 missing-unit links removed, 2 obsolete links retired, 0 unexpected broken links; 8 smoke/failed-run files deleted and 40 duplicate point-teacher weights hardlink-deduplicated (~21.8 GiB freed); formal assets untouched.
 
+## Historical-code isolation
+
+Legacy JACF/ARCL/P0/LCRankUp/Sweep scripts, old protocol queues, diagnostic dumps and old-stage documents were removed from this formal branch on 2026-12-12. They remain in `archive/wq-compare-20261212`, `archive/wq-history` and the offline bundles; see `docs/history/MOVED_FROM_WQ_M1_20261212.md`.
+
 ## Entry points
 
 - Code: `src/`; path configuration: `src/wq_paths.py`; result generation: `tools/archive_emobank.py`; aggregation: `tools/compare_results.py`.
