@@ -29,8 +29,9 @@ This branch (`archive/wq-history`) is the frozen history worktree. It is based o
 | rankup-reproduction | b5b1747 | active branch + archive/rankup-reproduction-20261212 |
 
 All existing research tags are preserved. The complete object store was bundled to
-`06_Management/git_backup/ssr_regression-all-20261212.bundle` (verify with
-`git bundle verify`).
+`06_Management/git_backup/ssr_regression-all-20261212.bundle` (reachable refs) and
+`06_Management/git_backup/ssr_regression-all-unreachable-20261212.bundle` (all 33 unreachable
+commits; verify both with `git bundle verify`).
 
 ## Removed worktrees
 
