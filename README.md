@@ -26,7 +26,7 @@ This repository holds the frozen first-dataset research code, configurations, te
 
 ## Historical-code isolation
 
-Legacy JACF/ARCL/P0/LCRankUp/Sweep scripts, old protocol queues, diagnostic dumps and old-stage documents were removed from this formal branch on 2026-12-12. They remain in `archive/wq-compare-20261212`, `archive/wq-history` and the offline bundles; see `docs/history/MOVED_FROM_WQ_M1_20261212.md`.
+Legacy JACF/ARCL/P0/LCRankUp/Sweep scripts, old protocol queues, diagnostic dumps and old-stage documents (1850 tracked historical files) were removed from this formal branch on 2026-12-12. They remain in `archive/wq-compare-20261212`, `archive/wq-history` and the offline bundles; see `docs/history/MOVED_FROM_WQ_M1_20261212.md`.
 
 ## Entry points
 
