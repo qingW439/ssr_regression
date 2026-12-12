@@ -1,0 +1,14 @@
+{
+  "units": 9,
+  "repair_manifest_sha256": "a23c8b00b7382a5de7f7bf265abf664ef83dec9a97126937bd802c4d91ae18b0",
+  "observed_checkpoint_bytes_sum": 9018553059,
+  "admission": {
+    "cuda_available": false,
+    "gpu": [],
+    "free_bytes": 35065982976,
+    "checkpoint_bytes": 9018553059,
+    "minimum_bytes": 11166036707,
+    "gpu_pass": false,
+    "storage_pass": true
+  }
+}

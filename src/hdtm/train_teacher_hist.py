@@ -27,7 +27,7 @@ sys.path.insert(0, str(REPO))
 sys.path.insert(0, str(REPO / 'src/hdtm'))
 from semilearn.datasets.nlp_datasets.emobank import GoldData, TextCollator, read_gold  # noqa: E402
 from scripts.vad_research.train_roberta_vad_supervised import RobertaVADRegressor, set_seed  # noqa: E402
-from hist_loss import (K, HistHead, decode_corrected, decode_expectation, gaussian_target,
+from hist_loss import (K, HistHead, bin_centers, decode_corrected, decode_expectation, gaussian_target,
                        hist_loss)  # noqa: E402
 from ablation_config import config, verify_sizes, output_path, ASSETS as DEFAULT_ASSETS
 from budget_protocol import BudgetProtocol, _sha256_file, _sha256_list  # noqa: E402
@@ -113,14 +113,18 @@ def predict_texts(model, texts, tok, dev, bs=64, decode='corrected'):
 
 
 @torch.inference_mode()
-def predict_probs(model, texts, tok, dev, bs=64):
+def predict_unlabeled(model, texts, tok, dev, bs=64):
+    """Return probabilities and their expectation from one forward per batch."""
     model.eval()
-    out = []
+    batches = []
     for i in range(0, len(texts), bs):
-        b = tok(list(texts[i:i + bs]), padding=True, truncation=True, max_length=128, return_tensors='pt')
-        b = {k: v.to(dev) for k, v in b.items()}
-        out.append(torch.softmax(model(**b), dim=-1).float().cpu().numpy())
-    return np.concatenate(out)
+        inputs = tok(list(texts[i:i + bs]), padding=True, truncation=True,
+                     max_length=128, return_tensors='pt')
+        logits = model(**{key: value.to(dev) for key, value in inputs.items()})
+        batches.append(torch.softmax(logits, dim=-1).float().cpu())
+    probs = torch.cat(batches)
+    values = (probs * bin_centers(dtype=probs.dtype)).sum(-1)
+    return values.numpy(), probs.numpy()
 
 
 def main():
@@ -226,8 +230,7 @@ def main():
     base_h = ho_pred  # base and final predictions coincide after the readout
     q_pred = predict_texts(model, q['text'].tolist(), tok, dev) if len(q) else np.zeros((0, 3), np.float32)
     u_ids, u_texts = P.load_unlabeled()
-    u_pred = predict_texts(model, u_texts, tok, dev, decode='expectation')
-    u_probs = predict_probs(model, u_texts, tok, dev)
+    u_pred, u_probs = predict_unlabeled(model, u_texts, tok, dev)
 
     a.out.parent.mkdir(parents=True, exist_ok=True)
     np.savez(a.out, hold_ids=np.array(ho['id'].tolist(), dtype=object),
