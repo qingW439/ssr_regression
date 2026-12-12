@@ -6,7 +6,8 @@ This branch is the independent reproduction of the official RankUp family:
 
 - Paper: *RankUp: Boosting Semi-Supervised Regression with an Auxiliary Ranking Classifier*, NeurIPS 2024.
 - Official repository: https://github.com/pm25/semi-supervised-regression
-- Branch HEAD: `b5b1747` (frozen).
+- Frozen reproduction code commit: `b5b1747`.
+- Reproduction index introduced at: `8d07c23`.
 - Dataset: Yelp Review, 250 labels; 3 seeds (0,1,2).
 - Algorithms: supervised, RankUp, RankUp+RDA.
 - This is **not** the EmoBank task-adaptation comparison and not a claim of HPL/SSR-RCUS original-method reproduction.
