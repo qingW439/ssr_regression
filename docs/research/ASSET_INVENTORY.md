@@ -32,7 +32,7 @@
 
 ## 6. 仓库位置
 - 结果：`reports/emobank/`
-- 清单：`manifests/emobank/`（ASSET_MANIFEST 3363 行、FORMAL_EXPERIMENT_MANIFEST 540、asset_dependencies 540、reproducibility_manifest、archive_state、DELETE_MANIFEST、LINK_REPAIR_20261211、UVR_INIT_MANIFEST）
+- 清单：`manifests/emobank/`（ASSET_MANIFEST 3365 行、FORMAL_EXPERIMENT_MANIFEST 540、asset_dependencies 540、reproducibility_manifest、archive_state、DELETE_MANIFEST、LINK_REPAIR_20261211、UVR_INIT_MANIFEST）
 - 文档：`docs/research/`、`docs/emobank/methods/`、`docs/emobank/ablations/`
 - 代码：`src/`、`tools/`
 - 环境：`requirements.txt`、`env/requirements-rankup.txt`

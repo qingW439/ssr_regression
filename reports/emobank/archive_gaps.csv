@@ -6,7 +6,7 @@ point teacher weights,,250,not located,westc:24569,record only
 AAN Base,aan,,no independent Base metrics,westc:24569,record only
 training cost,,,parameter counts and GPU duration not recorded in the available result config; training_cost.csv preserves observed steps/batch and leaves cost fields empty,westc:24569,record only
 recovered units,supervised_mlp/ssr_rcus_uvr,250,recovered by deterministic retraining; single-fold MAE 0.190833/0.218359; 3-seed aggregate reproduced historical exactly (diff 0.0),westc:24569,marked RECOVERED_BY_RETRAINING; not original weights
-UVR clean build entry,,,clean_v1 UVR build entry not found; weight+hash verified; only historical v2 script archived,westc:24569,record only; do not retrain UVR
+UVR clean build entry,,,"clean_v1 source recovered from /tmp; recipe, corpus, base and output hashes match, but contemporaneous command and script digest are absent (SOURCE_RECOVERED_PROVENANCE_PARTIAL)",westc:24569,preserve source and partial provenance; use isolated current entry for future rebuild; do not retrain for identity proof
 AAN implementation,aan,,"formal 45 AAN units are pairwise word2vec, not RoBERTa+UVR; no independent Base",westc:24569,document separately; do not call official result
 training cost durations,,,66 unit durations from queue logs; 474 UNKNOWN; teacher/UVR/readout durations not recorded,westc:24569,UNKNOWN; do not fabricate
 link repair,,,"105 repointed, 2 missing-unit links rebuilt after recovery, 2 obsolete links retired; 0 unexpected broken",westc:24569,see manifests/emobank/LINK_REPAIR_20261211.csv

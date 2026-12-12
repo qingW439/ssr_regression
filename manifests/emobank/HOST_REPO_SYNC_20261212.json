@@ -1,0 +1,303 @@
+{
+  "date": "2026-12-12",
+  "decision": "repository manifests are authoritative after per-row review of recovered units and verified host assets; archive_gaps UVR provenance updated",
+  "before": [
+    {
+      "name": "experiment_ledger.csv",
+      "side": "repo",
+      "path": "/root/autodl-tmp/rankup_project/04_Shared/repositories/wq_m1/reports/emobank/experiment_ledger.csv",
+      "backup_path": "/root/autodl-tmp/rankup_project/06_Management/finish_20261212/sync_pre/repo/experiment_ledger.csv",
+      "sha256": "ae48eaa3d0a0c3c94e514324b285ab9daf95d38d50c2e9069e48f01fb4642c28",
+      "bytes": 247744
+    },
+    {
+      "name": "experiment_ledger.csv",
+      "side": "host",
+      "path": "/root/autodl-tmp/rankup_project/01_EmoBank/results/experiment_ledger.csv",
+      "backup_path": "/root/autodl-tmp/rankup_project/06_Management/finish_20261212/sync_pre/host/experiment_ledger.csv",
+      "sha256": "aa46b35db74c067c5cc2352dad6f3b2d6a602d4f09f943fb81d6951bf4f5cc6b",
+      "bytes": 236382
+    },
+    {
+      "name": "archive_gaps.csv",
+      "side": "repo",
+      "path": "/root/autodl-tmp/rankup_project/04_Shared/repositories/wq_m1/reports/emobank/archive_gaps.csv",
+      "backup_path": "/root/autodl-tmp/rankup_project/06_Management/finish_20261212/sync_pre/repo/archive_gaps.csv",
+      "sha256": "287b53a6843bcdceaad87190b22ffeba310e536c9ea236611f024ee6c58b70cd",
+      "bytes": 1578
+    },
+    {
+      "name": "archive_gaps.csv",
+      "side": "host",
+      "path": "/root/autodl-tmp/rankup_project/01_EmoBank/results/archive_gaps.csv",
+      "backup_path": "/root/autodl-tmp/rankup_project/06_Management/finish_20261212/sync_pre/host/archive_gaps.csv",
+      "sha256": "d9a47d0a9afd5a43572910fb4b55c1f2707d5fc5ebef08c99b0e69f7a33420ce",
+      "bytes": 669
+    },
+    {
+      "name": "ASSET_MANIFEST.csv",
+      "side": "repo",
+      "path": "/root/autodl-tmp/rankup_project/04_Shared/repositories/wq_m1/manifests/emobank/ASSET_MANIFEST.csv",
+      "backup_path": "/root/autodl-tmp/rankup_project/06_Management/finish_20261212/sync_pre/repo/ASSET_MANIFEST.csv",
+      "sha256": "4a7400efa547b1f0523377072aecb41f7e0dc646ae12fdf7a463c7e3ba5fae80",
+      "bytes": 1444527
+    },
+    {
+      "name": "ASSET_MANIFEST.csv",
+      "side": "host",
+      "path": "/root/autodl-tmp/rankup_project/06_Management/inventory/ASSET_MANIFEST.csv",
+      "backup_path": "/root/autodl-tmp/rankup_project/06_Management/finish_20261212/sync_pre/host/ASSET_MANIFEST.csv",
+      "sha256": "40856deee8775cfbb45f2f309c44c08db21e5ee6d4773c65c1a2ad56ad5207af",
+      "bytes": 1446125
+    },
+    {
+      "name": "FORMAL_EXPERIMENT_MANIFEST.csv",
+      "side": "repo",
+      "path": "/root/autodl-tmp/rankup_project/04_Shared/repositories/wq_m1/manifests/emobank/FORMAL_EXPERIMENT_MANIFEST.csv",
+      "backup_path": "/root/autodl-tmp/rankup_project/06_Management/finish_20261212/sync_pre/repo/FORMAL_EXPERIMENT_MANIFEST.csv",
+      "sha256": "e07f46d140ab65ea66fbbbc3f2351aacdcd0b9d332d2912f14e3ff525f424ece",
+      "bytes": 175170
+    },
+    {
+      "name": "FORMAL_EXPERIMENT_MANIFEST.csv",
+      "side": "host",
+      "path": "/root/autodl-tmp/rankup_project/06_Management/inventory/FORMAL_EXPERIMENT_MANIFEST.csv",
+      "backup_path": "/root/autodl-tmp/rankup_project/06_Management/finish_20261212/sync_pre/host/FORMAL_EXPERIMENT_MANIFEST.csv",
+      "sha256": "b08ef5b766e2a97435ed4561578df8d72431da8c71097b96ae843099881eb4b6",
+      "bytes": 175493
+    },
+    {
+      "name": "asset_dependencies.csv",
+      "side": "repo",
+      "path": "/root/autodl-tmp/rankup_project/04_Shared/repositories/wq_m1/manifests/emobank/asset_dependencies.csv",
+      "backup_path": "/root/autodl-tmp/rankup_project/06_Management/finish_20261212/sync_pre/repo/asset_dependencies.csv",
+      "sha256": "83c30041c6c7b5753e693e9484372322d00869b0d35696385ed32169cbc0eefd",
+      "bytes": 413444
+    },
+    {
+      "name": "asset_dependencies.csv",
+      "side": "host",
+      "path": "/root/autodl-tmp/rankup_project/06_Management/inventory/asset_dependencies.csv",
+      "backup_path": "/root/autodl-tmp/rankup_project/06_Management/finish_20261212/sync_pre/host/asset_dependencies.csv",
+      "sha256": "66c6a68af8dd066ba52568eafa751f95e5ca6f9338ca248d27853e7416a62413",
+      "bytes": 413981
+    }
+  ],
+  "after": [
+    {
+      "name": "experiment_ledger.csv",
+      "side": "repo",
+      "path": "/root/autodl-tmp/rankup_project/04_Shared/repositories/wq_m1/reports/emobank/experiment_ledger.csv",
+      "sha256": "ae48eaa3d0a0c3c94e514324b285ab9daf95d38d50c2e9069e48f01fb4642c28",
+      "rows": 540,
+      "fields": [
+        "group",
+        "model",
+        "budget",
+        "seed",
+        "fold",
+        "status",
+        "result_path",
+        "oof_path",
+        "weight_paths",
+        "weight_count",
+        "code_commit",
+        "recovery_status"
+      ]
+    },
+    {
+      "name": "experiment_ledger.csv",
+      "side": "host",
+      "path": "/root/autodl-tmp/rankup_project/01_EmoBank/results/experiment_ledger.csv",
+      "sha256": "ae48eaa3d0a0c3c94e514324b285ab9daf95d38d50c2e9069e48f01fb4642c28",
+      "rows": 540,
+      "fields": [
+        "group",
+        "model",
+        "budget",
+        "seed",
+        "fold",
+        "status",
+        "result_path",
+        "oof_path",
+        "weight_paths",
+        "weight_count",
+        "code_commit",
+        "recovery_status"
+      ]
+    },
+    {
+      "name": "archive_gaps.csv",
+      "side": "repo",
+      "path": "/root/autodl-tmp/rankup_project/04_Shared/repositories/wq_m1/reports/emobank/archive_gaps.csv",
+      "sha256": "d7bc6aa44daaa53221b6a8a33a565a627885904545761312d17ab2f10011b791",
+      "rows": 11,
+      "fields": [
+        "asset",
+        "model",
+        "budget",
+        "issue",
+        "host",
+        "action"
+      ]
+    },
+    {
+      "name": "archive_gaps.csv",
+      "side": "host",
+      "path": "/root/autodl-tmp/rankup_project/01_EmoBank/results/archive_gaps.csv",
+      "sha256": "d7bc6aa44daaa53221b6a8a33a565a627885904545761312d17ab2f10011b791",
+      "rows": 11,
+      "fields": [
+        "asset",
+        "model",
+        "budget",
+        "issue",
+        "host",
+        "action"
+      ]
+    },
+    {
+      "name": "ASSET_MANIFEST.csv",
+      "side": "repo",
+      "path": "/root/autodl-tmp/rankup_project/04_Shared/repositories/wq_m1/manifests/emobank/ASSET_MANIFEST.csv",
+      "sha256": "4a7400efa547b1f0523377072aecb41f7e0dc646ae12fdf7a463c7e3ba5fae80",
+      "rows": 3365,
+      "fields": [
+        "dataset",
+        "group",
+        "model",
+        "budget",
+        "seed",
+        "fold",
+        "asset_type",
+        "source_path",
+        "logical_path",
+        "bytes",
+        "sha256",
+        "source_commit",
+        "status",
+        "canonical_path",
+        "path_status"
+      ]
+    },
+    {
+      "name": "ASSET_MANIFEST.csv",
+      "side": "host",
+      "path": "/root/autodl-tmp/rankup_project/06_Management/inventory/ASSET_MANIFEST.csv",
+      "sha256": "4a7400efa547b1f0523377072aecb41f7e0dc646ae12fdf7a463c7e3ba5fae80",
+      "rows": 3365,
+      "fields": [
+        "dataset",
+        "group",
+        "model",
+        "budget",
+        "seed",
+        "fold",
+        "asset_type",
+        "source_path",
+        "logical_path",
+        "bytes",
+        "sha256",
+        "source_commit",
+        "status",
+        "canonical_path",
+        "path_status"
+      ]
+    },
+    {
+      "name": "FORMAL_EXPERIMENT_MANIFEST.csv",
+      "side": "repo",
+      "path": "/root/autodl-tmp/rankup_project/04_Shared/repositories/wq_m1/manifests/emobank/FORMAL_EXPERIMENT_MANIFEST.csv",
+      "sha256": "e07f46d140ab65ea66fbbbc3f2351aacdcd0b9d332d2912f14e3ff525f424ece",
+      "rows": 540,
+      "fields": [
+        "group",
+        "model",
+        "budget",
+        "seed",
+        "fold",
+        "src",
+        "dst",
+        "linked",
+        "src_exists",
+        "current_path"
+      ]
+    },
+    {
+      "name": "FORMAL_EXPERIMENT_MANIFEST.csv",
+      "side": "host",
+      "path": "/root/autodl-tmp/rankup_project/06_Management/inventory/FORMAL_EXPERIMENT_MANIFEST.csv",
+      "sha256": "e07f46d140ab65ea66fbbbc3f2351aacdcd0b9d332d2912f14e3ff525f424ece",
+      "rows": 540,
+      "fields": [
+        "group",
+        "model",
+        "budget",
+        "seed",
+        "fold",
+        "src",
+        "dst",
+        "linked",
+        "src_exists",
+        "current_path"
+      ]
+    },
+    {
+      "name": "asset_dependencies.csv",
+      "side": "repo",
+      "path": "/root/autodl-tmp/rankup_project/04_Shared/repositories/wq_m1/manifests/emobank/asset_dependencies.csv",
+      "sha256": "83c30041c6c7b5753e693e9484372322d00869b0d35696385ed32169cbc0eefd",
+      "rows": 540,
+      "fields": [
+        "group",
+        "model",
+        "budget",
+        "seed",
+        "fold",
+        "unit_path",
+        "result",
+        "oof",
+        "config_files",
+        "weight_files",
+        "frozen_protocol",
+        "initialization",
+        "teacher_predictions",
+        "fused_target",
+        "code_identity",
+        "dependency_status",
+        "recorded_init_weight_sha256",
+        "recorded_encoder_init",
+        "current_unit_exists"
+      ]
+    },
+    {
+      "name": "asset_dependencies.csv",
+      "side": "host",
+      "path": "/root/autodl-tmp/rankup_project/06_Management/inventory/asset_dependencies.csv",
+      "sha256": "83c30041c6c7b5753e693e9484372322d00869b0d35696385ed32169cbc0eefd",
+      "rows": 540,
+      "fields": [
+        "group",
+        "model",
+        "budget",
+        "seed",
+        "fold",
+        "unit_path",
+        "result",
+        "oof",
+        "config_files",
+        "weight_files",
+        "frozen_protocol",
+        "initialization",
+        "teacher_predictions",
+        "fused_target",
+        "code_identity",
+        "dependency_status",
+        "recorded_init_weight_sha256",
+        "recorded_encoder_init",
+        "current_unit_exists"
+      ]
+    }
+  ],
+  "pre_sync_backups": "/root/autodl-tmp/rankup_project/06_Management/finish_20261212/sync_pre"
+}

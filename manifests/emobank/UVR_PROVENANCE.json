@@ -1,0 +1,15 @@
+{
+  "status": "SOURCE_RECOVERED_PROVENANCE_PARTIAL",
+  "source_sha256": "691a9ad47e3cdae5c27d6a4a621544b01a69680c1867986e6d32fa3b5d6d6f7d",
+  "source_bytes": 6725,
+  "n_unlabeled": 6000,
+  "ids_order_matches_pool": true,
+  "ids_sha256_matches_manifest": true,
+  "texts_sha256_matches_manifest": true,
+  "base_sha256_matches_manifest": true,
+  "uvr_weight_sha256_matches_manifest": true,
+  "log_fields_match_manifest": true,
+  "recorded_command": null,
+  "recorded_script_sha256": null,
+  "reason": "matching recipe and assets, but contemporaneous command or source digest is absent"
+}

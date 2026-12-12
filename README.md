@@ -43,4 +43,6 @@ Legacy JACF/ARCL/P0/LCRankUp/Sweep scripts, old protocol queues, diagnostic dump
 
 ## Current state
 
-`EMOBANK_COMPLETED_WITH_KNOWN_ARCHIVE_GAPS`. The two missing units were recovered by retraining and no GPU training is running. HPL-UVR 250/500 checkpoints, distribution-teacher per-fold checkpoints, 250 point-teacher weights and the clean-UVR rebuild entry remain documented gaps. See `docs/research/LIMITATIONS_AND_GAPS.md`.
+`EMOBANK_COMPLETED_WITH_KNOWN_ARCHIVE_GAPS`. The two missing units were recovered by retraining and no GPU training is running. HPL-UVR 250/500 checkpoints, distribution-teacher per-fold checkpoints, 250 point-teacher weights and the clean-UVR source identity chain remain documented gaps. See `docs/research/LIMITATIONS_AND_GAPS.md`.
+
+Current isolated data and UVR entries are `tools/data/prepare_emobank.py` and `tools/data/train_uvr.py`; the recovered original UVR source is `tools/data/train_uvr_clean.py`. Their CPU `--check` modes were verified without changing formal data or weights. UVR provenance is partial.

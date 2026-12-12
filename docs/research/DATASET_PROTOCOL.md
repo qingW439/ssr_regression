@@ -39,3 +39,5 @@ EmoBank 官方语料：train 8062、dev 1000、test 1000 条，共 10062 条。�
 
 ## 7. 脚本与边界
 数据冻结文件在 `01_EmoBank/data/emobank_protocol_v2_clean/`；实际 clean_v1 构建源码已归档在 `tools/data/build_clean_protocol.py`、`tools/data/make_train_only.py`、`tools/data/dryrun_clean_counts.py`（2026-12-12 从 `/tmp` 恢复，脚本哈希见 `tools/data/README.md`）；旧 `make_lb250.py`/`make_lb1000_protocol.py` 等属于旧协议，已移出正式分支。正式资产验证入口为 `tools/audit_clean_artifacts.py`。本轮未重新生成数据，只验证读取路径与冻结身份。旧协议仅作历史归档，正式文档只使用“旧协议/新协议（clean_v1）”命名。
+
+当前独立构建入口为 `tools/data/prepare_emobank.py`。显式指定原始 CSV、DEV/TEST、工作区和输出目录；`--check` 仅验证输入、冻结参数及路径，正式数据目录禁止作为输出。本轮未重新生成数据。

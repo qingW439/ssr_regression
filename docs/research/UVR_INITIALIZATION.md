@@ -17,13 +17,10 @@
 - 未使用标签、DEV 或 TEST；
 - `INIT_MANIFEST.json` 记录 `access_ids_sha256`、`access_text_sha256`、`access_trace_sha256` 和 mean loss。
 
-## 3. 源码与协议差异
-仓库中能找到的 UVR 训练源码只有 `tools/train_uvr_v2.py`（已逐字归档为 `docs/history/train_uvr_v2_3f9355.py`）。它是 **v2 协议**：硬编码 `/root/.../data/emobank_protocol_v2`、输出 `roberta-base-uvr-v2`、manifest protocol=`v2`，并依赖旧路径的 `dataset_protocol_v2.py` / `initialization.py`。它不是 clean_v1 的可执行重建脚本。
+## 3. 源码恢复与身份链
+2026-12-12 从 `/tmp/train_uvr_clean.py` 按原始字节保存至 `tools/data/train_uvr_clean.py`，SHA256 `691a9ad47e3cdae5c27d6a4a621544b01a69680c1867986e6d32fa3b5d6d6f7d`。文件时间、大小和恢复时间见 `manifests/emobank/UVR_SOURCE_RECOVERY.json`。旧 `tools/train_uvr_v2.py` 属 v2 协议，仍保留历史身份。
 
-本轮检索了 git 历史、归档脚本、`05_History` 和训练日志，**没有找到 clean_v1 的 UVR 构建入口**。因此：
-- 现有 clean UVR 权重及 SHA256 可验证、可直接复用；
-- 从原始 RoBERTa 重新构建“完全相同的 clean UVR”的复现链存在缺口；
-- 不编造训练入口，也不重新训练 UVR。
+当前入口 `tools/data/train_uvr.py` 仅适配路径和参数，使用相同的 SimCSE 训练逻辑；它是新入口，不是当时执行命令的证据。`manifests/emobank/UVR_PROVENANCE.json` 核实了 6000 个 ID 顺序及文本哈希、基础模型和现有 UVR 权重 SHA256、manifest 与训练日志字段。历史记录缺少当时执行命令与源码 SHA256，因此结论为 `SOURCE_RECOVERED_PROVENANCE_PARTIAL`。未为核验身份重新训练 UVR。
 
 ## 4. 复现命令（只验证与加载，不重训）
 ```bash
@@ -39,4 +36,4 @@ PY
 学生/基线通过 `src/wq_paths.py` 的 `PRETRAINED_ROOT` 或 `SSR_ASSETS/pretrained` 加载该目录；AAN pairwise 不使用 UVR。
 
 ## 5. 影响
-依赖该初始化的七个正式模型（Supervised、Mean Teacher、RankUp、HPL、SSR-RCUS、H-S、HDT-M，以及变体）都可以用现有 UVR 复现训练与推理；但“从零重建 UVR”不可复现。该缺口已在 `LIMITATIONS_AND_GAPS.md` 与 `archive_gaps.csv` 中记录。
+依赖该初始化的七个正式模型（Supervised、Mean Teacher、RankUp、HPL、SSR-RCUS、H-S、HDT-M，以及变体）都可以用现有 UVR 复现训练与推理；但不能证明新入口能逐字节生成现有 UVR 权重。该身份链缺口已在 `LIMITATIONS_AND_GAPS.md` 与 `archive_gaps.csv` 中记录。

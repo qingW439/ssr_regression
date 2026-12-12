@@ -11,7 +11,7 @@
 - 250 点教师权重未找到；500 点教师 60 份归档。
 
 ## 3. 复现缺口
-- clean UVR 从原始 RoBERTa 重建的入口未找到；现有权重可验证、可复用，但不能声称“从零重建完全一致”。
+- clean UVR 原始源码已恢复；配方、数据顺序、基础权重及现有 UVR 权重哈希吻合，但缺少当时执行命令和源码摘要，身份链为 `SOURCE_RECOVERED_PROVENANCE_PARTIAL`。当前入口仅做 CPU 检查，未重训，不能声称现有权重可逐字节重建。
 - `training_cost.csv` 只有 66 个单元有 queue log 耗时；472 个只有 steps/batch/lr；教师/UVR/Readout 耗时未记录，不能填造。
 - 训练代码经过路径/import 修复（wq_paths）；两个恢复单元已在独立 staging 中做端到端 GPU 验证后才纳入正式资产，其他单元未重新 GPU 验证。
 

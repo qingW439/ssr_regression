@@ -1,0 +1,10 @@
+{
+  "source_path": "/tmp/train_uvr_clean.py",
+  "archive_path": "tools/data/train_uvr_clean.py",
+  "size_bytes": 6725,
+  "sha256": "691a9ad47e3cdae5c27d6a4a621544b01a69680c1867986e6d32fa3b5d6d6f7d",
+  "source_mtime_utc": "2026-12-02T08:59:21.857628+00:00",
+  "source_ctime_utc": "2026-12-02T08:59:21.857628+00:00",
+  "recovered_utc": "2026-12-12T09:42:04.357257+00:00",
+  "identity_status": "SOURCE_RECOVERED_PROVENANCE_PARTIAL"
+}

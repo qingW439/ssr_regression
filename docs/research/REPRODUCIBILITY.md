@@ -38,7 +38,7 @@ PY
 sha256sum "$SSR_ASSETS/pretrained/roberta-base-uvr-clean/model.safetensors"
 # 期望 a4c4cca789ed8f960e610aa7b75c98cc7517fd335e1dac56945ecc7aae80306c
 ```
-clean UVR 只复用现有权重；clean 协议训练入口未找到，不能从零重建（见 `UVR_INITIALIZATION.md`）。
+clean UVR 原始源码已恢复，身份链状态为 `SOURCE_RECOVERED_PROVENANCE_PARTIAL`；当前入口 `tools/data/train_uvr.py` 仅通过 CPU 参数及路径检查，未运行训练。见 `UVR_INITIALIZATION.md`。
 
 ## 3. 点教师
 ```bash
