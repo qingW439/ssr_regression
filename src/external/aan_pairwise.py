@@ -24,8 +24,9 @@ import torch.nn as nn
 import torch.nn.functional as F
 from torch.utils.data import DataLoader, Dataset
 
-A = Path('/root/autodl-tmp/rankup_project')
-REPO = A / 'ssr_clean'
+A = Path(os.environ.get('WQ_PROJECT_ROOT', '/root/autodl-tmp/rankup_project'))
+E = A / '01_EmoBank'
+REPO = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(REPO))
 sys.path.insert(0, str(REPO / 'src'))
 sys.path.insert(0, str(REPO / 'src/hdtm'))
@@ -33,8 +34,8 @@ from budget_protocol import BudgetProtocol  # noqa: E402
 
 DIMS = ('V', 'A', 'D')
 PAIRS = ((0, 1), (0, 2), (1, 2))
-VOCAB_PATH = A / 'third_party/AAN/vocab.pkl'
-OUT_ROOT = Path(os.environ.get('EXT_OUT_ROOT', A / 'm1_clean_final/external')) / 'aan'
+VOCAB_PATH = Path(os.environ.get('AAN_VOCAB', A / '04_Shared/repositories/third_party/AAN/vocab.pkl'))
+OUT_ROOT = Path(os.environ.get('EXT_OUT_ROOT', E / 'm1_clean_final/external/formal')) / 'aan'
 DIM = 300
 
 
