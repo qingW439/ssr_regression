@@ -41,7 +41,7 @@ L = -(1/B) Σ_i Σ_k t_k(y_i) log p_s,k(x_i)
 其中 t(y) 是第 4 节的高斯 bin mass，t_u 是第 8 节对融合连续值的高斯重构。
 
 ## 11. Base 与 Readout
-Base：主训练 3200 步后的模型，在外层留出上输出 `base_*`。Readout：复制 Base，在训练标签上再做 96 步 L1（lr 5e-6，wd 0.01），输出正式 `raw_*`（最终指标）。两者都写入 `result.json` 和 `oof_predictions.parquet`；正式主表用 Readout。
+Base：主训练 3200 步后的模型，在外层留出上输出 `base_*`。Readout：复制 Base，在训练标签上再做 96 步高斯直方图 CE 全模型监督继续微调（lr 5e-6，wd 0.01），输出正式 `raw_*`（最终指标）。两者都写入 `result.json` 和 `oof_predictions.parquet`；正式主表用 Readout。
 
 ## 12. 冻结超参数
 | 项目 | 值 |

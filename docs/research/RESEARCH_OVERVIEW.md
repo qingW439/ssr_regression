@@ -20,7 +20,7 @@
 - 分布教师：同骨干 + 20-bin 直方图头，四个教师按 budget/seed/fold 独立训练，输出每个无标签文本的 3×20 概率。
 - 融合：四个教师的 `u_probs` 取平均并归一化，再用修正解码得到连续 `u_value`。
 - HDT-M：把 `u_value` 重构成高斯分布作为无标签目标，学生用直方图 CE 联合训练。
-- 对照：H-S（无无标签项）、H-U（点教师连续目标）、T-HS（回归学生 + 点教师）、HDT-D（融合概率直接监督）；P-CE 是初始化扩展。
+- 对照：H-S（无无标签项）、H-U（点教师连续目标）、T-HS（回归学生 + 四分布教师普通期望均值）、HDT-D（融合概率直接监督）；P-CE 是初始化扩展。
 
 ## 5. 最终研究范围
 正式主对比 8 模型：Supervised-MLP、AAN、Mean Teacher、RankUp+RDA-UVR、HPL-UVR、SSR-RCUS-UVR、H-S、HDT-M。三个预算 250/500/1000，每预算 3 seeds × 5 folds，共 360 个主对比单元。机制对照 H-S/H-U/T-HS/HDT-D/HDT-M 共 225 个单元（H-S、HDT-M 与主对比重合），额外 135 个。P-CE 45 个单元单独归档。当前 540/540；两个误删单元已于 2026-12-11 以 RECOVERED_BY_RETRAINING 恢复，见 `LIMITATIONS_AND_GAPS.md`。

@@ -10,6 +10,7 @@ import argparse
 import json
 import os
 import sys
+import time
 from pathlib import Path
 
 import numpy as np
@@ -28,7 +29,8 @@ from semilearn.datasets.nlp_datasets.emobank import GoldData, TextCollator, read
 from scripts.vad_research.train_roberta_vad_supervised import RobertaVADRegressor, set_seed  # noqa: E402
 from hist_loss import (K, HistHead, decode_corrected, decode_expectation, gaussian_target,
                        hist_loss)  # noqa: E402
-from budget_protocol import BudgetProtocol  # noqa: E402
+from ablation_config import config, verify_sizes, output_path, ASSETS as DEFAULT_ASSETS
+from budget_protocol import BudgetProtocol, _sha256_file, _sha256_list  # noqa: E402
 
 DATA = ROOT / 'data/emobank_processed'
 UVR = ROOT / 'pretrained/roberta-base-uvr-clean'
@@ -122,31 +124,54 @@ def predict_probs(model, texts, tok, dev, bs=64):
 
 
 def main():
+    recipe = config('teacher')
     ap = argparse.ArgumentParser()
+    ap.add_argument('--assets', type=Path, default=None)
     ap.add_argument('--budget', type=int, default=500, choices=(250, 500, 1000),
                     help='human-label budget; 500 reproduces the historical protocol')
     ap.add_argument('--seed', type=int, required=True)
     ap.add_argument('--fold', type=int, required=True)
-    ap.add_argument('--j', type=int, required=True)
+    teacher_mode = ap.add_mutually_exclusive_group(required=True)
+    teacher_mode.add_argument('--j', type=int)
+    teacher_mode.add_argument('--full-outer', action='store_true')
     ap.add_argument('--out', type=Path, required=True)
-    ap.add_argument('--steps', type=int, default=3200)
-    ap.add_argument('--batch-size', type=int, default=16)
-    ap.add_argument('--lr', type=float, default=1e-5)
-    ap.add_argument('--weight-decay', type=float, default=5e-4)
-    ap.add_argument('--layer-decay', type=float, default=0.75)
-    ap.add_argument('--target', choices=('gauss', 'hard', 'linear', 'ggl'), default='gauss')
-    ap.add_argument('--readout-steps', type=int, default=96)
-    ap.add_argument('--readout-lr', type=float, default=5e-6)
-    ap.add_argument('--readout-wd', type=float, default=0.01)
+    ap.add_argument('--steps', type=int, default=recipe['steps'])
+    ap.add_argument('--batch-size', type=int, default=recipe['batch_size'])
+    ap.add_argument('--lr', type=float, default=recipe['lr'])
+    ap.add_argument('--weight-decay', type=float, default=recipe['weight_decay'])
+    ap.add_argument('--layer-decay', type=float, default=recipe['layer_decay'])
+    ap.add_argument('--target', choices=('gauss', 'hard', 'linear', 'ggl'), default=recipe['target'])
+    ap.add_argument('--readout-steps', type=int, default=recipe['readout_steps'])
+    ap.add_argument('--readout-lr', type=float, default=recipe['readout_lr'])
+    ap.add_argument('--readout-wd', type=float, default=recipe['readout_wd'])
     ap.add_argument('--device', default='cuda')
     a = ap.parse_args()
+    started = time.monotonic()
+    if a.full_outer:
+        plan = config('ablation')
+        if a.budget != plan['budget'] or any(
+            getattr(a, key) != value for key, value in recipe.items() if hasattr(a, key)
+        ):
+            ap.error('ablation arguments differ from the frozen recipe')
+    global UVR
+    assets = a.assets or Path(os.environ.get('SSR_ASSETS', DEFAULT_ASSETS))
+    UVR = assets / 'pretrained/roberta-base-uvr-clean'
     dev = torch.device(a.device)
     set_seed(1000 * a.seed + a.fold)
 
-    P = BudgetProtocol(a.budget, a.seed, a.fold)
+    P = BudgetProtocol(a.budget, a.seed, a.fold, root=assets)
     lb = P.load_labels()
     split = P.load_split()
-    tr, ho, q = P.teacher_unit(a.j, lb=lb, split=split)
+    student_train, outer_holdout = P.student_unit()
+    if a.full_outer:
+        if a.out.suffix != '.npz':
+            ap.error('--out must end in .npz')
+        a.out = output_path(assets, a.out)
+        tr = student_train
+        ho = q = lb.iloc[:0]
+    else:
+        tr, ho, q = P.teacher_unit(a.j, lb=lb, split=split)
+    verify_sizes(P, student_train, outer_holdout, None if a.full_outer else tr)
     print(f'teacher budget={a.budget} j={a.j} train={len(tr)} hold={len(ho)} query={len(q)}', flush=True)
 
     tok = AutoTokenizer.from_pretrained(str(UVR), local_files_only=True, use_fast=True)
@@ -196,8 +221,8 @@ def main():
         opt2.step()
 
     model.eval()
-    ho_pred = predict_texts(model, ho['text'].tolist(), tok, dev, decode='expectation')
-    ho_pred_corr = predict_texts(model, ho['text'].tolist(), tok, dev, decode='corrected')
+    ho_pred = np.zeros((0, 3), np.float32) if a.full_outer else predict_texts(model, ho['text'].tolist(), tok, dev, decode='expectation')
+    ho_pred_corr = np.zeros((0, 3), np.float32) if a.full_outer else predict_texts(model, ho['text'].tolist(), tok, dev, decode='corrected')
     base_h = ho_pred  # base and final predictions coincide after the readout
     q_pred = predict_texts(model, q['text'].tolist(), tok, dev) if len(q) else np.zeros((0, 3), np.float32)
     u_ids, u_texts = P.load_unlabeled()
@@ -216,6 +241,20 @@ def main():
              query_pred=q_pred.astype(np.float32),
              u_ids=u_ids, u_pred=u_pred.astype(np.float32), u_probs=u_probs.astype(np.float32),
              budget=np.int64(a.budget), u_ids_sha256=np.array(P.u_ids_sha256()))
+    if a.full_outer:
+        checkpoint = a.out.with_suffix('.pth')
+        with checkpoint.open('xb') as stream:
+            torch.save({'model': model.state_dict()}, stream)
+        identity = {
+            'variant': 'single_teacher', 'protocol': P.phase, 'train_ids_sha256': _sha256_list(tr['id']),
+            'unlabeled_ids_sha256': P.u_ids_sha256(), 'probability_file_sha256': _sha256_file(a.out),
+            'init_sha256': _sha256_file(UVR / 'model.safetensors'),
+            'device': torch.cuda.get_device_name(dev) if dev.type == 'cuda' else str(dev),
+            'elapsed_seconds': time.monotonic() - started, 'fixed_parameters': recipe,
+            'config': {key: str(value) if isinstance(value, Path) else value for key, value in vars(a).items()},
+        }
+        a.out.with_suffix('.json').write_text(json.dumps(identity, indent=2) + '\n')
+        return
     resid = ho[['V_norm', 'A_norm', 'D_norm']].to_numpy(np.float32) - ho_pred
     print('DONE', a.out, 'budget', a.budget, 'hold_mae', float(np.abs(resid).mean() * 4),
           'pred_sd', ho_pred.std(0).round(4).tolist(), flush=True)

@@ -1,0 +1,22 @@
+{
+  "protocol": "clean_v1",
+  "budget": 500,
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "folds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "unlabeled": 6000,
+  "uvr_sha256": "a4c4cca789ed8f960e610aa7b75c98cc7517fd335e1dac56945ecc7aae80306c",
+  "variants": {
+    "without_correction": "expectation_gaussian",
+    "single_teacher": "corrected_gaussian"
+  }
+}

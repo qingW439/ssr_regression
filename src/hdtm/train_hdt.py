@@ -13,6 +13,7 @@ import copy
 import json
 import os
 import sys
+import time
 from pathlib import Path
 
 import numpy as np
@@ -30,7 +31,8 @@ sys.path.insert(0, str(REPO / 'src/hdtm'))
 from semilearn.datasets.nlp_datasets.emobank import GoldData, TextCollator, read_gold  # noqa: E402
 from scripts.vad_research.train_roberta_vad_supervised import RobertaVADRegressor, set_seed  # noqa: E402
 from hist_loss import K, HistHead, decode_corrected, gaussian_target, hist_loss  # noqa: E402
-from budget_protocol import BudgetProtocol  # noqa: E402
+from ablation_config import config, verify_sizes, output_path, ASSETS as DEFAULT_ASSETS
+from budget_protocol import BudgetProtocol, _sha256_file, _sha256_list  # noqa: E402
 
 DATA = ROOT / 'data/emobank_processed'
 UVR = ROOT / 'pretrained/roberta-base-uvr-clean'
@@ -116,7 +118,10 @@ def predict_texts(model, texts, tok, dev, bs=64):
 
 
 def main():
+    recipe = config('student')
     ap = argparse.ArgumentParser()
+    ap.add_argument('--assets', type=Path, default=None)
+    ap.add_argument('--variant', choices=('without_correction', 'single_teacher'))
     ap.add_argument('--budget', type=int, default=500, choices=(250, 500, 1000),
                     help='human-label budget; 500 reproduces the historical protocol')
     ap.add_argument('--arm', choices=('hdtm', 'hdtd', 'acl'), required=True)
@@ -124,29 +129,42 @@ def main():
     ap.add_argument('--fold', type=int, required=True)
     ap.add_argument('--fused', type=Path, required=True)
     ap.add_argument('--out-dir', type=Path, required=True)
-    ap.add_argument('--lam', type=float, default=0.25)
-    ap.add_argument('--steps', type=int, default=3200)
-    ap.add_argument('--batch-size', type=int, default=16)
-    ap.add_argument('--lr', type=float, default=1e-5)
-    ap.add_argument('--weight-decay', type=float, default=5e-4)
-    ap.add_argument('--layer-decay', type=float, default=0.75)
-    ap.add_argument('--readout-steps', type=int, default=96)
-    ap.add_argument('--readout-lr', type=float, default=5e-6)
-    ap.add_argument('--readout-wd', type=float, default=0.01)
+    ap.add_argument('--lam', type=float, default=recipe['lam'])
+    ap.add_argument('--steps', type=int, default=recipe['steps'])
+    ap.add_argument('--batch-size', type=int, default=recipe['batch_size'])
+    ap.add_argument('--lr', type=float, default=recipe['lr'])
+    ap.add_argument('--weight-decay', type=float, default=recipe['weight_decay'])
+    ap.add_argument('--layer-decay', type=float, default=recipe['layer_decay'])
+    ap.add_argument('--readout-steps', type=int, default=recipe['readout_steps'])
+    ap.add_argument('--readout-lr', type=float, default=recipe['readout_lr'])
+    ap.add_argument('--readout-wd', type=float, default=recipe['readout_wd'])
     ap.add_argument('--encoder-init', type=Path, default=None,
                     help='P-CE/P-VAD pretrained encoder checkpoint (encoder weights only)')
     ap.add_argument('--device', default='cuda')
     a = ap.parse_args()
-    out = a.out_dir.resolve()
+    started = time.monotonic()
+    if a.variant:
+        plan = config('ablation')
+        if a.budget != plan['budget'] or any(
+            getattr(a, key) != value for key, value in recipe.items() if hasattr(a, key)
+        ):
+            ap.error('ablation arguments differ from the frozen recipe')
+    global UVR
+    assets = a.assets or Path(os.environ.get('SSR_ASSETS', DEFAULT_ASSETS))
+    UVR = assets / 'pretrained/roberta-base-uvr-clean'
+    if a.variant and (a.arm != 'hdtm' or a.encoder_init is not None):
+        ap.error('ablation students require the HDT-M arm and the formal UVR initializer')
+    out = output_path(assets, a.out_dir) if a.variant else a.out_dir.resolve()
     if out.exists() and any(out.iterdir()):
         raise FileExistsError(out)
     out.mkdir(parents=True, exist_ok=True)
     dev = torch.device(a.device)
     set_seed(1000 * a.seed + a.fold)
 
-    P = BudgetProtocol(a.budget, a.seed, a.fold)
+    P = BudgetProtocol(a.budget, a.seed, a.fold, root=assets)
     lb = P.load_labels()
     tr, ho = P.student_unit()
+    verify_sizes(P, tr, ho)
     u_ids, u_texts = P.load_unlabeled()
     z = np.load(a.fused, allow_pickle=True)
     assert list(z['u_ids']) == list(u_ids), 'U id order mismatch'
@@ -245,6 +263,16 @@ def main():
            'n_params': int(sum(p.numel() for p in model.parameters())),
            'base_metrics': metrics(Y, base_ho), 'metrics': metrics(Y, ro_ho),
            'train_log': logs, 'config': {k: (str(v) if isinstance(v, Path) else v) for k, v in vars(a).items()}}
+    if a.variant:
+        rep['ablation'] = {
+            'variant': a.variant, 'protocol': P.phase, 'elapsed_seconds': time.monotonic() - started,
+            'device': torch.cuda.get_device_name(dev) if dev.type == 'cuda' else str(dev),
+            'train_ids_sha256': _sha256_list(tr['id']), 'unlabeled_ids_sha256': P.u_ids_sha256(),
+            'target_sha256': _sha256_file(a.fused),
+            'target_identity': json.loads(a.fused.with_suffix('.json').read_text()),
+            'init_sha256': _sha256_file(UVR / 'model.safetensors'),
+            'fixed_parameters': recipe,
+        }
     (out / 'result.json').write_text(json.dumps(rep, indent=2) + '\n')
     df = pd.DataFrame({'id': ho['id'], 'fold': a.fold})
     for i, d in enumerate(DIMS):

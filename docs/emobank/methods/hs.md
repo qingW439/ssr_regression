@@ -14,7 +14,7 @@ RoBERTa+UVR → HistHead（3×20 logits）；标签通过高斯 bin mass（σ=1/
 `HistVAD`（`src/baselines/train_hist.py:52`）：RoBERTa → mask pooling → dropout → HistHead（h→h GELU→3×20）。
 
 ## 5. 实际损失函数及权重
-`L = CE(t(y), log_softmax(logits))`，`t` 为高斯 bin mass；无无标签项（H-S）。Readout 为 96 步 L1。
+`L = CE(t(y), log_softmax(logits))`，`t` 为高斯 bin mass；无无标签项（H-S）。Readout 为 96 步高斯直方图 CE 全模型监督继续微调。
 
 ## 6. 冻结训练配置
 | 项目 | 值 |

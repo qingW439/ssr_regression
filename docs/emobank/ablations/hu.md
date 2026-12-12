@@ -54,3 +54,5 @@ $PY src/baselines/train_hist.py --arm hu --budget 500 --seed 0 --fold 0 \
 
 ## 10. 与 HDT-M 的关系
 对照共享 HDT-M 的学生或教师的一部分；具体哪些因素保持不变见第 3 节。H-S 与 HDT-M 的完整说明见 `docs/emobank/methods/`。
+
+Readout 使用高斯直方图 CE 对全模型进行 96 步监督继续微调。

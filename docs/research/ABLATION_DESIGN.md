@@ -6,7 +6,7 @@
 
 ## 2. 各变体改变了什么
 - **H-U**：相对 H-S，只加入点教师连续目标（无标签端），学生仍是直方图头。
-- **T-HS**：相对 HDT-M，学生改为普通回归 MLP，无标签目标为点教师连续值，去掉直方图头/分布教师/融合。
+- **T-HS**：相对 HDT-M，学生改为普通回归 MLP，无标签目标为四分布教师普通期望预测的均值，学生使用点回归 L1。
 - **HDT-D**：相对 HDT-M，无标签端直接把四教师融合概率作为目标，不再“连续值→高斯重构”。
 - **P-CE**：先用融合连续值预训练编码器，再初始化 HDT-M；不是移除某个组件。
 - **H-S / HDT-M**：分别是无无标签项、完整机制的端点，详见 `docs/emobank/methods/hs.md` 与 `hdtm.md`。
@@ -35,3 +35,11 @@ H-U vs H-S 最接近单组件（只加无标签项）；HDT-D vs HDT-M 只改无
 
 ## 6. 结论
 HDT-M 三预算均低于 H-S；H-U 三预算均低于 H-S；T-HS 在 250/1000 低于 HDT-M 但在 500 略高；HDT-D 三预算均略高于 HDT-M；P-CE 在 500/1000 略优于 HDT-M、250 略差。详见 `EXPERIMENT_RESULTS.md`。
+
+## 500 标签补充消融
+
+核心递进组固定为 H-S、HDT-D、HDT-M w/o Correction、HDT-M。去校正组只把无标签端的校正解码改为普通期望，保留边界反射高斯目标、学生最终校正解码和 96 步全模型高斯直方图 CE 继续微调。Supervised-MLP 和 T-HS 的继续微调用 L1。
+
+教师融合对照以全部 400 条外层训练标签训练一个分布教师，再使用相同 6000 条无标签文本。正式四教师各用 300 条。两者比较整体训练策略，报告教师和学生成本。固定 3 seeds × 5 folds，共 30 个学生和 15 个单教师任务。训练准入要求可用 RTX 4090 和覆盖全部新资产的磁盘空间。
+
+使用 `tools/ablation/run_ablation.py --assets "$SSR_ASSETS" --work "$SSR_ASSETS/ablation/run-id" --ledger reports/emobank/experiment_ledger.csv --check` 检查准入。移除 `--check` 后仅在准入通过时执行。输出进入指定的独立目录。每个 seed 合并五折 OOF，报告三个 seed 的均值、样本标准差和配对差异。

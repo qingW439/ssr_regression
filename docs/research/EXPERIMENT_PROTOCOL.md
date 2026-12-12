@@ -5,7 +5,7 @@
 - 数据：`data/emobank_protocol_v2_clean`，clean_v1，250/500/1000 嵌套预算；
 - 划分：每预算 3 seeds × 5 folds；外层留出只评价；
 - 主训练：绝大多数 3200 步，AdamW，lr 1e-5，weight decay 5e-4，layer-wise decay 0.75，grad clip 1.0，max_len 128；
-- Readout：复制主模型，在训练标签上 96 步 L1，lr 5e-6，wd 0.01；
+- Readout：复制主模型，在训练标签上 96 步全模型监督继续微调（H-S、H-U、HDT-D、HDT-M 用高斯直方图 CE，Supervised-MLP 与 T-HS 用 L1），lr 5e-6，wd 0.01；
 - 指标：MAE（×4）、CCC、Pearson、SRCC、R²；先按 seed 合并 5 折 OOF，再对 3 seeds 取 mean±sd(ddof=1)；
 - 隔离：外层留出不参与训练；6000 无标签池与标签/外层留出不相交；TEST 标签未读。
 
@@ -21,7 +21,7 @@
 | H-S | 3200 | 16 | bins 20，高斯 CE，无无标签项 |
 | HDT-M | 3200 | 16 | bins 20，lam 0.25，四教师融合 |
 | H-U | 3200 | 16 | H-S + 点教师连续目标，lam 0.25 |
-| T-HS | 3200 | 16 | 回归学生 + 点教师连续目标，lam 0.25 |
+| T-HS | 3200 | 16 | 回归学生 + 四分布教师普通期望均值，lam 0.25 |
 | HDT-D | 3200 | 16 | 融合概率直接监督，lam 0.25 |
 | P-CE | 预训练 1 epoch + 3200 | 16 | 融合值伪标签 CE，导出 encoder 后初始化 HDT-M |
 

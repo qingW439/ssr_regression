@@ -2,7 +2,7 @@
 # 教师框架
 
 ## 1. 点教师与分布教师的区别
-- **点教师**：RoBERTa+UVR 三维回归器，输出一个 (N,3) 连续值；训练 3200 步 L1 + 96 步 Readout，预测 6000 无标签文本与外层留出。它给 H-U/T-HS 提供连续 `target_raw`。
+- **点教师**：RoBERTa+UVR 三维回归器，输出一个 (N,3) 连续值；训练 3200 步 L1 + 96 步 Readout，预测 6000 无标签文本与外层留出。它给 H-U 提供连续 `target_raw`。T-HS 使用四个分布教师的普通期望预测均值。
 - **分布教师**：同骨干 + 20-bin HistHead，输出 (N,3,20) 概率；四个教师按 budget/seed/fold 独立训练，给 HDT-M/HDT-D 提供 `u_probs`/`u_pred`。
 
 ## 2. 教师训练

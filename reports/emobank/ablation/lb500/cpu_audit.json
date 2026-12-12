@@ -1,0 +1,1957 @@
+{
+  "uvr_sha256": "a4c4cca789ed8f960e610aa7b75c98cc7517fd335e1dac56945ecc7aae80306c",
+  "folds": [
+    {
+      "budget": 250,
+      "seed": 0,
+      "fold": 0,
+      "teachers": [
+        {
+          "train_count": 150,
+          "sha256": "b489c4e7a849ce66663f70463235c4d9995ad2600fb8a4fdbb73f63098ab0955",
+          "expectation_max_delta": 1.7881393432617188e-07
+        },
+        {
+          "train_count": 150,
+          "sha256": "39923d2a8b87d2ae97bcd9ccd9f2db9952aa70d2909f9c7825d5532b16b8d524",
+          "expectation_max_delta": 1.7881393432617188e-07
+        },
+        {
+          "train_count": 150,
+          "sha256": "0be90fd1daa3273996d1228fd7e2626dc8a10b75c89821348fe133bad7aa5bff",
+          "expectation_max_delta": 1.7881393432617188e-07
+        },
+        {
+          "train_count": 150,
+          "sha256": "bfe30b96d55b21ad6bbc1202b67b985412c3333ecbd410f6b8ac10bb3a13fb29",
+          "expectation_max_delta": 1.7881393432617188e-07
+        }
+      ],
+      "controls": {
+        "ths": {
+          "oof_sha256": "51e839625b13cfbbd7c76f2cc74570a688bdd17b40810e266dd648b49c582755",
+          "code_commit": "66356161652df2115e7d7b3e63255ac89f171f95"
+        }
+      },
+      "gaussian_targets_equal": false,
+      "gaussian_max_absolute_delta": 1.3113021850585938e-06
+    },
+    {
+      "budget": 250,
+      "seed": 0,
+      "fold": 1,
+      "teachers": [
+        {
+          "train_count": 150,
+          "sha256": "8fa1c28097667fddefd2aa76aa040d24e6258ecb55fb888fe88eae20d57dd0ba",
+          "expectation_max_delta": 1.7881393432617188e-07
+        },
+        {
+          "train_count": 150,
+          "sha256": "bacd096db651ac44bc0b01cecc77ee34ee7f0f92621aec67572a78f414893601",
+          "expectation_max_delta": 1.7881393432617188e-07
+        },
+        {
+          "train_count": 150,
+          "sha256": "13bc058833b37e7982092d831fff75e31cd1ccb43c75d951f5bb4784a78016d1",
+          "expectation_max_delta": 1.7881393432617188e-07
+        },
+        {
+          "train_count": 150,
+          "sha256": "dcac44f043a949e56e53b3fd86107dc6ca72101ef387af5750ea36a3b494cdec",
+          "expectation_max_delta": 1.7881393432617188e-07
+        }
+      ],
+      "controls": {
+        "ths": {
+          "oof_sha256": "e56bd92ae3585f216aeecf9557aee3c3f3345256ceeda8e341a5d8daf58d3384",
+          "code_commit": "66356161652df2115e7d7b3e63255ac89f171f95"
+        }
+      },
+      "gaussian_targets_equal": false,
+      "gaussian_max_absolute_delta": 1.1175870895385742e-06
+    },
+    {
+      "budget": 250,
+      "seed": 0,
+      "fold": 2,
+      "teachers": [
+        {
+          "train_count": 150,
+          "sha256": "3a73e7f273feb6a8c831966529e1b58a976777e36dd6f57de93288ac671e5fd9",
+          "expectation_max_delta": 1.7881393432617188e-07
+        },
+        {
+          "train_count": 150,
+          "sha256": "ea72641f41864a3d2d79492db88f260194b08e00fe7ca4c553e353d9f00f9cce",
+          "expectation_max_delta": 1.7881393432617188e-07
+        },
+        {
+          "train_count": 150,
+          "sha256": "919e13a7cc06a79efb7ad09f5a7590cf47eaf64bdc274bc87575c803a8e23f88",
+          "expectation_max_delta": 1.7881393432617188e-07
+        },
+        {
+          "train_count": 150,
+          "sha256": "f1b88f632febadfe6d742486906b5d3e5c6437629cfdad982e0f92fa60d78c54",
+          "expectation_max_delta": 1.7881393432617188e-07
+        }
+      ],
+      "controls": {
+        "ths": {
+          "oof_sha256": "6f6509994344de8110b47f8daf99b48327d5d1a6b93f6c2ba8471b9404ff78cd",
+          "code_commit": "66356161652df2115e7d7b3e63255ac89f171f95"
+        }
+      },
+      "gaussian_targets_equal": false,
+      "gaussian_max_absolute_delta": 1.0728836059570312e-06
+    },
+    {
+      "budget": 250,
+      "seed": 0,
+      "fold": 3,
+      "teachers": [
+        {
+          "train_count": 150,
+          "sha256": "27afc060fa7f350e42083486298373972bbbef6e5604d2013700e2d29c98112c",
+          "expectation_max_delta": 1.7881393432617188e-07
+        },
+        {
+          "train_count": 150,
+          "sha256": "178d29cb0220a5b05a3530c19ab2ba5bdc9385aabfb80aded8a26602b86388cc",
+          "expectation_max_delta": 1.7881393432617188e-07
+        },
+        {
+          "train_count": 150,
+          "sha256": "38403a48056199a1822e3350d5eac960337576379f1dc46f34b906490785dfa4",
+          "expectation_max_delta": 1.7881393432617188e-07
+        },
+        {
+          "train_count": 150,
+          "sha256": "9022c3c83dda8181b716abea12a405de0186718dd8bfccbf353960574fde4593",
+          "expectation_max_delta": 1.7881393432617188e-07
+        }
+      ],
+      "controls": {
+        "ths": {
+          "oof_sha256": "25d4adeaed7c463f07b9143dc918d5b98f3d330f6a6db70efcf299bf506379c4",
+          "code_commit": "66356161652df2115e7d7b3e63255ac89f171f95"
+        }
+      },
+      "gaussian_targets_equal": false,
+      "gaussian_max_absolute_delta": 1.3709068298339844e-06
+    },
+    {
+      "budget": 250,
+      "seed": 0,
+      "fold": 4,
+      "teachers": [
+        {
+          "train_count": 150,
+          "sha256": "faf49c13f9f6867f1b3ffb503e80737271b11fda5e0e85c778c61d835e190983",
+          "expectation_max_delta": 1.1920928955078125e-07
+        },
+        {
+          "train_count": 150,
+          "sha256": "4eaa2659c1bc484c942a99c41d0023bf64abd6135fc71b469c2b45fbbd6f5909",
+          "expectation_max_delta": 1.7881393432617188e-07
+        },
+        {
+          "train_count": 150,
+          "sha256": "864a5e26bdca396ac028d3bb7d82d89b7e2d8a9a7d3ea673fd8d42757b77fcf9",
+          "expectation_max_delta": 1.7881393432617188e-07
+        },
+        {
+          "train_count": 150,
+          "sha256": "96b5a78e303d8e8f70ee8c1af7696743ba19912dc4ce8c31df44138e0b315ed7",
+          "expectation_max_delta": 1.7881393432617188e-07
+        }
+      ],
+      "controls": {
+        "ths": {
+          "oof_sha256": "f7471f661e594eaface1aa0f2bc8b00838cbe1b6f04cde273d438251a4a1e098",
+          "code_commit": "66356161652df2115e7d7b3e63255ac89f171f95"
+        }
+      },
+      "gaussian_targets_equal": false,
+      "gaussian_max_absolute_delta": 1.341104507446289e-06
+    },
+    {
+      "budget": 250,
+      "seed": 1,
+      "fold": 0,
+      "teachers": [
+        {
+          "train_count": 150,
+          "sha256": "7814b9fa2180c6662cee668e3eb43da80da7a77a20999ef93310a910ae6e377e",
+          "expectation_max_delta": 1.7881393432617188e-07
+        },
+        {
+          "train_count": 150,
+          "sha256": "ed1ca644ed727e3d3867cd8cf5326be9f604690cb0ed746668a125c8b53c0376",
+          "expectation_max_delta": 1.7881393432617188e-07
+        },
+        {
+          "train_count": 150,
+          "sha256": "7ab0e5ede24c46ec09444c62b67ffb4cba309506f4b2fe91f08af6f5c801bd9d",
+          "expectation_max_delta": 1.7881393432617188e-07
+        },
+        {
+          "train_count": 150,
+          "sha256": "e6212ff3cf187ed1cf5c4ac2a837764f86409212f9ab3e523f5c23efdaf79491",
+          "expectation_max_delta": 1.7881393432617188e-07
+        }
+      ],
+      "controls": {
+        "ths": {
+          "oof_sha256": "dc15d40646107ebb02c2255d30411b4811a07d562304c585df8393fab28ecb6e",
+          "code_commit": "66356161652df2115e7d7b3e63255ac89f171f95"
+        }
+      },
+      "gaussian_targets_equal": false,
+      "gaussian_max_absolute_delta": 1.1026859283447266e-06
+    },
+    {
+      "budget": 250,
+      "seed": 1,
+      "fold": 1,
+      "teachers": [
+        {
+          "train_count": 150,
+          "sha256": "8bd0f65ce427f9e0f53d107a041137a956cec599d75ac3b56c0b49ced4e7a3df",
+          "expectation_max_delta": 1.7881393432617188e-07
+        },
+        {
+          "train_count": 150,
+          "sha256": "002aaa74dde1f251116d47f7236575e59fdd071ce0c449d9c2c0a487ff98ddb4",
+          "expectation_max_delta": 1.7881393432617188e-07
+        },
+        {
+          "train_count": 150,
+          "sha256": "55cce7ceb91c53cc2e6a975fdb9da6cee7dc4c0303e6d9621dbed0b6371ce45e",
+          "expectation_max_delta": 1.7881393432617188e-07
+        },
+        {
+          "train_count": 150,
+          "sha256": "272e58468bf5784c6a98204e91ebb04cf46389e426b49276252471896d43a64e",
+          "expectation_max_delta": 1.7881393432617188e-07
+        }
+      ],
+      "controls": {
+        "ths": {
+          "oof_sha256": "c222ac2741ec47020d7fad294e91650a72d8fea573976e266ed136c323329c79",
+          "code_commit": "66356161652df2115e7d7b3e63255ac89f171f95"
+        }
+      },
+      "gaussian_targets_equal": false,
+      "gaussian_max_absolute_delta": 1.087784767150879e-06
+    },
+    {
+      "budget": 250,
+      "seed": 1,
+      "fold": 2,
+      "teachers": [
+        {
+          "train_count": 150,
+          "sha256": "2e2cc3de02b9cfa8a7a468cf7e87dc984b22be3b7016157e07ce8443487d2b59",
+          "expectation_max_delta": 1.7881393432617188e-07
+        },
+        {
+          "train_count": 150,
+          "sha256": "1906aa1f8684f33763e6fb283430384d0e3f4bf5a594fdacac3d6aed9f5c5bc0",
+          "expectation_max_delta": 1.7881393432617188e-07
+        },
+        {
+          "train_count": 150,
+          "sha256": "b7544eb94cc9441e8cac539271638034a800145382ed3c991c07bcc3083478f3",
+          "expectation_max_delta": 1.7881393432617188e-07
+        },
+        {
+          "train_count": 150,
+          "sha256": "d5132594c8e1cce2cbf90918485fad8c86f0ae2d5d1911ad95f23a01abc37a9e",
+          "expectation_max_delta": 1.7881393432617188e-07
+        }
+      ],
+      "controls": {
+        "ths": {
+          "oof_sha256": "0fad0340acbba13a19a09a903c031ba02c0d0cfc4181ca64d96fe949ca16fabb",
+          "code_commit": "66356161652df2115e7d7b3e63255ac89f171f95"
+        }
+      },
+      "gaussian_targets_equal": false,
+      "gaussian_max_absolute_delta": 1.3709068298339844e-06
+    },
+    {
+      "budget": 250,
+      "seed": 1,
+      "fold": 3,
+      "teachers": [
+        {
+          "train_count": 150,
+          "sha256": "d28e7aafc7d4b83a60869ecaef4910f084606c39bc9936b1dd35cd8d93719215",
+          "expectation_max_delta": 1.7881393432617188e-07
+        },
+        {
+          "train_count": 150,
+          "sha256": "205679994d213726834b334796e5dd7b4c5b13329ae4fbf77fff0479d34fa9bc",
+          "expectation_max_delta": 1.7881393432617188e-07
+        },
+        {
+          "train_count": 150,
+          "sha256": "5f3be0f0cbc3a674c00f77b033f1893e34ebdff7c16a3ec7c4f00e80f4c1e0db",
+          "expectation_max_delta": 1.7881393432617188e-07
+        },
+        {
+          "train_count": 150,
+          "sha256": "72db1151410f00348c32b65a9cf60809ddb8f1a9fc2c7eb12a7580e91605aa54",
+          "expectation_max_delta": 1.7881393432617188e-07
+        }
+      ],
+      "controls": {
+        "ths": {
+          "oof_sha256": "8238dea5ce4d9905e5551621469b27da0250b9ac677173e2469dc9c725a55a54",
+          "code_commit": "66356161652df2115e7d7b3e63255ac89f171f95"
+        }
+      },
+      "gaussian_targets_equal": false,
+      "gaussian_max_absolute_delta": 1.1920928955078125e-06
+    },
+    {
+      "budget": 250,
+      "seed": 1,
+      "fold": 4,
+      "teachers": [
+        {
+          "train_count": 150,
+          "sha256": "2d498c7e95ee6b52a57e8fb76654a69a3e6d842d61490dccdcf9c4d298eac884",
+          "expectation_max_delta": 1.7881393432617188e-07
+        },
+        {
+          "train_count": 150,
+          "sha256": "e837eeffcbebdb5ece799a228847a70652d97ab54515b516f1c4f5525998b94c",
+          "expectation_max_delta": 1.7881393432617188e-07
+        },
+        {
+          "train_count": 150,
+          "sha256": "071e02d1cdc76d657257b1b431398490a986ddd58873f62a53725412584c20e1",
+          "expectation_max_delta": 1.1920928955078125e-07
+        },
+        {
+          "train_count": 150,
+          "sha256": "ed0cc9932d9cd9cc7cb83602c980bc224dcfcf80f4599f5db270bcbb593462cb",
+          "expectation_max_delta": 1.7881393432617188e-07
+        }
+      ],
+      "controls": {
+        "ths": {
+          "oof_sha256": "ab7cb4f3bb90e602f3d79b0b92fe33c2fb436f0a84bde7a7a246f084b916e284",
+          "code_commit": "66356161652df2115e7d7b3e63255ac89f171f95"
+        }
+      },
+      "gaussian_targets_equal": false,
+      "gaussian_max_absolute_delta": 1.341104507446289e-06
+    },
+    {
+      "budget": 250,
+      "seed": 2,
+      "fold": 0,
+      "teachers": [
+        {
+          "train_count": 150,
+          "sha256": "a4fbe495e3e8b5fcfca511a03be87710654d0f17d9b3b68873d713164718d0c7",
+          "expectation_max_delta": 1.7881393432617188e-07
+        },
+        {
+          "train_count": 150,
+          "sha256": "f9977216ebe8b277c76edb491052758ea52d3914c37d3e7c0b11ba547359cb89",
+          "expectation_max_delta": 1.7881393432617188e-07
+        },
+        {
+          "train_count": 150,
+          "sha256": "af4fe47ad9f03f433d9e3caf16903f7354d29a5d8133bf5a32d049dc38636873",
+          "expectation_max_delta": 1.7881393432617188e-07
+        },
+        {
+          "train_count": 150,
+          "sha256": "7c643222d2d380de0dd6f4cad36a04f494ba0a58dcafa355c8825b0027da004f",
+          "expectation_max_delta": 1.7881393432617188e-07
+        }
+      ],
+      "controls": {
+        "ths": {
+          "oof_sha256": "e3b3895be4c8214608693b5844262d06237c02d219be187ae83d817836e89636",
+          "code_commit": "66356161652df2115e7d7b3e63255ac89f171f95"
+        }
+      },
+      "gaussian_targets_equal": false,
+      "gaussian_max_absolute_delta": 1.3113021850585938e-06
+    },
+    {
+      "budget": 250,
+      "seed": 2,
+      "fold": 1,
+      "teachers": [
+        {
+          "train_count": 150,
+          "sha256": "400ac394e59002eab6bbe50e9d7fb3ad4318d236d71dbc2f07f85b8fe782d9b5",
+          "expectation_max_delta": 1.7881393432617188e-07
+        },
+        {
+          "train_count": 150,
+          "sha256": "e7c7d9732c29364baed1beee2c3c79cabc0e377c8dd3abb79629bd3c6ad9970b",
+          "expectation_max_delta": 1.7881393432617188e-07
+        },
+        {
+          "train_count": 150,
+          "sha256": "8db86a4ad8a6329c21ffc99dc92732f4946df5a7fe612dc8996b0ffa10d3ba31",
+          "expectation_max_delta": 1.7881393432617188e-07
+        },
+        {
+          "train_count": 150,
+          "sha256": "c005852843fbf2e7b0ce5e93f1599a246978ded88f277b6d13e3b44b522ece99",
+          "expectation_max_delta": 1.7881393432617188e-07
+        }
+      ],
+      "controls": {
+        "ths": {
+          "oof_sha256": "d18138797c4ce8ea003fe6db66d753629e1ff5ab3229de38fa8a88d33e23293d",
+          "code_commit": "66356161652df2115e7d7b3e63255ac89f171f95"
+        }
+      },
+      "gaussian_targets_equal": false,
+      "gaussian_max_absolute_delta": 1.1324882507324219e-06
+    },
+    {
+      "budget": 250,
+      "seed": 2,
+      "fold": 2,
+      "teachers": [
+        {
+          "train_count": 150,
+          "sha256": "e61d6ff61c9a6d90f6141f453c67f90799c50f80db91a83a4e1101768a41a8c7",
+          "expectation_max_delta": 1.7881393432617188e-07
+        },
+        {
+          "train_count": 150,
+          "sha256": "cc74f0bcb77aee9b884c62f7839943eef7e3163aaf4df565cf0e82435894c89d",
+          "expectation_max_delta": 1.7881393432617188e-07
+        },
+        {
+          "train_count": 150,
+          "sha256": "528f2ddc5906bf4a400f4a33361b14147abf1474c179e83ab98f029a7f0f8124",
+          "expectation_max_delta": 1.7881393432617188e-07
+        },
+        {
+          "train_count": 150,
+          "sha256": "f5ae8bccf97df82f177cb8f13f5be48d2654b651d68bab105157b2a05274308b",
+          "expectation_max_delta": 1.1920928955078125e-07
+        }
+      ],
+      "controls": {
+        "ths": {
+          "oof_sha256": "698f658a7a188d45ff5db0e8b93a56dcfe92931c18e44510699bb213acfe87b5",
+          "code_commit": "66356161652df2115e7d7b3e63255ac89f171f95"
+        }
+      },
+      "gaussian_targets_equal": false,
+      "gaussian_max_absolute_delta": 1.1026859283447266e-06
+    },
+    {
+      "budget": 250,
+      "seed": 2,
+      "fold": 3,
+      "teachers": [
+        {
+          "train_count": 150,
+          "sha256": "099305e2331fc58649dc354a4bd6b34be3a6949fc09deb357b37293383cf5aee",
+          "expectation_max_delta": 1.7881393432617188e-07
+        },
+        {
+          "train_count": 150,
+          "sha256": "e1afaaca6751751b1ff19393284bf5b25190f538d6632054048ef72b70c3e0bc",
+          "expectation_max_delta": 1.7881393432617188e-07
+        },
+        {
+          "train_count": 150,
+          "sha256": "fab3aab14d67abe8410ec3d907738fd642977d2361271ae5444582aa696e1566",
+          "expectation_max_delta": 1.7881393432617188e-07
+        },
+        {
+          "train_count": 150,
+          "sha256": "dd058f40a7a29cde7c6133455fc7304a2ce62b34e74d961917d01b2f6c9a0f52",
+          "expectation_max_delta": 1.7881393432617188e-07
+        }
+      ],
+      "controls": {
+        "ths": {
+          "oof_sha256": "76a6c29800db7cf3e62e6a9bea5f6489a35585b48ba4b89dc73fead91ca54ea6",
+          "code_commit": "66356161652df2115e7d7b3e63255ac89f171f95"
+        }
+      },
+      "gaussian_targets_equal": false,
+      "gaussian_max_absolute_delta": 1.1622905731201172e-06
+    },
+    {
+      "budget": 250,
+      "seed": 2,
+      "fold": 4,
+      "teachers": [
+        {
+          "train_count": 150,
+          "sha256": "c57cbc780bb227157b79c41992f9fc008b9839128d565d47b2d6b8d54fc60520",
+          "expectation_max_delta": 1.7881393432617188e-07
+        },
+        {
+          "train_count": 150,
+          "sha256": "8d0682c995eea0e16fd895994b31bff2ae2beb7bd03fbe5c24f4ed21548d8f0f",
+          "expectation_max_delta": 1.7881393432617188e-07
+        },
+        {
+          "train_count": 150,
+          "sha256": "7a279dc834b0b5e98cdf8bc9abe42e1d515465428346b939f907ddc56453b5d5",
+          "expectation_max_delta": 1.7881393432617188e-07
+        },
+        {
+          "train_count": 150,
+          "sha256": "ada0d521cf7a1dba8e8725089476ecf9e04ff45fcd36226fa39483f37b3e6dab",
+          "expectation_max_delta": 1.7881393432617188e-07
+        }
+      ],
+      "controls": {
+        "ths": {
+          "oof_sha256": "0cf921fccdb414122473671a1d8a2a4b82e6f2b805e9b495be237fc39a847d86",
+          "code_commit": "66356161652df2115e7d7b3e63255ac89f171f95"
+        }
+      },
+      "gaussian_targets_equal": false,
+      "gaussian_max_absolute_delta": 1.1324882507324219e-06
+    },
+    {
+      "budget": 500,
+      "seed": 0,
+      "fold": 0,
+      "teachers": [
+        {
+          "train_count": 300,
+          "sha256": "71aec1fae38a085c9da0605e49d519b009606e11ea4e32550b63889fc3481f92",
+          "expectation_max_delta": 1.7881393432617188e-07
+        },
+        {
+          "train_count": 300,
+          "sha256": "abfcaa99bf1092a7cb24d50e83b09b0f85398d2ef6e2caafe700ff6dde209ce7",
+          "expectation_max_delta": 1.7881393432617188e-07
+        },
+        {
+          "train_count": 300,
+          "sha256": "67eb89ccb918e606297e37a3a0198508fc89589a5236a335ee4a8e76ec1ae59d",
+          "expectation_max_delta": 1.7881393432617188e-07
+        },
+        {
+          "train_count": 300,
+          "sha256": "f053a23b22a9365a5075fc68dbf7795018a54d6825447952d7cc7071543e5918",
+          "expectation_max_delta": 1.7881393432617188e-07
+        }
+      ],
+      "controls": {
+        "hs": {
+          "oof_sha256": "2492c40dbf38016a7e82015593f4d16df1dcf722e51bfaf7e1a3cc2b4aef2cef",
+          "code_commit": "66356161652df2115e7d7b3e63255ac89f171f95"
+        },
+        "hdtd": {
+          "oof_sha256": "4095b3c5b5f0bb7b8f2b9bd69dbab660b0572e48c72b92dbb02596327dd83233",
+          "code_commit": "66356161652df2115e7d7b3e63255ac89f171f95"
+        },
+        "hdtm": {
+          "oof_sha256": "872b397409b0b140ed77370ef5f3914fe44581633d962a45d979ee712c0d6e0f",
+          "code_commit": "66356161652df2115e7d7b3e63255ac89f171f95"
+        },
+        "ths": {
+          "oof_sha256": "335d3c04a7f5fce1771ca272c01e8280f841fdf8dd5fbbe9191e7f798d309273",
+          "code_commit": "66356161652df2115e7d7b3e63255ac89f171f95"
+        },
+        "hu": {
+          "oof_sha256": "825f81708be7fb86f82509b3704f7b8695019acd58c8bb0817c4343ac96dac1a",
+          "code_commit": "66356161652df2115e7d7b3e63255ac89f171f95"
+        },
+        "supervised_mlp": {
+          "oof_sha256": "287c49dc501a0ee99a3344b6890df47018a50bf856f205bce326243412593126",
+          "code_commit": "66356161652df2115e7d7b3e63255ac89f171f95"
+        }
+      },
+      "gaussian_targets_equal": false,
+      "gaussian_max_absolute_delta": 1.341104507446289e-06
+    },
+    {
+      "budget": 500,
+      "seed": 0,
+      "fold": 1,
+      "teachers": [
+        {
+          "train_count": 300,
+          "sha256": "da3d49ef8f28982478e41977af52580cc13b477b4d0b5418459fc7065f46699d",
+          "expectation_max_delta": 1.7881393432617188e-07
+        },
+        {
+          "train_count": 300,
+          "sha256": "f6356bff67c435c616d8f917e6843eb2703680b71013c84dc001a51b686cb98d",
+          "expectation_max_delta": 1.7881393432617188e-07
+        },
+        {
+          "train_count": 300,
+          "sha256": "023efada9bfcd5d381be87dde142f3c07e39b54691ef0b8b8d5f901493e5e5d7",
+          "expectation_max_delta": 1.7881393432617188e-07
+        },
+        {
+          "train_count": 300,
+          "sha256": "ef90804df8a68a6c2a4eef18b7a198893c3b5d7cfeb51a744048717f78083f0a",
+          "expectation_max_delta": 1.7881393432617188e-07
+        }
+      ],
+      "controls": {
+        "hs": {
+          "oof_sha256": "52fb83a98fa01a43bf4d9ebae45cc239cf1bfe1df9d6d8cb3f66d582be49f092",
+          "code_commit": "66356161652df2115e7d7b3e63255ac89f171f95"
+        },
+        "hdtd": {
+          "oof_sha256": "b1d757447f1a9118fbafda3a517accafca44721415ef33fcc78cfd72261f583b",
+          "code_commit": "66356161652df2115e7d7b3e63255ac89f171f95"
+        },
+        "hdtm": {
+          "oof_sha256": "1065a359740ad118067f3355e228ec8039aef9c8a2568895d2e944c968c381fd",
+          "code_commit": "66356161652df2115e7d7b3e63255ac89f171f95"
+        },
+        "ths": {
+          "oof_sha256": "aa6033b02b9a6b126a84cf4be14b2868cec7a22d051156defadc21df107702fb",
+          "code_commit": "66356161652df2115e7d7b3e63255ac89f171f95"
+        },
+        "hu": {
+          "oof_sha256": "cada072eaae79e616c371a5943c1da370b71ff69af2a49af4ce1b370f0856362",
+          "code_commit": "66356161652df2115e7d7b3e63255ac89f171f95"
+        },
+        "supervised_mlp": {
+          "oof_sha256": "e1b043b638963d7f0a8b71f133c876768af31514fa15f9f22da61c2f8b2a0ab3",
+          "code_commit": "66356161652df2115e7d7b3e63255ac89f171f95"
+        }
+      },
+      "gaussian_targets_equal": false,
+      "gaussian_max_absolute_delta": 1.087784767150879e-06
+    },
+    {
+      "budget": 500,
+      "seed": 0,
+      "fold": 2,
+      "teachers": [
+        {
+          "train_count": 300,
+          "sha256": "3c024b7c0ef0a0056a13a35f72209d4d130d340f439886836d508e6aab0f999d",
+          "expectation_max_delta": 1.7881393432617188e-07
+        },
+        {
+          "train_count": 300,
+          "sha256": "6ec05cbbc8cc3842366cc2edb2639029aa13245b943b02e7bea330d80e600721",
+          "expectation_max_delta": 1.7881393432617188e-07
+        },
+        {
+          "train_count": 300,
+          "sha256": "e27c895caca4c0eca09079453b4f5ae1e769bb4f3ed6fc3369b770f1053f5cff",
+          "expectation_max_delta": 1.7881393432617188e-07
+        },
+        {
+          "train_count": 300,
+          "sha256": "e81b18b69abc35dbd8e2a9d70118d06776379846a7d6b6a9611a5769f4c9a449",
+          "expectation_max_delta": 1.7881393432617188e-07
+        }
+      ],
+      "controls": {
+        "hs": {
+          "oof_sha256": "5296c6a08f227f28b9efa4cc56eb01b05d9e949094111a3fb46f41077ca3f39f",
+          "code_commit": "66356161652df2115e7d7b3e63255ac89f171f95"
+        },
+        "hdtd": {
+          "oof_sha256": "3951de04d26e57278311fb54db479b6d2f3096235f9a0fa11ef8e635816dcd12",
+          "code_commit": "66356161652df2115e7d7b3e63255ac89f171f95"
+        },
+        "hdtm": {
+          "oof_sha256": "921c48e6ae2e919c5e94077e6736569ecb46edde475356fead9cea300490bf6d",
+          "code_commit": "66356161652df2115e7d7b3e63255ac89f171f95"
+        },
+        "ths": {
+          "oof_sha256": "134dbb5c1605b57da20011238c2c79ebafd351b0add3eb6e728f5213763b243d",
+          "code_commit": "66356161652df2115e7d7b3e63255ac89f171f95"
+        },
+        "hu": {
+          "oof_sha256": "0d909cbbd236dcf619e652377d76d30a41bdc3793da96d1e4c16b42fabfae3b7",
+          "code_commit": "66356161652df2115e7d7b3e63255ac89f171f95"
+        },
+        "supervised_mlp": {
+          "oof_sha256": "307cf1583b0bd3e4793dd1e8d4d9928288f51d2cc4649d74af7d60cd48b31b48",
+          "code_commit": "66356161652df2115e7d7b3e63255ac89f171f95"
+        }
+      },
+      "gaussian_targets_equal": false,
+      "gaussian_max_absolute_delta": 1.1026859283447266e-06
+    },
+    {
+      "budget": 500,
+      "seed": 0,
+      "fold": 3,
+      "teachers": [
+        {
+          "train_count": 300,
+          "sha256": "421169aef4be5e9ad1ba02f1c7d2d6191868d2d562936a7260a08ca0c32aa1e4",
+          "expectation_max_delta": 1.7881393432617188e-07
+        },
+        {
+          "train_count": 300,
+          "sha256": "455af93428a65ce0c7d4b0437423dfd1d65a88a79183b18bbf87c4cbf495f365",
+          "expectation_max_delta": 1.7881393432617188e-07
+        },
+        {
+          "train_count": 300,
+          "sha256": "e28ae4b3adf032eafcc829e3686a4510465474f4309d6ede320bd337c1fe2488",
+          "expectation_max_delta": 1.7881393432617188e-07
+        },
+        {
+          "train_count": 300,
+          "sha256": "8f5fa0de9c4d37b23d4572be06123b4994b66fc35a5ccaeab75022d8ef58dccc",
+          "expectation_max_delta": 1.1920928955078125e-07
+        }
+      ],
+      "controls": {
+        "hs": {
+          "oof_sha256": "fee5b3be9cbf2be39494bf1f5a1c70c2295a76d3b57c8367a355f64057358960",
+          "code_commit": "66356161652df2115e7d7b3e63255ac89f171f95"
+        },
+        "hdtd": {
+          "oof_sha256": "6a63afec1c00d77cdbac2c32cb23c2580fe9d5ea566e908d29c146f18e20cf4a",
+          "code_commit": "66356161652df2115e7d7b3e63255ac89f171f95"
+        },
+        "hdtm": {
+          "oof_sha256": "4e22b59dd39809845e8c5324cc7036ab2f124dd52780a1022fd779bfb7401e56",
+          "code_commit": "66356161652df2115e7d7b3e63255ac89f171f95"
+        },
+        "ths": {
+          "oof_sha256": "3ac07fdb2b49cf28989c12133450a210b913963ac85bd83d47f2b6e6f8d44c5c",
+          "code_commit": "66356161652df2115e7d7b3e63255ac89f171f95"
+        },
+        "hu": {
+          "oof_sha256": "f78e63539535539efff4901eba2601d1aca0428a1182497a27d2c122e609a070",
+          "code_commit": "66356161652df2115e7d7b3e63255ac89f171f95"
+        },
+        "supervised_mlp": {
+          "oof_sha256": "04bfa78f46e4573a26b69262dc91deb8aa5e5854bad85795a504b490d5afe40e",
+          "code_commit": "66356161652df2115e7d7b3e63255ac89f171f95"
+        }
+      },
+      "gaussian_targets_equal": false,
+      "gaussian_max_absolute_delta": 1.3113021850585938e-06
+    },
+    {
+      "budget": 500,
+      "seed": 0,
+      "fold": 4,
+      "teachers": [
+        {
+          "train_count": 300,
+          "sha256": "82a190ac4f6141b766438c7b8465948d0133462784ad678ca4e724526112c125",
+          "expectation_max_delta": 1.7881393432617188e-07
+        },
+        {
+          "train_count": 300,
+          "sha256": "53a4c4c281fbb34cc97de4b6f70b75a86b1487ed102da1f5c7e7460479ac3e3f",
+          "expectation_max_delta": 1.7881393432617188e-07
+        },
+        {
+          "train_count": 300,
+          "sha256": "3c1fa837f40e36aa76227c9424e7f9c7c3d8bdfb2a286780877cc2a88e37fa56",
+          "expectation_max_delta": 1.7881393432617188e-07
+        },
+        {
+          "train_count": 300,
+          "sha256": "20ed3bf1e07ad1dba9e0c0ba893b3294cdef2917c253984d00254822b544fae7",
+          "expectation_max_delta": 1.7881393432617188e-07
+        }
+      ],
+      "controls": {
+        "hs": {
+          "oof_sha256": "e71fc1c902d1db7ac4cd31a752cac1a81faf24f35eabe3167a456adb5b2d3965",
+          "code_commit": "66356161652df2115e7d7b3e63255ac89f171f95"
+        },
+        "hdtd": {
+          "oof_sha256": "87ad15ab4b9b6320026342cec90345bc476b8740d7615da0a126009e2029bc4c",
+          "code_commit": "66356161652df2115e7d7b3e63255ac89f171f95"
+        },
+        "hdtm": {
+          "oof_sha256": "30eaedfaa363312793aff6c4b20225ccb338b922779ec84d4855de3dfaa359a0",
+          "code_commit": "66356161652df2115e7d7b3e63255ac89f171f95"
+        },
+        "ths": {
+          "oof_sha256": "f87438fee47fa46658612b7bbf064db0b9953b215fd351acea33bb74d2be4ab7",
+          "code_commit": "66356161652df2115e7d7b3e63255ac89f171f95"
+        },
+        "hu": {
+          "oof_sha256": "2c0d83e539e73c8f7ead95e078054054c9294d1436259733346df066100e1fb1",
+          "code_commit": "66356161652df2115e7d7b3e63255ac89f171f95"
+        },
+        "supervised_mlp": {
+          "oof_sha256": "f0f749ca3db789b1d229f4604b3957e0e029ea222cf2f9f6a3bb97ea344cdc32",
+          "code_commit": "66356161652df2115e7d7b3e63255ac89f171f95"
+        }
+      },
+      "gaussian_targets_equal": false,
+      "gaussian_max_absolute_delta": 1.1324882507324219e-06
+    },
+    {
+      "budget": 500,
+      "seed": 1,
+      "fold": 0,
+      "teachers": [
+        {
+          "train_count": 300,
+          "sha256": "4058e130eebd49b136608046d897641a13a1d350666fa1c65df63fc54ce91fa9",
+          "expectation_max_delta": 1.7881393432617188e-07
+        },
+        {
+          "train_count": 300,
+          "sha256": "39ff90f96317e822d5cd23ca40b23f32779f0956c955579dcd699aaf81828f28",
+          "expectation_max_delta": 1.7881393432617188e-07
+        },
+        {
+          "train_count": 300,
+          "sha256": "cc56400099dfb68aeb0ab9dff571bb0ff16d292a3c6a7bb6f5a328b51ac8d855",
+          "expectation_max_delta": 1.7881393432617188e-07
+        },
+        {
+          "train_count": 300,
+          "sha256": "44243bfd4fc3210446f348559511971bd8f12422251ca4445cffb1e018bfaad8",
+          "expectation_max_delta": 1.7881393432617188e-07
+        }
+      ],
+      "controls": {
+        "hs": {
+          "oof_sha256": "5b6d9d06600624c5804618bedec3df8ec3cbb7e559d94d73c93e590d53740680",
+          "code_commit": "66356161652df2115e7d7b3e63255ac89f171f95"
+        },
+        "hdtd": {
+          "oof_sha256": "945e264b09eb5eb6cbecf4c97c3f9d95b69c601192e88a7102d310b59c976dee",
+          "code_commit": "66356161652df2115e7d7b3e63255ac89f171f95"
+        },
+        "hdtm": {
+          "oof_sha256": "a621834f88cdde55e30b944ccbaad834e8d1ee2fa9f37c33934467ec8ac6198a",
+          "code_commit": "66356161652df2115e7d7b3e63255ac89f171f95"
+        },
+        "ths": {
+          "oof_sha256": "8af63adfbef5692fa8249cc57a94ddd53572f0cd8957f2bb0c14512dedc886d7",
+          "code_commit": "66356161652df2115e7d7b3e63255ac89f171f95"
+        },
+        "hu": {
+          "oof_sha256": "d6c6aed20eb49f5e79e22e3f83a8624c6413b2214b587c2780a7932ecd81d543",
+          "code_commit": "66356161652df2115e7d7b3e63255ac89f171f95"
+        },
+        "supervised_mlp": {
+          "oof_sha256": "064f0180e0c2014294fc5ad4cae3a96de32fd90fbfe4bdc5d401848a7faef363",
+          "code_commit": "66356161652df2115e7d7b3e63255ac89f171f95"
+        }
+      },
+      "gaussian_targets_equal": false,
+      "gaussian_max_absolute_delta": 1.3262033462524414e-06
+    },
+    {
+      "budget": 500,
+      "seed": 1,
+      "fold": 1,
+      "teachers": [
+        {
+          "train_count": 300,
+          "sha256": "d2d9c1e2ad2090bc8d9e550f8408d8b44a35f5cb3bcbe593374927e3993a3e53",
+          "expectation_max_delta": 1.7881393432617188e-07
+        },
+        {
+          "train_count": 300,
+          "sha256": "cbd163e43f71ee4d3c643286dfe948b98d445ddeaa80eef5ea556f24be71e630",
+          "expectation_max_delta": 1.7881393432617188e-07
+        },
+        {
+          "train_count": 300,
+          "sha256": "d396d371379f4ea0f65270ce25a4e0a6c0c37fbf39e3e2d6287d7f765b372878",
+          "expectation_max_delta": 1.7881393432617188e-07
+        },
+        {
+          "train_count": 300,
+          "sha256": "13679c17bffe5533490e093a992d4642508b22c87d1a06441db161bde6388cb4",
+          "expectation_max_delta": 1.7881393432617188e-07
+        }
+      ],
+      "controls": {
+        "hs": {
+          "oof_sha256": "3973949cd92ff1f866cfb3bc5cd4a2dd0cc47426fed78510a4eccd8eccf13fe8",
+          "code_commit": "66356161652df2115e7d7b3e63255ac89f171f95"
+        },
+        "hdtd": {
+          "oof_sha256": "dec250d5ea4688befacdbdaf133ddfb2f09299940673adb69a1496a7bd4b742c",
+          "code_commit": "66356161652df2115e7d7b3e63255ac89f171f95"
+        },
+        "hdtm": {
+          "oof_sha256": "ee4703a090a3abc6c62ae1d9dc166324ddd47cb3e6e18530ee679babe630449d",
+          "code_commit": "66356161652df2115e7d7b3e63255ac89f171f95"
+        },
+        "ths": {
+          "oof_sha256": "f81e49be0bbdd45a3eec5c3487e4ecc9eb4c31c0c42ce5b92444de1562b861d2",
+          "code_commit": "66356161652df2115e7d7b3e63255ac89f171f95"
+        },
+        "hu": {
+          "oof_sha256": "ddc35c11096103e8cf874961d4284fdf05845fadedbcc7945f87c7c6eef2d635",
+          "code_commit": "66356161652df2115e7d7b3e63255ac89f171f95"
+        },
+        "supervised_mlp": {
+          "oof_sha256": "5c1260836299b3c2377c67e247fdc981bd3eb4b2e40cbfbbb3534a4f7080d400",
+          "code_commit": "66356161652df2115e7d7b3e63255ac89f171f95"
+        }
+      },
+      "gaussian_targets_equal": false,
+      "gaussian_max_absolute_delta": 1.3709068298339844e-06
+    },
+    {
+      "budget": 500,
+      "seed": 1,
+      "fold": 2,
+      "teachers": [
+        {
+          "train_count": 300,
+          "sha256": "35d425ba5d7aeb8099810806ebc4e7275b86de8c80a938e6e655718ea2ba19a8",
+          "expectation_max_delta": 1.7881393432617188e-07
+        },
+        {
+          "train_count": 300,
+          "sha256": "de1c17faa729a0553767e5aaa98909e6cb9958dbc8bfe05ae0d6464360347441",
+          "expectation_max_delta": 1.7881393432617188e-07
+        },
+        {
+          "train_count": 300,
+          "sha256": "e5e1fd57bde7f0a36f4691a8d3b1b17af0c85a8cfcd10a5e5540ec0f4b271cf9",
+          "expectation_max_delta": 1.7881393432617188e-07
+        },
+        {
+          "train_count": 300,
+          "sha256": "16a9cc41c59d09d0b96b831a98b17acab1bcd92f705b3f5009e4a23ca9d11857",
+          "expectation_max_delta": 1.7881393432617188e-07
+        }
+      ],
+      "controls": {
+        "hs": {
+          "oof_sha256": "759dd3baea2880b6dd18d16a70d11e7d9644640c2d4a3a83e702c797107d99c9",
+          "code_commit": "66356161652df2115e7d7b3e63255ac89f171f95"
+        },
+        "hdtd": {
+          "oof_sha256": "d9c6ff440b3f438c55ba23ba18861e0e8c053c563ced1184b3f1632c046afb44",
+          "code_commit": "66356161652df2115e7d7b3e63255ac89f171f95"
+        },
+        "hdtm": {
+          "oof_sha256": "ebf74a00e58495b088c5b295b8539da2a84da4da0be3a6c725fba08570a8f55f",
+          "code_commit": "66356161652df2115e7d7b3e63255ac89f171f95"
+        },
+        "ths": {
+          "oof_sha256": "005f12a353d6f5117d4f2de7d068aa3c017ffe845cb86cd92dc25fe041afbfc0",
+          "code_commit": "66356161652df2115e7d7b3e63255ac89f171f95"
+        },
+        "hu": {
+          "oof_sha256": "1a5b98e47eabc5e3f759dfba004c091d446bf16570264b7619593381ce5b079f",
+          "code_commit": "66356161652df2115e7d7b3e63255ac89f171f95"
+        },
+        "supervised_mlp": {
+          "oof_sha256": "48206523a80fe70a8dd796dd4a5d98dc973c74ff6dec991b8e372d48822ee959",
+          "code_commit": "66356161652df2115e7d7b3e63255ac89f171f95"
+        }
+      },
+      "gaussian_targets_equal": false,
+      "gaussian_max_absolute_delta": 1.1324882507324219e-06
+    },
+    {
+      "budget": 500,
+      "seed": 1,
+      "fold": 3,
+      "teachers": [
+        {
+          "train_count": 300,
+          "sha256": "01a67deb5d97e83816e7917c99a6186b66991900cc9b4aad2360062d20191364",
+          "expectation_max_delta": 1.7881393432617188e-07
+        },
+        {
+          "train_count": 300,
+          "sha256": "20a15f83a37c5679f7bfb3af28a26f314cc367c4afa7edad6decd5d394be1d4c",
+          "expectation_max_delta": 1.7881393432617188e-07
+        },
+        {
+          "train_count": 300,
+          "sha256": "e3977be4fa40034d6fd8a19c589ac548edf931b6062c4999b2d90a9dbe989335",
+          "expectation_max_delta": 1.7881393432617188e-07
+        },
+        {
+          "train_count": 300,
+          "sha256": "0219285d492d1e3baf11e444e9d44cc9416ba566a04e2cb33dc54dc822b6cda1",
+          "expectation_max_delta": 1.7881393432617188e-07
+        }
+      ],
+      "controls": {
+        "hs": {
+          "oof_sha256": "3b9081e8bf5d4024f5e4c6c85418274a5ee19e83d0fa52ae256f8d0a4cae7e65",
+          "code_commit": "66356161652df2115e7d7b3e63255ac89f171f95"
+        },
+        "hdtd": {
+          "oof_sha256": "e76b0bbe85f2b239887f8a129301e6a56599f4bbf176d1daf7addbae1311bbe9",
+          "code_commit": "66356161652df2115e7d7b3e63255ac89f171f95"
+        },
+        "hdtm": {
+          "oof_sha256": "6702a830d0e437baca87891217cb2282c8dc0d73aa560696db9b1f5522665aee",
+          "code_commit": "66356161652df2115e7d7b3e63255ac89f171f95"
+        },
+        "ths": {
+          "oof_sha256": "25dd6515c33ca95a2717a9fd45a3c96cf01e9e878e77765ecc3e015e05176668",
+          "code_commit": "66356161652df2115e7d7b3e63255ac89f171f95"
+        },
+        "hu": {
+          "oof_sha256": "c1c74a25f158c0ec62e73eae83d165740fdab90d479853227b6aef43eea49463",
+          "code_commit": "66356161652df2115e7d7b3e63255ac89f171f95"
+        },
+        "supervised_mlp": {
+          "oof_sha256": "16c69fabbafce5811c15cdcc15f255cca848699c0afce3d18ddcf796f971d604",
+          "code_commit": "66356161652df2115e7d7b3e63255ac89f171f95"
+        }
+      },
+      "gaussian_targets_equal": false,
+      "gaussian_max_absolute_delta": 1.1324882507324219e-06
+    },
+    {
+      "budget": 500,
+      "seed": 1,
+      "fold": 4,
+      "teachers": [
+        {
+          "train_count": 300,
+          "sha256": "e00c7ec78a6106fdcb1e9d97feeb59df70e621aedb3dc26319714f998985851f",
+          "expectation_max_delta": 1.7881393432617188e-07
+        },
+        {
+          "train_count": 300,
+          "sha256": "6affb58f09ba8dcbf09d28d00da0a9b8d24e4ad93cbf855cd32a4c550c291c07",
+          "expectation_max_delta": 1.7881393432617188e-07
+        },
+        {
+          "train_count": 300,
+          "sha256": "e7fdb0f852b5d15b7b628785e22d6f926039540b4b9eacf1983d180c8b7ddc9f",
+          "expectation_max_delta": 1.7881393432617188e-07
+        },
+        {
+          "train_count": 300,
+          "sha256": "19766875343d91f70d9b0b7c9068d7a492a486957b57afe715f4b5520b7f9127",
+          "expectation_max_delta": 1.7881393432617188e-07
+        }
+      ],
+      "controls": {
+        "hs": {
+          "oof_sha256": "f8f9cfa9a6860152126a69c5307bc63a3bf4e8188c812264de8ce6e7c604981e",
+          "code_commit": "66356161652df2115e7d7b3e63255ac89f171f95"
+        },
+        "hdtd": {
+          "oof_sha256": "60d2545c37aadab7bc55aa9d7528dd21356420f427e68478173f38434446ae79",
+          "code_commit": "66356161652df2115e7d7b3e63255ac89f171f95"
+        },
+        "hdtm": {
+          "oof_sha256": "93f1deb667e33781701ffdda719a3fb5fabdcfc1b8537cd489583b3237f692f7",
+          "code_commit": "66356161652df2115e7d7b3e63255ac89f171f95"
+        },
+        "ths": {
+          "oof_sha256": "d4b9b957e1df9f52a213f2118114a1de93e4dd8988a1d12022f99cc2a6348cc7",
+          "code_commit": "66356161652df2115e7d7b3e63255ac89f171f95"
+        },
+        "hu": {
+          "oof_sha256": "18f14064217928b1e70cf92a204847c56dc82ede6ed9da1fc45872d2a429fd22",
+          "code_commit": "66356161652df2115e7d7b3e63255ac89f171f95"
+        },
+        "supervised_mlp": {
+          "oof_sha256": "6bc46f01ef42b7c7f3dc204477340a368430490a6e3ccdbbda5ff1fc22195f15",
+          "code_commit": "66356161652df2115e7d7b3e63255ac89f171f95"
+        }
+      },
+      "gaussian_targets_equal": false,
+      "gaussian_max_absolute_delta": 1.1026859283447266e-06
+    },
+    {
+      "budget": 500,
+      "seed": 2,
+      "fold": 0,
+      "teachers": [
+        {
+          "train_count": 300,
+          "sha256": "838217f3e889d1d0302b09aeaa8c73690e814bd695504513ab9bf8543128e64d",
+          "expectation_max_delta": 1.7881393432617188e-07
+        },
+        {
+          "train_count": 300,
+          "sha256": "d11747caf4dfb70c40e21b62be0100cd78e52a4f3f5edeaef95a4090fe2472af",
+          "expectation_max_delta": 1.7881393432617188e-07
+        },
+        {
+          "train_count": 300,
+          "sha256": "b4e786a9f3ed72e76bf79c6a077f79bda2da1368e3cd6729087a444f356f592d",
+          "expectation_max_delta": 1.7881393432617188e-07
+        },
+        {
+          "train_count": 300,
+          "sha256": "0b2f28e4cd192f3ec125a432e28445c6f6db4f62b8aaacad7d9d6e2b6a7bd2bc",
+          "expectation_max_delta": 1.7881393432617188e-07
+        }
+      ],
+      "controls": {
+        "hs": {
+          "oof_sha256": "fce9a50a1c5cb336cc9d6ccc31456b9a4b6cdec963ac6d3e8869f8f8c682ba3f",
+          "code_commit": "66356161652df2115e7d7b3e63255ac89f171f95"
+        },
+        "hdtd": {
+          "oof_sha256": "5daa7cb4e3fbd8a635a6e6403c1aaf75cff19dbeb92c9a120ec7ddcc37b55d0f",
+          "code_commit": "66356161652df2115e7d7b3e63255ac89f171f95"
+        },
+        "hdtm": {
+          "oof_sha256": "ec4f162c6b950d72b882820c264903e7cd4fce27ac8a0de445ea8d8c533eb38a",
+          "code_commit": "66356161652df2115e7d7b3e63255ac89f171f95"
+        },
+        "ths": {
+          "oof_sha256": "6f00197679d6d85737e63dea8a05c297df95340b69545b63ed7ceb4a8d3ac6a1",
+          "code_commit": "66356161652df2115e7d7b3e63255ac89f171f95"
+        },
+        "hu": {
+          "oof_sha256": "b7e6139293b80c12be06e8a5878ae2031afe7d4aff83bd0d12029084cf8fe8cf",
+          "code_commit": "66356161652df2115e7d7b3e63255ac89f171f95"
+        },
+        "supervised_mlp": {
+          "oof_sha256": "cd1e482c98f3e4db1615792afe35d6c5b4ebcafd4a042a164e56de72ffa56b6e",
+          "code_commit": "66356161652df2115e7d7b3e63255ac89f171f95"
+        }
+      },
+      "gaussian_targets_equal": false,
+      "gaussian_max_absolute_delta": 1.1026859283447266e-06
+    },
+    {
+      "budget": 500,
+      "seed": 2,
+      "fold": 1,
+      "teachers": [
+        {
+          "train_count": 300,
+          "sha256": "aa602d55c4269a5c76c0975e8239e2231efa5c8ddff268498928c43378adb4f7",
+          "expectation_max_delta": 1.7881393432617188e-07
+        },
+        {
+          "train_count": 300,
+          "sha256": "1d802c9d928f00941a72c8f23951b02ccd214b85511f6895ad0ac1f7677463b0",
+          "expectation_max_delta": 1.7881393432617188e-07
+        },
+        {
+          "train_count": 300,
+          "sha256": "d156abd3111eeee104a9dd52c5d63bad11a19dfca1f2328897eb953581ca53b5",
+          "expectation_max_delta": 1.7881393432617188e-07
+        },
+        {
+          "train_count": 300,
+          "sha256": "0eb158ee72543c73e8fb0f36495650da26594235f201aa5653ad14709c09fc06",
+          "expectation_max_delta": 1.7881393432617188e-07
+        }
+      ],
+      "controls": {
+        "hs": {
+          "oof_sha256": "bd6d4a36da89888cbe509ad01ac521d7879e081eb0765302029e138579a67444",
+          "code_commit": "66356161652df2115e7d7b3e63255ac89f171f95"
+        },
+        "hdtd": {
+          "oof_sha256": "749b8f2e1394f7071b79ac625abda72cf6dea90b8c12a7c70d98f01dd11fe919",
+          "code_commit": "66356161652df2115e7d7b3e63255ac89f171f95"
+        },
+        "hdtm": {
+          "oof_sha256": "91cc7dd97d382ef1841a4e5a5af7f4816c644a4861708dbd2f8af8f2c1700f00",
+          "code_commit": "66356161652df2115e7d7b3e63255ac89f171f95"
+        },
+        "ths": {
+          "oof_sha256": "e82e8a623d1780b3119ddad4ead2f4491812d08b25f455fed912efac2632da7d",
+          "code_commit": "66356161652df2115e7d7b3e63255ac89f171f95"
+        },
+        "hu": {
+          "oof_sha256": "034a49cac3698288d1f3d9c70f5f0f66602c6d1d2e823824f2bed0383f9391f7",
+          "code_commit": "66356161652df2115e7d7b3e63255ac89f171f95"
+        },
+        "supervised_mlp": {
+          "oof_sha256": "5b1c5a93d24f54b5e0fedcfc57a67e16eecfb9d0cd70420cf99aefbe6c32b47f",
+          "code_commit": "66356161652df2115e7d7b3e63255ac89f171f95"
+        }
+      },
+      "gaussian_targets_equal": false,
+      "gaussian_max_absolute_delta": 1.1026859283447266e-06
+    },
+    {
+      "budget": 500,
+      "seed": 2,
+      "fold": 2,
+      "teachers": [
+        {
+          "train_count": 300,
+          "sha256": "95471511b3ff91c5f0776f26922fe14e55bd57c5b104e62d1478620add2e3606",
+          "expectation_max_delta": 1.7881393432617188e-07
+        },
+        {
+          "train_count": 300,
+          "sha256": "ba7f9021958fb5d25fa1300842667fd4ffc9b75f28cfd529d5033020a6baf075",
+          "expectation_max_delta": 1.7881393432617188e-07
+        },
+        {
+          "train_count": 300,
+          "sha256": "27bf265266ab07b80fd197c2a64ae815579c06fc873228ac25378cb0835a3ba9",
+          "expectation_max_delta": 1.7881393432617188e-07
+        },
+        {
+          "train_count": 300,
+          "sha256": "c9a231eafe17901542b12b138c21d78339a7b327f718c4b3a1de327584f3a7bb",
+          "expectation_max_delta": 1.7881393432617188e-07
+        }
+      ],
+      "controls": {
+        "hs": {
+          "oof_sha256": "ed8ae50ba6a9a904788e148d7fe9b858a7c69d5eef2341748f1cf082ec569058",
+          "code_commit": "66356161652df2115e7d7b3e63255ac89f171f95"
+        },
+        "hdtd": {
+          "oof_sha256": "ecb5117f132f295ea0dad61c770c1daa21ae56f0431f4a37a1709559ba326200",
+          "code_commit": "66356161652df2115e7d7b3e63255ac89f171f95"
+        },
+        "hdtm": {
+          "oof_sha256": "41ce6c3d2238501d62b71afab02b004db52fd74052a509c174ee118b62b85944",
+          "code_commit": "66356161652df2115e7d7b3e63255ac89f171f95"
+        },
+        "ths": {
+          "oof_sha256": "0fbb54c0da61e831cfd30c11bc5c0a248ec0ccde63216bc89a80d4310fd53590",
+          "code_commit": "66356161652df2115e7d7b3e63255ac89f171f95"
+        },
+        "hu": {
+          "oof_sha256": "50a5f362c7bd5568b9f3b7cafdb6af4b38a87ea6639925cbfc73d541c01baac4",
+          "code_commit": "66356161652df2115e7d7b3e63255ac89f171f95"
+        },
+        "supervised_mlp": {
+          "oof_sha256": "26f55b8354c2eb44e090cbaad40f96c3656a3ba234f7f12e7b8689820462f8f9",
+          "code_commit": "66356161652df2115e7d7b3e63255ac89f171f95"
+        }
+      },
+      "gaussian_targets_equal": false,
+      "gaussian_max_absolute_delta": 1.1324882507324219e-06
+    },
+    {
+      "budget": 500,
+      "seed": 2,
+      "fold": 3,
+      "teachers": [
+        {
+          "train_count": 300,
+          "sha256": "f8f0d3864f9bc56a76e695cae689a092889d00bd2d096f73686c504cfb3877d1",
+          "expectation_max_delta": 1.7881393432617188e-07
+        },
+        {
+          "train_count": 300,
+          "sha256": "9e047fdeeab251552491be7cd38f2cbe32b22f6ff9aef23729ef6125d6c8e8a4",
+          "expectation_max_delta": 1.7881393432617188e-07
+        },
+        {
+          "train_count": 300,
+          "sha256": "633a792321e9046f0d8983c33f18775d67da3b1168b6d3b15570f244e962f250",
+          "expectation_max_delta": 1.7881393432617188e-07
+        },
+        {
+          "train_count": 300,
+          "sha256": "0a8474d7e7928056eaa9f52888ef982e2c98aef59631a59c7ff8052d9123b376",
+          "expectation_max_delta": 1.7881393432617188e-07
+        }
+      ],
+      "controls": {
+        "hs": {
+          "oof_sha256": "baf1d5015cad77845a38edf1fd7fa49a03d9fa62f6438b843b055ad16c280125",
+          "code_commit": "66356161652df2115e7d7b3e63255ac89f171f95"
+        },
+        "hdtd": {
+          "oof_sha256": "ce3a55c211c240d2fd6a9c43ddb9b181aceb7443797f656b271ae774d68e1197",
+          "code_commit": "66356161652df2115e7d7b3e63255ac89f171f95"
+        },
+        "hdtm": {
+          "oof_sha256": "57fb7e8ea360e5b3a8797fc5cda75336448a259644aa504b3c3a1a3d9924670b",
+          "code_commit": "66356161652df2115e7d7b3e63255ac89f171f95"
+        },
+        "ths": {
+          "oof_sha256": "d294b0b0d51f31129d1545f9466917b8311c58bdde0eeed9d045b5bbd4725ede",
+          "code_commit": "66356161652df2115e7d7b3e63255ac89f171f95"
+        },
+        "hu": {
+          "oof_sha256": "7319c28c9ad6d5db21ff78a7b2178b9878268a25bee76aea891ef21c4a5dad77",
+          "code_commit": "66356161652df2115e7d7b3e63255ac89f171f95"
+        },
+        "supervised_mlp": {
+          "oof_sha256": "3699ff1d0a4f817de5b3be674f7c97422c9235ac342a88a5e05513ea41e9459b",
+          "code_commit": "66356161652df2115e7d7b3e63255ac89f171f95"
+        }
+      },
+      "gaussian_targets_equal": false,
+      "gaussian_max_absolute_delta": 1.3113021850585938e-06
+    },
+    {
+      "budget": 500,
+      "seed": 2,
+      "fold": 4,
+      "teachers": [
+        {
+          "train_count": 300,
+          "sha256": "c2b1e0d2e23a54ae1c0b04e549f7a3108dc5ca5db0809fe06ae4621d7fe24ba6",
+          "expectation_max_delta": 1.7881393432617188e-07
+        },
+        {
+          "train_count": 300,
+          "sha256": "451760ab8d43a7018c1a3df2bde3868f0067b6bf981991125ae9aa0a3e7bb338",
+          "expectation_max_delta": 1.7881393432617188e-07
+        },
+        {
+          "train_count": 300,
+          "sha256": "3d1d0f0f1cba8192bd231e90a6ce2cd41a7c31fc43aa7781056aeb178d365742",
+          "expectation_max_delta": 1.7881393432617188e-07
+        },
+        {
+          "train_count": 300,
+          "sha256": "1abc4d9ddeeb64c2ba22442c29025cab39b206fd7c36c8d3e324b16c98dd3c32",
+          "expectation_max_delta": 1.7881393432617188e-07
+        }
+      ],
+      "controls": {
+        "hs": {
+          "oof_sha256": "6d4bee9fa08d7b76071aab5b2bcb9f28c41f0a6324ceec638fa4d85879342127",
+          "code_commit": "66356161652df2115e7d7b3e63255ac89f171f95"
+        },
+        "hdtd": {
+          "oof_sha256": "ea4b1b4d7617c4619ed619846340857a039d0786f17b07011a58f8f04e5ff83a",
+          "code_commit": "66356161652df2115e7d7b3e63255ac89f171f95"
+        },
+        "hdtm": {
+          "oof_sha256": "cc9a366b8cb52113d9679d25209ccdf9643d1cef2ebf971b5af005c30ba4f9da",
+          "code_commit": "66356161652df2115e7d7b3e63255ac89f171f95"
+        },
+        "ths": {
+          "oof_sha256": "50a3fde4d69fbb6ff368c156d445cf2f0502ecd4b0cdbed9528fb3798f19da41",
+          "code_commit": "66356161652df2115e7d7b3e63255ac89f171f95"
+        },
+        "hu": {
+          "oof_sha256": "1249b08bfd5b4239cdb18a37a2d5f15a996a03a13bf2dba673cdedbe0d80add8",
+          "code_commit": "66356161652df2115e7d7b3e63255ac89f171f95"
+        },
+        "supervised_mlp": {
+          "oof_sha256": "207795359c1f0226a83f0132678f2cb8c5f5776b748ded0411568da3c91d42b3",
+          "code_commit": "66356161652df2115e7d7b3e63255ac89f171f95"
+        }
+      },
+      "gaussian_targets_equal": false,
+      "gaussian_max_absolute_delta": 1.043081283569336e-06
+    },
+    {
+      "budget": 1000,
+      "seed": 0,
+      "fold": 0,
+      "teachers": [
+        {
+          "train_count": 600,
+          "sha256": "4bc74f335ea8981af51c9d2da1d9ecc24ad4e6994ef64b86b623d6f1cc47fa8f",
+          "expectation_max_delta": 0.00038683414459228516
+        },
+        {
+          "train_count": 600,
+          "sha256": "55dfe576a0947142539acc26fd1daef0b7c0c4ec091cc9a856dc33f596772f25",
+          "expectation_max_delta": 1.7881393432617188e-07
+        },
+        {
+          "train_count": 600,
+          "sha256": "6116c7645eee16dd22567055d0622d643ea737d72e07fd47d901e02ec6883248",
+          "expectation_max_delta": 1.7881393432617188e-07
+        },
+        {
+          "train_count": 600,
+          "sha256": "1ea8f3d52aba75b28462167dd606c2bddfc8d2f74fc11a558cacf609437dd355",
+          "expectation_max_delta": 0.00016492605209350586
+        }
+      ],
+      "controls": {
+        "ths": {
+          "oof_sha256": "687add0094686a46a50a130ac93c967dc56dd28e38fccda57dffb6ca467d524f",
+          "code_commit": "66356161652df2115e7d7b3e63255ac89f171f95"
+        }
+      },
+      "gaussian_targets_equal": false,
+      "gaussian_max_absolute_delta": 1.3709068298339844e-06
+    },
+    {
+      "budget": 1000,
+      "seed": 0,
+      "fold": 1,
+      "teachers": [
+        {
+          "train_count": 600,
+          "sha256": "15356463a40d2f24db8852ffdd57abc5e2838998ce3f9de15623cb2fda14d00c",
+          "expectation_max_delta": 1.7881393432617188e-07
+        },
+        {
+          "train_count": 600,
+          "sha256": "7749d9c49a646387b2485733f78b8b32f2bb64ffbe9b00b78ac90914704e5dd6",
+          "expectation_max_delta": 1.7881393432617188e-07
+        },
+        {
+          "train_count": 600,
+          "sha256": "91778811f347f14fd1dd4ef837660cb5af613edb9ec4ae01f5c3359d8f945651",
+          "expectation_max_delta": 1.7881393432617188e-07
+        },
+        {
+          "train_count": 600,
+          "sha256": "9f8aae3378eff255090884c5e17bfe9ee37b9c3e599443ee3d7ea71aa5d1fa9e",
+          "expectation_max_delta": 0.0001773834228515625
+        }
+      ],
+      "controls": {
+        "ths": {
+          "oof_sha256": "256e49fbf0f4bdd18e304fd737893a0f10f92e82bb3f8b4ba4526a9166828b87",
+          "code_commit": "66356161652df2115e7d7b3e63255ac89f171f95"
+        }
+      },
+      "gaussian_targets_equal": false,
+      "gaussian_max_absolute_delta": 1.341104507446289e-06
+    },
+    {
+      "budget": 1000,
+      "seed": 0,
+      "fold": 2,
+      "teachers": [
+        {
+          "train_count": 600,
+          "sha256": "94cd4da0ec887977bc643e26f37c8d758c1f6fc6bb89b1a9ccc91b9f8c12bcb0",
+          "expectation_max_delta": 1.7881393432617188e-07
+        },
+        {
+          "train_count": 600,
+          "sha256": "7802a69e4d509d60b795fb67f0bc361d5d0ed5e92af58c71b4f77af826d60c8f",
+          "expectation_max_delta": 2.950429916381836e-05
+        },
+        {
+          "train_count": 600,
+          "sha256": "f7b1a4a07ba346b318a7bcee4cd54f95b42e0ff805e11d66947bf749d1d78096",
+          "expectation_max_delta": 2.294778823852539e-06
+        },
+        {
+          "train_count": 600,
+          "sha256": "7fb46179c4286e3ffe1416c792aca2f7f40ab54e943a4114881d8dcd39f96381",
+          "expectation_max_delta": 2.0742416381835938e-05
+        }
+      ],
+      "controls": {
+        "ths": {
+          "oof_sha256": "e3794243eeef56e89471f7769eca8d6876eab2186319b0c0dc47260d122b23a7",
+          "code_commit": "66356161652df2115e7d7b3e63255ac89f171f95"
+        }
+      },
+      "gaussian_targets_equal": false,
+      "gaussian_max_absolute_delta": 1.087784767150879e-06
+    },
+    {
+      "budget": 1000,
+      "seed": 0,
+      "fold": 3,
+      "teachers": [
+        {
+          "train_count": 600,
+          "sha256": "60578d7f7eefe0bff2ff7111c97bd4c4ea57b45a7bc540af12033e2d46f1419d",
+          "expectation_max_delta": 1.7881393432617188e-07
+        },
+        {
+          "train_count": 600,
+          "sha256": "9772d9b75259769e5a5215bb165e23d7f7132004e79e0ab93b7f0a966645a4e6",
+          "expectation_max_delta": 1.7881393432617188e-07
+        },
+        {
+          "train_count": 600,
+          "sha256": "e0b6da70a102262f2bbc37fdd5816e00f5d94948f50bb2d5d7bc923e1396290f",
+          "expectation_max_delta": 1.7881393432617188e-07
+        },
+        {
+          "train_count": 600,
+          "sha256": "c462ede3a34d9e731d5b2d57e3ea12fd8113e93d0e2ce50f42bdfec305e3761d",
+          "expectation_max_delta": 1.7881393432617188e-07
+        }
+      ],
+      "controls": {
+        "ths": {
+          "oof_sha256": "7d07eca412e9619d6ddaf5342801374580c5c7d6c0154def2139f4e7068e71c3",
+          "code_commit": "66356161652df2115e7d7b3e63255ac89f171f95"
+        }
+      },
+      "gaussian_targets_equal": false,
+      "gaussian_max_absolute_delta": 1.1324882507324219e-06
+    },
+    {
+      "budget": 1000,
+      "seed": 0,
+      "fold": 4,
+      "teachers": [
+        {
+          "train_count": 600,
+          "sha256": "5c38f0db439631a8eb26d201a224cd504413d9f4046afbf997f2f976c2c27b00",
+          "expectation_max_delta": 0.0007722377777099609
+        },
+        {
+          "train_count": 600,
+          "sha256": "cd0a947678e35a68bf17ecdc5b733f54cc9720d809984b9b217cd6438ed3ad3a",
+          "expectation_max_delta": 2.619624137878418e-05
+        },
+        {
+          "train_count": 600,
+          "sha256": "8fa28cc711064d6fbea84559a90ac09c5d08c12512628285395e3d833b5ea25f",
+          "expectation_max_delta": 1.7881393432617188e-07
+        },
+        {
+          "train_count": 600,
+          "sha256": "5fc71ee03185c04cba42b6bd600f4b9bc71296d5451eed043106ba68139285a9",
+          "expectation_max_delta": 1.7881393432617188e-07
+        }
+      ],
+      "controls": {
+        "ths": {
+          "oof_sha256": "52be79bd50e27a71e1c0fbf80680270ec9dc95684cd398a52c91eb35d43745f5",
+          "code_commit": "66356161652df2115e7d7b3e63255ac89f171f95"
+        }
+      },
+      "gaussian_targets_equal": false,
+      "gaussian_max_absolute_delta": 1.3262033462524414e-06
+    },
+    {
+      "budget": 1000,
+      "seed": 1,
+      "fold": 0,
+      "teachers": [
+        {
+          "train_count": 600,
+          "sha256": "41303d977dcb521fa51287c8d4719b5a46638fc2f4e6556fe06614883e40b71d",
+          "expectation_max_delta": 1.7881393432617188e-07
+        },
+        {
+          "train_count": 600,
+          "sha256": "32c33b7880b2acbd3eefb2206866511d7f63cc0acbd5d55aefb3f0aaa4d4f838",
+          "expectation_max_delta": 7.3909759521484375e-06
+        },
+        {
+          "train_count": 600,
+          "sha256": "0278d672f89a0b9ffb1c3e2542748c566befc8d2098729d523ff1d5ef3acc430",
+          "expectation_max_delta": 1.7881393432617188e-07
+        },
+        {
+          "train_count": 600,
+          "sha256": "1d7ce012a46a84f2cf2be4dd3d2a8d94dde6b6c4dcafb830d7b18ec38ee0c44b",
+          "expectation_max_delta": 1.7881393432617188e-07
+        }
+      ],
+      "controls": {
+        "ths": {
+          "oof_sha256": "7a36dba1d8677792a356072efd67cead7584a9f8259a115f1cc8220b9b485839",
+          "code_commit": "66356161652df2115e7d7b3e63255ac89f171f95"
+        }
+      },
+      "gaussian_targets_equal": false,
+      "gaussian_max_absolute_delta": 1.2218952178955078e-06
+    },
+    {
+      "budget": 1000,
+      "seed": 1,
+      "fold": 1,
+      "teachers": [
+        {
+          "train_count": 600,
+          "sha256": "7827e8a567143111d09bcbfd991f077fbf5a4f634a8619491f39020862287a1c",
+          "expectation_max_delta": 1.7881393432617188e-07
+        },
+        {
+          "train_count": 600,
+          "sha256": "447af4cc562036c3d99642db50dbc39dc346c5252169b3b456f851c648332c3f",
+          "expectation_max_delta": 0.0014722049236297607
+        },
+        {
+          "train_count": 600,
+          "sha256": "aa437b4ea6ac6c187336cec858a1e8bfbb0f60a0ff345ff0cc1dcce8fa2aa5a1",
+          "expectation_max_delta": 1.7881393432617188e-07
+        },
+        {
+          "train_count": 600,
+          "sha256": "8848e49065773cefde7c79da39394dc83feb697a412394f8f3c2e5c0c4c20510",
+          "expectation_max_delta": 1.7881393432617188e-07
+        }
+      ],
+      "controls": {
+        "ths": {
+          "oof_sha256": "e1462555329e626605caf20dc48e81a431487088b50967e2dd7967042390968d",
+          "code_commit": "66356161652df2115e7d7b3e63255ac89f171f95"
+        }
+      },
+      "gaussian_targets_equal": false,
+      "gaussian_max_absolute_delta": 1.1026859283447266e-06
+    },
+    {
+      "budget": 1000,
+      "seed": 1,
+      "fold": 2,
+      "teachers": [
+        {
+          "train_count": 600,
+          "sha256": "669bcccdf71d942c26676e2f697e959a343e1e52e705b6806cc139e794145d4c",
+          "expectation_max_delta": 3.248453140258789e-05
+        },
+        {
+          "train_count": 600,
+          "sha256": "8011a212483a15f3c210b348dcc94beb5cdd056e704b8c2276348fa9090ce8b4",
+          "expectation_max_delta": 0.0013235509395599365
+        },
+        {
+          "train_count": 600,
+          "sha256": "d1b11781f31fa71e1403b122112db41651e02a9becd6325525b03ce4bde28aa5",
+          "expectation_max_delta": 1.7881393432617188e-07
+        },
+        {
+          "train_count": 600,
+          "sha256": "b8579332e0f1a94fc32bb2509907c3a9faa7fdfcf0f6f4ea5ec1258b4afaf7ce",
+          "expectation_max_delta": 1.7881393432617188e-07
+        }
+      ],
+      "controls": {
+        "ths": {
+          "oof_sha256": "dec8d52df94b99070d7135988c2de867e39b8a26ad51b8aacb65aa4f7312bb03",
+          "code_commit": "66356161652df2115e7d7b3e63255ac89f171f95"
+        }
+      },
+      "gaussian_targets_equal": false,
+      "gaussian_max_absolute_delta": 1.1026859283447266e-06
+    },
+    {
+      "budget": 1000,
+      "seed": 1,
+      "fold": 3,
+      "teachers": [
+        {
+          "train_count": 600,
+          "sha256": "a0615733ee53df00a37d76091162e25bae212a0055df7fb83d76043d68c72288",
+          "expectation_max_delta": 1.7881393432617188e-07
+        },
+        {
+          "train_count": 600,
+          "sha256": "502b582b4b21315185086c05c3f620ed9d1080ebbd1a61c86a297c342ea6d4a9",
+          "expectation_max_delta": 1.7881393432617188e-07
+        },
+        {
+          "train_count": 600,
+          "sha256": "43089d76bc5d38dab1fcb40e3c0fad124897245864dbcfb87ad5a6953aa194de",
+          "expectation_max_delta": 1.7881393432617188e-07
+        },
+        {
+          "train_count": 600,
+          "sha256": "d4d0907c2f511d18bbb4671a0ad84f6fa6d61efe731ab98c9c0e1e0f336d0124",
+          "expectation_max_delta": 1.7881393432617188e-07
+        }
+      ],
+      "controls": {
+        "ths": {
+          "oof_sha256": "cddd6332b99b9831009f36c9eb94bec22288b29fbfca31f8ae096feaf55e4aed",
+          "code_commit": "66356161652df2115e7d7b3e63255ac89f171f95"
+        }
+      },
+      "gaussian_targets_equal": false,
+      "gaussian_max_absolute_delta": 1.3262033462524414e-06
+    },
+    {
+      "budget": 1000,
+      "seed": 1,
+      "fold": 4,
+      "teachers": [
+        {
+          "train_count": 600,
+          "sha256": "ffceb75e823dea1e4493a50beea5813645c47c7daf37137c108bbe3428228c74",
+          "expectation_max_delta": 1.7881393432617188e-07
+        },
+        {
+          "train_count": 600,
+          "sha256": "fd51be314e12b4d4a3e362cc2a67aa8db606a948aeb321499c9e4a2d5eeda1ab",
+          "expectation_max_delta": 1.7881393432617188e-07
+        },
+        {
+          "train_count": 600,
+          "sha256": "1ab4e78f5c25e73379e3adbeebb1e66143284b5ca3ab44f71321ac73631cedc6",
+          "expectation_max_delta": 1.7881393432617188e-07
+        },
+        {
+          "train_count": 600,
+          "sha256": "677f95d69eb7cbf7ff394272410db9d35ccad9bde7f4278f04997af893a62643",
+          "expectation_max_delta": 1.7881393432617188e-07
+        }
+      ],
+      "controls": {
+        "ths": {
+          "oof_sha256": "3ddeb209a5cc1086ac146be5991e62e0a5da05da8268ee6da62f4b1217fc9eca",
+          "code_commit": "66356161652df2115e7d7b3e63255ac89f171f95"
+        }
+      },
+      "gaussian_targets_equal": false,
+      "gaussian_max_absolute_delta": 1.3113021850585938e-06
+    },
+    {
+      "budget": 1000,
+      "seed": 2,
+      "fold": 0,
+      "teachers": [
+        {
+          "train_count": 600,
+          "sha256": "4b16b0702358c707333516f81992fdeeff13146d75d643627cd9250283933ac6",
+          "expectation_max_delta": 1.7881393432617188e-07
+        },
+        {
+          "train_count": 600,
+          "sha256": "2652df0aeecd1ba6f17b109cabe562fcbd052ccec12dd82b5f12dfc93256ce0d",
+          "expectation_max_delta": 1.7881393432617188e-07
+        },
+        {
+          "train_count": 600,
+          "sha256": "2f1469575fc18271b3defc31e3107d64dad472777ae24829aa9c1655e7581bb2",
+          "expectation_max_delta": 1.7881393432617188e-07
+        },
+        {
+          "train_count": 600,
+          "sha256": "9c91e7150b7932896775a1f5f92b47a5f7f6955861381df6cc4fbf2375077b44",
+          "expectation_max_delta": 1.7881393432617188e-07
+        }
+      ],
+      "controls": {
+        "ths": {
+          "oof_sha256": "db70c40b89abbbaf71e24518131b5411f189a275c5f0c2235924c1ffd6a3a39d",
+          "code_commit": "66356161652df2115e7d7b3e63255ac89f171f95"
+        }
+      },
+      "gaussian_targets_equal": false,
+      "gaussian_max_absolute_delta": 1.1026859283447266e-06
+    },
+    {
+      "budget": 1000,
+      "seed": 2,
+      "fold": 1,
+      "teachers": [
+        {
+          "train_count": 600,
+          "sha256": "c5d2f46edf03f3eb1383a16cce53dd87882d82d63e60ca35ea560a3d9065f228",
+          "expectation_max_delta": 1.7881393432617188e-07
+        },
+        {
+          "train_count": 600,
+          "sha256": "fdbacc6c69834117dfed37d5de83a0eba4be7b6457165f57c25ffb0f7cd6c7d2",
+          "expectation_max_delta": 1.7881393432617188e-07
+        },
+        {
+          "train_count": 600,
+          "sha256": "990de414c38f0ab6bf0ed15b07431d04bd4260283ccfef0c19f437b4aa9bbcd4",
+          "expectation_max_delta": 1.7881393432617188e-07
+        },
+        {
+          "train_count": 600,
+          "sha256": "27dfc216e9b06e101d2bd83475b63b8c65e25a6b0fa858221f146b514c77a498",
+          "expectation_max_delta": 1.7881393432617188e-07
+        }
+      ],
+      "controls": {
+        "ths": {
+          "oof_sha256": "4f3748cd3a9f352654b10da9a7f89a14686605f37f708a1ff67bd347e70c19e4",
+          "code_commit": "66356161652df2115e7d7b3e63255ac89f171f95"
+        }
+      },
+      "gaussian_targets_equal": false,
+      "gaussian_max_absolute_delta": 1.1026859283447266e-06
+    },
+    {
+      "budget": 1000,
+      "seed": 2,
+      "fold": 2,
+      "teachers": [
+        {
+          "train_count": 600,
+          "sha256": "a9f3b8ca0049d969532d0934338f69e2d14f96b493ff16d9d3be4cde223e5a06",
+          "expectation_max_delta": 4.082918167114258e-06
+        },
+        {
+          "train_count": 600,
+          "sha256": "f18b7490e3d92471db94579c134b0d1ba8f976003ec517af21abc32808aa31fb",
+          "expectation_max_delta": 1.7881393432617188e-07
+        },
+        {
+          "train_count": 600,
+          "sha256": "12120277f9768f4dc59fb81ea4f39cb19558b4645d415dece9abcc5475b198ee",
+          "expectation_max_delta": 1.7881393432617188e-07
+        },
+        {
+          "train_count": 600,
+          "sha256": "d248603afbe1697c59638a9a6a10de9f9ea606f3413839668661ed79f6ea7152",
+          "expectation_max_delta": 8.344650268554688e-07
+        }
+      ],
+      "controls": {
+        "ths": {
+          "oof_sha256": "67bdfa84f9ae598a1fa0332b358767137ff210166a7d96ffd6045cc8cdad6cb1",
+          "code_commit": "66356161652df2115e7d7b3e63255ac89f171f95"
+        }
+      },
+      "gaussian_targets_equal": false,
+      "gaussian_max_absolute_delta": 1.341104507446289e-06
+    },
+    {
+      "budget": 1000,
+      "seed": 2,
+      "fold": 3,
+      "teachers": [
+        {
+          "train_count": 600,
+          "sha256": "86600b514c9bbebd1c38481a9d360e56b24b1ecadb638ed640d15f16ab1f4be9",
+          "expectation_max_delta": 0.00017496943473815918
+        },
+        {
+          "train_count": 600,
+          "sha256": "3cbf8cd10495ffbc60f1cff560a13961786b516d04ffcf7c5bf480687f14f3c6",
+          "expectation_max_delta": 2.0682811737060547e-05
+        },
+        {
+          "train_count": 600,
+          "sha256": "1284b56100186434ec997d2cb300224a05fceb36ce1e8236d5c26a031f4b7276",
+          "expectation_max_delta": 1.7881393432617188e-07
+        },
+        {
+          "train_count": 600,
+          "sha256": "b4e87d6ab786939bcc8057d7182196cc8794c961d2022046d1c30adac17c2e45",
+          "expectation_max_delta": 1.7881393432617188e-07
+        }
+      ],
+      "controls": {
+        "ths": {
+          "oof_sha256": "ba5d3138e368e2f338d349dc5350fbff37a8be3b6c994bf399f9f92c5a1ac01e",
+          "code_commit": "66356161652df2115e7d7b3e63255ac89f171f95"
+        }
+      },
+      "gaussian_targets_equal": false,
+      "gaussian_max_absolute_delta": 1.3113021850585938e-06
+    },
+    {
+      "budget": 1000,
+      "seed": 2,
+      "fold": 4,
+      "teachers": [
+        {
+          "train_count": 600,
+          "sha256": "731d3a6e89210db17246437389510eb64ab87d10ac1239cdcb73bf6c481a815e",
+          "expectation_max_delta": 1.7881393432617188e-07
+        },
+        {
+          "train_count": 600,
+          "sha256": "33a178d9bda0e493ee66a05ee34bf647b568beeb68cec7bd2b97c4d528045a98",
+          "expectation_max_delta": 1.0132789611816406e-06
+        },
+        {
+          "train_count": 600,
+          "sha256": "6ca1db442c702f7f2d2c5a022d25b85771aee704ad5666c53cd22714e95add75",
+          "expectation_max_delta": 1.1920928955078125e-07
+        },
+        {
+          "train_count": 600,
+          "sha256": "ad51b0b3ce4d750b04096f83acd3c20fcb6dedabd33a1ebcc5000c508281782c",
+          "expectation_max_delta": 1.7881393432617188e-07
+        }
+      ],
+      "controls": {
+        "ths": {
+          "oof_sha256": "5a4bf893250b35fd8ff0ef759b48529efaa3b66645f4c5ebdca9aaa5fce111bb",
+          "code_commit": "66356161652df2115e7d7b3e63255ac89f171f95"
+        }
+      },
+      "gaussian_targets_equal": false,
+      "gaussian_max_absolute_delta": 1.430511474609375e-06
+    }
+  ],
+  "issues": [
+    {
+      "item": "(1000, 0, 0) teacher 0",
+      "budget": 1000,
+      "error": "archived u_pred expectation delta=0.000386834145"
+    },
+    {
+      "item": "(1000, 0, 0) teacher 3",
+      "budget": 1000,
+      "error": "archived u_pred expectation delta=0.000164926052"
+    },
+    {
+      "item": "(1000, 0, 1) teacher 3",
+      "budget": 1000,
+      "error": "archived u_pred expectation delta=0.000177383423"
+    },
+    {
+      "item": "(1000, 0, 2) teacher 1",
+      "budget": 1000,
+      "error": "archived u_pred expectation delta=2.95042992e-05"
+    },
+    {
+      "item": "(1000, 0, 2) teacher 2",
+      "budget": 1000,
+      "error": "archived u_pred expectation delta=2.29477882e-06"
+    },
+    {
+      "item": "(1000, 0, 2) teacher 3",
+      "budget": 1000,
+      "error": "archived u_pred expectation delta=2.07424164e-05"
+    },
+    {
+      "item": "(1000, 0, 4) teacher 0",
+      "budget": 1000,
+      "error": "archived u_pred expectation delta=0.000772237778"
+    },
+    {
+      "item": "(1000, 0, 4) teacher 1",
+      "budget": 1000,
+      "error": "archived u_pred expectation delta=2.61962414e-05"
+    },
+    {
+      "item": "(1000, 1, 0) teacher 1",
+      "budget": 1000,
+      "error": "archived u_pred expectation delta=7.39097595e-06"
+    },
+    {
+      "item": "(1000, 1, 1) teacher 1",
+      "budget": 1000,
+      "error": "archived u_pred expectation delta=0.00147220492"
+    },
+    {
+      "item": "(1000, 1, 2) teacher 0",
+      "budget": 1000,
+      "error": "archived u_pred expectation delta=3.24845314e-05"
+    },
+    {
+      "item": "(1000, 1, 2) teacher 1",
+      "budget": 1000,
+      "error": "archived u_pred expectation delta=0.00132355094"
+    },
+    {
+      "item": "(1000, 2, 2) teacher 0",
+      "budget": 1000,
+      "error": "archived u_pred expectation delta=4.08291817e-06"
+    },
+    {
+      "item": "(1000, 2, 3) teacher 0",
+      "budget": 1000,
+      "error": "archived u_pred expectation delta=0.000174969435"
+    },
+    {
+      "item": "(1000, 2, 3) teacher 1",
+      "budget": 1000,
+      "error": "archived u_pred expectation delta=2.06828117e-05"
+    }
+  ]
+}

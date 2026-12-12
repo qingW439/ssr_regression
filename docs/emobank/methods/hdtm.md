@@ -76,3 +76,5 @@ clean_v1 标签 + 6000 无标签文本 + UVR + 四分布教师融合目标；四
 
 ## 13. 备注
 HDT-M 在 250/500 主对比中 MAE 最低；1000 预算 HPL-UVR 更低。详见 `EXPERIMENT_RESULTS.md`。
+
+Readout 使用高斯直方图 CE 对全模型进行 96 步监督继续微调。
