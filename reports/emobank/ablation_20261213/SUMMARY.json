@@ -1,0 +1,39 @@
+{
+  "status": "COMPLETE_54",
+  "training_tasks_total": 54,
+  "completed": 54,
+  "failed": 0,
+  "incomplete": 0,
+  "running": 0,
+  "student_tasks": 39,
+  "teacher_tasks": 15,
+  "stages": {
+    "ths_1000_repair": 9,
+    "hdtm_without_correction_500": 15,
+    "full_outer_single_teacher_500": 15,
+    "single_teacher_hdtm_500": 15
+  },
+  "current_ledger_rows": 570,
+  "current_formal_manifest_rows": 570,
+  "current_asset_dependencies_rows": 570,
+  "current_asset_manifest_rows": 3635,
+  "historical_540_frozen_preserved": true,
+  "code_commit_at_training": "907b785",
+  "gpu": "NVIDIA GeForce RTX 4090",
+  "disk_free_bytes": 23420477440,
+  "tables": [
+    "core.csv",
+    "fusion.csv",
+    "paired_seed_differences.csv",
+    "per_seed.csv",
+    "replacement.csv",
+    "t_hs_1000_paired_units.csv",
+    "t_hs_1000_repair.csv"
+  ],
+  "notes": [
+    "T-HS repair is a correctness repair, not a performance-improvement claim.",
+    "without_correction and HDTM differ by only about 1.9e-5 macro MAE; recorded as an equivalence-like result.",
+    "single teacher has lower MAE but higher CCC than the four-teacher HDTM; not uniformly better and not an equal-compute causal estimate.",
+    "Original 540 ledger/manifests are preserved as *_540_frozen.csv."
+  ]
+}

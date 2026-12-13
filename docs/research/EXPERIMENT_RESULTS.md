@@ -2,7 +2,7 @@
 # 正式实验结果
 
 ## 1. 口径
-主表严格八模型白名单；每个 seed 合并 5 折 OOF，再对 3 seeds 取 mean±sd。当前 540/540 个预期单元有效，主对比 24/24 组合可完整重算；两个缺失单元已于 2026-12-11 以 RECOVERED_BY_RETRAINING 恢复，3-seed 汇总与历史值一致（差 0.0），原始 24 行完整结果单独保留在 `historical_main_24.csv`。
+主表严格八模型白名单；每个 seed 合并 5 折 OOF，再对 3 seeds 取 mean±sd。历史 540/540 个预期单元有效；2026-12-13 新增 30 个学生单元后，当前正式学生总账为 570/570，主对比 24/24 组合可完整重算；两个缺失单元已于 2026-12-11 以 RECOVERED_BY_RETRAINING 恢复，3-seed 汇总与历史值一致（差 0.0），原始 24 行完整结果单独保留在 `historical_main_24.csv`。
 
 ## 2. 主对比
 | 模型 | 250 MAE | 500 MAE | 1000 MAE | 250 CCC | 500 CCC | 1000 CCC |
@@ -76,3 +76,7 @@ V/A/D 原精度结果在 `dimension_results.csv`（108 行，含当前全部单�
 
 ## 9. 训练成本
 `training_cost.csv` 覆盖 540 个预期单元状态：66 个有 queue log 的 `student_gpu_seconds`，472 个只有 steps/batch/lr（UNKNOWN 耗时），2 个 MISSING_PENDING_RECOVERY。教师/UVR/Readout 成本未逐单元重复归因，见 `training_cost_shared.csv`。
+
+## 2026-12-13 final extension
+
+HDT-M 54-task repair/ablation completed; current ledger 570 units; see `ABLATION_20261213_RESULTS.md` and `reports/emobank/ablation_20261213/`.

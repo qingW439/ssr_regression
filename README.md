@@ -6,7 +6,7 @@ This repository holds the frozen first-dataset research code, configurations, te
 
 - Main comparison: Supervised-MLP, AAN, Mean Teacher, RankUp+RDA-UVR, HPL-UVR, SSR-RCUS-UVR, H-S, HDT-M; budgets 250/500/1000, each with 3 seeds × 5 folds.
 - Mechanism controls: H-S, H-U, T-HS, HDT-D, HDT-M; P-CE is a separate initialization extension.
-- Expected 540 unique formal units; **540 current valid units**. The two previously missing units `supervised_mlp_b250_s0_f0` and `rcus_uvr_b250_s0_f0` were recovered by deterministic retraining on 2026-12-11.
+- Expected 570 unique formal units; **570 current valid units** (540 original + 30 new ablation students; 9 T-HS entries are corrected replacements). The two previously missing units `supervised_mlp_b250_s0_f0` and `rcus_uvr_b250_s0_f0` were recovered by deterministic retraining on 2026-12-11.
 - `reports/emobank/main_comparison.csv` has 24 currently fully recomputable model×budget rows. `historical_main_24.csv` preserves the original 24-row result; `historical_main_27.csv` adds the historical SRV-SLSTM row set. Neither is merged into the formal eight-model table.
 - AAN is formally the pairwise word2vec adaptation (`src/external/aan_pairwise.py`), not the RoBERTa `src/baselines/train_aan.py`; see `docs/emobank/methods/aan.md`.
 
