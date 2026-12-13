@@ -25,8 +25,11 @@ def validate_student(out: Path, assets: Path, budget: int, seed: int, fold: int)
     require((out / "base.pth").is_file(), "missing base.pth")
     require((out / "readout.pth").is_file(), "missing readout.pth")
     result = json.loads(result_path.read_text())
-    require((result.get("budget"), result.get("seed"), result.get("fold")) == (budget, seed, fold),
-            "result identity does not match task")
+    cfg = result.get("config", {})
+    identity = (result.get("budget", cfg.get("budget")),
+                result.get("seed", cfg.get("seed")),
+                result.get("fold", cfg.get("fold")))
+    require(identity == (budget, seed, fold), "result identity does not match task")
     p = BudgetProtocol(budget, seed, fold, root=assets)
     hold = set(p.outer_hold_ids())
     oof = pd.read_parquet(oof_path)
