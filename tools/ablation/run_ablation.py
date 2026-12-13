@@ -11,8 +11,10 @@ import sys
 import torch
 
 from build_targets import BudgetProtocol, REPO, build
-from ablation_config import config, output_path
+from ablation_config import config
 from validate_ablation import inspect
+from task_state import run_task
+from task_accept import validate_student, validate_teacher
 
 
 def admission(work, *, student_count, teacher_count, student_bytes, teacher_bytes):
@@ -30,13 +32,22 @@ def admission(work, *, student_count, teacher_count, student_bytes, teacher_byte
     }
 
 
+def checked_work(assets, path):
+    """Allow an existing work root so task-level resume is possible."""
+    root = (assets.resolve() / "ablation").resolve()
+    path = Path(path).absolute()
+    if root not in path.parents or path.resolve() != path:
+        raise ValueError("work must be a real path below 01_EmoBank/ablation")
+    return path
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     for name in ("assets", "work", "ledger"):
         parser.add_argument("--" + name, type=Path, required=True)
     parser.add_argument("--check", action="store_true")
     args = parser.parse_args()
-    work = output_path(args.assets, args.work)
+    work = checked_work(args.assets, args.work)
     plan = config("ablation")
     if (plan["budget"], plan["seeds"], plan["folds"], plan["unlabeled"]) != (500, [0, 1, 2], list(range(5)), 6000):
         raise ValueError("ablation configuration differs from the frozen plan")
@@ -64,7 +75,7 @@ def main():
     work.parent.mkdir(parents=True, exist_ok=True)
     with (work.parent / ".4090.lock").open("a") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
-        work.mkdir()
+        work.mkdir(parents=True, exist_ok=True)
         (work / "admission.json").write_text(json.dumps(
             {"report": report, "admission": admission_report, "commit": commit, "equivalent": equal}, indent=2))
         execute(args.assets, work, plan, commit, equal)
@@ -74,41 +85,64 @@ def execute(assets, work, plan, commit, equal):
     units = [(seed, fold) for seed in plan["seeds"] for fold in plan["folds"]]
     env = {**os.environ, "SSR_ASSETS": str(assets.resolve())}
 
-    def run(script, seed, fold, log, *options):
-        log.parent.mkdir(parents=True, exist_ok=True)
-        command = [sys.executable, str(REPO / "src/hdtm" / script), "--assets", str(assets),
-                   "--budget", str(plan["budget"]), "--seed", str(seed), "--fold", str(fold), *map(str, options)]
-        with log.open("x") as stream:
-            subprocess.run(command, cwd=REPO, env=env, stdout=stream, stderr=subprocess.STDOUT, check=True)
+    def run_student(variant, seed, fold):
+        protocol = BudgetProtocol(plan["budget"], seed, fold, root=assets)
+        name = f"s{seed}_f{fold}"
+        single = variant == "single_teacher"
+        source = work / "teachers" / (name + ".npz") if single else protocol.fused_path()
+        target = work / variant / "targets" / (name + ".npz")
+        out = work / variant / "students" / name
+        log = work / variant / "logs" / (name + ".log")
 
-    def students(variant):
-        for seed, fold in units:
-            protocol = BudgetProtocol(plan["budget"], seed, fold, root=assets)
-            name = f"s{seed}_f{fold}"
-            single = variant == "single_teacher"
-            source = work / "teachers" / (name + ".npz") if single else protocol.fused_path()
-            target = work / variant / "targets" / (name + ".npz")
+        def action():
             build(protocol, source, target, plan["variants"][variant], single)
-            out = work / variant / "students" / name
-            run("train_hdt.py", seed, fold, work / variant / "logs" / (name + ".log"),
-                "--arm", "hdtm", "--variant", variant, "--fused", target, "--out-dir", out)
+            command = [sys.executable, str(REPO / "src/hdtm/train_hdt.py"),
+                       "--assets", str(assets), "--budget", str(plan["budget"]),
+                       "--seed", str(seed), "--fold", str(fold), "--arm", "hdtm",
+                       "--variant", variant, "--fused", str(target), "--out-dir", str(out)]
+            log.parent.mkdir(parents=True, exist_ok=True)
+            with log.open("x") as stream:
+                subprocess.run(command, cwd=REPO, env=env, stdout=stream,
+                               stderr=subprocess.STDOUT, check=True)
             record = out / "result.json"
             content = json.loads(record.read_text())
             content["ablation"]["code_commit"] = commit
             record.write_text(json.dumps(content, indent=2) + "\n")
 
-    if not equal:
-        students("without_correction")
-    for seed, fold in units:
+        outputs = [target, target.with_suffix(".json"), out, log]
+        run_task(work, f"{variant}_s{seed}_f{fold}", outputs, log, action,
+                 lambda: validate_student(out, assets, plan["budget"], seed, fold))
+
+    def run_teacher(seed, fold):
         name = f"s{seed}_f{fold}"
         target = work / "teachers" / (name + ".npz")
-        run("train_teacher_hist.py", seed, fold, work / "teachers" / (name + ".log"),
-            "--full-outer", "--out", target)
-        record = target.with_suffix(".json")
-        content = json.loads(record.read_text())
-        content["code_commit"] = commit
-        record.write_text(json.dumps(content, indent=2) + "\n")
-    students("single_teacher")
+        log = work / "teachers" / (name + ".log")
+
+        def action():
+            log.parent.mkdir(parents=True, exist_ok=True)
+            command = [sys.executable, str(REPO / "src/hdtm/train_teacher_hist.py"),
+                       "--assets", str(assets), "--budget", str(plan["budget"]),
+                       "--seed", str(seed), "--fold", str(fold), "--full-outer",
+                       "--out", str(target)]
+            with log.open("x") as stream:
+                subprocess.run(command, cwd=REPO, env=env, stdout=stream,
+                               stderr=subprocess.STDOUT, check=True)
+            record = target.with_suffix(".json")
+            content = json.loads(record.read_text())
+            content["code_commit"] = commit
+            record.write_text(json.dumps(content, indent=2) + "\n")
+
+        outputs = [target, target.with_suffix(".json"), log]
+        run_task(work, f"teacher_s{seed}_f{fold}", outputs, log, action,
+                 lambda: validate_teacher(target, assets, plan["budget"], seed, fold))
+
+    if not equal:
+        for seed, fold in units:
+            run_student("without_correction", seed, fold)
+    for seed, fold in units:
+        run_teacher(seed, fold)
+    for seed, fold in units:
+        run_student("single_teacher", seed, fold)
 
 
 if __name__ == "__main__":

@@ -12,10 +12,12 @@ import numpy as np
 import pandas as pd
 
 from build_targets import REPO
-from ablation_config import config, output_path
+from ablation_config import config
 from budget_protocol import _sha256_file
 from run_ablation import admission
 from validate_ablation import require
+from task_state import run_task
+from task_accept import validate_student, validate_repair_record
 
 
 def main():
@@ -27,7 +29,9 @@ def main():
     assets = args.assets.resolve()
     require(assets.name == "01_EmoBank", "expected the formal 01_EmoBank asset directory")
     work = args.work.absolute()
-    out = output_path(assets, work / "students")
+    root = (assets / "ablation").resolve()
+    require(root in work.resolve().parents and work.resolve() == work, "work must be below 01_EmoBank/ablation")
+    out = work / "students"
     manifest_path = work / "repair_manifest.json"
     manifest = json.loads(manifest_path.read_text())
     units = [unit for unit in manifest["folds"] if unit["changed_student_target_entries"]]
@@ -56,45 +60,55 @@ def main():
                                         cwd=REPO, text=True), "commit the code before running")
     with (work.parent / ".4090.lock").open("a") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
-        out.mkdir()
-        results = [train(unit, assets, out, init_hash, commit) for unit in units]
-        with (out / "comparison.json").open("x") as stream:
-            json.dump(results, stream, indent=2)
+        out.mkdir(parents=True, exist_ok=True)
+        results = [run_one(unit, assets, out, init_hash, commit) for unit in units]
+        (out / "comparison.json").write_text(json.dumps(results, indent=2) + "\n")
 
 
-def train(unit, assets, out, init_hash, commit):
+def run_one(unit, assets, out, init_hash, commit):
     name = f"s{unit['seed']}_f{unit['fold']}"
     output = out / name
+    log = out / (name + ".log")
     cfg = unit["student_config"]
-    command = [sys.executable, str(REPO / "src/baselines/train_m1_clean.py"), "--arm", "raw",
-               "--device", "cuda", "--out-dir", str(output), "--targets", unit["repaired_target"]]
-    for key in ("budget", "seed", "fold", "steps", "batch_size", "lr", "weight_decay", "layer_decay",
-                "lambda_u", "readout_steps", "readout_lr", "readout_wd"):
-        command.extend(("--" + key.replace("_", "-"), str(cfg[key])))
-    env = {**os.environ, "WQ_PROJECT_ROOT": str(assets.parent), "WQ_DATASET": "emobank", "SSR_ASSETS": str(assets)}
-    started = time.monotonic()
-    with (out / (name + ".log")).open("x") as log:
-        subprocess.run(command, cwd=REPO, env=env, stdout=log, stderr=subprocess.STDOUT, check=True)
-    before = json.loads(Path(unit["original_result"]).read_text())
-    after = json.loads((output / "result.json").read_text())
-    old_oof = Path(unit["original_result"]).with_name("oof_predictions.parquet")
-    new_oof = output / "oof_predictions.parquet"
-    columns = ["y_V", "y_A", "y_D"]
-    original = pd.read_parquet(old_oof).set_index("id").sort_index()
-    repaired = pd.read_parquet(new_oof).set_index("id").sort_index()
-    require(original.index.is_unique and original.index.equals(repaired.index) and
-            np.array_equal(original[columns].to_numpy(), repaired[columns].to_numpy()),
-            "paired recovery OOF identities or labels differ")
-    delta = {metric: after["metrics"][metric] - before["metrics"][metric]
-             for metric in ("mae", "ccc", "pearson", "srcc", "r2")}
-    record = {"seed": unit["seed"], "fold": unit["fold"], "code_commit": commit,
-              "uvr_sha256": init_hash, "target_sha256": unit["repaired_target_sha256"],
-              "seconds": time.monotonic() - started, "command": command,
-              "before": before["metrics"], "after": after["metrics"], "delta": delta,
-              "oof_sha256": _sha256_file(output / "oof_predictions.parquet")}
-    with (output / "repair_comparison.json").open("x") as stream:
-        json.dump(record, stream, indent=2)
-    return record
+
+    def action():
+        command = [sys.executable, str(REPO / "src/baselines/train_m1_clean.py"), "--arm", "raw",
+                   "--device", "cuda", "--out-dir", str(output), "--targets", unit["repaired_target"]]
+        for key in ("budget", "seed", "fold", "steps", "batch_size", "lr", "weight_decay", "layer_decay",
+                    "lambda_u", "readout_steps", "readout_lr", "readout_wd"):
+            command.extend(("--" + key.replace("_", "-"), str(cfg[key])))
+        env = {**os.environ, "WQ_PROJECT_ROOT": str(assets.parent), "WQ_DATASET": "emobank",
+               "SSR_ASSETS": str(assets)}
+        started = time.monotonic()
+        with log.open("x") as stream:
+            subprocess.run(command, cwd=REPO, env=env, stdout=stream,
+                           stderr=subprocess.STDOUT, check=True)
+        before = json.loads(Path(unit["original_result"]).read_text())
+        after = json.loads((output / "result.json").read_text())
+        old_oof = Path(unit["original_result"]).with_name("oof_predictions.parquet")
+        new_oof = output / "oof_predictions.parquet"
+        columns = ["y_V", "y_A", "y_D"]
+        original = pd.read_parquet(old_oof).set_index("id").sort_index()
+        repaired = pd.read_parquet(new_oof).set_index("id").sort_index()
+        require(original.index.is_unique and original.index.equals(repaired.index) and
+                np.array_equal(original[columns].to_numpy(), repaired[columns].to_numpy()),
+                "paired recovery OOF identities or labels differ")
+        delta = {metric: after["metrics"][metric] - before["metrics"][metric]
+                 for metric in ("mae", "ccc", "pearson", "srcc", "r2")}
+        record = {"seed": unit["seed"], "fold": unit["fold"], "code_commit": commit,
+                  "uvr_sha256": init_hash, "target_sha256": unit["repaired_target_sha256"],
+                  "seconds": time.monotonic() - started, "command": command,
+                  "before": before["metrics"], "after": after["metrics"], "delta": delta,
+                  "oof_sha256": _sha256_file(output / "oof_predictions.parquet")}
+        (output / "repair_comparison.json").write_text(json.dumps(record, indent=2) + "\n")
+
+    def validate():
+        validate_student(output, assets, 1000, unit["seed"], unit["fold"])
+        validate_repair_record(output)
+
+    run_task(out.parent, f"ths_repair_s{unit['seed']}_f{unit['fold']}",
+             [output, log, output / "repair_comparison.json"], log, action, validate)
+    return json.loads((output / "repair_comparison.json").read_text())
 
 
 if __name__ == "__main__":
