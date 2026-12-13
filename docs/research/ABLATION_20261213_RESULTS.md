@@ -20,7 +20,7 @@
 | HDT-M w/o Correction | ✓ | ✓ | × | 0.168146 | 0.476824 |
 | HDT-M Full | ✓ | ✓ | ✓ | 0.168127 | 0.476704 |
 
-The without-correction target differs from the corrected target by only about 1.4e-6 at maximum; the two trained variants differ by about 1.9e-5 Macro-MAE. This is effectively an equivalence result, not evidence of an independent correction gain.
+The without-correction target differs from the corrected target by only about 1.4e-6 at maximum; the two trained variants differ by about 1.9e-5 Macro-MAE. Under the current 500-label, three-seed setting the results are very close and no clear independent correction benefit was observed. This is not a formal statistical equivalence test.
 
 ## Table 2 — teacher fusion strategy (500 labels)
 

@@ -20,7 +20,7 @@
   "historical_540_frozen_preserved": true,
   "code_commit_at_training": "907b785",
   "gpu": "NVIDIA GeForce RTX 4090",
-  "disk_free_bytes": 23420477440,
+  "disk_free_bytes": 23420080128,
   "tables": [
     "core.csv",
     "fusion.csv",
@@ -32,8 +32,19 @@
   ],
   "notes": [
     "T-HS repair is a correctness repair, not a performance-improvement claim.",
-    "without_correction and HDTM differ by only about 1.9e-5 macro MAE; recorded as an equivalence-like result.",
-    "single teacher has lower MAE but higher CCC than the four-teacher HDTM; not uniformly better and not an equal-compute causal estimate.",
+    "without_correction and HDTM are very close under the current 500-label, three-seed setting (macro MAE difference about 1.9e-5); no clear independent correction benefit was observed. This is not a formal statistical equivalence test.",
+    "the four-teacher strategy has lower macro MAE, while the single-teacher strategy has higher macro CCC; the strategies are not uniformly ordered, and this is not an equal-compute causal estimate.",
     "Original 540 ledger/manifests are preserved as *_540_frozen.csv."
-  ]
+  ],
+  "current_results_index": "reports/emobank/CURRENT_RESULTS_INDEX.md",
+  "historical_ths_1000": {
+    "mae": 0.169592,
+    "ccc": 0.504519,
+    "status": "historical_archive"
+  },
+  "current_ths_1000": {
+    "mae": 0.169824,
+    "ccc": 0.503577,
+    "status": "current_valid_repaired"
+  }
 }
