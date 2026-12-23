@@ -21,7 +21,7 @@ from torch.utils.data import DataLoader
 from transformers import AutoTokenizer
 
 REPO = Path(__file__).resolve().parents[2]
-ASSETS = Path(os.environ.get('SSR_ASSETS', '/root/autodl-tmp/rankup_project'))
+ASSETS = Path(os.environ.get('SSR_ASSETS', './assets'))
 ROOT = ASSETS
 sys.path.insert(0, str(REPO))
 sys.path.insert(0, str(REPO / 'src/hdtm'))
@@ -100,31 +100,55 @@ def param_groups(model, base_lr, decay):
     return groups
 
 
-@torch.inference_mode()
-def predict_texts(model, texts, tok, dev, bs=64, decode='corrected'):
-    model.eval()
-    out = []
-    for i in range(0, len(texts), bs):
-        b = tok(list(texts[i:i + bs]), padding=True, truncation=True, max_length=128, return_tensors='pt')
-        b = {k: v.to(dev) for k, v in b.items()}
-        lg = model(**b)
-        out.append((decode_corrected(lg) if decode == 'corrected' else decode_expectation(lg)).float().cpu())
-    return torch.cat(out).numpy()
-
-
-@torch.inference_mode()
-def predict_unlabeled(model, texts, tok, dev, bs=64):
-    """Return probabilities and their expectation from one forward per batch."""
+@torch.no_grad()
+def predict_bundle(model, ids, texts, expected_ids, tok, dev, bs=64):
+    """Keep each ID attached to its position. One model call per batch."""
+    ids, texts = list(ids), list(texts)
+    if len(ids) != len(texts) or len(set(ids)) != len(ids) or ids != list(expected_ids):
+        raise ValueError('prediction IDs missing, repeated or out of order')
     model.eval()
     batches = []
-    for i in range(0, len(texts), bs):
-        inputs = tok(list(texts[i:i + bs]), padding=True, truncation=True,
+    for i in range(0, len(ids), bs):
+        inputs = tok(texts[i:i + bs], padding=True, truncation=True,
                      max_length=128, return_tensors='pt')
-        logits = model(**{key: value.to(dev) for key, value in inputs.items()})
-        batches.append(torch.softmax(logits, dim=-1).float().cpu())
-    probs = torch.cat(batches)
-    values = (probs * bin_centers(dtype=probs.dtype)).sum(-1)
-    return values.numpy(), probs.numpy()
+        logits = model(**{key: value.to(dev) for key, value in inputs.items()}).float()
+        if logits.shape != (min(bs, len(ids)-i), 3, K) or not torch.isfinite(logits).all():
+            raise ValueError('bad teacher logits')
+        prob = logits.softmax(-1)
+        pred = (prob * bin_centers(device=dev, dtype=prob.dtype)).sum(-1)
+        corrected = decode_corrected(logits)
+        batches.append(tuple(x.cpu() for x in (prob, pred, corrected)))
+    if batches:
+        prob, pred, corrected = [torch.cat(items) for items in zip(*batches)]
+        if (not torch.isfinite(corrected).all() or (corrected < 0).any() or (corrected > 1).any()
+                or (prob < 0).any() or not torch.allclose(prob.sum(-1), torch.ones_like(pred), atol=2e-6, rtol=0)
+                or not torch.allclose(pred, (prob * bin_centers()).sum(-1), atol=2e-6, rtol=0)):
+            raise ValueError('teacher probability, expectation or corrected range invalid')
+    else:
+        prob, pred, corrected = torch.empty(0, 3, K), torch.empty(0, 3), torch.empty(0, 3)
+    return dict(ids=np.array(ids, dtype=object), probs=prob.numpy(), pred=pred.numpy(),
+                pred_corrected=corrected.numpy())
+
+
+def predict_unlabeled(model, texts, tok, dev, bs=64):
+    ids = range(len(texts))
+    values = predict_bundle(model, ids, texts, ids, tok, dev, bs)
+    return values['pred'], values['probs']
+
+
+def checkpoint(path, model, stage, a):
+    with path.open('xb') as stream:
+        torch.save(dict(model=model.state_dict(), stage=stage, seed=a.seed, fold=a.fold,
+                        budget=a.budget, teacher=a.j, steps=a.steps,
+                        readout_steps=0 if stage == 'Base' else a.readout_steps), stream)
+
+
+def snapshot(model, tok, dev, sets):
+    data = {}
+    for key, (ids, texts, expected) in sets.items():
+        result = predict_bundle(model, ids, texts, expected, tok, dev)
+        data.update({key+'_'+name: value for name, value in result.items()})
+    return data
 
 
 def main():
@@ -178,6 +202,25 @@ def main():
     verify_sizes(P, student_train, outer_holdout, None if a.full_outer else tr)
     print(f'teacher budget={a.budget} j={a.j} train={len(tr)} hold={len(ho)} query={len(q)}', flush=True)
 
+    u_ids, u_texts = P.load_unlabeled()
+    groups = [set(df['id']) for df in (tr, ho, q, outer_holdout)] + [set(u_ids)]
+    if any(a_ids & b_ids for i, a_ids in enumerate(groups) for b_ids in groups[i+1:]):
+        raise ValueError('teacher split overlap')
+    if set(outer_holdout['id']) != set(P.outer_hold_ids()):
+        raise ValueError('outer mismatch')
+    if not a.full_outer and set(ho['id']) != set(split['groups'][a.j]['hold_ids']):
+        raise ValueError('inner hold mismatch')
+    sets = {name: (df['id'], df['text'], lb.loc[lb.id.isin(df.id), 'id'])
+            for name, df in [('hold', ho), ('query', q), ('outer', outer_holdout)]}
+    sets['u'] = (u_ids, u_texts, P.load_u_ids())
+    if a.out.suffix != '.npz':
+        ap.error('--out must end in .npz')
+    stages = a.out.with_suffix('.stages')
+    if any(p.exists() or p.is_symlink() for p in
+           (a.out, stages, a.out.with_suffix('.pth'), a.out.with_suffix('.json'))):
+        raise FileExistsError(a.out)
+    stages.mkdir(parents=True, exist_ok=False)
+
     tok = AutoTokenizer.from_pretrained(str(UVR), local_files_only=True, use_fast=True)
     model = HistVAD().to(dev)
     opt = torch.optim.AdamW(param_groups(model, a.lr, a.layer_decay), weight_decay=a.weight_decay)
@@ -203,6 +246,9 @@ def main():
         if (step + 1) % 800 == 0:
             print(json.dumps({'step': step + 1, 'ce': float(loss.detach())}), flush=True)
 
+    model.eval()
+    checkpoint(stages/'base.pth', model, 'Base', a)
+    base = snapshot(model, tok, dev, sets)
     model.train()
     opt2 = torch.optim.AdamW(model.parameters(), lr=a.readout_lr, weight_decay=a.readout_wd)
     ro_dl = DataLoader(GoldData(tr), batch_size=a.batch_size, shuffle=True, collate_fn=TextCollator(tok, 128),
@@ -225,44 +271,41 @@ def main():
         opt2.step()
 
     model.eval()
-    ho_pred = np.zeros((0, 3), np.float32) if a.full_outer else predict_texts(model, ho['text'].tolist(), tok, dev, decode='expectation')
-    ho_pred_corr = np.zeros((0, 3), np.float32) if a.full_outer else predict_texts(model, ho['text'].tolist(), tok, dev, decode='corrected')
-    base_h = ho_pred  # base and final predictions coincide after the readout
-    q_pred = predict_texts(model, q['text'].tolist(), tok, dev) if len(q) else np.zeros((0, 3), np.float32)
-    u_ids, u_texts = P.load_unlabeled()
-    u_pred, u_probs = predict_unlabeled(model, u_texts, tok, dev)
-
-    a.out.parent.mkdir(parents=True, exist_ok=True)
-    np.savez(a.out, hold_ids=np.array(ho['id'].tolist(), dtype=object),
-             train_ids=np.array(tr['id'].tolist(), dtype=object),
-             hold_y=ho[['V_norm', 'A_norm', 'D_norm']].to_numpy(np.float32),
-             hold_pred=ho_pred.astype(np.float32),
-             hold_pred_corrected=ho_pred_corr.astype(np.float32),
-             base_hold_pred=base_h.astype(np.float32),
-             query_ids=np.array(q['id'].tolist(), dtype=object),
-             query_y=q[['V_norm', 'A_norm', 'D_norm']].to_numpy(np.float32) if len(q) else np.zeros((0, 3), np.float32),
-             query_pred=q_pred.astype(np.float32),
-             u_ids=u_ids, u_pred=u_pred.astype(np.float32), u_probs=u_probs.astype(np.float32),
-             budget=np.int64(a.budget), u_ids_sha256=np.array(P.u_ids_sha256()))
+    final_path = stages/'readout.pth'
+    checkpoint(final_path, model, 'Final', a)
+    final = snapshot(model, tok, dev, sets)
+    if any(not np.array_equal(base[k], final[k]) for k in base if k.endswith('_ids')):
+        raise ValueError('base/readout ID mismatch')
+    # The evaluation-only sidecar is never opened by target construction.
+    outer = {k: v for k, v in final.items() if k.startswith('outer_')}
+    outer.update({'base_'+k: v for k, v in base.items() if k.startswith('outer_')})
+    with (stages/'outer_eval_only.npz').open('xb') as stream:
+        np.savez(stream, **outer)
+    payload = {k: v for k, v in final.items() if not k.startswith('outer_')}
+    payload.update({'base_'+k: v for k, v in base.items() if not k.startswith('outer_')})
+    payload.update(train_ids=np.array(tr['id'], dtype=object),
+                   hold_y=ho[['V_norm', 'A_norm', 'D_norm']].to_numpy(np.float32),
+                   query_y=q[['V_norm', 'A_norm', 'D_norm']].to_numpy(np.float32),
+                   budget=np.int64(a.budget), u_ids_sha256=np.array(P.u_ids_sha256()),
+                   stage_schema=np.int64(2))
+    with a.out.open('xb') as stream:
+        np.savez(stream, **payload)
+    identity = dict(variant='single_teacher' if a.full_outer else 'crossfit', protocol=P.phase,
+                    train_ids_sha256=_sha256_list(tr['id']), unlabeled_ids_sha256=P.u_ids_sha256(),
+                    probability_file_sha256=_sha256_file(a.out), init_sha256=_sha256_file(UVR/'model.safetensors'),
+                    source_sha256=_sha256_file(Path(__file__)), stage_schema=2,
+                    stage_hashes={p.name: _sha256_file(p) for p in
+                                  (stages/'base.pth', final_path, stages/'outer_eval_only.npz')},
+                    device=torch.cuda.get_device_name(dev) if dev.type == 'cuda' else str(dev),
+                    elapsed_seconds=time.monotonic()-started, fixed_parameters=recipe,
+                    config={k: str(v) if isinstance(v, Path) else v for k, v in vars(a).items()})
     if a.full_outer:
-        checkpoint = a.out.with_suffix('.pth')
-        with checkpoint.open('xb') as stream:
-            torch.save({'model': model.state_dict()}, stream)
-        identity = {
-            'variant': 'single_teacher', 'protocol': P.phase, 'train_ids_sha256': _sha256_list(tr['id']),
-            'unlabeled_ids_sha256': P.u_ids_sha256(), 'probability_file_sha256': _sha256_file(a.out),
-            'init_sha256': _sha256_file(UVR / 'model.safetensors'),
-            'device': torch.cuda.get_device_name(dev) if dev.type == 'cuda' else str(dev),
-            'elapsed_seconds': time.monotonic() - started, 'fixed_parameters': recipe,
-            'config': {key: str(value) if isinstance(value, Path) else value for key, value in vars(a).items()},
-        }
-        a.out.with_suffix('.json').write_text(json.dumps(identity, indent=2) + '\n')
-        return
-    resid = ho[['V_norm', 'A_norm', 'D_norm']].to_numpy(np.float32) - ho_pred
-    print('DONE', a.out, 'budget', a.budget, 'hold_mae', float(np.abs(resid).mean() * 4),
-          'pred_sd', ho_pred.std(0).round(4).tolist(), flush=True)
+        # Retain the existing single-teacher checkpoint link without duplicating it.
+        os.link(final_path, a.out.with_suffix('.pth'))
+    with a.out.with_suffix('.json').open('x') as stream:
+        json.dump(identity, stream, indent=2)
+    print('DONE', a.out, 'budget', a.budget, 'schema', 2)
 
 
 if __name__ == '__main__':
     main()
-

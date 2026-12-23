@@ -14,7 +14,7 @@ import numpy as np
 import torch
 
 REPO = Path(__file__).resolve().parents[2]
-ASSETS = Path(os.environ.get('SSR_ASSETS', '/root/autodl-tmp/rankup_project'))
+ASSETS = Path(os.environ.get('SSR_ASSETS', './assets'))
 sys.path.insert(0, str(REPO / 'src/hdtm'))
 from hist_loss import decode_corrected  # noqa: E402
 from budget_protocol import BudgetProtocol, ProtocolError  # noqa: E402
@@ -44,7 +44,7 @@ def main():
         if list(z['u_ids']) != u_ids:
             raise ProtocolError(f'teacher {j} u_ids/order differ from protocol: {path}')
         prob = np.asarray(z['u_probs'], dtype=np.float32)
-        val = np.asarray(z['u_pred'], dtype=np.float32)
+        val = prob @ ((np.arange(20,dtype=np.float32)+0.5)/20)
         if prob.shape != (len(u_ids), 3, 20) or val.shape != (len(u_ids), 3):
             raise ProtocolError(f'teacher {j} bad shapes {prob.shape} {val.shape}')
         if not (np.isfinite(prob).all() and np.isfinite(val).all()):
@@ -61,6 +61,7 @@ def main():
     gap = float(((q_value - mean_value).abs() * 4).mean())
     out = (a.out or P.fused_path()).resolve()
     out.parent.mkdir(parents=True, exist_ok=True)
+    if out.exists(): raise FileExistsError(out)
     np.savez(out,
              u_ids=np.array(u_ids, dtype=object),
              u_probs=Q.numpy().astype(np.float32), u_value=q_value.numpy().astype(np.float32),

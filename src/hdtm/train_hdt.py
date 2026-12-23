@@ -19,12 +19,13 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 import torch
+from src.hdtm import joint_runtime as ct
 import torch.nn.functional as F
 from torch.utils.data import DataLoader, Dataset
 from transformers import AutoTokenizer
 
 REPO = Path(__file__).resolve().parents[2]
-ASSETS = Path(os.environ.get('SSR_ASSETS', '/root/autodl-tmp/rankup_project'))
+ASSETS = Path(os.environ.get('SSR_ASSETS', './assets'))
 ROOT = ASSETS
 sys.path.insert(0, str(REPO))
 sys.path.insert(0, str(REPO / 'src/hdtm'))
@@ -124,7 +125,7 @@ def main():
     ap.add_argument('--variant', choices=('without_correction', 'single_teacher'))
     ap.add_argument('--budget', type=int, default=500, choices=(250, 500, 1000),
                     help='human-label budget; 500 reproduces the historical protocol')
-    ap.add_argument('--arm', choices=('hdtm', 'hdtd', 'acl'), required=True)
+    ap.add_argument('--arm', choices=('hdtm', 'hdtd'), required=True)
     ap.add_argument('--seed', type=int, required=True)
     ap.add_argument('--fold', type=int, required=True)
     ap.add_argument('--fused', type=Path, required=True)
@@ -214,11 +215,7 @@ def main():
         ub = {k: v.to(dev) for k, v in ub.items()}
         logits_u = model(**ub)
         if a.arm == 'hdtm':
-            t_u = gaussian_target(q_val[idx.to(dev)])
-            l_u = -(t_u * F.log_softmax(logits_u, dim=-1)).sum(-1).mean()
-        elif a.arm == 'acl':
-            # A-CL: labelled CE + unlabeled L1 on the decoded continuous values
-            l_u = F.l1_loss(decode_corrected(logits_u), q_val[idx.to(dev)])
+            l_u, _ = ct.objective(logits_u, q_val[idx.to(dev)], 'ce')
         else:
             l_u = -(q_prob[idx.to(dev)] * F.log_softmax(logits_u, dim=-1)).sum(-1).mean()
         loss = ce_s + a.lam * l_u

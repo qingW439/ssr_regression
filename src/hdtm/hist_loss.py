@@ -43,13 +43,16 @@ def gaussian_target(y, k=K, sigma_bins=SIGMA_BINS):
 
 
 def _lut(k, device, dtype, n=401):
-    key = (k, n)
+    device = torch.device(device)
+    if device.index is None and device.type == 'cuda':
+        device = torch.device('cuda', torch.cuda.current_device())
+    key = (k, n, device.type, device.index, dtype)
     if key in _LUT:
         return _LUT[key]
     g = torch.linspace(0, 1, n, device=device, dtype=dtype)
     t = gaussian_target(g.view(-1, 1).repeat(1, 3), k)
     c = bin_centers(k, device, dtype)
-    d = (t * c).sum(-1)[:, 0]
+    d = (t * c).sum(-1)[:, 0].contiguous()
     _LUT[key] = (d, g)
     return _LUT[key]
 
@@ -62,6 +65,9 @@ def decode_expectation(logits, k=K):
 
 def decode_corrected(logits, k=K):
     """Expectation + inverse LUT of the construction bias (pre-registered)."""
+    # Avoid repeated knot values and division underflow in half precision.
+    if logits.dtype in (torch.float16, torch.bfloat16):
+        logits = logits.float()
     d = decode_expectation(logits, k)
     dg, yg = _lut(k, d.device, d.dtype)
     d = d.clamp(dg.min(), dg.max())

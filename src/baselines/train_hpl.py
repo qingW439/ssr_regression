@@ -9,12 +9,12 @@ Faithful to sxq11/Heteroscedastic-Pseudo-Labels (sts/main_ours.py):
     u = UncertaintyLearner([err, pred]) with the input detached;
   * bilevel update every 5 iterations: one inner Adam step on the prediction
     head (higher.innerloop_ctx, unrolled and differentiable), followed by an
-    uncertainty-learner step on held-out labeled samples:
+    uncertainty-learner step on a second labeled batch from the same training split:
         loss_unc = MSE(fc_adapted(feat_unc), y_unc) - lambda2 * mean(u)
 
 Protocol parity with U1: same splits, same 500/400 labeled rows, same 6000
 unlabeled texts, batch 16, 3200 outer steps, same 96-step supervised readout.
-The only differences are the HPL objective and the strong-view forward pass.
+Base uses a uniform encoder AdamW and separate head and uncertainty Adam updates.
 No unlabeled label is ever used.
 """
 import argparse
@@ -137,12 +137,26 @@ def bilevel_update(head, unc, opt_unc, opt_head, feat_lb, y_lb, feat_w, feat_s,
             'unc_loss': float(loss_unc.detach()), 'u_mean': float(u.mean().detach())}
 
 
-def param_groups(model, base_lr, decay, head_lr):
-    groups = [{'params': list(model.encoder.embeddings.parameters()), 'lr': base_lr * (decay ** 12)}]
-    for i, layer in enumerate(model.encoder.encoder.layer):
-        groups.append({'params': list(layer.parameters()), 'lr': base_lr * (decay ** (11 - i))})
-    groups.append({'params': list(model.head.parameters()), 'lr': head_lr})
-    return groups
+def audit_optimizer(optimizer, module):
+    names = {id(p): n for n, p in module.named_parameters()}
+    groups = [dict(lr=g['lr'], weight_decay=g['weight_decay'],
+                   parameters=[names[id(p)] for p in g['params']],
+                   elements=sum(p.numel() for p in g['params'])) for g in optimizer.param_groups]
+    audit = dict(optimizer=type(optimizer).__name__, groups=groups, steps=0)
+
+    def count(opt, args, kwargs):
+        audit['steps'] += 1
+
+    optimizer.register_step_post_hook(count)
+    return audit
+
+
+def base_optimizers(model, unc, a):
+    head_ids = {id(p) for p in model.head.parameters()}
+    feat_params = [p for p in model.parameters() if id(p) not in head_ids]
+    return (torch.optim.AdamW(feat_params, lr=a.lr, weight_decay=a.weight_decay),
+            torch.optim.Adam(model.head.parameters(), lr=a.fc_lr, weight_decay=1e-5),
+            torch.optim.Adam(unc.parameters(), lr=a.unc_lr, weight_decay=1e-5))
 
 
 def metrics(Y, P):
@@ -200,7 +214,7 @@ def main():
     ap.add_argument('--fc-lr', type=float, default=1e-4)
     ap.add_argument('--unc-lr', type=float, default=1e-4)
     ap.add_argument('--weight-decay', type=float, default=5e-4)
-    ap.add_argument('--layer-decay', type=float, default=0.75)
+    ap.add_argument('--layer-decay', type=float, default=0.75, help='legacy CLI only, ignored by HPL')
     ap.add_argument('--w-ulb', type=float, default=1.0)
     ap.add_argument('--lambda2', type=float, default=1.0)
     ap.add_argument('--mask-p', type=float, default=0.15)
@@ -211,9 +225,9 @@ def main():
     ap.add_argument('--device', default='cuda')
     a = ap.parse_args()
     out = a.out_dir.resolve()
-    if out.exists() and any(out.iterdir()):
+    if out.exists():
         raise FileExistsError(out)
-    out.mkdir(parents=True, exist_ok=True)
+    out.mkdir(parents=True, exist_ok=False)
     if a.device == 'cuda' and not torch.cuda.is_available():
         raise RuntimeError('CUDA requested but unavailable')
     dev = torch.device(a.device)
@@ -240,15 +254,11 @@ def main():
     unc = UncertaintyLearner(6, 3).to(dev)
     print(f'params total={sum(p.numel() for p in model.parameters())} '
           f'unc={sum(p.numel() for p in unc.parameters())}', flush=True)
-    opt = torch.optim.AdamW(param_groups(model, a.lr, a.layer_decay, a.fc_lr),
-                            weight_decay=a.weight_decay)
-    # official split: feature optimizer + prediction-head optimizer
-    head_ids = {id(p) for p in model.head.parameters()}
-    feat_params = [p for p in model.parameters() if id(p) not in head_ids]
-    opt_feat = torch.optim.AdamW(feat_params, lr=a.lr, weight_decay=a.weight_decay)
-    opt_head = torch.optim.Adam(model.head.parameters(), lr=a.fc_lr, weight_decay=1e-5)
-    opt_unc = torch.optim.Adam(unc.parameters(), lr=a.unc_lr, weight_decay=1e-5)
-
+    opt_feat, opt_head, opt_unc = base_optimizers(model, unc, a)
+    audit = dict(feature=audit_optimizer(opt_feat, model),
+                 head=audit_optimizer(opt_head, model),
+                 uncertainty=audit_optimizer(opt_unc, unc))
+    virtual_steps = 0
     lb_dl = DataLoader(GoldData(tr), batch_size=a.batch_size, shuffle=True, collate_fn=TextCollator(tok, 128),
                        generator=torch.Generator().manual_seed(31_000 + 100 * a.seed + a.fold))
     lb_it = iter(lb_dl)
@@ -303,6 +313,7 @@ def main():
             y2 = y2.to(dev)
             with torch.no_grad():
                 feat_unc = model.encode(**ub2)
+            virtual_steps += 1
             diag = bilevel_update(model.head, unc, opt_unc, opt_head, feat_lb.detach(), y,
                                   feat_w.detach(), feat_s.detach(), feat_unc, y2,
                                   a.w_ulb, a.lambda2)
@@ -338,6 +349,7 @@ def main():
     ro = copy.deepcopy(model).to(dev)
     ro.train()
     opt2 = torch.optim.AdamW(ro.parameters(), lr=a.readout_lr, weight_decay=a.readout_wd)
+    audit['readout'] = audit_optimizer(opt2, ro)
     ro_dl = DataLoader(GoldData(tr), batch_size=a.batch_size, shuffle=True, collate_fn=TextCollator(tok, 128),
                        generator=torch.Generator().manual_seed(17_000 + a.fold))
     ro_it = iter(ro_dl)
@@ -361,14 +373,19 @@ def main():
                 'init_weight_sha256': init_sha, 'u_ids_sha256': protocol.u_ids_sha256()}, out / 'readout.pth')
 
     Y = ho[['V_norm', 'A_norm', 'D_norm']].to_numpy(np.float32)
-    rep = {'implementation': 'HPL official mechanism ported to EmoBank 3D (heteroscedastic weights + bilevel)',
+    expected = dict(feature=a.steps, head=a.steps, readout=a.readout_steps,
+                    uncertainty=len(range(0, a.steps, a.inner_every)))
+    if {k: v['steps'] for k, v in audit.items()} != expected or virtual_steps != expected['uncertainty']:
+        raise RuntimeError('HPL update counts differ from schedule')
+    rep = {'optimizer_audit': audit, 'virtual_head_steps': virtual_steps,
+           'requested_layer_decay_ignored': a.layer_decay, 'implementation': 'HPL official mechanism ported to EmoBank 3D (heteroscedastic weights + bilevel)',
            'budget': a.budget, 'seed': a.seed, 'fold': a.fold,
            'u_ids_sha256': protocol.u_ids_sha256(), 'init_weight_sha256': init_sha,
            'n_train': len(tr), 'n_hold': len(ho), 'n_unlabeled': len(u_ids),
            'base_metrics': metrics(Y, base_ho), 'metrics': metrics(Y, ro_ho),
            'strong_tokens_masked': n_strong_masked,
            'train_log': logs,
-           'config': {k: (str(v) if isinstance(v, Path) else v) for k, v in vars(a).items()}}
+           'config': {k: (str(v) if isinstance(v, Path) else v) for k, v in vars(a).items() if k != 'layer_decay'}}
     (out / 'result.json').write_text(json.dumps(rep, indent=2) + '\n')
     df = pd.DataFrame({'id': ho['id'], 'fold': a.fold})
     for i, d in enumerate(DIMS):

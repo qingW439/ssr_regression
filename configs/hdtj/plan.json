@@ -1,0 +1,39 @@
+{
+  "budget": 500,
+  "arms": [
+    "J0",
+    "J1",
+    "J2",
+    "J3"
+  ],
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "folds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "rank": 4,
+  "ipf_max": 100,
+  "ipf_abs": 0.000001,
+  "shuffle_offsets": [
+    0,
+    1,
+    2
+  ],
+  "log_interval": 400,
+  "probes": [
+    1,
+    400,
+    1600,
+    3200
+  ],
+  "audit_steps": 32,
+  "baseline": "56cb425",
+  "rule": "No selection from outer folds. Compare 3 within-seed 5-fold OOF, sample SD."
+}

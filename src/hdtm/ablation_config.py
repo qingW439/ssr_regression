@@ -1,9 +1,10 @@
+import os
 import json
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[2]
 CONFIG = REPO / "configs/hdtm"
-ASSETS = Path("/root/autodl-tmp/rankup_project/01_EmoBank")
+ASSETS = Path(os.environ.get("SSR_ASSETS","./assets"))
 
 
 def config(name):
