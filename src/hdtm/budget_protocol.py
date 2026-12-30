@@ -59,8 +59,11 @@ class BudgetProtocol:
         self.fold = int(fold)
         self.init_kind = init
         self.root = Path(root or os.environ.get('SSR_ASSETS', './assets'))
-        self.clean = self.root / 'data/emobank_protocol_v2_clean'
-        self.unit = (self.root / 'm1_clean_final/formal' / f'lb{self.budget}'
+        ita = self.root.resolve().name == '02_EmoITA'
+        if ita and budget != 500:
+            raise ProtocolError('Only the frozen EmoITA 500 protocol is supported')
+        self.clean = self.root / ('data/emoita_clean' if ita else 'data/emobank_protocol_v2_clean')
+        self.unit = (self.root / ('experiments/formal' if ita else 'm1_clean_final/formal') / f'lb{self.budget}'
                      / f'init-{self.init_kind}' / 'target-gauss')
         self.label_path = self.clean / 'labeled' / f'lb{self.budget}_s{self.seed}.parquet'
         self.ulb_path = self.clean / 'unlabeled_pool.parquet'
@@ -68,8 +71,8 @@ class BudgetProtocol:
         self.manifest_path = self.clean / 'folds' / f'b{self.budget}_s{self.seed}' / 'fold_manifest.json'
         self.split_path = (self.clean / 'folds' / f'b{self.budget}_s{self.seed}'
                            / f'B_s{self.seed}_f{self.fold}' / 'split.json')
-        self.teacher_dir = self.unit / 'teachers'
-        self.fused_dir = self.unit / 'fused'
+        self.teacher_dir = self.root / 'teachers' / f'lb{budget}' if ita else self.unit / 'teachers'
+        self.fused_dir = self.root / 'fused' / f'lb{budget}' if ita else self.unit / 'fused'
         self.pretrain_dir = self.unit / 'pretrain'
         self.student_root = self.unit / 'students'
         self.target_dir = self.unit / 'targets'
@@ -82,7 +85,13 @@ class BudgetProtocol:
 
     def load_labels(self) -> pd.DataFrame:
         if self._labels is None:
-            from semilearn.datasets.nlp_datasets.emobank import read_gold
+            if self.clean.name == 'emoita_clean':
+                if __package__:
+                    from .emoita_reader import read_gold
+                else:
+                    from emoita_reader import read_gold
+            else:
+                from semilearn.datasets.nlp_datasets.emobank import read_gold
             if not self.label_path.is_file():
                 raise ProtocolError(f'missing labels: {self.label_path}')
             self._labels = read_gold(self.label_path, expected_n=self.budget)
@@ -90,7 +99,13 @@ class BudgetProtocol:
 
     def load_ulb(self) -> pd.DataFrame:
         if self._ulb is None:
-            from semilearn.datasets.nlp_datasets.emobank import read_unlabeled
+            if self.clean.name == 'emoita_clean':
+                if __package__:
+                    from .emoita_reader import read_unlabeled
+                else:
+                    from emoita_reader import read_unlabeled
+            else:
+                from semilearn.datasets.nlp_datasets.emobank import read_unlabeled
             if not self.ulb_path.is_file():
                 raise ProtocolError(f'missing unlabeled parquet: {self.ulb_path}')
             self._ulb = read_unlabeled(self.ulb_path, labeled_ids=set(self.load_labels()['id']))

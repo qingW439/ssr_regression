@@ -45,7 +45,7 @@ from budget_protocol import BudgetProtocol  # noqa: E402
 from semilearn.datasets.nlp_datasets.emobank import GoldData, TextCollator  # noqa: E402
 from scripts.vad_research.train_roberta_vad_supervised import set_seed  # noqa: E402
 
-UVR = wq_paths.PRETRAINED_ROOT / 'roberta-base-uvr-clean'
+UVR = wq_paths.PRETRAINED_ROOT / ('italian-bert-uvr' if wq_paths.DATASET=='emoita' else 'roberta-base-uvr-clean')
 DIMS = ('V', 'A', 'D')
 MASK_ID = 50264  # roberta-base <mask>
 
@@ -95,14 +95,15 @@ class HPLModel(nn.Module):
         return self.head(self.encode(**inputs))
 
 
-def strong_view(batch, gen, p=0.15):
+def strong_view(batch, gen, p=0.15, tokenizer=None):
     """Random token masking as the strong augmentation (weak view is clean)."""
     ids = batch['input_ids'].clone()
     am = batch['attention_mask']
-    special = ids <= 2
+    special = (ids <= 2 if tokenizer is None else
+               torch.isin(ids, ids.new_tensor(tokenizer.all_special_ids)))
     cand = (am.bool() & ~special)
     r = torch.rand(ids.shape, generator=gen).to(ids.device)
-    ids[cand & (r < p)] = MASK_ID
+    ids[cand & (r < p)] = MASK_ID if tokenizer is None else tokenizer.mask_token_id
     return {'input_ids': ids, 'attention_mask': am}
 
 
@@ -246,7 +247,7 @@ def main():
     if (init_sha != init_manifest['weight_sha256'] or
             init_manifest['corpus_ids_sha256'] != protocol.u_ids_sha256() or
             init_manifest['corpus_n'] != 6000 or init_manifest['optimizer_updates'] != 94 or
-            not all(init_manifest[k] for k in ('no_labels','no_dev','no_test'))):
+            not all(init_manifest[k] for k in ('no_labels','development_text_only' if wq_paths.DATASET=='emoita' else 'no_dev','no_test'))):
         raise ValueError('UVR-clean source or weight mismatch')
 
     tok = AutoTokenizer.from_pretrained(str(UVR), local_files_only=True, use_fast=True)
@@ -293,7 +294,7 @@ def main():
             u_it = iter(u_dl)
             idx, ub = next(u_it)
         ub = {k: v.to(dev) for k, v in ub.items()}
-        sb = strong_view(ub, aug_gen, a.mask_p)
+        sb = strong_view(ub, aug_gen, a.mask_p, tok if wq_paths.DATASET=='emoita' else None)
         sb = {k: v.to(dev) for k, v in sb.items()}
         n_strong_masked += int((sb['input_ids'] != ub['input_ids']).sum())
 

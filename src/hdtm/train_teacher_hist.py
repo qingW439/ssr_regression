@@ -33,7 +33,7 @@ from ablation_config import config, verify_sizes, output_path, ASSETS as DEFAULT
 from budget_protocol import BudgetProtocol, _sha256_file, _sha256_list  # noqa: E402
 
 DATA = ROOT / 'data/emobank_processed'
-UVR = ROOT / 'pretrained/roberta-base-uvr-clean'
+UVR = ROOT / ('pretrained/italian-bert-uvr' if ROOT.resolve().name=='02_EmoITA' else 'pretrained/roberta-base-uvr-clean')
 A = ROOT / 'm1_v2_assets'
 
 
@@ -183,7 +183,7 @@ def main():
             ap.error('ablation arguments differ from the frozen recipe')
     global UVR
     assets = a.assets or Path(os.environ.get('SSR_ASSETS', DEFAULT_ASSETS))
-    UVR = assets / 'pretrained/roberta-base-uvr-clean'
+    UVR = assets / ('pretrained/italian-bert-uvr' if assets.resolve().name=='02_EmoITA' else 'pretrained/roberta-base-uvr-clean')
     dev = torch.device(a.device)
     set_seed(1000 * a.seed + a.fold)
 

@@ -24,7 +24,7 @@ from semilearn.datasets.nlp_datasets.emobank import GoldData, TextCollator, read
 from scripts.vad_research.train_roberta_vad_supervised import RobertaVADRegressor, set_seed
 from budget_protocol import BudgetProtocol  # noqa: E402
 
-UVR = wq_paths.PRETRAINED_ROOT / 'roberta-base-uvr-clean'
+UVR = wq_paths.PRETRAINED_ROOT / ('italian-bert-uvr' if wq_paths.DATASET=='emoita' else 'roberta-base-uvr-clean')
 A = wq_paths.OUTPUT_ROOT
 DIMS = ('V','A','D')
 

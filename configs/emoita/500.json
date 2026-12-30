@@ -1,0 +1,36 @@
+{
+  "dataset": "emoita",
+  "budget": 500,
+  "seed": [
+    0,
+    1,
+    2
+  ],
+  "fold": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "student": 400,
+  "outer": 100,
+  "teacher": 300,
+  "n_teachers": 4,
+  "unlabeled": 6000,
+  "backbone": "dbmdz/bert-base-italian-xxl-uncased",
+  "init": "italian-bert-uvr",
+  "max_length": 128,
+  "bins": 20,
+  "sigma": 0.05,
+  "lam": 0.25,
+  "batch": 16,
+  "lr": 1e-05,
+  "layer_decay": 0.75,
+  "weight_decay": 0.0005,
+  "clip": 1,
+  "steps": 3200,
+  "readout_steps": 96,
+  "readout_lr": 5e-06,
+  "readout_wd": 0.01
+}
