@@ -67,7 +67,7 @@ def compute_upsets(r, C, verbose=True, which_method=""):
     totmatches = torch.count_nonzero(C) / 2
     if len(r.shape) == 1:
         r = torch.reshape(r, (n, 1))
-    e = torch.ones((n, 1)).cuda()
+    e = C.new_ones((n, 1))
     # Chat = r.dot(e.T) - e.dot(r.T)
     Chat = torch.matmul(r, e.T) - torch.matmul(e, r.T)
     upsetsplus = torch.count_nonzero(torch.sign(Chat[C != 0]) != torch.sign(C[C != 0]))
@@ -97,7 +97,7 @@ def get_ulbps_ulbonly(simMat):
     S = simMat
 
     n = S.shape[0]
-    Z = torch.tensor(get_the_subspace_basis(n, verbose=False)).float().cuda()
+    Z = torch.tensor(get_the_subspace_basis(n, verbose=False), device=S.device, dtype=S.dtype)
 
     # print(S.shape)
     Ls = GraphLaplacian(S)
@@ -130,7 +130,7 @@ def ulb_rank(input_feat, lambda_val=-1):
     labels_ulpbs = get_ulbps_ulbonly(feat_cosim)
     labels_ulbpsdornk = labels_ulpbs
 
-    loss_ulb = torch.tensor(0).float().cuda()
+    loss_ulb = input_feat.new_zeros(())
 
     ps_ulb_ranked = torch.argsort(torch.argsort(labels_ulbpsdornk))
     batch_unique_targets = torch.unique(ps_ulb_ranked)
@@ -163,7 +163,7 @@ def ulb_rank_prdlb(input_feat, lambda_val=-1, pred_inp=None):
     labels_ulpbs = pred_inp.squeeze(-1)
     labels_ulbpsdornk = labels_ulpbs
 
-    loss_ulb = torch.tensor(0).float().cuda()
+    loss_ulb = input_feat.new_zeros(())
 
     ps_ulb_ranked = torch.argsort(torch.argsort(labels_ulbpsdornk))
     batch_unique_targets = torch.unique(ps_ulb_ranked)
