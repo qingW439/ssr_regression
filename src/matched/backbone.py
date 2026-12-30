@@ -43,9 +43,9 @@ class RobertaVADArc(nn.Module):
         forward(ids, mask) -> (pred [*,3], pooled [*,h], arc [*,3,2])
     """
 
-    def __init__(self, drop: float = 0.1):
+    def __init__(self, drop: float = 0.1, *, initialization=UVR):
         super().__init__()
-        self.model = AutoModel.from_pretrained(str(UVR), local_files_only=True)
+        self.model = AutoModel.from_pretrained(str(initialization), local_files_only=True)
         self.config = self.model.config
         h = self.config.hidden_size
         self.num_features = h
