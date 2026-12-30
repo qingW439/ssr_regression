@@ -25,3 +25,9 @@ def consistency(model, teacher, batch, tokenizer, step, info):
         info['masked'] = int((aug['input_ids'] != batch['input_ids']).sum())
     info['view_mae'] = float((first - second.detach()).abs().mean())
     return F.mse_loss(second, first), .1 * min(step / 1280, 1.)
+
+
+@torch.no_grad()
+def update_ema(teacher, student):
+    for t, s in zip(teacher.parameters(), student.parameters(), strict=True):
+        t.mul_(.99).add_(s, alpha=1. - .99)
